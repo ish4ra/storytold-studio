@@ -42,6 +42,8 @@ const MANIFEST = manifestRaw as unknown as FischerManifest;
 
 interface AuraCutSpec {
   img: string;
+  /** 'cinema-frame' preserves 100% of wide landscape photos (both players/full body) inside a glowing 35mm viewport! */
+  framing: 'cinema-frame' | 'full-portrait';
   objPos: string;
   flashWord: string;
   subWord?: string;
@@ -51,37 +53,191 @@ interface AuraCutSpec {
   invertFlash?: boolean;
 }
 
-// 17 Beat-Synced Aura Edit Shots mapped 1:1 onto MANIFEST.act2Beats (30.913s -> 58.70s)
+// 17 Beat-Synced Aura Edit Shots — WIDE 2-player & full-body photos use 'cinema-frame' so ZERO people get chopped!
 const ACT2_CUTS: AuraCutSpec[] = [
-  { img: 'archival/fischer/06-archive-b.jpg', objPos: '58% 36%', flashWord: '1972', subWord: 'MATCH OF THE CENTURY', accent: '#EF4444', whipDir: 'right', invertFlash: true },
-  { img: 'archival/fischer/04-head-in-hands.jpg', objPos: '56% 32%', flashWord: 'ALONE', accent: '#F8FAFC', whipDir: 'left' },
-  { img: 'archival/fischer/01-floor-stressed.jpg', objPos: '44% 52%', flashWord: '0 — 2', subWord: 'DOWN', accent: '#EF4444', whipDir: 'up' },
-  { img: 'archival/fischer/05-archive-a.jpg', objPos: '60% 34%', flashWord: 'PRESSURE', accent: '#E4E4E7', whipDir: 'down' },
-  { img: 'archival/fischer/03-intense-stare.jpg', objPos: '78% 32%', flashWord: '1. c4', subWord: 'THE IMPOSSIBLE MOVE', accent: '#FACC15', whipDir: 'right' },
-  // Beat 5 (37.345s — "IT'S STRESS RELIEF FROM EVERYTHING!") -> 3D Chessboard Climax!
-  { img: 'archival/fischer/06-archive-b.jpg', objPos: '50% 40%', flashWord: 'GAME 6', subWord: '38. Qe7!!', accent: '#FACC15', mode: 'chess-climax', invertFlash: true },
-  { img: 'archival/fischer/06-archive-b.jpg', objPos: '42% 52%', flashWord: 'SYMPHONY', accent: '#F8FAFC', whipDir: 'left' },
-  { img: 'archival/fischer/02-faceoff-wide.jpg', objPos: '74% 34%', flashWord: 'THE EMPIRE', subWord: '24 YEARS UNBROKEN', accent: '#EF4444', whipDir: 'right' },
-  { img: 'archival/fischer/04-head-in-hands.jpg', objPos: '52% 28%', flashWord: 'FELL', accent: '#EF4444', whipDir: 'down', invertFlash: true },
-  // Beat 9 (44.52s — 0.915 PEAK "TELL ME, TELL ME YOU LOVE ME!") -> Double-Exposure Split!
-  { img: 'archival/fischer/05-archive-a.jpg', objPos: '60% 34%', flashWord: 'EVEN THE KING', subWord: 'BORIS SPASSKY', accent: '#FACC15', mode: 'double-exposure', invertFlash: true },
-  { img: 'archival/fischer/06-archive-b.jpg', objPos: '64% 36%', flashWord: 'STOOD UP', accent: '#F8FAFC', whipDir: 'up' },
-  { img: 'archival/fischer/01-floor-stressed.jpg', objPos: '46% 52%', flashWord: 'AND APPLAUDED', accent: '#FACC15', whipDir: 'left' },
-  { img: 'archival/fischer/03-intense-stare.jpg', objPos: '76% 32%', flashWord: '12½ — 8½', subWord: 'WORLD CHAMPION', accent: '#EF4444', whipDir: 'right' },
-  { img: 'archival/fischer/02-faceoff-wide.jpg', objPos: '50% 42%', flashWord: 'THE GREATEST', accent: '#F8FAFC', whipDir: 'down', invertFlash: true },
-  { img: 'archival/fischer/04-head-in-hands.jpg', objPos: '54% 32%', flashWord: 'VANISHED', subWord: 'NEVER DEFENDED THE CROWN', accent: '#E4E4E7', whipDir: 'left' },
-  { img: 'archival/fischer/05-archive-a.jpg', objPos: '60% 34%', flashWord: 'OBSESSION', accent: '#EF4444', whipDir: 'up' },
+  { img: 'archival/fischer/06-archive-b.jpg', framing: 'cinema-frame', objPos: '50% 45%', flashWord: '1972', subWord: 'MATCH OF THE CENTURY', accent: '#EF4444', whipDir: 'right', invertFlash: true },
+  { img: 'archival/fischer/04-head-in-hands.jpg', framing: 'cinema-frame', objPos: '50% 40%', flashWord: 'ALONE', accent: '#F8FAFC', whipDir: 'left' },
+  { img: 'archival/fischer/01-floor-stressed.jpg', framing: 'cinema-frame', objPos: '50% 50%', flashWord: '0 — 2', subWord: 'DOWN', accent: '#EF4444', whipDir: 'up' },
+  { img: 'archival/fischer/05-archive-a.jpg', framing: 'cinema-frame', objPos: '50% 42%', flashWord: 'PRESSURE', accent: '#E4E4E7', whipDir: 'down' },
+  { img: 'archival/fischer/03-intense-stare.jpg', framing: 'cinema-frame', objPos: '50% 38%', flashWord: '1. c4!!', subWord: 'THE IMPOSSIBLE MOVE', accent: '#FACC15', whipDir: 'right' },
+  // Beat 5 (37.345s — "IT'S STRESS RELIEF FROM EVERYTHING!") -> Live Animated 3D Chessboard Endgame 41.Qf4!! Climax!
+  { img: 'archival/fischer/06-archive-b.jpg', framing: 'cinema-frame', objPos: '50% 45%', flashWord: 'GAME 6', subWord: '41. Qf4!!', accent: '#FACC15', mode: 'chess-climax', invertFlash: true },
+  { img: 'archival/fischer/06-archive-b.jpg', framing: 'cinema-frame', objPos: '50% 45%', flashWord: 'SYMPHONY', accent: '#F8FAFC', whipDir: 'left' },
+  { img: 'archival/fischer/02-faceoff-wide.jpg', framing: 'cinema-frame', objPos: '50% 46%', flashWord: 'THE EMPIRE', subWord: '24 YEARS UNBROKEN', accent: '#EF4444', whipDir: 'right' },
+  { img: 'archival/fischer/04-head-in-hands.jpg', framing: 'cinema-frame', objPos: '50% 40%', flashWord: 'FELL', accent: '#EF4444', whipDir: 'down', invertFlash: true },
+  // Beat 9 (44.52s — 0.915 PEAK "TELL ME, TELL ME YOU LOVE ME!") -> Uncropped Double-Exposure Split!
+  { img: 'archival/fischer/05-archive-a.jpg', framing: 'cinema-frame', objPos: '50% 42%', flashWord: 'EVEN THE KING', subWord: 'BORIS SPASSKY', accent: '#FACC15', mode: 'double-exposure', invertFlash: true },
+  { img: 'archival/fischer/06-archive-b.jpg', framing: 'cinema-frame', objPos: '50% 45%', flashWord: 'STOOD UP', accent: '#F8FAFC', whipDir: 'up' },
+  { img: 'archival/fischer/01-floor-stressed.jpg', framing: 'cinema-frame', objPos: '50% 50%', flashWord: 'AND APPLAUDED', accent: '#FACC15', whipDir: 'left' },
+  { img: 'archival/fischer/03-intense-stare.jpg', framing: 'cinema-frame', objPos: '50% 38%', flashWord: '12½ — 8½', subWord: 'WORLD CHAMPION', accent: '#EF4444', whipDir: 'right' },
+  { img: 'archival/fischer/02-faceoff-wide.jpg', framing: 'cinema-frame', objPos: '50% 46%', flashWord: 'THE GREATEST', accent: '#F8FAFC', whipDir: 'down', invertFlash: true },
+  { img: 'archival/fischer/04-head-in-hands.jpg', framing: 'cinema-frame', objPos: '50% 40%', flashWord: 'VANISHED', subWord: 'NEVER DEFENDED THE CROWN', accent: '#E4E4E7', whipDir: 'left' },
+  { img: 'archival/fischer/05-archive-a.jpg', framing: 'cinema-frame', objPos: '50% 42%', flashWord: 'OBSESSION', accent: '#EF4444', whipDir: 'up' },
   // Final signature outro (56.235s -> 58.70s)
-  { img: 'archival/fischer/03-intense-stare.jpg', objPos: '76% 32%', flashWord: 'BOBBY FISCHER', subWord: '1943 — 2008 • STORYTOLD', accent: '#F8FAFC', mode: 'outro' },
+  { img: 'archival/fischer/03-intense-stare.jpg', framing: 'cinema-frame', objPos: '50% 38%', flashWord: 'BOBBY FISCHER', subWord: '1943 — 2008', accent: '#F8FAFC', mode: 'outro' },
 ];
 
 /**
- * After-Effects-style Beat-Synced Photo Shot with:
- *  - Exponential velocity zoom ramp (1.42 -> 1.08 snap on beat)
- *  - Directional whip-pan impulse + camera shake
- *  - True RGB Chromatic Aberration Split on impact frames
- *  - Optional 2-frame negative/white flash frame
+ * Full-Width Uncropped Cinema Viewport for Wide B&W Archival Photos on 9:16 Vertical:
+ * Shows 100% of the wide photograph (both players, chess clock, full body on floor — ZERO cut-off heads!)
+ * floating over an atmospheric blurred darkroom backdrop with crisp 35mm border & RGB chromatic split!
  */
+const CinemaPhotoStage: React.FC<{
+  src: string;
+  objPos?: string;
+  scale: number;
+  tx?: number;
+  ty?: number;
+  rot?: number;
+  rgbSplit?: number;
+  invert?: boolean;
+  brightness?: number;
+  overlayImg?: string;
+  frameHeight?: number;
+  marginTop?: number;
+}> = ({
+  src,
+  objPos = '50% 45%',
+  scale,
+  tx = 0,
+  ty = 0,
+  rot = 0,
+  rgbSplit = 0,
+  invert = false,
+  brightness = 0.94,
+  overlayImg,
+  frameHeight = 760,
+  marginTop = -40,
+}) => {
+  const url = staticFile(src);
+  const filterMain = invert
+    ? 'grayscale(1) invert(1) contrast(1.55)'
+    : `grayscale(1) contrast(1.30) brightness(${brightness})`;
+
+  // Slight crop only on 03-intense-stare bottom credit bar via objectPosition/scale inside viewport
+  const isStare = src.includes('03-intense-stare');
+  const innerScale = isStare ? scale * 1.07 : scale;
+  const innerPos = isStare ? '50% 32%' : objPos;
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#040507', overflow: 'hidden', justifyContent: 'center', alignItems: 'center' }}>
+      {/* Atmospheric Darkroom Blurred Full-Bleed Backdrop */}
+      <Img
+        src={url}
+        style={{
+          position: 'absolute',
+          inset: -50,
+          width: 'calc(100% + 100px)',
+          height: 'calc(100% + 100px)',
+          objectFit: 'cover',
+          objectPosition: innerPos,
+          filter: 'grayscale(1) blur(34px) contrast(1.2) brightness(0.28)',
+          transform: 'scale(1.12)',
+        }}
+      />
+
+      {/* Full-Width Aspect-Fitted 35mm Cinema Frame (ZERO inner black letterbox bars, ZERO side-cropping!) */}
+      <div
+        style={{
+          width: '94%',
+          maxHeight: frameHeight,
+          marginTop,
+          borderRadius: 16,
+          overflow: 'hidden',
+          position: 'relative',
+          backgroundColor: '#07080A',
+          border: '2px solid rgba(248, 250, 252, 0.28)',
+          boxShadow: '0 34px 90px rgba(0, 0, 0, 0.94), 0 0 0 1px rgba(0,0,0,0.8)',
+          transform: `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) rotate(${rot.toFixed(2)}deg)`,
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}
+      >
+        {/* Main Full-Width Uncropped Photo (height auto hugs exact photo aspect ratio cleanly!) */}
+        <Img
+          src={url}
+          style={{
+            width: '100%',
+            height: 'auto',
+            maxHeight: frameHeight,
+            display: 'block',
+            objectFit: 'cover',
+            objectPosition: innerPos,
+            filter: filterMain,
+            transform: `scale(${innerScale.toFixed(4)})`,
+          }}
+        />
+
+        {/* Optional Double-Exposure Layer */}
+        {overlayImg ? (
+          <Img
+            src={staticFile(overlayImg)}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: '50% 32%',
+              mixBlendMode: 'screen',
+              opacity: 0.48,
+              filter: 'grayscale(1) contrast(1.45) brightness(0.9)',
+              transform: `scale(${(innerScale * 1.06).toFixed(4)})`,
+            }}
+          />
+        ) : null}
+
+        {/* True RGB Chromatic Split Layers on Beat Impacts */}
+        {rgbSplit > 0.8 ? (
+          <>
+            <Img
+              src={url}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: innerPos,
+                transform: `translateX(${-rgbSplit.toFixed(1)}px) scale(${innerScale.toFixed(4)})`,
+                opacity: 0.46,
+                mixBlendMode: 'screen',
+                filter: 'grayscale(1) sepia(1) hue-rotate(-50deg) saturate(5) contrast(1.4)',
+              }}
+            />
+            <Img
+              src={url}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: innerPos,
+                transform: `translateX(${rgbSplit.toFixed(1)}px) scale(${innerScale.toFixed(4)})`,
+                opacity: 0.46,
+                mixBlendMode: 'screen',
+                filter: 'grayscale(1) sepia(1) hue-rotate(155deg) saturate(5) contrast(1.4)',
+              }}
+            />
+          </>
+        ) : null}
+
+        {/* Subtle Inner 35mm Edge Vignette */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            boxShadow: 'inset 0 0 60px rgba(0,0,0,0.65)',
+            pointerEvents: 'none',
+          }}
+        />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 const AuraBeatShot: React.FC<{
   spec: AuraCutSpec;
   localFrame: number;
@@ -91,163 +247,83 @@ const AuraBeatShot: React.FC<{
   const safeFrames = Math.max(cutFrames, 1);
   const p = interpolate(localFrame, [0, safeFrames], [0, 1], { extrapolateRight: 'clamp' });
 
-  // Velocity-ramped zoom punch: fast snap over first 7 frames, then cinematic push
+  // Tight velocity-ramped zoom that NEVER chops off the subjects (1.18 -> 1.02 + gentle drift!)
   const snap = spring({
     frame: localFrame,
     fps,
     config: { damping: 14, stiffness: 280, mass: 0.55 },
   });
-  const baseScale = interpolate(snap, [0, 1], [1.44, 1.12]) + p * 0.09;
+  const baseScale = interpolate(snap, [0, 1], [1.20, 1.02]) + p * 0.05;
 
-  // Directional whip-pan kick decaying quickly
-  const whipMag = interpolate(localFrame, [0, 8], [52, 0], { extrapolateRight: 'clamp' });
+  const whipMag = interpolate(localFrame, [0, 8], [44, 0], { extrapolateRight: 'clamp' });
   const whipX = spec.whipDir === 'left' ? -whipMag : spec.whipDir === 'right' ? whipMag : 0;
   const whipY = spec.whipDir === 'up' ? -whipMag : spec.whipDir === 'down' ? whipMag : 0;
+  const shake = localFrame < 9 ? Math.sin(localFrame * 4.5) * (1 - localFrame / 9) * 12 : 0;
+  const rot = (spec.whipDir === 'left' ? -1 : 1) * interpolate(localFrame, [0, 8], [2.4, 0], { extrapolateRight: 'clamp' });
 
-  // Impact micro-shake + subtle 3D tilt
-  const shake = localFrame < 10 ? Math.sin(localFrame * 4.4) * (1 - localFrame / 10) * 14 : 0;
-  const rot = (spec.whipDir === 'left' ? -1 : 1) * interpolate(localFrame, [0, 9], [3.2, 0], { extrapolateRight: 'clamp' });
-
-  // RGB Chromatic Split offset decaying over first 8 frames
-  const rgbSplit = interpolate(localFrame, [0, 8], [16, 0], { extrapolateRight: 'clamp' });
-  const flashAlpha = interpolate(localFrame, [0, 2, 7], [0.85, 0.35, 0], { extrapolateRight: 'clamp' });
+  const rgbSplit = interpolate(localFrame, [0, 8], [15, 0], { extrapolateRight: 'clamp' });
+  const flashAlpha = interpolate(localFrame, [0, 2, 7], [0.82, 0.32, 0], { extrapolateRight: 'clamp' });
   const isNegativeFrame = Boolean(spec.invertFlash && localFrame < 2);
-
-  const imgUrl = staticFile(spec.img);
-  const imgStyle: React.CSSProperties = {
-    width: '100%',
-    height: '100%',
-    objectFit: 'cover',
-    objectPosition: spec.objPos,
-    filter: isNegativeFrame
-      ? 'grayscale(1) invert(1) contrast(1.6)'
-      : 'grayscale(1) contrast(1.32) brightness(0.92)',
-  };
 
   if (spec.mode === 'chess-climax') {
     return (
-      <AbsoluteFill style={{ backgroundColor: '#050608' }}>
+      <AbsoluteFill style={{ backgroundColor: '#040507' }}>
         <Img
-          src={imgUrl}
+          src={staticFile(spec.img)}
           style={{
-            ...imgStyle,
             position: 'absolute',
             inset: 0,
-            opacity: 0.28,
-            transform: `scale(${(baseScale * 1.05).toFixed(4)})`,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            opacity: 0.22,
+            filter: 'grayscale(1) blur(10px) contrast(1.3)',
           }}
         />
-        <ChessBoard3D durationFrames={safeFrames} climaxOnly />
+        <ChessBoard3D localFrame={localFrame} durationFrames={safeFrames} climaxOnly />
         {flashAlpha > 0 ? <AbsoluteFill style={{ backgroundColor: '#FFFFFF', opacity: flashAlpha * 0.55 }} /> : null}
-      </AbsoluteFill>
-    );
-  }
-
-  if (spec.mode === 'double-exposure') {
-    const img2 = staticFile('archival/fischer/03-intense-stare.jpg');
-    return (
-      <AbsoluteFill style={{ backgroundColor: '#050608', overflow: 'hidden' }}>
-        <AbsoluteFill
-          style={{
-            transform: `translate(${(whipX + shake).toFixed(1)}px, ${(whipY + shake * 0.5).toFixed(1)}px) scale(${baseScale.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`,
-          }}
-        >
-          <Img src={imgUrl} style={{ ...imgStyle, opacity: 0.85 }} />
-          <Img
-            src={img2}
-            style={{
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              objectPosition: '76% 32%',
-              mixBlendMode: 'screen',
-              opacity: 0.52,
-              filter: 'grayscale(1) contrast(1.45) brightness(0.85)',
-              transform: `scale(${(1.06 + p * 0.1).toFixed(4)})`,
-            }}
-          />
-          {/* Crimson aura wash */}
-          <AbsoluteFill
-            style={{
-              background: 'radial-gradient(circle at 50% 45%, rgba(239,68,68,0.28) 0%, rgba(0,0,0,0.55) 85%)',
-              mixBlendMode: 'color',
-            }}
-          />
-        </AbsoluteFill>
-        {flashAlpha > 0 ? <AbsoluteFill style={{ backgroundColor: '#FEF2F2', opacity: flashAlpha * 0.7 }} /> : null}
       </AbsoluteFill>
     );
   }
 
   const outroFade =
     spec.mode === 'outro'
-      ? interpolate(p, [0.55, 1.0], [1, 0.18], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+      ? interpolate(p, [0.55, 1.0], [1, 0.25], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
       : 1;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#040507', overflow: 'hidden' }}>
-      <AbsoluteFill
-        style={{
-          opacity: outroFade,
-          transform: `translate(${(whipX + shake).toFixed(1)}px, ${(whipY + shake * 0.5).toFixed(1)}px) scale(${baseScale.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`,
-        }}
-      >
-        {/* Base Silver-Halide High-Contrast B&W Layer */}
-        <Img src={imgUrl} style={imgStyle} />
-
-        {/* RGB Chromatic Split Layers on Impact Frames */}
-        {rgbSplit > 0.8 ? (
-          <>
-            <Img
-              src={imgUrl}
-              style={{
-                ...imgStyle,
-                position: 'absolute',
-                inset: 0,
-                transform: `translateX(${-rgbSplit.toFixed(1)}px)`,
-                opacity: 0.42,
-                mixBlendMode: 'screen',
-                filter: 'grayscale(1) sepia(1) hue-rotate(-50deg) saturate(5) contrast(1.4)',
-              }}
-            />
-            <Img
-              src={imgUrl}
-              style={{
-                ...imgStyle,
-                position: 'absolute',
-                inset: 0,
-                transform: `translateX(${rgbSplit.toFixed(1)}px)`,
-                opacity: 0.42,
-                mixBlendMode: 'screen',
-                filter: 'grayscale(1) sepia(1) hue-rotate(155deg) saturate(5) contrast(1.4)',
-              }}
-            />
-          </>
-        ) : null}
-      </AbsoluteFill>
-
-      {/* Darkroom dramatic vignette + subtle crimson rim glow */}
-      <AbsoluteFill
-        style={{
-          background:
-            'radial-gradient(ellipse 80% 65% at 50% 45%, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.78) 88%)',
-          pointerEvents: 'none',
-        }}
+    <AbsoluteFill style={{ opacity: outroFade }}>
+      <CinemaPhotoStage
+        src={spec.img}
+        objPos={spec.objPos}
+        scale={baseScale}
+        tx={whipX + shake}
+        ty={whipY + shake * 0.5}
+        rot={rot}
+        rgbSplit={rgbSplit}
+        invert={isNegativeFrame}
+        overlayImg={spec.mode === 'double-exposure' ? 'archival/fischer/03-intense-stare.jpg' : undefined}
+        frameHeight={760}
+        marginTop={-70}
       />
 
-      {/* Crisp 2-frame 35mm Shutter Flash */}
+      {spec.mode === 'double-exposure' ? (
+        <AbsoluteFill
+          style={{
+            background: 'radial-gradient(circle at 50% 46%, rgba(239,68,68,0.22) 0%, rgba(0,0,0,0.45) 85%)',
+            mixBlendMode: 'color',
+            pointerEvents: 'none',
+          }}
+        />
+      ) : null}
+
       {flashAlpha > 0 ? (
-        <AbsoluteFill style={{ backgroundColor: '#FFFFFF', opacity: flashAlpha * 0.52, pointerEvents: 'none' }} />
+        <AbsoluteFill style={{ backgroundColor: '#FFFFFF', opacity: flashAlpha * 0.48, pointerEvents: 'none' }} />
       ) : null}
     </AbsoluteFill>
   );
 };
 
-/**
- * Sleek High-Fashion Editorial Subtitles for Act 1 ONLY (crisp white + glowing crimson active word)
- */
 const AuraEditorialSubtitles: React.FC<{ words: WordEvent[]; currentSec: number }> = ({
   words,
   currentSec,
@@ -281,7 +357,7 @@ const AuraEditorialSubtitles: React.FC<{ words: WordEvent[]; currentSec: number 
         position: 'absolute',
         left: 56,
         right: 56,
-        bottom: 310,
+        bottom: 245,
         display: 'flex',
         justifyContent: 'center',
         pointerEvents: 'none',
@@ -325,7 +401,16 @@ const AuraEditorialSubtitles: React.FC<{ words: WordEvent[]; currentSec: number 
   );
 };
 
-export const FischerAuraEdit: React.FC<{ noMusic?: boolean }> = ({ noMusic = false }) => {
+export type FischerAuraEditProps = {
+  noMusic?: boolean;
+  /** Set false for a completely unbranded Personal Profile version (zero StoryTold branding anywhere!) */
+  branded?: boolean;
+};
+
+export const FischerAuraEdit: React.FC<FischerAuraEditProps> = ({
+  noMusic = false,
+  branded = true,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const currentSec = frame / fps;
@@ -338,7 +423,6 @@ export const FischerAuraEdit: React.FC<{ noMusic?: boolean }> = ({ noMusic = fal
   const s3 = segs[2];
   const s4 = segs[3];
 
-  // Act 2 active beat cut lookup
   const beats = MANIFEST.act2Beats;
   let activeBeatIdx = 0;
   for (let i = 0; i < beats.length; i++) {
@@ -350,80 +434,60 @@ export const FischerAuraEdit: React.FC<{ noMusic?: boolean }> = ({ noMusic = fal
   const beatDurFrames = Math.max(6, Math.round((beatEndSec - beatStartSec) * fps));
   const activeCutSpec = ACT2_CUTS[activeBeatIdx % ACT2_CUTS.length];
 
-  // Cinema 2.35:1 Letterbox bars breathing subtly on every Act 2 beat!
   const barPulse = isAct2
-    ? interpolate(beatLocalFrame, [0, 7], [156, 134], { extrapolateRight: 'clamp' })
-    : 120;
+    ? interpolate(beatLocalFrame, [0, 7], [150, 128], { extrapolateRight: 'clamp' })
+    : 118;
 
-  // Animated 35mm darkroom film grain shift
   const grainX = ((frame * 37) % 140) - 70;
   const grainY = ((frame * 53) % 140) - 70;
 
-  // Act 2 brutalist kinetic typography spring
   const flashWordSpring = spring({
     frame: beatLocalFrame,
     fps,
     config: { damping: 14, stiffness: 300, mass: 0.5 },
   });
 
+  // Exact local frame for the 3D Chessboard segment (fixes frozen-board bug!)
+  const chessLocalFrame = Math.max(0, Math.round((currentSec - s3.startSec) * fps));
+  const chessDurFrames = Math.max(1, Math.round((s4.startSec - s3.startSec) * fps));
+
+  const outroSub =
+    activeCutSpec.mode === 'outro'
+      ? branded
+        ? '1943 — 2008 • STORYTOLD'
+        : '1943 — 2008 • REYKJAVIK 1972'
+      : activeCutSpec.subWord;
+
   return (
     <AbsoluteFill style={{ backgroundColor: '#040507', overflow: 'hidden' }}>
-      {/* Master Beat-Locked 2-Act Audio (or No-Music Voiceover+SFX version) */}
       <Audio src={staticFile(noMusic ? MANIFEST.noMusicAudioSrc : MANIFEST.masterAudioSrc)} />
 
       {/* ==================== ACT 1: INTENSE NARRATED BUILDUP (0s -> 30.913s) ==================== */}
       {!isAct2 ? (
         <AbsoluteFill>
-          {/* Segment 1: Cold War Shadow Opener (05-archive-a -> 02-faceoff-wide) */}
+          {/* Segment 1: Cold War Opener — Uncropped 35mm Cinema Viewport */}
           {currentSec < s2.startSec ? (
             <AbsoluteFill>
-              {currentSec < s1.startSec + (s1.endSec - s1.startSec) * 0.58 ? (
-                <AbsoluteFill
-                  style={{
-                    transform: `scale(${interpolate(currentSec, [0, 6.2], [1.06, 1.20], { extrapolateRight: 'clamp' }).toFixed(4)})`,
-                  }}
-                >
-                  <Img
-                    src={staticFile('archival/fischer/05-archive-a.jpg')}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      objectPosition: '60% 34%',
-                      filter: 'grayscale(1) contrast(1.28) brightness(0.82)',
-                    }}
-                  />
-                </AbsoluteFill>
+              {currentSec < s1.startSec + (s1.endSec - s1.startSec) * 0.56 ? (
+                <CinemaPhotoStage
+                  src="archival/fischer/05-archive-a.jpg"
+                  scale={interpolate(currentSec, [0, 6.0], [1.0, 1.09], { extrapolateRight: 'clamp' })}
+                  frameHeight={740}
+                  marginTop={40}
+                />
               ) : (
-                <AbsoluteFill
-                  style={{
-                    transform: `scale(${interpolate(currentSec, [6.0, s2.startSec], [1.14, 1.26], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }).toFixed(4)})`,
-                  }}
-                >
-                  <Img
-                    src={staticFile('archival/fischer/02-faceoff-wide.jpg')}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      objectPosition: '70% 36%',
-                      filter: 'grayscale(1) contrast(1.25) brightness(0.84)',
-                    }}
-                  />
-                </AbsoluteFill>
+                <CinemaPhotoStage
+                  src="archival/fischer/02-faceoff-wide.jpg"
+                  scale={interpolate(currentSec, [5.8, s2.startSec], [1.0, 1.09], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}
+                  frameHeight={740}
+                  marginTop={40}
+                />
               )}
 
-              {/* Volumetric Spotlight & Cold War Editorial Header */}
-              <AbsoluteFill
-                style={{
-                  background:
-                    'linear-gradient(180deg, rgba(4,5,7,0.88) 0%, rgba(4,5,7,0.18) 32%, rgba(4,5,7,0.22) 64%, rgba(4,5,7,0.92) 100%)',
-                }}
-              />
               <div
                 style={{
                   position: 'absolute',
-                  top: 168,
+                  top: 158,
                   left: 54,
                   right: 54,
                   display: 'flex',
@@ -436,7 +500,7 @@ export const FischerAuraEdit: React.FC<{ noMusic?: boolean }> = ({ noMusic = fal
                   style={{
                     padding: '8px 20px',
                     borderRadius: 999,
-                    background: 'rgba(153, 27, 27, 0.85)',
+                    background: 'rgba(153, 27, 27, 0.88)',
                     border: '1px solid rgba(252, 165, 165, 0.65)',
                     fontFamily: 'SF Mono, Menlo, monospace',
                     fontSize: 18,
@@ -464,41 +528,35 @@ export const FischerAuraEdit: React.FC<{ noMusic?: boolean }> = ({ noMusic = fal
             </AbsoluteFill>
           ) : null}
 
-          {/* Segment 2: 0-2 Meltdown — Floor Photo + Floating Parallax Head-in-Hands Card */}
+          {/* Segment 2: 0-2 Meltdown — Full Uncropped Floor Photo + Floating Head-in-Hands Card */}
           {currentSec >= s2.startSec && currentSec < s3.startSec ? (
             <AbsoluteFill>
-              <AbsoluteFill
-                style={{
-                  transform: `scale(${interpolate(currentSec, [s2.startSec, s3.startSec], [1.06, 1.22], { extrapolateRight: 'clamp' }).toFixed(4)})`,
-                }}
-              >
-                <Img
-                  src={staticFile('archival/fischer/01-floor-stressed.jpg')}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    objectPosition: '46% 52%',
-                    filter: 'grayscale(1) contrast(1.32) brightness(0.76)',
-                  }}
-                />
-              </AbsoluteFill>
+              <CinemaPhotoStage
+                src="archival/fischer/01-floor-stressed.jpg"
+                scale={interpolate(currentSec, [s2.startSec, s3.startSec], [1.0, 1.09], { extrapolateRight: 'clamp' })}
+                frameHeight={720}
+                marginTop={65}
+              />
 
-              {/* Floating Parallax Dark-Glass Portrait Card (Head in Hands) */}
+              {/* Floating Parallax Head-in-Hands Photo Card */}
               {currentSec >= s2.startSec + 2.4 ? (
                 <div
                   style={{
                     position: 'absolute',
-                    top: 320,
-                    right: 46,
-                    width: 420,
-                    height: 310,
+                    top: 300,
+                    right: 44,
+                    width: 430,
+                    height: 295,
                     borderRadius: 14,
                     overflow: 'hidden',
-                    border: '2px solid rgba(248, 250, 252, 0.72)',
-                    boxShadow: '0 28px 64px rgba(0,0,0,0.92), 0 0 36px rgba(239,68,68,0.28)',
-                    transform: `rotate(-3deg) scale(${interpolate(
-                      spring({ frame: Math.round((currentSec - (s2.startSec + 2.4)) * fps), fps, config: { damping: 14, stiffness: 220 } }),
+                    border: '2px solid rgba(248, 250, 252, 0.78)',
+                    boxShadow: '0 28px 64px rgba(0,0,0,0.94), 0 0 36px rgba(239,68,68,0.28)',
+                    transform: `rotate(-2.6deg) scale(${interpolate(
+                      spring({
+                        frame: Math.round((currentSec - (s2.startSec + 2.4)) * fps),
+                        fps,
+                        config: { damping: 14, stiffness: 220 },
+                      }),
                       [0, 1],
                       [0.78, 1]
                     ).toFixed(4)})`,
@@ -510,34 +568,27 @@ export const FischerAuraEdit: React.FC<{ noMusic?: boolean }> = ({ noMusic = fal
                       width: '100%',
                       height: '100%',
                       objectFit: 'cover',
-                      objectPosition: '56% 32%',
-                      filter: 'grayscale(1) contrast(1.36)',
+                      objectPosition: '50% 34%',
+                      filter: 'grayscale(1) contrast(1.34)',
                     }}
                   />
                 </div>
               ) : null}
 
-              <AbsoluteFill
-                style={{
-                  background:
-                    'linear-gradient(180deg, rgba(4,5,7,0.88) 0%, rgba(127,29,29,0.16) 45%, rgba(4,5,7,0.92) 100%)',
-                }}
-              />
-
-              {/* Stark Minimalist Scoreboard HUD: 0 - 2 */}
+              {/* Minimalist Scoreboard HUD: 0 - 2 */}
               <div
                 style={{
                   position: 'absolute',
-                  top: 162,
+                  top: 154,
                   left: 54,
                   right: 54,
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  padding: '16px 26px',
+                  padding: '14px 24px',
                   borderRadius: 14,
-                  background: 'rgba(15, 10, 12, 0.84)',
-                  border: '1.5px solid rgba(239, 68, 68, 0.75)',
+                  background: 'rgba(15, 10, 12, 0.88)',
+                  border: '1.5px solid rgba(239, 68, 68, 0.78)',
                 }}
               >
                 <div>
@@ -548,17 +599,16 @@ export const FischerAuraEdit: React.FC<{ noMusic?: boolean }> = ({ noMusic = fal
                     FISCHER VS. SPASSKY
                   </div>
                 </div>
-                <div style={{ fontFamily: 'SF Mono, Menlo, monospace', fontSize: 54, fontWeight: 900, color: '#EF4444' }}>
+                <div style={{ fontFamily: 'SF Mono, Menlo, monospace', fontSize: 52, fontWeight: 900, color: '#EF4444' }}>
                   0 — 2
                 </div>
               </div>
             </AbsoluteFill>
           ) : null}
 
-          {/* Segment 3: ADVANCED 3D-PERSPECTIVE CHESSBOARD (Game 6: 1.c4 -> 20.e4 -> 38.Qe7!!) */}
+          {/* Segment 3: REAL LIVE-ANIMATED 3D CHESSBOARD (1.c4!! e6 2.Nf3 d5 3.d4! Nf6 -> 38.Qe7!!) */}
           {currentSec >= s3.startSec && currentSec < s4.startSec ? (
             <AbsoluteFill style={{ backgroundColor: '#040507' }}>
-              {/* Ghosted double-exposure of Fischer's intense stare behind the 3D board */}
               <Img
                 src={staticFile('archival/fischer/03-intense-stare.jpg')}
                 style={{
@@ -568,13 +618,11 @@ export const FischerAuraEdit: React.FC<{ noMusic?: boolean }> = ({ noMusic = fal
                   height: '100%',
                   objectFit: 'cover',
                   objectPosition: '76% 32%',
-                  opacity: 0.22,
+                  opacity: 0.20,
                   filter: 'grayscale(1) contrast(1.4)',
                 }}
               />
-              <ChessBoard3D
-                durationFrames={Math.round((s4.startSec - s3.startSec) * fps)}
-              />
+              <ChessBoard3D localFrame={chessLocalFrame} durationFrames={chessDurFrames} />
             </AbsoluteFill>
           ) : null}
 
@@ -582,54 +630,33 @@ export const FischerAuraEdit: React.FC<{ noMusic?: boolean }> = ({ noMusic = fal
           {currentSec >= s4.startSec ? (
             <AbsoluteFill style={{ backgroundColor: '#040507' }}>
               {currentSec < dropSec - 0.16 ? (
-                <AbsoluteFill
-                  style={{
-                    transform: `scale(${interpolate(currentSec, [s4.startSec, dropSec], [1.14, 1.38], { extrapolateRight: 'clamp' }).toFixed(4)})`,
-                  }}
-                >
-                  <Img
-                    src={staticFile('archival/fischer/03-intense-stare.jpg')}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      objectPosition: '76% 30%',
-                      filter: 'grayscale(1) contrast(1.42) brightness(0.78)',
-                    }}
-                  />
-                  <AbsoluteFill
-                    style={{
-                      background:
-                        'radial-gradient(circle at 60% 35%, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.92) 78%)',
-                    }}
-                  />
-                </AbsoluteFill>
+                <CinemaPhotoStage
+                  src="archival/fischer/03-intense-stare.jpg"
+                  scale={interpolate(currentSec, [s4.startSec, dropSec], [1.02, 1.16], { extrapolateRight: 'clamp' })}
+                  frameHeight={780}
+                  marginTop={0}
+                  brightness={0.86}
+                />
               ) : (
-                /* 5-frame pitch-black inhale right before the nuclear beat drop! */
                 <AbsoluteFill style={{ backgroundColor: '#000000' }} />
               )}
             </AbsoluteFill>
           ) : null}
 
-          {/* Act 1 Sleek Editorial Aura Subtitles */}
           <AuraEditorialSubtitles words={MANIFEST.words} currentSec={currentSec} />
         </AbsoluteFill>
       ) : (
         /* ==================== ACT 2: BEAT-SYNCED PURE AURA EDIT MONTAGE (30.913s -> 58.70s) ==================== */
         <AbsoluteFill>
-          <AuraBeatShot
-            spec={activeCutSpec}
-            localFrame={beatLocalFrame}
-            cutFrames={beatDurFrames}
-          />
+          <AuraBeatShot spec={activeCutSpec} localFrame={beatLocalFrame} cutFrames={beatDurFrames} />
 
-          {/* Brutalist Beat-Synced Aura Flash Typography */}
+          {/* Brutalist Beat-Synced Aura Flash Typography — cleanly below the uncropped cinema frame! */}
           <div
             style={{
               position: 'absolute',
               left: 44,
               right: 44,
-              bottom: activeCutSpec.mode === 'outro' ? '44%' : 240,
+              bottom: activeCutSpec.mode === 'outro' ? 235 : 225,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -643,7 +670,7 @@ export const FischerAuraEdit: React.FC<{ noMusic?: boolean }> = ({ noMusic = fal
             <div
               style={{
                 fontFamily: activeCutSpec.mode === 'outro' ? 'Georgia, Times New Roman, serif' : 'Inter, system-ui, sans-serif',
-                fontSize: activeCutSpec.flashWord.length > 10 ? 84 : 112,
+                fontSize: activeCutSpec.flashWord.length > 10 ? 82 : 108,
                 fontWeight: 900,
                 letterSpacing: activeCutSpec.mode === 'outro' ? '0.14em' : '0.04em',
                 lineHeight: 0.96,
@@ -654,13 +681,13 @@ export const FischerAuraEdit: React.FC<{ noMusic?: boolean }> = ({ noMusic = fal
             >
               {activeCutSpec.flashWord}
             </div>
-            {activeCutSpec.subWord ? (
+            {outroSub ? (
               <div
                 style={{
                   marginTop: 14,
                   padding: '8px 20px',
                   borderRadius: 6,
-                  background: 'rgba(9, 9, 11, 0.78)',
+                  background: 'rgba(9, 9, 11, 0.84)',
                   border: `1px solid ${(activeCutSpec.accent ?? '#FFFFFF')}66`,
                   fontFamily: 'SF Mono, Menlo, monospace',
                   fontSize: 22,
@@ -670,14 +697,14 @@ export const FischerAuraEdit: React.FC<{ noMusic?: boolean }> = ({ noMusic = fal
                   textTransform: 'uppercase',
                 }}
               >
-                {activeCutSpec.subWord}
+                {outroSub}
               </div>
             ) : null}
           </div>
         </AbsoluteFill>
       )}
 
-      {/* Breathing 2.35:1 Cinema Letterbox Bars */}
+      {/* Breathing 2.35:1 Cinema Letterbox Bars (StoryTold Branded vs. Completely Clean Personal Mode) */}
       <div
         style={{
           position: 'absolute',
@@ -689,14 +716,16 @@ export const FischerAuraEdit: React.FC<{ noMusic?: boolean }> = ({ noMusic = fal
           zIndex: 40,
           display: 'flex',
           alignItems: 'flex-end',
-          justifyContent: 'space-between',
+          justifyContent: branded ? 'space-between' : 'center',
           padding: '0 44px 18px 44px',
         }}
       >
-        <span style={{ fontFamily: 'SF Mono, Menlo, monospace', fontSize: 18, fontWeight: 800, letterSpacing: '0.24em', color: 'rgba(248,250,252,0.75)' }}>
-          ● STORYTOLD
-        </span>
-        <span style={{ fontFamily: 'SF Mono, Menlo, monospace', fontSize: 16, letterSpacing: '0.18em', color: isAct2 ? '#EF4444' : 'rgba(248,250,252,0.5)' }}>
+        {branded ? (
+          <span style={{ fontFamily: 'SF Mono, Menlo, monospace', fontSize: 18, fontWeight: 800, letterSpacing: '0.24em', color: 'rgba(248,250,252,0.75)' }}>
+            ● STORYTOLD
+          </span>
+        ) : null}
+        <span style={{ fontFamily: 'SF Mono, Menlo, monospace', fontSize: 16, letterSpacing: '0.22em', color: isAct2 ? '#EF4444' : 'rgba(248,250,252,0.55)' }}>
           {isAct2 ? 'GAME 6 • 1972' : 'REYKJAVIK • 1972'}
         </span>
       </div>
@@ -712,7 +741,7 @@ export const FischerAuraEdit: React.FC<{ noMusic?: boolean }> = ({ noMusic = fal
         }}
       />
 
-      {/* Subtle 35mm Analog Film Grain & Scanline Shimmer */}
+      {/* Subtle 35mm Analog Film Grain */}
       <div
         style={{
           position: 'absolute',
@@ -721,7 +750,7 @@ export const FischerAuraEdit: React.FC<{ noMusic?: boolean }> = ({ noMusic = fal
             'radial-gradient(rgba(255,255,255,0.09) 1px, transparent 0), radial-gradient(rgba(255,255,255,0.06) 1px, transparent 0)',
           backgroundSize: '6px 6px, 9px 9px',
           backgroundPosition: `${grainX}px ${grainY}px, ${-grainX}px ${-grainY}px`,
-          opacity: 0.24,
+          opacity: 0.22,
           pointerEvents: 'none',
           zIndex: 45,
         }}

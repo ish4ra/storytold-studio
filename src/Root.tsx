@@ -83,7 +83,16 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
-        defaultProps={{ noMusic: false }}
+        defaultProps={{ noMusic: false, branded: true }}
+      />
+      <Composition
+        id="StoryTold-Fischer-Edit-Personal"
+        component={FischerAuraEdit}
+        durationInFrames={fischerFrames}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ noMusic: false, branded: false }}
       />
       <Still
         id="StoryTold-Thumb-Fischer-Vertical"
@@ -122,6 +131,26 @@ export const RemotionRoot: React.FC = () => {
             calloutRadius: 126,
             calloutLabel: 'THE GREATEST MATCH',
             sourceCredit: 'STORYTOLD ARCHIVE EDIT',
+          } satisfies ThumbnailStillProps
+        }
+      />
+      <Still
+        id="StoryTold-Thumb-Fischer-Personal"
+        component={ThumbnailStill}
+        width={1080}
+        height={1920}
+        defaultProps={
+          {
+            imageSrc: 'archival/fischer/05-archive-a.jpg',
+            topTag: 'REYKJAVIK • 1972',
+            headlineTop: '1 MAN VS.',
+            headlineAccent: 'AN EMPIRE',
+            subline: 'BOBBY FISCHER • GAME 6',
+            calloutX: 59,
+            calloutY: 45,
+            calloutRadius: 118,
+            calloutLabel: 'EVEN THE KING APPLAUDED',
+            hideBrand: true,
           } satisfies ThumbnailStillProps
         }
       />

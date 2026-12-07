@@ -12,6 +12,7 @@ export type ThumbnailStillProps = {
   calloutRadius: number;
   calloutLabel: string;
   sourceCredit?: string;
+  hideBrand?: boolean;
 };
 
 /**
@@ -30,6 +31,7 @@ export const ThumbnailStill: React.FC<ThumbnailStillProps> = ({
   calloutRadius,
   calloutLabel,
   sourceCredit,
+  hideBrand = false,
 }) => {
   const { width, height } = useVideoConfig();
   const isVertical = height > width;
@@ -223,46 +225,48 @@ export const ThumbnailStill: React.FC<ThumbnailStillProps> = ({
       </div>
 
       {/* Bottom Clean Brand & Archival Source Stamp */}
-      <div
-        style={{
-          position: 'absolute',
-          left: 56,
-          right: 56,
-          bottom: isVertical ? 120 : 42,
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
+      {!hideBrand ? (
         <div
           style={{
-            padding: '10px 22px',
-            borderRadius: 999,
-            background: 'rgba(6, 10, 18, 0.88)',
-            border: '1px solid rgba(56, 189, 248, 0.5)',
-            fontFamily: 'SF Mono, Menlo, monospace',
-            fontSize: 22,
-            fontWeight: 900,
-            letterSpacing: '0.18em',
-            color: '#F8FAFC',
+            position: 'absolute',
+            left: 56,
+            right: 56,
+            bottom: isVertical ? 120 : 42,
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
           }}
         >
-          ● STORYTOLD
-        </div>
-        {sourceCredit ? (
           <div
             style={{
+              padding: '10px 22px',
+              borderRadius: 999,
+              background: 'rgba(6, 10, 18, 0.88)',
+              border: '1px solid rgba(56, 189, 248, 0.5)',
               fontFamily: 'SF Mono, Menlo, monospace',
-              fontSize: 18,
-              color: '#94A3B8',
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
+              fontSize: 22,
+              fontWeight: 900,
+              letterSpacing: '0.18em',
+              color: '#F8FAFC',
             }}
           >
-            {sourceCredit}
+            ● STORYTOLD
           </div>
-        ) : null}
-      </div>
+          {sourceCredit ? (
+            <div
+              style={{
+                fontFamily: 'SF Mono, Menlo, monospace',
+                fontSize: 18,
+                color: '#94A3B8',
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+              }}
+            >
+              {sourceCredit}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };
