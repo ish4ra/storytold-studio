@@ -1,0 +1,148 @@
+{
+  "id": "aloha-243-hybrid",
+  "channelName": "STORYTOLD",
+  "title": "Aloha Airlines Flight 243 — The Boeing 737 That Landed Without a Roof",
+  "fps": 30,
+  "voiceProvider": "elevenlabs",
+  "voice": "brian",
+  "pacing": "shorts",
+  "seamlessLoop": true,
+  "autoSfx": true,
+  "viralMotion": true,
+  "hookBanner": "NO ROOF AT 24,000 FT — 94 SURVIVED",
+  "musicStyle": "ticking-doomsday",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.28,
+    "duckedVolume": 0.12
+  },
+  "themePreset": "modern-radar",
+  "captionStyle": "viral-pop",
+  "scenes": [
+    {
+      "id": "real-photo-hook",
+      "type": "archival-clip",
+      "src": "archival/aloha243/fuselage-left.jpg",
+      "mediaType": "photo",
+      "fitMode": "dossier-frame",
+      "motion": "zoom-in",
+      "filterMode": "vintage-bw",
+      "eraLabel": "REAL NTSB PHOTO • APRIL 28, 1988",
+      "sourceCredit": "NTSB / PUBLIC DOMAIN",
+      "badge": "APRIL 28, 1988 • HAWAII",
+      "cameraFlash": true,
+      "callout": {
+        "x": 48,
+        "y": 50,
+        "radius": 72,
+        "label": "18 FT ROOF GONE",
+        "highlightHeadline": "YES — THIS PLANE ACTUALLY LANDED"
+      },
+      "sfx": [
+        { "type": "impact-boom", "atSceneSec": 0.02, "volume": 0.56 },
+        { "type": "camera-shutter", "atSceneSec": 0.18, "volume": 0.44 }
+      ],
+      "narration": "Look closely at this real photograph. Eighteen feet of this Boeing seven-thirty-seven's roof ripped completely off at twenty-four thousand feet—yet somehow, the pilots landed it."
+    },
+    {
+      "id": "hawaii-cycles",
+      "type": "animated-scene",
+      "animationId": "aloha-route-cycles",
+      "badge": "ALOHA FLIGHT 243 • HILO → HONOLULU",
+      "proofOverlay": {
+        "src": "archival/aloha243/n73711-before.jpg",
+        "mediaType": "photo",
+        "caption": "Actual Jet N73711 — 2 Months Before",
+        "sourceCredit": "Wikimedia Commons (CC BY-SA)",
+        "startSec": 2.4,
+        "durationSec": 4.8,
+        "position": "top-right",
+        "tiltDeg": -2.2
+      },
+      "sfx": [
+        { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.28 }
+      ],
+      "narration": "On April twenty-eighth, nineteen eighty-eight, Aloha Airlines Flight two-forty-three took off from Hilo for a routine thirty-five-minute hop to Honolulu—carrying ninety-five people on a jet with nearly ninety thousand flights."
+    },
+    {
+      "id": "explosive-decompression",
+      "type": "animated-scene",
+      "animationId": "aloha-blowout",
+      "badge": "24,000 FT • EXPLOSIVE DECOMPRESSION",
+      "sfx": [
+        { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.30 },
+        { "type": "impact-boom", "atSceneSec": 3.24, "volume": 0.62 },
+        { "type": "alarm-beep", "atSceneSec": 3.9, "volume": 0.30 }
+      ],
+      "narration": "Twenty-three minutes in, at twenty-four thousand feet, a deafening bang shook the cabin. Explosive decompression tore eighteen feet of the roof away, exposing passengers directly to freezing three-hundred-mile-an-hour winds."
+    },
+    {
+      "id": "lansing-open-sky",
+      "type": "animated-scene",
+      "animationId": "aloha-lansing-cockpit",
+      "badge": "ROW 5 • CABIN EXPOSED TO SKY",
+      "sfx": [
+        { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.28 },
+        { "type": "heartbeat", "atSceneSec": 1.4, "volume": 0.42 }
+      ],
+      "narration": "Everyone strapped in survived the blast—except fifty-eight-year-old flight attendant Clarabelle Lansing, who was standing at row five serving drinks and was instantly swept out. Turning around, the pilots saw only blue sky behind them."
+    },
+    {
+      "id": "floor-beams-engine-failure",
+      "type": "animated-scene",
+      "animationId": "aloha-floor-beams",
+      "badge": "13-MIN DIVE • SINGLE ENGINE",
+      "sfx": [
+        { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.28 },
+        { "type": "alarm-beep", "atSceneSec": 6.8, "volume": 0.34 },
+        { "type": "riser", "atSceneSec": 10.5, "volume": 0.36 }
+      ],
+      "narration": "With the nose drooping and held together only by buckled floor beams, Captain Robert Schornstheimer and First Officer Mimi Tompkins dove for Maui. Minutes from the runway, their left engine died—and the nose gear light failed."
+    },
+    {
+      "id": "kahului-aftermath-real",
+      "type": "archival-clip",
+      "src": "archival/aloha243/after-accident.jpg",
+      "mediaType": "photo",
+      "fitMode": "dossier-frame",
+      "motion": "zoom-out",
+      "filterMode": "film-warm",
+      "eraLabel": "13 MINUTES LATER • KAHULUI RUNWAY",
+      "sourceCredit": "FAA / PUBLIC DOMAIN",
+      "badge": "MAUI • 94 OF 95 SURVIVED",
+      "cameraFlash": true,
+      "callout": {
+        "x": 38,
+        "y": 51,
+        "radius": 68,
+        "label": "BUCKLED FLOOR BEAMS",
+        "highlightHeadline": "94 OF 95 WALKED AWAY ALIVE"
+      },
+      "sfx": [
+        { "type": "impact-boom", "atSceneSec": 0.05, "volume": 0.46 }
+      ],
+      "narration": "Flying blind on one engine, they fought the shaking jet onto Kahului's runway just thirteen minutes after the blast. Ninety-four of the ninety-five people on board survived."
+    },
+    {
+      "id": "ntsb-legacy-loop",
+      "type": "archival-clip",
+      "src": "archival/aloha243/fuselage-diagram.png",
+      "mediaType": "photo",
+      "fitMode": "dossier-frame",
+      "motion": "pan-right",
+      "filterMode": "tactical-dark",
+      "eraLabel": "NTSB REPORT • METAL FATIGUE",
+      "sourceCredit": "NTSB / PUBLIC DOMAIN",
+      "badge": "GLOBAL AVIATION LAW CHANGED",
+      "cameraFlash": true,
+      "callout": {
+        "x": 46,
+        "y": 48,
+        "radius": 76,
+        "label": "SALT CORROSION + FATIGUE",
+        "highlightHeadline": "CHANGED AVIATION SAFETY FOREVER"
+      },
+      "narration": "Investigators discovered salty ocean air and eighty-nine thousand pressurized flights had silently corroded the fuselage seams—forcing global safety laws that still protect every plane you fly on today. All because of what happened here—"
+    }
+  ]
+}

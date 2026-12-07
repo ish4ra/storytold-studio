@@ -576,7 +576,7 @@ def _render_pad_layer(
     elif timbre == "vinyl_piano":
         env = np.clip(ts / 0.03, 0.0, 1.0) * np.exp(-ts * 0.42)
     else:
-        env = np.sin(np.pi * np.clip(ts / chord_dur, 0.0, 1.0)) ** 0.76
+        env = np.maximum(np.sin(np.pi * np.clip(ts / chord_dur, 0.0, 1.0)), 0.0) ** 0.76
 
     bright = 0.55 + 0.35 * np.sin(2.0 * np.pi * 0.08 * (ts + c_idx * chord_dur))
     wobble = 1.0 + 0.0045 * np.sin(2.0 * np.pi * 1.15 * ts) if timbre == "vinyl_piano" else 1.0
@@ -673,7 +673,7 @@ def _render_bass_layer(
         return sub
 
     if mode == "sub_drone":
-        env = np.sin(np.pi * np.clip(ts / chord_dur, 0.0, 1.0)) ** 0.65
+        env = np.maximum(np.sin(np.pi * np.clip(ts / chord_dur, 0.0, 1.0)), 0.0) ** 0.65
         return 0.26 * env * (
             np.sin(2.0 * np.pi * root_f * ts) + 0.18 * np.sin(2.0 * np.pi * root_f * 2.0 * ts)
         )
@@ -795,7 +795,7 @@ def _render_lead_layer(
 
     if mode == "glass":
         nf = notes[c_idx % len(notes)]
-        env = np.sin(np.pi * np.clip(ts / chord_dur, 0.0, 1.0)) ** 1.2
+        env = np.maximum(np.sin(np.pi * np.clip(ts / chord_dur, 0.0, 1.0)), 0.0) ** 1.2
         vib = 1.0 + 0.0035 * np.sin(2.0 * np.pi * 0.45 * ts)
         gl = 0.075 * env * np.sin(2.0 * np.pi * nf * vib * ts)
         gr = 0.075 * env * np.sin(2.0 * np.pi * nf * (2.0 - vib) * ts + 0.7)
@@ -1015,8 +1015,8 @@ def synthesize_from_spec(spec: PresetSpec, out_path: Path, duration_sec: float) 
     fade_out = np.clip((duration_sec - t) / 1.8, 0.0, 1.0)
     master = breath * fade_in * fade_out
 
-    out_l = np.tanh((wet_l + tex_l) * master * 1.15)
-    out_r = np.tanh((wet_r + tex_r) * master * 1.15)
+    out_l = np.nan_to_num(np.tanh((wet_l + tex_l) * master * 1.15), nan=0.0, posinf=1.0, neginf=-1.0)
+    out_r = np.nan_to_num(np.tanh((wet_r + tex_r) * master * 1.15), nan=0.0, posinf=1.0, neginf=-1.0)
 
     peak = float(max(np.max(np.abs(out_l)), np.max(np.abs(out_r)), 1e-6))
     scale = spec.target_peak / peak

@@ -1,7 +1,7 @@
 {
-  "id": "juliane-koepcke-shorts",
+  "id": "aloha-243-hybrid",
   "channelName": "STORYTOLD",
-  "title": "Juliane Koepcke — The Girl Who Fell 10,000 Feet Into the Amazon",
+  "title": "Aloha Airlines Flight 243 — The Boeing 737 That Landed Without a Roof",
   "fps": 30,
   "voiceProvider": "elevenlabs",
   "voice": "brian",
@@ -9,21 +9,35 @@
   "seamlessLoop": true,
   "autoSfx": true,
   "viralMotion": true,
-  "hookBanner": "FELL 10,000 FT — WALKED OUT ALIVE",
-  "musicStyle": "snowfall",
+  "hookBanner": "NO ROOF AT 24,000 FT — 94 SURVIVED",
+  "musicStyle": "ticking-doomsday",
   "musicDucking": {
     "enabled": true,
-    "normalVolume": 0.3,
-    "duckedVolume": 0.13
+    "normalVolume": 0.28,
+    "duckedVolume": 0.12
   },
-  "themePreset": "misty-mountain",
+  "themePreset": "modern-radar",
   "captionStyle": "viral-pop",
   "scenes": [
     {
-      "id": "lightning-hook",
-      "type": "animated-scene",
-      "animationId": "juliane-lightning",
-      "badge": "DEC 24, 1971 • PERU • 10,000 FT",
+      "id": "real-photo-hook",
+      "type": "archival-clip",
+      "src": "archival/aloha243/fuselage-left.jpg",
+      "mediaType": "photo",
+      "fitMode": "dossier-frame",
+      "motion": "zoom-in",
+      "filterMode": "vintage-bw",
+      "eraLabel": "REAL NTSB PHOTO • APRIL 28, 1988",
+      "sourceCredit": "NTSB / PUBLIC DOMAIN",
+      "badge": "APRIL 28, 1988 • HAWAII",
+      "cameraFlash": true,
+      "callout": {
+        "x": 48,
+        "y": 50,
+        "radius": 72,
+        "label": "18 FT ROOF GONE",
+        "highlightHeadline": "YES — THIS PLANE ACTUALLY LANDED"
+      },
       "sfx": [
         {
           "type": "impact-boom",
@@ -31,1027 +45,1295 @@
           "volume": 0.56
         },
         {
-          "type": "alarm-beep",
-          "atSceneSec": 2.4,
-          "volume": 0.28
+          "type": "camera-shutter",
+          "atSceneSec": 0.18,
+          "volume": 0.44
         }
       ],
-      "narration": "On Christmas Eve nineteen seventy-one, lightning tore LANSA Flight five-oh-eight apart in mid-air. Her mother whispered, 'Now it's all over'—before seventeen-year-old Juliane Koepcke plunged ten thousand feet into the Amazon.",
+      "narration": "Look closely at this real photograph. Eighteen feet of this Boeing seven-thirty-seven's roof ripped completely off at twenty-four thousand feet—yet somehow, the pilots landed it.",
       "startSec": 0.0,
-      "endSec": 14.876,
-      "durationSec": 14.876
+      "endSec": 10.913,
+      "durationSec": 10.913
     },
     {
-      "id": "ten-thousand-ft-fall",
+      "id": "hawaii-cycles",
       "type": "animated-scene",
-      "animationId": "juliane-fall",
-      "badge": "LANSA FLIGHT 508 • AUTOROTATION",
+      "animationId": "aloha-route-cycles",
+      "badge": "ALOHA FLIGHT 243 • HILO → HONOLULU",
+      "proofOverlay": {
+        "src": "archival/aloha243/n73711-before.jpg",
+        "mediaType": "photo",
+        "caption": "Actual Jet N73711 — 2 Months Before",
+        "sourceCredit": "Wikimedia Commons (CC BY-SA)",
+        "startSec": 2.4,
+        "durationSec": 4.8,
+        "position": "top-right",
+        "tiltDeg": -2.2
+      },
       "sfx": [
         {
           "type": "whoosh",
           "atSceneSec": 0.0,
+          "volume": 0.28
+        },
+        {
+          "type": "camera-shutter",
+          "atSceneSec": 2.4,
+          "volume": 0.36
+        }
+      ],
+      "narration": "On April twenty-eighth, nineteen eighty-eight, Aloha Airlines Flight two-forty-three took off from Hilo for a routine thirty-five-minute hop to Honolulu—carrying ninety-five people on a jet with nearly ninety thousand flights.",
+      "startSec": 10.913,
+      "endSec": 23.437,
+      "durationSec": 12.525
+    },
+    {
+      "id": "explosive-decompression",
+      "type": "animated-scene",
+      "animationId": "aloha-blowout",
+      "badge": "24,000 FT • EXPLOSIVE DECOMPRESSION",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "atSceneSec": 0.0,
+          "volume": 0.3
+        },
+        {
+          "type": "impact-boom",
+          "atSceneSec": 3.24,
+          "volume": 0.62
+        },
+        {
+          "type": "alarm-beep",
+          "atSceneSec": 3.9,
+          "volume": 0.3
+        }
+      ],
+      "narration": "Twenty-three minutes in, at twenty-four thousand feet, a deafening bang shook the cabin. Explosive decompression tore eighteen feet of the roof away, exposing passengers directly to freezing three-hundred-mile-an-hour winds.",
+      "startSec": 23.437,
+      "endSec": 36.932,
+      "durationSec": 13.495
+    },
+    {
+      "id": "lansing-open-sky",
+      "type": "animated-scene",
+      "animationId": "aloha-lansing-cockpit",
+      "badge": "ROW 5 • CABIN EXPOSED TO SKY",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "atSceneSec": 0.0,
+          "volume": 0.28
+        },
+        {
+          "type": "heartbeat",
+          "atSceneSec": 1.4,
+          "volume": 0.42
+        }
+      ],
+      "narration": "Everyone strapped in survived the blast—except fifty-eight-year-old flight attendant Clarabelle Lansing, who was standing at row five serving drinks and was instantly swept out. Turning around, the pilots saw only blue sky behind them.",
+      "startSec": 36.932,
+      "endSec": 50.268,
+      "durationSec": 13.335
+    },
+    {
+      "id": "floor-beams-engine-failure",
+      "type": "animated-scene",
+      "animationId": "aloha-floor-beams",
+      "badge": "13-MIN DIVE • SINGLE ENGINE",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "atSceneSec": 0.0,
+          "volume": 0.28
+        },
+        {
+          "type": "alarm-beep",
+          "atSceneSec": 6.8,
           "volume": 0.34
         },
         {
           "type": "riser",
-          "atSceneSec": 5.2,
+          "atSceneSec": 10.5,
           "volume": 0.36
-        },
+        }
+      ],
+      "narration": "With the nose drooping and held together only by buckled floor beams, Captain Robert Schornstheimer and First Officer Mimi Tompkins dove for Maui. Minutes from the runway, their left engine died—and the nose gear light failed.",
+      "startSec": 50.268,
+      "endSec": 64.381,
+      "durationSec": 14.114
+    },
+    {
+      "id": "kahului-aftermath-real",
+      "type": "archival-clip",
+      "src": "archival/aloha243/after-accident.jpg",
+      "mediaType": "photo",
+      "fitMode": "dossier-frame",
+      "motion": "zoom-out",
+      "filterMode": "film-warm",
+      "eraLabel": "13 MINUTES LATER • KAHULUI RUNWAY",
+      "sourceCredit": "FAA / PUBLIC DOMAIN",
+      "badge": "MAUI • 94 OF 95 SURVIVED",
+      "cameraFlash": true,
+      "callout": {
+        "x": 38,
+        "y": 51,
+        "radius": 68,
+        "label": "BUCKLED FLOOR BEAMS",
+        "highlightHeadline": "94 OF 95 WALKED AWAY ALIVE"
+      },
+      "sfx": [
         {
           "type": "impact-boom",
-          "atSceneSec": 7.1,
-          "volume": 0.54
+          "atSceneSec": 0.05,
+          "volume": 0.46
         }
       ],
-      "narration": "Strapped to her three-seat row, the bench spun like a helicopter blade—slowing her fall until thick jungle vines cushioned the impact.",
-      "startSec": 14.876,
-      "endSec": 22.492,
-      "durationSec": 7.617
+      "narration": "Flying blind on one engine, they fought the shaking jet onto Kahului's runway just thirteen minutes after the blast. Ninety-four of the ninety-five people on board survived.",
+      "startSec": 64.381,
+      "endSec": 74.256,
+      "durationSec": 9.875
     },
     {
-      "id": "wreckage-candy",
-      "type": "animated-scene",
-      "animationId": "juliane-wreckage",
-      "badge": "CRASH SITE • 1 BAG OF CANDY",
+      "id": "ntsb-legacy-loop",
+      "type": "archival-clip",
+      "src": "archival/aloha243/fuselage-diagram.png",
+      "mediaType": "photo",
+      "fitMode": "dossier-frame",
+      "motion": "pan-right",
+      "filterMode": "tactical-dark",
+      "eraLabel": "NTSB REPORT • METAL FATIGUE",
+      "sourceCredit": "NTSB / PUBLIC DOMAIN",
+      "badge": "GLOBAL AVIATION LAW CHANGED",
+      "cameraFlash": true,
+      "callout": {
+        "x": 46,
+        "y": 48,
+        "radius": 76,
+        "label": "SALT CORROSION + FATIGUE",
+        "highlightHeadline": "CHANGED AVIATION SAFETY FOREVER"
+      },
+      "narration": "Investigators discovered salty ocean air and eighty-nine thousand pressurized flights had silently corroded the fuselage seams—forcing global safety laws that still protect every plane you fly on today. All because of what happened here—",
       "sfx": [
         {
-          "type": "whoosh",
-          "atSceneSec": 0.0,
-          "volume": 0.28
-        },
-        {
-          "type": "heartbeat",
-          "atSceneSec": 1.1,
-          "volume": 0.4
-        }
-      ],
-      "narration": "Waking up hours later with a broken collarbone, lost glasses, and one shoe, her only food in the wreckage was a single bag of Christmas candy.",
-      "startSec": 22.492,
-      "endSec": 30.99,
-      "durationSec": 8.497
-    },
-    {
-      "id": "fourteen-survivors-rule",
-      "type": "animated-scene",
-      "animationId": "juliane-jungle",
-      "badge": "14 STAYED • 1 WALKED OUT",
-      "sfx": [
-        {
-          "type": "whoosh",
-          "atSceneSec": 0.0,
-          "volume": 0.28
-        },
-        {
-          "type": "tick-tock",
-          "atSceneSec": 2.0,
-          "volume": 0.32
-        }
-      ],
-      "narration": "Fourteen others survived the crash but waited for help. Remembering her biologist father's rule, Juliane walked away alone to follow water downstream.",
-      "startSec": 30.99,
-      "endSec": 39.084,
-      "durationSec": 8.095
-    },
-    {
-      "id": "ten-days-river",
-      "type": "animated-scene",
-      "animationId": "juliane-river",
-      "badge": "10 DAYS ALONE • SHEBONYA RIVER",
-      "sfx": [
-        {
-          "type": "whoosh",
-          "atSceneSec": 0.0,
-          "volume": 0.28
-        },
-        {
-          "type": "water-splash",
-          "atSceneSec": 1.8,
-          "volume": 0.35
-        }
-      ],
-      "narration": "For ten brutal days she waded past caimans and piranhas while rescue planes roared overhead, blinded by the dense rainforest canopy.",
-      "startSec": 39.084,
-      "endSec": 47.412,
-      "durationSec": 8.328
-    },
-    {
-      "id": "gasoline-wound",
-      "type": "animated-scene",
-      "animationId": "juliane-gasoline",
-      "badge": "DAY 10 • GASOLINE REMEDY",
-      "sfx": [
-        {
-          "type": "whoosh",
-          "atSceneSec": 0.0,
-          "volume": 0.28
-        },
-        {
-          "type": "heartbeat",
-          "atSceneSec": 1.0,
+          "type": "camera-shutter",
+          "atSceneSec": 0.02,
           "volume": 0.42
-        },
-        {
-          "type": "static-burst",
-          "atSceneSec": 5.2,
-          "volume": 0.24
         }
       ],
-      "narration": "On day ten she found a wooden shelter with a jug of gasoline—pouring fuel straight into her own infected shoulder wound to flush out thirty-five maggots.",
-      "startSec": 47.412,
-      "endSec": 55.792,
-      "durationSec": 8.38
-    },
-    {
-      "id": "wooden-hut-loop",
-      "type": "animated-scene",
-      "animationId": "juliane-rescue",
-      "badge": "DAY 11 • RESCUED ALIVE",
-      "sfx": [
-        {
-          "type": "whoosh",
-          "atSceneSec": 0.0,
-          "volume": 0.28
-        },
-        {
-          "type": "impact-boom",
-          "atSceneSec": 4.2,
-          "volume": 0.4
-        }
-      ],
-      "narration": "The next morning, local lumberjacks found her and carried her downriver to safety—completing history's most impossible survival story, which all began...",
-      "startSec": 55.792,
-      "endSec": 64.763,
-      "durationSec": 8.971
+      "startSec": 74.256,
+      "endSec": 89.126,
+      "durationSec": 14.87
     }
   ],
-  "totalDurationSec": 64.763,
+  "totalDurationSec": 89.126,
   "words": [
     {
-      "word": "On",
+      "word": "Look",
       "startSec": 0.06,
-      "endSec": 0.223
+      "endSec": 0.327
     },
     {
-      "word": "Christmas",
-      "startSec": 0.281,
-      "endSec": 0.699
+      "word": "closely",
+      "startSec": 0.373,
+      "endSec": 0.768
     },
     {
-      "word": "Eve",
-      "startSec": 0.78,
-      "endSec": 0.977
+      "word": "at",
+      "startSec": 0.815,
+      "endSec": 0.884
     },
     {
-      "word": "nineteen",
-      "startSec": 1.024,
-      "endSec": 1.325
+      "word": "this",
+      "startSec": 0.919,
+      "endSec": 1.047
     },
     {
-      "word": "seventy-one,",
-      "startSec": 1.372,
-      "endSec": 2.115
+      "word": "real",
+      "startSec": 1.117,
+      "endSec": 1.291
     },
     {
-      "word": "lightning",
-      "startSec": 2.556,
-      "endSec": 2.962
+      "word": "photograph.",
+      "startSec": 1.349,
+      "endSec": 2.022
     },
     {
-      "word": "tore",
-      "startSec": 3.032,
-      "endSec": 3.264
-    },
-    {
-      "word": "LANSA",
-      "startSec": 3.334,
-      "endSec": 3.775
-    },
-    {
-      "word": "Flight",
-      "startSec": 3.822,
-      "endSec": 4.147
-    },
-    {
-      "word": "five-oh-eight",
-      "startSec": 4.263,
-      "endSec": 5.006
-    },
-    {
-      "word": "apart",
-      "startSec": 5.064,
-      "endSec": 5.366
-    },
-    {
-      "word": "in",
-      "startSec": 5.389,
-      "endSec": 5.449
-    },
-    {
-      "word": "mid-air.",
-      "startSec": 5.493,
-      "endSec": 6.062
-    },
-    {
-      "word": "Her",
-      "startSec": 6.387,
-      "endSec": 6.527
-    },
-    {
-      "word": "mother",
-      "startSec": 6.585,
-      "endSec": 6.782
-    },
-    {
-      "word": "whispered,",
-      "startSec": 6.829,
-      "endSec": 7.316
-    },
-    {
-      "word": "'Now",
-      "startSec": 7.363,
-      "endSec": 7.874
-    },
-    {
-      "word": "it's",
-      "startSec": 7.99,
-      "endSec": 8.164
-    },
-    {
-      "word": "all",
-      "startSec": 8.233,
-      "endSec": 8.524
-    },
-    {
-      "word": "over'—before",
-      "startSec": 8.605,
-      "endSec": 9.87
-    },
-    {
-      "word": "seventeen-year-old",
-      "startSec": 9.952,
-      "endSec": 10.915
-    },
-    {
-      "word": "Juliane",
-      "startSec": 10.973,
-      "endSec": 11.507
-    },
-    {
-      "word": "Koepcke",
-      "startSec": 11.554,
-      "endSec": 12.169
-    },
-    {
-      "word": "plunged",
-      "startSec": 12.448,
-      "endSec": 12.819
-    },
-    {
-      "word": "ten",
-      "startSec": 12.866,
-      "endSec": 13.098
-    },
-    {
-      "word": "thousand",
-      "startSec": 13.156,
-      "endSec": 13.528
+      "word": "Eighteen",
+      "startSec": 2.533,
+      "endSec": 3.032
     },
     {
       "word": "feet",
-      "startSec": 13.586,
-      "endSec": 13.818
-    },
-    {
-      "word": "into",
-      "startSec": 13.887,
-      "endSec": 14.05
-    },
-    {
-      "word": "the",
-      "startSec": 14.108,
-      "endSec": 14.178
-    },
-    {
-      "word": "Amazon.",
-      "startSec": 14.236,
-      "endSec": 14.756
-    },
-    {
-      "word": "Strapped",
-      "startSec": 14.876,
-      "endSec": 15.294
-    },
-    {
-      "word": "to",
-      "startSec": 15.317,
-      "endSec": 15.377
-    },
-    {
-      "word": "her",
-      "startSec": 15.445,
-      "endSec": 15.526
-    },
-    {
-      "word": "three-seat",
-      "startSec": 15.584,
-      "endSec": 16.049
-    },
-    {
-      "word": "row,",
-      "startSec": 16.118,
-      "endSec": 16.571
-    },
-    {
-      "word": "the",
-      "startSec": 16.722,
-      "endSec": 16.826
-    },
-    {
-      "word": "bench",
-      "startSec": 16.873,
-      "endSec": 17.094
-    },
-    {
-      "word": "spun",
-      "startSec": 17.163,
-      "endSec": 17.535
-    },
-    {
-      "word": "like",
-      "startSec": 17.593,
-      "endSec": 17.732
-    },
-    {
-      "word": "a",
-      "startSec": 17.767,
-      "endSec": 17.827
-    },
-    {
-      "word": "helicopter",
-      "startSec": 17.837,
-      "endSec": 18.347
-    },
-    {
-      "word": "blade—slowing",
-      "startSec": 18.394,
-      "endSec": 19.624
-    },
-    {
-      "word": "her",
-      "startSec": 19.683,
-      "endSec": 19.764
-    },
-    {
-      "word": "fall",
-      "startSec": 19.833,
-      "endSec": 20.066
-    },
-    {
-      "word": "until",
-      "startSec": 20.124,
-      "endSec": 20.379
-    },
-    {
-      "word": "thick",
-      "startSec": 20.46,
-      "endSec": 20.681
-    },
-    {
-      "word": "jungle",
-      "startSec": 20.751,
-      "endSec": 21.053
-    },
-    {
-      "word": "vines",
-      "startSec": 21.087,
-      "endSec": 21.436
-    },
-    {
-      "word": "cushioned",
-      "startSec": 21.505,
-      "endSec": 21.865
-    },
-    {
-      "word": "the",
-      "startSec": 21.888,
-      "endSec": 21.958
-    },
-    {
-      "word": "impact.",
-      "startSec": 22.005,
-      "endSec": 22.373
-    },
-    {
-      "word": "Waking",
-      "startSec": 22.492,
-      "endSec": 22.91
-    },
-    {
-      "word": "up",
-      "startSec": 22.956,
-      "endSec": 23.049
-    },
-    {
-      "word": "hours",
-      "startSec": 23.096,
-      "endSec": 23.351
-    },
-    {
-      "word": "later",
-      "startSec": 23.409,
-      "endSec": 23.641
-    },
-    {
-      "word": "with",
-      "startSec": 23.676,
-      "endSec": 23.792
-    },
-    {
-      "word": "a",
-      "startSec": 23.827,
-      "endSec": 23.887
-    },
-    {
-      "word": "broken",
-      "startSec": 23.897,
-      "endSec": 24.199
-    },
-    {
-      "word": "collarbone,",
-      "startSec": 24.257,
-      "endSec": 25.0
-    },
-    {
-      "word": "lost",
-      "startSec": 25.441,
-      "endSec": 25.743
-    },
-    {
-      "word": "glasses,",
-      "startSec": 25.789,
-      "endSec": 26.254
-    },
-    {
-      "word": "and",
-      "startSec": 26.277,
-      "endSec": 26.37
-    },
-    {
-      "word": "one",
-      "startSec": 26.451,
-      "endSec": 26.637
-    },
-    {
-      "word": "shoe,",
-      "startSec": 26.695,
-      "endSec": 27.24
-    },
-    {
-      "word": "her",
-      "startSec": 27.624,
-      "endSec": 27.751
-    },
-    {
-      "word": "only",
-      "startSec": 27.833,
-      "endSec": 28.053
-    },
-    {
-      "word": "food",
-      "startSec": 28.111,
-      "endSec": 28.297
-    },
-    {
-      "word": "in",
-      "startSec": 28.332,
-      "endSec": 28.392
-    },
-    {
-      "word": "the",
-      "startSec": 28.425,
-      "endSec": 28.494
-    },
-    {
-      "word": "wreckage",
-      "startSec": 28.529,
-      "endSec": 28.912
-    },
-    {
-      "word": "was",
-      "startSec": 28.947,
-      "endSec": 29.086
-    },
-    {
-      "word": "a",
-      "startSec": 29.145,
-      "endSec": 29.205
-    },
-    {
-      "word": "single",
-      "startSec": 29.261,
-      "endSec": 29.621
-    },
-    {
-      "word": "bag",
-      "startSec": 29.655,
-      "endSec": 29.876
+      "startSec": 3.125,
+      "endSec": 3.334
     },
     {
       "word": "of",
-      "startSec": 29.922,
-      "endSec": 29.982
+      "startSec": 3.369,
+      "endSec": 3.429
     },
     {
-      "word": "Christmas",
-      "startSec": 30.05,
-      "endSec": 30.433
+      "word": "this",
+      "startSec": 3.473,
+      "endSec": 3.613
     },
     {
-      "word": "candy.",
-      "startSec": 30.491,
-      "endSec": 30.869
+      "word": "Boeing",
+      "startSec": 3.729,
+      "endSec": 4.112
     },
     {
-      "word": "Fourteen",
-      "startSec": 30.99,
-      "endSec": 31.543
+      "word": "seven-thirty-seven's",
+      "startSec": 4.263,
+      "endSec": 5.215
     },
     {
-      "word": "others",
-      "startSec": 31.601,
-      "endSec": 31.845
+      "word": "roof",
+      "startSec": 5.284,
+      "endSec": 5.586
     },
     {
-      "word": "survived",
-      "startSec": 31.88,
-      "endSec": 32.298
+      "word": "ripped",
+      "startSec": 5.76,
+      "endSec": 6.028
     },
     {
-      "word": "the",
-      "startSec": 32.321,
-      "endSec": 32.391
+      "word": "completely",
+      "startSec": 6.062,
+      "endSec": 6.585
     },
     {
-      "word": "crash",
-      "startSec": 32.426,
-      "endSec": 32.774
+      "word": "off",
+      "startSec": 6.654,
+      "endSec": 6.887
     },
     {
-      "word": "but",
-      "startSec": 32.82,
-      "endSec": 32.936
+      "word": "at",
+      "startSec": 6.956,
+      "endSec": 7.061
     },
     {
-      "word": "waited",
-      "startSec": 32.971,
-      "endSec": 33.192
+      "word": "twenty-four",
+      "startSec": 7.107,
+      "endSec": 7.56
     },
     {
-      "word": "for",
-      "startSec": 33.227,
-      "endSec": 33.331
+      "word": "thousand",
+      "startSec": 7.618,
+      "endSec": 7.978
     },
     {
-      "word": "help.",
-      "startSec": 33.389,
-      "endSec": 33.726
+      "word": "feet—yet",
+      "startSec": 8.036,
+      "endSec": 9.267
     },
     {
-      "word": "Remembering",
-      "startSec": 34.237,
-      "endSec": 34.678
-    },
-    {
-      "word": "her",
-      "startSec": 34.736,
-      "endSec": 34.817
-    },
-    {
-      "word": "biologist",
-      "startSec": 34.864,
-      "endSec": 35.433
-    },
-    {
-      "word": "father's",
-      "startSec": 35.479,
-      "endSec": 35.827
-    },
-    {
-      "word": "rule,",
-      "startSec": 35.874,
-      "endSec": 36.234
-    },
-    {
-      "word": "Juliane",
-      "startSec": 36.443,
-      "endSec": 36.837
-    },
-    {
-      "word": "walked",
-      "startSec": 36.872,
-      "endSec": 37.139
-    },
-    {
-      "word": "away",
-      "startSec": 37.163,
-      "endSec": 37.337
-    },
-    {
-      "word": "alone",
-      "startSec": 37.383,
-      "endSec": 37.65
-    },
-    {
-      "word": "to",
-      "startSec": 37.673,
-      "endSec": 37.733
-    },
-    {
-      "word": "follow",
-      "startSec": 37.789,
-      "endSec": 38.033
-    },
-    {
-      "word": "water",
-      "startSec": 38.08,
-      "endSec": 38.3
-    },
-    {
-      "word": "downstream.",
-      "startSec": 38.347,
-      "endSec": 38.965
-    },
-    {
-      "word": "For",
-      "startSec": 39.084,
-      "endSec": 39.244
-    },
-    {
-      "word": "ten",
-      "startSec": 39.302,
-      "endSec": 39.523
-    },
-    {
-      "word": "brutal",
-      "startSec": 39.593,
-      "endSec": 39.883
-    },
-    {
-      "word": "days",
-      "startSec": 39.941,
-      "endSec": 40.359
-    },
-    {
-      "word": "she",
-      "startSec": 40.51,
-      "endSec": 40.661
-    },
-    {
-      "word": "waded",
-      "startSec": 40.742,
-      "endSec": 41.067
-    },
-    {
-      "word": "past",
-      "startSec": 41.114,
-      "endSec": 41.357
-    },
-    {
-      "word": "caimans",
-      "startSec": 41.415,
-      "endSec": 41.799
-    },
-    {
-      "word": "and",
-      "startSec": 41.833,
-      "endSec": 41.915
-    },
-    {
-      "word": "piranhas",
-      "startSec": 41.961,
-      "endSec": 42.507
-    },
-    {
-      "word": "while",
-      "startSec": 42.89,
-      "endSec": 43.134
-    },
-    {
-      "word": "rescue",
-      "startSec": 43.192,
-      "endSec": 43.552
-    },
-    {
-      "word": "planes",
-      "startSec": 43.575,
-      "endSec": 43.854
-    },
-    {
-      "word": "roared",
-      "startSec": 43.923,
-      "endSec": 44.167
-    },
-    {
-      "word": "overhead,",
-      "startSec": 44.202,
-      "endSec": 44.806
-    },
-    {
-      "word": "blinded",
-      "startSec": 45.015,
-      "endSec": 45.456
-    },
-    {
-      "word": "by",
-      "startSec": 45.502,
-      "endSec": 45.618
+      "word": "somehow,",
+      "startSec": 9.336,
+      "endSec": 9.789
     },
     {
       "word": "the",
-      "startSec": 45.676,
-      "endSec": 45.746
+      "startSec": 9.812,
+      "endSec": 9.882
     },
     {
-      "word": "dense",
-      "startSec": 45.816,
-      "endSec": 46.083
+      "word": "pilots",
+      "startSec": 9.928,
+      "endSec": 10.265
     },
     {
-      "word": "rainforest",
-      "startSec": 46.176,
-      "endSec": 46.756
+      "word": "landed",
+      "startSec": 10.335,
+      "endSec": 10.66
     },
     {
-      "word": "canopy.",
-      "startSec": 46.802,
-      "endSec": 47.292
+      "word": "it.",
+      "startSec": 10.695,
+      "endSec": 10.793
     },
     {
       "word": "On",
-      "startSec": 47.412,
-      "endSec": 47.563
+      "startSec": 10.913,
+      "endSec": 11.064
     },
     {
-      "word": "day",
-      "startSec": 47.609,
-      "endSec": 47.749
+      "word": "April",
+      "startSec": 11.122,
+      "endSec": 11.366
     },
     {
-      "word": "ten",
-      "startSec": 47.807,
-      "endSec": 48.004
+      "word": "twenty-eighth,",
+      "startSec": 11.401,
+      "endSec": 11.935
     },
     {
-      "word": "she",
-      "startSec": 48.062,
-      "endSec": 48.155
+      "word": "nineteen",
+      "startSec": 12.051,
+      "endSec": 12.434
     },
     {
-      "word": "found",
-      "startSec": 48.213,
-      "endSec": 48.376
+      "word": "eighty-eight,",
+      "startSec": 12.469,
+      "endSec": 12.945
+    },
+    {
+      "word": "Aloha",
+      "startSec": 13.27,
+      "endSec": 13.665
+    },
+    {
+      "word": "Airlines",
+      "startSec": 13.723,
+      "endSec": 14.106
+    },
+    {
+      "word": "Flight",
+      "startSec": 14.152,
+      "endSec": 14.419
+    },
+    {
+      "word": "two-forty-three",
+      "startSec": 14.466,
+      "endSec": 15.29
+    },
+    {
+      "word": "took",
+      "startSec": 15.348,
+      "endSec": 15.569
+    },
+    {
+      "word": "off",
+      "startSec": 15.627,
+      "endSec": 15.766
+    },
+    {
+      "word": "from",
+      "startSec": 15.801,
+      "endSec": 15.929
+    },
+    {
+      "word": "Hilo",
+      "startSec": 16.01,
+      "endSec": 16.439
+    },
+    {
+      "word": "for",
+      "startSec": 16.764,
+      "endSec": 16.95
     },
     {
       "word": "a",
-      "startSec": 48.41,
-      "endSec": 48.47
+      "startSec": 16.997,
+      "endSec": 17.057
     },
     {
-      "word": "wooden",
-      "startSec": 48.469,
-      "endSec": 48.712
+      "word": "routine",
+      "startSec": 17.113,
+      "endSec": 17.589
     },
     {
-      "word": "shelter",
-      "startSec": 48.77,
-      "endSec": 49.107
+      "word": "thirty-five-minute",
+      "startSec": 17.624,
+      "endSec": 18.343
+    },
+    {
+      "word": "hop",
+      "startSec": 18.378,
+      "endSec": 18.564
+    },
+    {
+      "word": "to",
+      "startSec": 18.634,
+      "endSec": 18.694
+    },
+    {
+      "word": "Honolulu—carrying",
+      "startSec": 18.738,
+      "endSec": 20.213
+    },
+    {
+      "word": "ninety-five",
+      "startSec": 20.282,
+      "endSec": 20.805
+    },
+    {
+      "word": "people",
+      "startSec": 20.84,
+      "endSec": 21.083
+    },
+    {
+      "word": "on",
+      "startSec": 21.118,
+      "endSec": 21.178
+    },
+    {
+      "word": "a",
+      "startSec": 21.223,
+      "endSec": 21.283
+    },
+    {
+      "word": "jet",
+      "startSec": 21.316,
+      "endSec": 21.536
     },
     {
       "word": "with",
-      "startSec": 49.153,
-      "endSec": 49.281
+      "startSec": 21.594,
+      "endSec": 21.733
+    },
+    {
+      "word": "nearly",
+      "startSec": 21.78,
+      "endSec": 22.035
+    },
+    {
+      "word": "ninety",
+      "startSec": 22.128,
+      "endSec": 22.442
+    },
+    {
+      "word": "thousand",
+      "startSec": 22.488,
+      "endSec": 22.836
+    },
+    {
+      "word": "flights.",
+      "startSec": 22.883,
+      "endSec": 23.318
+    },
+    {
+      "word": "Twenty-three",
+      "startSec": 23.437,
+      "endSec": 23.972
+    },
+    {
+      "word": "minutes",
+      "startSec": 24.007,
+      "endSec": 24.263
+    },
+    {
+      "word": "in,",
+      "startSec": 24.321,
+      "endSec": 24.727
+    },
+    {
+      "word": "at",
+      "startSec": 24.901,
+      "endSec": 25.052
+    },
+    {
+      "word": "twenty-four",
+      "startSec": 25.098,
+      "endSec": 25.54
+    },
+    {
+      "word": "thousand",
+      "startSec": 25.586,
+      "endSec": 25.958
+    },
+    {
+      "word": "feet,",
+      "startSec": 26.016,
+      "endSec": 26.434
     },
     {
       "word": "a",
-      "startSec": 49.316,
-      "endSec": 49.376
+      "startSec": 26.712,
+      "endSec": 26.794
     },
     {
-      "word": "jug",
-      "startSec": 49.409,
-      "endSec": 49.595
+      "word": "deafening",
+      "startSec": 26.944,
+      "endSec": 27.409
+    },
+    {
+      "word": "bang",
+      "startSec": 27.502,
+      "endSec": 27.792
+    },
+    {
+      "word": "shook",
+      "startSec": 27.862,
+      "endSec": 28.071
+    },
+    {
+      "word": "the",
+      "startSec": 28.117,
+      "endSec": 28.187
+    },
+    {
+      "word": "cabin.",
+      "startSec": 28.222,
+      "endSec": 28.709
+    },
+    {
+      "word": "Explosive",
+      "startSec": 29.034,
+      "endSec": 29.626
+    },
+    {
+      "word": "decompression",
+      "startSec": 29.673,
+      "endSec": 30.404
+    },
+    {
+      "word": "tore",
+      "startSec": 30.462,
+      "endSec": 30.683
+    },
+    {
+      "word": "eighteen",
+      "startSec": 30.753,
+      "endSec": 31.136
+    },
+    {
+      "word": "feet",
+      "startSec": 31.205,
+      "endSec": 31.379
     },
     {
       "word": "of",
-      "startSec": 49.641,
-      "endSec": 49.701
+      "startSec": 31.414,
+      "endSec": 31.474
     },
     {
-      "word": "gasoline—pouring",
-      "startSec": 49.757,
-      "endSec": 51.325
+      "word": "the",
+      "startSec": 31.519,
+      "endSec": 31.588
     },
     {
-      "word": "fuel",
-      "startSec": 51.406,
-      "endSec": 51.743
+      "word": "roof",
+      "startSec": 31.635,
+      "endSec": 31.832
     },
     {
-      "word": "straight",
-      "startSec": 51.824,
-      "endSec": 52.149
+      "word": "away,",
+      "startSec": 31.89,
+      "endSec": 32.401
     },
     {
-      "word": "into",
-      "startSec": 52.172,
-      "endSec": 52.311
+      "word": "exposing",
+      "startSec": 32.726,
+      "endSec": 33.272
     },
     {
-      "word": "her",
-      "startSec": 52.393,
-      "endSec": 52.486
+      "word": "passengers",
+      "startSec": 33.342,
+      "endSec": 33.899
     },
     {
-      "word": "own",
-      "startSec": 52.567,
-      "endSec": 52.718
-    },
-    {
-      "word": "infected",
-      "startSec": 52.764,
-      "endSec": 53.205
-    },
-    {
-      "word": "shoulder",
-      "startSec": 53.263,
-      "endSec": 53.565
-    },
-    {
-      "word": "wound",
-      "startSec": 53.612,
-      "endSec": 53.821
+      "word": "directly",
+      "startSec": 33.957,
+      "endSec": 34.352
     },
     {
       "word": "to",
-      "startSec": 53.856,
-      "endSec": 53.916
+      "startSec": 34.398,
+      "endSec": 34.458
     },
     {
-      "word": "flush",
-      "startSec": 53.972,
-      "endSec": 54.227
+      "word": "freezing",
+      "startSec": 34.526,
+      "endSec": 34.979
     },
     {
-      "word": "out",
-      "startSec": 54.285,
-      "endSec": 54.471
+      "word": "three-hundred-mile-an-hour",
+      "startSec": 35.188,
+      "endSec": 36.337
     },
     {
-      "word": "thirty-five",
-      "startSec": 54.587,
-      "endSec": 55.156
+      "word": "winds.",
+      "startSec": 36.407,
+      "endSec": 36.812
     },
     {
-      "word": "maggots.",
-      "startSec": 55.214,
-      "endSec": 55.672
+      "word": "Everyone",
+      "startSec": 36.932,
+      "endSec": 37.42
     },
     {
-      "word": "The",
-      "startSec": 55.792,
-      "endSec": 55.894
+      "word": "strapped",
+      "startSec": 37.454,
+      "endSec": 37.838
     },
     {
-      "word": "next",
-      "startSec": 55.94,
-      "endSec": 56.103
+      "word": "in",
+      "startSec": 37.872,
+      "endSec": 37.965
     },
     {
-      "word": "morning,",
-      "startSec": 56.161,
-      "endSec": 56.463
+      "word": "survived",
+      "startSec": 38.035,
+      "endSec": 38.43
     },
     {
-      "word": "local",
-      "startSec": 56.498,
-      "endSec": 56.753
+      "word": "the",
+      "startSec": 38.453,
+      "endSec": 38.523
     },
     {
-      "word": "lumberjacks",
-      "startSec": 56.8,
-      "endSec": 57.403
+      "word": "blast—except",
+      "startSec": 38.557,
+      "endSec": 39.834
     },
     {
-      "word": "found",
-      "startSec": 57.45,
-      "endSec": 57.693
+      "word": "fifty-eight-year-old",
+      "startSec": 39.881,
+      "endSec": 40.728
     },
     {
-      "word": "her",
-      "startSec": 57.728,
-      "endSec": 57.844
+      "word": "flight",
+      "startSec": 40.775,
+      "endSec": 41.042
+    },
+    {
+      "word": "attendant",
+      "startSec": 41.077,
+      "endSec": 41.46
+    },
+    {
+      "word": "Clarabelle",
+      "startSec": 41.53,
+      "endSec": 41.994
+    },
+    {
+      "word": "Lansing,",
+      "startSec": 42.029,
+      "endSec": 42.702
+    },
+    {
+      "word": "who",
+      "startSec": 42.911,
+      "endSec": 43.062
+    },
+    {
+      "word": "was",
+      "startSec": 43.109,
+      "endSec": 43.213
+    },
+    {
+      "word": "standing",
+      "startSec": 43.259,
+      "endSec": 43.643
+    },
+    {
+      "word": "at",
+      "startSec": 43.689,
+      "endSec": 43.759
+    },
+    {
+      "word": "row",
+      "startSec": 43.817,
+      "endSec": 44.002
+    },
+    {
+      "word": "five",
+      "startSec": 44.072,
+      "endSec": 44.42
+    },
+    {
+      "word": "serving",
+      "startSec": 44.455,
+      "endSec": 44.757
+    },
+    {
+      "word": "drinks",
+      "startSec": 44.815,
+      "endSec": 45.129
     },
     {
       "word": "and",
-      "startSec": 57.995,
-      "endSec": 58.216
+      "startSec": 45.152,
+      "endSec": 45.222
     },
     {
-      "word": "carried",
-      "startSec": 58.286,
-      "endSec": 58.576
+      "word": "was",
+      "startSec": 45.28,
+      "endSec": 45.384
     },
     {
-      "word": "her",
-      "startSec": 58.611,
-      "endSec": 58.68
+      "word": "instantly",
+      "startSec": 45.5,
+      "endSec": 45.976
     },
     {
-      "word": "downriver",
-      "startSec": 58.75,
-      "endSec": 59.261
+      "word": "swept",
+      "startSec": 46.023,
+      "endSec": 46.313
     },
     {
-      "word": "to",
-      "startSec": 59.319,
-      "endSec": 59.379
+      "word": "out.",
+      "startSec": 46.371,
+      "endSec": 46.696
     },
     {
-      "word": "safety—completing",
-      "startSec": 59.447,
-      "endSec": 60.944
+      "word": "Turning",
+      "startSec": 47.393,
+      "endSec": 47.718
     },
     {
-      "word": "history's",
-      "startSec": 61.014,
-      "endSec": 61.385
+      "word": "around,",
+      "startSec": 47.752,
+      "endSec": 48.066
     },
     {
-      "word": "most",
-      "startSec": 61.502,
-      "endSec": 61.757
+      "word": "the",
+      "startSec": 48.089,
+      "endSec": 48.159
     },
     {
-      "word": "impossible",
-      "startSec": 61.792,
-      "endSec": 62.314
+      "word": "pilots",
+      "startSec": 48.205,
+      "endSec": 48.53
     },
     {
-      "word": "survival",
-      "startSec": 62.349,
-      "endSec": 62.779
+      "word": "saw",
+      "startSec": 48.554,
+      "endSec": 48.739
     },
     {
-      "word": "story,",
-      "startSec": 62.837,
-      "endSec": 63.336
+      "word": "only",
+      "startSec": 48.821,
+      "endSec": 49.041
     },
     {
-      "word": "which",
-      "startSec": 63.719,
-      "endSec": 63.916
+      "word": "blue",
+      "startSec": 49.099,
+      "endSec": 49.297
     },
     {
-      "word": "all",
-      "startSec": 63.963,
-      "endSec": 64.102
+      "word": "sky",
+      "startSec": 49.32,
+      "endSec": 49.564
     },
     {
-      "word": "began...",
-      "startSec": 64.172,
-      "endSec": 64.603
+      "word": "behind",
+      "startSec": 49.633,
+      "endSec": 49.935
+    },
+    {
+      "word": "them.",
+      "startSec": 49.982,
+      "endSec": 50.147
+    },
+    {
+      "word": "With",
+      "startSec": 50.268,
+      "endSec": 50.449
+    },
+    {
+      "word": "the",
+      "startSec": 50.496,
+      "endSec": 50.565
+    },
+    {
+      "word": "nose",
+      "startSec": 50.635,
+      "endSec": 50.879
+    },
+    {
+      "word": "drooping",
+      "startSec": 50.914,
+      "endSec": 51.332
+    },
+    {
+      "word": "and",
+      "startSec": 51.367,
+      "endSec": 51.448
+    },
+    {
+      "word": "held",
+      "startSec": 51.506,
+      "endSec": 51.68
+    },
+    {
+      "word": "together",
+      "startSec": 51.715,
+      "endSec": 52.075
+    },
+    {
+      "word": "only",
+      "startSec": 52.168,
+      "endSec": 52.446
+    },
+    {
+      "word": "by",
+      "startSec": 52.504,
+      "endSec": 52.62
+    },
+    {
+      "word": "buckled",
+      "startSec": 52.702,
+      "endSec": 53.05
+    },
+    {
+      "word": "floor",
+      "startSec": 53.085,
+      "endSec": 53.329
+    },
+    {
+      "word": "beams,",
+      "startSec": 53.387,
+      "endSec": 53.944
+    },
+    {
+      "word": "Captain",
+      "startSec": 54.327,
+      "endSec": 54.722
+    },
+    {
+      "word": "Robert",
+      "startSec": 54.803,
+      "endSec": 55.209
+    },
+    {
+      "word": "Schornstheimer",
+      "startSec": 55.279,
+      "endSec": 55.999
+    },
+    {
+      "word": "and",
+      "startSec": 56.15,
+      "endSec": 56.312
+    },
+    {
+      "word": "First",
+      "startSec": 56.37,
+      "endSec": 56.591
+    },
+    {
+      "word": "Officer",
+      "startSec": 56.649,
+      "endSec": 57.021
+    },
+    {
+      "word": "Mimi",
+      "startSec": 57.148,
+      "endSec": 57.439
+    },
+    {
+      "word": "Tompkins",
+      "startSec": 57.508,
+      "endSec": 58.042
+    },
+    {
+      "word": "dove",
+      "startSec": 58.251,
+      "endSec": 58.542
+    },
+    {
+      "word": "for",
+      "startSec": 58.565,
+      "endSec": 58.669
+    },
+    {
+      "word": "Maui.",
+      "startSec": 58.716,
+      "endSec": 59.18
+    },
+    {
+      "word": "Minutes",
+      "startSec": 59.877,
+      "endSec": 60.179
+    },
+    {
+      "word": "from",
+      "startSec": 60.202,
+      "endSec": 60.329
+    },
+    {
+      "word": "the",
+      "startSec": 60.364,
+      "endSec": 60.434
+    },
+    {
+      "word": "runway,",
+      "startSec": 60.48,
+      "endSec": 61.014
+    },
+    {
+      "word": "their",
+      "startSec": 61.072,
+      "endSec": 61.247
+    },
+    {
+      "word": "left",
+      "startSec": 61.293,
+      "endSec": 61.49
+    },
+    {
+      "word": "engine",
+      "startSec": 61.549,
+      "endSec": 61.827
+    },
+    {
+      "word": "died—and",
+      "startSec": 61.862,
+      "endSec": 62.802
+    },
+    {
+      "word": "the",
+      "startSec": 62.849,
+      "endSec": 62.918
+    },
+    {
+      "word": "nose",
+      "startSec": 63.0,
+      "endSec": 63.278
+    },
+    {
+      "word": "gear",
+      "startSec": 63.313,
+      "endSec": 63.464
+    },
+    {
+      "word": "light",
+      "startSec": 63.534,
+      "endSec": 63.778
+    },
+    {
+      "word": "failed.",
+      "startSec": 63.859,
+      "endSec": 64.262
+    },
+    {
+      "word": "Flying",
+      "startSec": 64.381,
+      "endSec": 64.799
+    },
+    {
+      "word": "blind",
+      "startSec": 64.857,
+      "endSec": 65.101
+    },
+    {
+      "word": "on",
+      "startSec": 65.147,
+      "endSec": 65.207
+    },
+    {
+      "word": "one",
+      "startSec": 65.263,
+      "endSec": 65.379
+    },
+    {
+      "word": "engine,",
+      "startSec": 65.414,
+      "endSec": 65.821
+    },
+    {
+      "word": "they",
+      "startSec": 65.972,
+      "endSec": 66.111
+    },
+    {
+      "word": "fought",
+      "startSec": 66.146,
+      "endSec": 66.355
+    },
+    {
+      "word": "the",
+      "startSec": 66.378,
+      "endSec": 66.448
+    },
+    {
+      "word": "shaking",
+      "startSec": 66.517,
+      "endSec": 66.9
+    },
+    {
+      "word": "jet",
+      "startSec": 66.97,
+      "endSec": 67.225
+    },
+    {
+      "word": "onto",
+      "startSec": 67.295,
+      "endSec": 67.481
+    },
+    {
+      "word": "Kahului's",
+      "startSec": 67.551,
+      "endSec": 68.119
+    },
+    {
+      "word": "runway",
+      "startSec": 68.177,
+      "endSec": 68.63
+    },
+    {
+      "word": "just",
+      "startSec": 68.839,
+      "endSec": 69.06
+    },
+    {
+      "word": "thirteen",
+      "startSec": 69.118,
+      "endSec": 69.559
+    },
+    {
+      "word": "minutes",
+      "startSec": 69.617,
+      "endSec": 69.896
+    },
+    {
+      "word": "after",
+      "startSec": 69.931,
+      "endSec": 70.128
+    },
+    {
+      "word": "the",
+      "startSec": 70.163,
+      "endSec": 70.232
+    },
+    {
+      "word": "blast.",
+      "startSec": 70.267,
+      "endSec": 70.766
+    },
+    {
+      "word": "Ninety-four",
+      "startSec": 71.463,
+      "endSec": 72.067
+    },
+    {
+      "word": "of",
+      "startSec": 72.102,
+      "endSec": 72.162
+    },
+    {
+      "word": "the",
+      "startSec": 72.183,
+      "endSec": 72.253
+    },
+    {
+      "word": "ninety-five",
+      "startSec": 72.311,
+      "endSec": 72.787
+    },
+    {
+      "word": "people",
+      "startSec": 72.821,
+      "endSec": 73.077
+    },
+    {
+      "word": "on",
+      "startSec": 73.123,
+      "endSec": 73.205
+    },
+    {
+      "word": "board",
+      "startSec": 73.274,
+      "endSec": 73.541
+    },
+    {
+      "word": "survived.",
+      "startSec": 73.588,
+      "endSec": 74.136
+    },
+    {
+      "word": "Investigators",
+      "startSec": 74.256,
+      "endSec": 75.02
+    },
+    {
+      "word": "discovered",
+      "startSec": 75.078,
+      "endSec": 75.531
+    },
+    {
+      "word": "salty",
+      "startSec": 75.601,
+      "endSec": 76.054
+    },
+    {
+      "word": "ocean",
+      "startSec": 76.123,
+      "endSec": 76.413
+    },
+    {
+      "word": "air",
+      "startSec": 76.483,
+      "endSec": 76.727
+    },
+    {
+      "word": "and",
+      "startSec": 77.052,
+      "endSec": 77.284
+    },
+    {
+      "word": "eighty-nine",
+      "startSec": 77.4,
+      "endSec": 77.911
+    },
+    {
+      "word": "thousand",
+      "startSec": 77.958,
+      "endSec": 78.341
+    },
+    {
+      "word": "pressurized",
+      "startSec": 78.41,
+      "endSec": 79.107
+    },
+    {
+      "word": "flights",
+      "startSec": 79.142,
+      "endSec": 79.502
+    },
+    {
+      "word": "had",
+      "startSec": 79.548,
+      "endSec": 79.653
+    },
+    {
+      "word": "silently",
+      "startSec": 79.734,
+      "endSec": 80.198
+    },
+    {
+      "word": "corroded",
+      "startSec": 80.256,
+      "endSec": 80.628
+    },
+    {
+      "word": "the",
+      "startSec": 80.651,
+      "endSec": 80.721
+    },
+    {
+      "word": "fuselage",
+      "startSec": 80.756,
+      "endSec": 81.336
+    },
+    {
+      "word": "seams—forcing",
+      "startSec": 81.371,
+      "endSec": 82.857
+    },
+    {
+      "word": "global",
+      "startSec": 82.892,
+      "endSec": 83.205
+    },
+    {
+      "word": "safety",
+      "startSec": 83.252,
+      "endSec": 83.554
+    },
+    {
+      "word": "laws",
+      "startSec": 83.612,
+      "endSec": 83.902
+    },
+    {
+      "word": "that",
+      "startSec": 83.948,
+      "endSec": 84.076
+    },
+    {
+      "word": "still",
+      "startSec": 84.134,
+      "endSec": 84.331
+    },
+    {
+      "word": "protect",
+      "startSec": 84.39,
+      "endSec": 84.726
+    },
+    {
+      "word": "every",
+      "startSec": 84.819,
+      "endSec": 85.086
+    },
+    {
+      "word": "plane",
+      "startSec": 85.144,
+      "endSec": 85.353
+    },
+    {
+      "word": "you",
+      "startSec": 85.376,
+      "endSec": 85.458
+    },
+    {
+      "word": "fly",
+      "startSec": 85.516,
+      "endSec": 85.713
+    },
+    {
+      "word": "on",
+      "startSec": 85.794,
+      "endSec": 85.876
+    },
+    {
+      "word": "today.",
+      "startSec": 85.934,
+      "endSec": 86.421
+    },
+    {
+      "word": "All",
+      "startSec": 87.118,
+      "endSec": 87.385
+    },
+    {
+      "word": "because",
+      "startSec": 87.455,
+      "endSec": 87.884
+    },
+    {
+      "word": "of",
+      "startSec": 87.942,
+      "endSec": 88.035
+    },
+    {
+      "word": "what",
+      "startSec": 88.093,
+      "endSec": 88.232
+    },
+    {
+      "word": "happened",
+      "startSec": 88.29,
+      "endSec": 88.627
+    },
+    {
+      "word": "here—",
+      "startSec": 88.662,
+      "endSec": 88.966
     }
   ],
   "speechIntervals": [
     [
       0.06,
-      14.756
+      10.793
     ],
     [
-      14.876,
-      22.372
+      10.913,
+      23.317
     ],
     [
-      22.492,
-      30.87
+      23.437,
+      36.812
     ],
     [
-      30.99,
-      38.964
+      36.932,
+      50.148
     ],
     [
-      39.084,
-      47.292
+      50.268,
+      64.261
     ],
     [
-      47.412,
-      55.672
+      64.381,
+      74.136
     ],
     [
-      55.792,
-      64.603
+      74.256,
+      88.966
     ]
   ],
-  "voiceoverSrc": "audio/juliane-koepcke-shorts-voiceover.wav",
-  "musicSrc": "audio/juliane-koepcke-shorts-snowfall-ambient.wav"
+  "voiceoverSrc": "audio/aloha-243-hybrid-voiceover.wav",
+  "musicSrc": "audio/aloha-243-hybrid-ticking-doomsday.wav"
 }

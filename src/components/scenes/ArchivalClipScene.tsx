@@ -96,6 +96,8 @@ export const ArchivalClipScene: React.FC<{
   const mediaUrl = staticFile(scene.src);
   const filterCss = getFilterCss(scene.filterMode);
   const startFromFrames = Math.max(0, Math.round((scene.trimStartSec ?? 0) * fps));
+  const useDossierFrame =
+    scene.fitMode === 'dossier-frame' || (scene.fitMode === undefined && layout.isVertical && scene.mediaType === 'photo');
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#05070A', overflow: 'hidden' }}>
@@ -109,46 +111,80 @@ export const ArchivalClipScene: React.FC<{
             width: 'calc(100% + 80px)',
             height: 'calc(100% + 80px)',
             objectFit: 'cover',
-            filter: `${filterCss} blur(26px) brightness(0.45)`,
-            transform: 'scale(1.1)',
+            filter: `${filterCss} blur(28px) brightness(0.34)`,
+            transform: 'scale(1.12)',
           }}
         />
       ) : null}
 
       {/* Main Archival Photo or Real Public-Domain Video Clip */}
-      <AbsoluteFill
-        style={{
-          justifyContent: 'center',
-          alignItems: 'center',
-          transform: `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${scale.toFixed(4)})`,
-        }}
-      >
-        {scene.mediaType === 'video' ? (
-          <OffthreadVideo
-            src={mediaUrl}
-            startFrom={startFromFrames}
-            playbackRate={scene.playbackRate ?? 1}
-            muted={scene.muted ?? true}
-            volume={scene.muted === false ? (scene.volume ?? 0.35) : 0}
+      {useDossierFrame ? (
+        <AbsoluteFill
+          style={{
+            justifyContent: 'center',
+            alignItems: 'center',
+            padding: layout.isVertical ? '0 36px' : '0 120px',
+          }}
+        >
+          <div
             style={{
               width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              filter: filterCss,
+              height: layout.isVertical ? 690 : 620,
+              borderRadius: 16,
+              overflow: 'hidden',
+              border: '2px solid rgba(248, 250, 252, 0.35)',
+              boxShadow: '0 28px 70px rgba(0, 0, 0, 0.85)',
+              backgroundColor: '#090D12',
+              position: 'relative',
             }}
-          />
-        ) : (
-          <Img
-            src={mediaUrl}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              filter: filterCss,
-            }}
-          />
-        )}
-      </AbsoluteFill>
+          >
+            <Img
+              src={mediaUrl}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                filter: filterCss,
+                transform: `translate(${(tx * 0.6).toFixed(1)}px, ${(ty * 0.6).toFixed(1)}px) scale(${scale.toFixed(4)})`,
+              }}
+            />
+          </div>
+        </AbsoluteFill>
+      ) : (
+        <AbsoluteFill
+          style={{
+            justifyContent: 'center',
+            alignItems: 'center',
+            transform: `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${scale.toFixed(4)})`,
+          }}
+        >
+          {scene.mediaType === 'video' ? (
+            <OffthreadVideo
+              src={mediaUrl}
+              startFrom={startFromFrames}
+              playbackRate={scene.playbackRate ?? 1}
+              muted={scene.muted ?? true}
+              volume={scene.muted === false ? (scene.volume ?? 0.35) : 0}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                filter: filterCss,
+              }}
+            />
+          ) : (
+            <Img
+              src={mediaUrl}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                filter: filterCss,
+              }}
+            />
+          )}
+        </AbsoluteFill>
+      )}
 
       {/* Top & bottom readability vignettes so HUD & viral-pop captions always pop */}
       <AbsoluteFill

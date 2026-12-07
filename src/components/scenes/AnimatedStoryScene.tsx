@@ -22,6 +22,12 @@ import {
   JulianeRiverAnim,
   JulianeWreckageAnim,
 } from '../animations/juliane/JulianeScenes';
+import {
+  AlohaBlowoutAnim,
+  AlohaFloorBeamsAnim,
+  AlohaLansingCockpitAnim,
+  AlohaRouteCyclesAnim,
+} from '../animations/aloha243/AlohaScenes';
 import { useStoryTheme } from '../../theme';
 
 export interface AnimatedSceneProps {
@@ -44,6 +50,10 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'juliane-river': JulianeRiverAnim,
   'juliane-gasoline': JulianeGasolineAnim,
   'juliane-rescue': JulianeRescueAnim,
+  'aloha-route-cycles': AlohaRouteCyclesAnim,
+  'aloha-blowout': AlohaBlowoutAnim,
+  'aloha-lansing-cockpit': AlohaLansingCockpitAnim,
+  'aloha-floor-beams': AlohaFloorBeamsAnim,
 };
 
 export const AnimatedStoryScene: React.FC<{

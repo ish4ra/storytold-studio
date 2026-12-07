@@ -293,6 +293,8 @@ export interface ArchivalClipScene extends BaseScene {
   sourceCredit?: string;
   /** Color grade look: 'authentic' | 'vintage-bw' | 'film-warm' | 'tactical-dark' */
   filterMode?: 'authentic' | 'vintage-bw' | 'film-warm' | 'tactical-dark';
+  /** Framing mode: 'dossier-frame' (shows full wide archival photo without cropping on 9:16) or 'cover' */
+  fitMode?: 'cover' | 'dossier-frame';
   /** Video trim start in seconds (for mediaType: 'video') */
   trimStartSec?: number;
   /** Video playback speed (default 1.0) */
