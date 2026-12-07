@@ -1,0 +1,436 @@
+{
+  "id": "bobby-fischer-1972-aura",
+  "fps": 30,
+  "totalDurationSec": 58.698,
+  "dropSec": 30.913,
+  "songStartSec": 17.152,
+  "masterAudioSrc": "audio/fischer-aura-master.wav",
+  "noMusicAudioSrc": "audio/fischer-aura-nomusic.wav",
+  "act1Segments": [
+    {
+      "id": "cold-war-intro",
+      "startSec": 0.25,
+      "endSec": 10.61,
+      "narration": "Reykjavik, nineteen seventy-two. For twenty-four years, the Soviet Union owned world chess. Standing alone against thirty Soviet grandmasters: Bobby Fischer."
+    },
+    {
+      "id": "meltdown-0-2",
+      "startSec": 10.61,
+      "endSec": 18.015,
+      "narration": "Down two to nothing after forfeiting game two, haunted by cameras and unbearable pressure, the world was sure he had broken."
+    },
+    {
+      "id": "game-6-c4",
+      "startSec": 18.015,
+      "endSec": 27.003,
+      "narration": "Then came game six. Abandoning his signature opening for the first time in his life, Fischer played c-four\u2014and dismantled Boris Spassky like a symphony."
+    },
+    {
+      "id": "enemy-applauded",
+      "startSec": 27.003,
+      "endSec": 30.913,
+      "narration": "When Spassky finally resigned... even his enemy stood up and applauded."
+    }
+  ],
+  "words": [
+    {
+      "word": "Reykjavik,",
+      "startSec": 0.25,
+      "endSec": 0.993
+    },
+    {
+      "word": "nineteen",
+      "startSec": 1.109,
+      "endSec": 1.562
+    },
+    {
+      "word": "seventy-two.",
+      "startSec": 1.643,
+      "endSec": 2.491
+    },
+    {
+      "word": "For",
+      "startSec": 2.932,
+      "endSec": 3.083
+    },
+    {
+      "word": "twenty-four",
+      "startSec": 3.129,
+      "endSec": 3.582
+    },
+    {
+      "word": "years,",
+      "startSec": 3.652,
+      "endSec": 3.965
+    },
+    {
+      "word": "the",
+      "startSec": 3.988,
+      "endSec": 4.07
+    },
+    {
+      "word": "Soviet",
+      "startSec": 4.163,
+      "endSec": 4.615
+    },
+    {
+      "word": "Union",
+      "startSec": 4.697,
+      "endSec": 4.998
+    },
+    {
+      "word": "owned",
+      "startSec": 5.115,
+      "endSec": 5.347
+    },
+    {
+      "word": "world",
+      "startSec": 5.393,
+      "endSec": 5.614
+    },
+    {
+      "word": "chess.",
+      "startSec": 5.649,
+      "endSec": 6.171
+    },
+    {
+      "word": "Standing",
+      "startSec": 6.554,
+      "endSec": 6.984
+    },
+    {
+      "word": "alone",
+      "startSec": 7.03,
+      "endSec": 7.262
+    },
+    {
+      "word": "against",
+      "startSec": 7.297,
+      "endSec": 7.564
+    },
+    {
+      "word": "thirty",
+      "startSec": 7.611,
+      "endSec": 7.878
+    },
+    {
+      "word": "Soviet",
+      "startSec": 7.936,
+      "endSec": 8.261
+    },
+    {
+      "word": "grandmasters:",
+      "startSec": 8.307,
+      "endSec": 9.155
+    },
+    {
+      "word": "Bobby",
+      "startSec": 9.596,
+      "endSec": 9.886
+    },
+    {
+      "word": "Fischer.",
+      "startSec": 9.956,
+      "endSec": 10.33
+    },
+    {
+      "word": "Down",
+      "startSec": 10.61,
+      "endSec": 10.881
+    },
+    {
+      "word": "two",
+      "startSec": 10.94,
+      "endSec": 11.172
+    },
+    {
+      "word": "to",
+      "startSec": 11.241,
+      "endSec": 11.301
+    },
+    {
+      "word": "nothing",
+      "startSec": 11.381,
+      "endSec": 11.683
+    },
+    {
+      "word": "after",
+      "startSec": 11.729,
+      "endSec": 11.938
+    },
+    {
+      "word": "forfeiting",
+      "startSec": 12.008,
+      "endSec": 12.46
+    },
+    {
+      "word": "game",
+      "startSec": 12.507,
+      "endSec": 12.727
+    },
+    {
+      "word": "two,",
+      "startSec": 12.774,
+      "endSec": 13.215
+    },
+    {
+      "word": "haunted",
+      "startSec": 13.54,
+      "endSec": 13.83
+    },
+    {
+      "word": "by",
+      "startSec": 13.877,
+      "endSec": 13.993
+    },
+    {
+      "word": "cameras",
+      "startSec": 14.063,
+      "endSec": 14.469
+    },
+    {
+      "word": "and",
+      "startSec": 14.504,
+      "endSec": 14.585
+    },
+    {
+      "word": "unbearable",
+      "startSec": 14.655,
+      "endSec": 15.154
+    },
+    {
+      "word": "pressure,",
+      "startSec": 15.2,
+      "endSec": 15.7
+    },
+    {
+      "word": "the",
+      "startSec": 16.141,
+      "endSec": 16.245
+    },
+    {
+      "word": "world",
+      "startSec": 16.303,
+      "endSec": 16.512
+    },
+    {
+      "word": "was",
+      "startSec": 16.57,
+      "endSec": 16.686
+    },
+    {
+      "word": "sure",
+      "startSec": 16.756,
+      "endSec": 17.023
+    },
+    {
+      "word": "he",
+      "startSec": 17.081,
+      "endSec": 17.141
+    },
+    {
+      "word": "had",
+      "startSec": 17.186,
+      "endSec": 17.279
+    },
+    {
+      "word": "broken.",
+      "startSec": 17.325,
+      "endSec": 17.735
+    },
+    {
+      "word": "Then",
+      "startSec": 18.015,
+      "endSec": 18.145
+    },
+    {
+      "word": "came",
+      "startSec": 18.191,
+      "endSec": 18.365
+    },
+    {
+      "word": "game",
+      "startSec": 18.4,
+      "endSec": 18.586
+    },
+    {
+      "word": "six.",
+      "startSec": 18.621,
+      "endSec": 19.016
+    },
+    {
+      "word": "Abandoning",
+      "startSec": 19.341,
+      "endSec": 19.933
+    },
+    {
+      "word": "his",
+      "startSec": 19.991,
+      "endSec": 20.084
+    },
+    {
+      "word": "signature",
+      "startSec": 20.118,
+      "endSec": 20.536
+    },
+    {
+      "word": "opening",
+      "startSec": 20.583,
+      "endSec": 20.873
+    },
+    {
+      "word": "for",
+      "startSec": 20.92,
+      "endSec": 21.012
+    },
+    {
+      "word": "the",
+      "startSec": 21.047,
+      "endSec": 21.117
+    },
+    {
+      "word": "first",
+      "startSec": 21.152,
+      "endSec": 21.372
+    },
+    {
+      "word": "time",
+      "startSec": 21.396,
+      "endSec": 21.558
+    },
+    {
+      "word": "in",
+      "startSec": 21.593,
+      "endSec": 21.653
+    },
+    {
+      "word": "his",
+      "startSec": 21.709,
+      "endSec": 21.802
+    },
+    {
+      "word": "life,",
+      "startSec": 21.872,
+      "endSec": 22.255
+    },
+    {
+      "word": "Fischer",
+      "startSec": 22.638,
+      "endSec": 22.951
+    },
+    {
+      "word": "played",
+      "startSec": 23.009,
+      "endSec": 23.242
+    },
+    {
+      "word": "c-four\u2014and",
+      "startSec": 23.3,
+      "endSec": 24.495
+    },
+    {
+      "word": "dismantled",
+      "startSec": 24.542,
+      "endSec": 25.157
+    },
+    {
+      "word": "Boris",
+      "startSec": 25.192,
+      "endSec": 25.459
+    },
+    {
+      "word": "Spassky",
+      "startSec": 25.494,
+      "endSec": 26.005
+    },
+    {
+      "word": "like",
+      "startSec": 26.063,
+      "endSec": 26.202
+    },
+    {
+      "word": "a",
+      "startSec": 26.225,
+      "endSec": 26.285
+    },
+    {
+      "word": "symphony.",
+      "startSec": 26.307,
+      "endSec": 26.723
+    },
+    {
+      "word": "When",
+      "startSec": 27.003,
+      "endSec": 27.123
+    },
+    {
+      "word": "Spassky",
+      "startSec": 27.158,
+      "endSec": 27.576
+    },
+    {
+      "word": "finally",
+      "startSec": 27.623,
+      "endSec": 27.878
+    },
+    {
+      "word": "resigned...",
+      "startSec": 27.924,
+      "endSec": 28.459
+    },
+    {
+      "word": "even",
+      "startSec": 28.9,
+      "endSec": 29.155
+    },
+    {
+      "word": "his",
+      "startSec": 29.225,
+      "endSec": 29.329
+    },
+    {
+      "word": "enemy",
+      "startSec": 29.387,
+      "endSec": 29.62
+    },
+    {
+      "word": "stood",
+      "startSec": 29.666,
+      "endSec": 29.875
+    },
+    {
+      "word": "up",
+      "startSec": 29.91,
+      "endSec": 29.979
+    },
+    {
+      "word": "and",
+      "startSec": 30.014,
+      "endSec": 30.084
+    },
+    {
+      "word": "applauded.",
+      "startSec": 30.107,
+      "endSec": 30.574
+    }
+  ],
+  "act2Beats": [
+    30.913,
+    32.202,
+    33.061,
+    34.768,
+    35.627,
+    37.345,
+    39.481,
+    41.629,
+    43.348,
+    44.52,
+    45.484,
+    46.982,
+    48.909,
+    50.093,
+    52.345,
+    54.482,
+    56.235
+  ]
+}

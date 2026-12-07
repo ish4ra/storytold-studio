@@ -15,5 +15,6 @@ public/archival/**/*.mp4
 public/archival/**/*.mov
 public/archival/**/*.webm
 public/archival/**/*.mkv
+public/archival/fischer/
 __pycache__/
 *.pyc
