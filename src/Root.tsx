@@ -3,6 +3,7 @@ import { Composition, Still } from 'remotion';
 import { StoryToldVideo } from './StoryToldVideo';
 import { ThumbnailStill, ThumbnailStillProps } from './components/ThumbnailStill';
 import { FischerAuraEdit } from './components/edit/FischerAuraEdit';
+import { FischerPosterThumb, FischerPosterThumbProps } from './components/edit/FischerPosterThumb';
 import { EpisodeConfig } from './types/episode';
 import activeEpisodeRaw from './data/active-episode.json';
 import fischerManifestRaw from './data/fischer-aura-manifest.json';
@@ -96,23 +97,10 @@ export const RemotionRoot: React.FC = () => {
       />
       <Still
         id="StoryTold-Thumb-Fischer-Vertical"
-        component={ThumbnailStill}
+        component={FischerPosterThumb}
         width={1080}
         height={1920}
-        defaultProps={
-          {
-            imageSrc: 'archival/fischer/05-archive-a.jpg',
-            topTag: 'REYKJAVIK • 1972',
-            headlineTop: '1 MAN VS.',
-            headlineAccent: 'AN EMPIRE',
-            subline: 'BOBBY FISCHER • GAME 6',
-            calloutX: 59,
-            calloutY: 45,
-            calloutRadius: 118,
-            calloutLabel: 'EVEN THE KING APPLAUDED',
-            sourceCredit: 'STORYTOLD ARCHIVE EDIT',
-          } satisfies ThumbnailStillProps
-        }
+        defaultProps={{ branded: true } satisfies FischerPosterThumbProps}
       />
       <Still
         id="StoryTold-Thumb-Fischer-Landscape"
