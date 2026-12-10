@@ -18,3 +18,14 @@ public/archival/**/*.mkv
 public/archival/fischer/
 __pycache__/
 *.pyc
+
+# Tacoma Narrows episode — heavy intermediates (regenerate with scripts/tacoma_*.py)
+work/tacoma/build/
+work/tacoma/raw/
+work/tacoma/hf/
+work/tacoma/frames/
+work/tacoma/contact/
+work/tacoma/qa/
+work/tacoma/poster/plate*.png
+work/tacoma/audio/*.wav
+work/tacoma/audio/*.mp3
