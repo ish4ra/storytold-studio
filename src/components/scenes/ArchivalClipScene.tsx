@@ -115,6 +115,22 @@ export const ArchivalClipScene: React.FC<{
             transform: 'scale(1.12)',
           }}
         />
+      ) : useDossierFrame ? (
+        <OffthreadVideo
+          src={mediaUrl}
+          startFrom={startFromFrames}
+          playbackRate={scene.playbackRate ?? 1}
+          muted
+          style={{
+            position: 'absolute',
+            inset: -40,
+            width: 'calc(100% + 80px)',
+            height: 'calc(100% + 80px)',
+            objectFit: 'cover',
+            filter: `${filterCss} blur(26px) brightness(0.32)`,
+            transform: 'scale(1.14)',
+          }}
+        />
       ) : null}
 
       {/* Main Archival Photo or Real Public-Domain Video Clip */}
@@ -138,16 +154,33 @@ export const ArchivalClipScene: React.FC<{
               position: 'relative',
             }}
           >
-            <Img
-              src={mediaUrl}
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                filter: filterCss,
-                transform: `translate(${(tx * 0.6).toFixed(1)}px, ${(ty * 0.6).toFixed(1)}px) scale(${scale.toFixed(4)})`,
-              }}
-            />
+            {scene.mediaType === 'video' ? (
+              <OffthreadVideo
+                src={mediaUrl}
+                startFrom={startFromFrames}
+                playbackRate={scene.playbackRate ?? 1}
+                muted={scene.muted ?? true}
+                volume={scene.muted === false ? (scene.volume ?? 0.35) : 0}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  filter: filterCss,
+                  transform: `scale(${scale.toFixed(4)})`,
+                }}
+              />
+            ) : (
+              <Img
+                src={mediaUrl}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  filter: filterCss,
+                  transform: `translate(${(tx * 0.6).toFixed(1)}px, ${(ty * 0.6).toFixed(1)}px) scale(${scale.toFixed(4)})`,
+                }}
+              />
+            )}
           </div>
         </AbsoluteFill>
       ) : (

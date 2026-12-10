@@ -264,7 +264,7 @@ def synth_scene_elevenlabs(
     ffmpeg_bin: str | None,
     ffmpeg_env: Dict[str, str] | None,
 ) -> Tuple[float, List[Dict[str, Any]]]:
-    api_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    api_key = (os.environ.get("ELEVENLABS_DIRECT_KEY") or os.environ.get("ELEVENLABS_API_KEY") or "").strip()
     if not api_key:
         raise RuntimeError("ELEVENLABS_API_KEY is not set.")
 

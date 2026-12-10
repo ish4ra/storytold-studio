@@ -28,6 +28,11 @@ import {
   AlohaLansingCockpitAnim,
   AlohaRouteCyclesAnim,
 } from '../animations/aloha243/AlohaScenes';
+import {
+  TriesteSeabedGlowAnim,
+  TriesteTrenchScaleAnim,
+  TriesteWindowCrackAnim,
+} from '../animations/trieste/TriesteScenes';
 import { useStoryTheme } from '../../theme';
 
 export interface AnimatedSceneProps {
@@ -54,6 +59,9 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'aloha-blowout': AlohaBlowoutAnim,
   'aloha-lansing-cockpit': AlohaLansingCockpitAnim,
   'aloha-floor-beams': AlohaFloorBeamsAnim,
+  'trieste-trench-scale': TriesteTrenchScaleAnim,
+  'trieste-window-crack': TriesteWindowCrackAnim,
+  'trieste-seabed-glow': TriesteSeabedGlowAnim,
 };
 
 export const AnimatedStoryScene: React.FC<{

@@ -1,0 +1,160 @@
+{
+  "id": "trieste-1960-hybrid",
+  "channelName": "STORYTOLD",
+  "title": "7 Miles Underwater: Their Submarine Window Cracked (Mariana Trench, 1960)",
+  "fps": 30,
+  "voiceProvider": "elevenlabs",
+  "voice": "brian",
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": true,
+  "viralMotion": true,
+  "hookBanner": "7 MILES DEEP • WINDOW CRACKED",
+  "musicStyle": "abyssal-dive",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.30,
+    "duckedVolume": 0.13
+  },
+  "themePreset": "abyssal-ocean",
+  "captionStyle": "viral-pop",
+  "scenes": [
+    {
+      "id": "real-footage-hook",
+      "type": "archival-clip",
+      "src": "archival/trieste/trieste-dive-1960.mp4",
+      "mediaType": "video",
+      "fitMode": "cover",
+      "trimStartSec": 0.5,
+      "playbackRate": 1.15,
+      "muted": true,
+      "filterMode": "authentic",
+      "eraLabel": "REAL 1960 US NAVY 16MM FILM",
+      "sourceCredit": "US NAVY / PUBLIC DOMAIN",
+      "badge": "MARIANA TRENCH • 35,814 FT",
+      "cameraFlash": false,
+      "callout": {
+        "x": 50,
+        "y": 54,
+        "radius": 78,
+        "label": "CRACKED AT 30,000 FT",
+        "highlightHeadline": "NO RESCUE POSSIBLE"
+      },
+      "sfx": [
+        { "type": "impact-boom", "atSceneSec": 0.02, "volume": 0.56 },
+        { "type": "water-splash", "atSceneSec": 0.25, "volume": 0.32 }
+      ],
+      "narration": "Seven miles beneath the ocean, where water pressure crushes steel instantly—their submarine window suddenly cracked like a gunshot."
+    },
+    {
+      "id": "everest-depth-scale",
+      "type": "animated-scene",
+      "animationId": "trieste-trench-scale",
+      "badge": "DEEPER THAN MOUNT EVEREST",
+      "proofOverlay": {
+        "src": "archival/trieste/trieste-hoisted.jpg",
+        "mediaType": "photo",
+        "caption": "Real Sub: 2-Meter Steel Sphere",
+        "sourceCredit": "US Navy NH 96801 (Public Domain)",
+        "startSec": 1.8,
+        "durationSec": 4.8,
+        "position": "top-right",
+        "tiltDeg": -2.2
+      },
+      "sfx": [
+        { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.30 }
+      ],
+      "narration": "In nineteen sixty, two men squeezed inside a tiny two-meter steel sphere and plunged deeper than Mount Everest upside down—into the Mariana Trench."
+    },
+    {
+      "id": "real-inside-sphere-footage",
+      "type": "archival-clip",
+      "src": "archival/trieste/trieste-inside-cabin.mp4",
+      "mediaType": "video",
+      "fitMode": "cover",
+      "trimStartSec": 0.0,
+      "playbackRate": 1.0,
+      "muted": true,
+      "filterMode": "authentic",
+      "eraLabel": "REAL FOOTAGE INSIDE THE SUB • 1960",
+      "sourceCredit": "US NAVY / PUBLIC DOMAIN",
+      "badge": "4 HRS 47 MIN • PITCH BLACK",
+      "cameraFlash": false,
+      "proofOverlay": {
+        "src": "archival/trieste/trieste-piccard-walsh.jpg",
+        "mediaType": "photo",
+        "caption": "Don Walsh & Jacques Piccard (1960)",
+        "sourceCredit": "NOAA / Public Domain",
+        "startSec": 2.4,
+        "durationSec": 4.2,
+        "position": "top-right",
+        "tiltDeg": 2.2
+      },
+      "callout": {
+        "highlightHeadline": "45°F • TINY 2-METER SPHERE"
+      },
+      "sfx": [
+        { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.28 },
+        { "type": "heartbeat", "atSceneSec": 2.1, "volume": 0.38 }
+      ],
+      "narration": "For nearly five freezing hours, Don Walsh and Jacques Piccard sank through pitch-black water—with no rescue possible if anything failed."
+    },
+    {
+      "id": "viewport-fracture-climax",
+      "type": "animated-scene",
+      "animationId": "trieste-window-crack",
+      "badge": "30,000 FT • 8 TONS PER SQ INCH",
+      "sfx": [
+        { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.28 },
+        { "type": "impact-boom", "atSceneSec": 2.46, "volume": 0.68 },
+        { "type": "alarm-beep", "atSceneSec": 2.88, "volume": 0.34 },
+        { "type": "heartbeat", "atSceneSec": 4.9, "volume": 0.44 }
+      ],
+      "narration": "Then, at thirty thousand feet, a deafening crack shook the entire sub. Their outer Plexiglas window had fractured under eight tons of pressure per square inch."
+    },
+    {
+      "id": "challenger-deep-touchdown",
+      "type": "animated-scene",
+      "animationId": "trieste-seabed-glow",
+      "badge": "35,814 FT • CHALLENGER DEEP",
+      "proofOverlay": {
+        "src": "archival/trieste/trieste-launch-1960.jpg",
+        "mediaType": "photo",
+        "caption": "Real Jan 23, 1960 Launch Site",
+        "sourceCredit": "US Navy USN 710619 (PD)",
+        "startSec": 1.6,
+        "durationSec": 4.4,
+        "position": "top-right",
+        "tiltDeg": -2.0
+      },
+      "sfx": [
+        { "type": "riser", "atSceneSec": 0.1, "volume": 0.34 },
+        { "type": "impact-boom", "atSceneSec": 3.4, "volume": 0.44 }
+      ],
+      "narration": "Any sane crew would have aborted. Instead, they kept sinking—touching the absolute bottom of Earth at thirty-five thousand eight hundred feet, where something alive swam past."
+    },
+    {
+      "id": "surface-payoff-comment-trigger",
+      "type": "archival-clip",
+      "src": "archival/trieste/trieste-surface-1960.mp4",
+      "mediaType": "video",
+      "fitMode": "cover",
+      "trimStartSec": 0.0,
+      "playbackRate": 1.0,
+      "muted": true,
+      "filterMode": "authentic",
+      "eraLabel": "REAL 1960 FOOTAGE • SURVIVED",
+      "sourceCredit": "US NAVY / PUBLIC DOMAIN",
+      "badge": "ZERO REPEATS FOR 52 YEARS",
+      "cameraFlash": false,
+      "callout": {
+        "highlightHeadline": "ZERO REPEATS FOR 52 YEARS"
+      },
+      "sfx": [
+        { "type": "whoosh", "atSceneSec": 0.0, "volume": 0.28 },
+        { "type": "impact-boom", "atSceneSec": 4.4, "volume": 0.46 }
+      ],
+      "narration": "With a cracked window, they somehow made it back alive—and nobody dared return for fifty-two years. Be honest: would you have kept diving?"
+    }
+  ]
+}
