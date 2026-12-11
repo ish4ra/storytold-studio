@@ -34,7 +34,17 @@ const SceneWrapper: React.FC<{
   isShortsPacing: boolean;
   seamlessLoop: boolean;
   viralMotion: boolean;
-}> = ({ scene, sceneFrames, isFirst, isLast, isShortsPacing, seamlessLoop, viralMotion }) => {
+  useOmniPosterFallback?: boolean;
+}> = ({
+  scene,
+  sceneFrames,
+  isFirst,
+  isLast,
+  isShortsPacing,
+  seamlessLoop,
+  viralMotion,
+  useOmniPosterFallback = false,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -114,7 +124,13 @@ const SceneWrapper: React.FC<{
       content = <ArchivalClipScene scene={scene} sceneFrames={sceneFrames} />;
       break;
     case 'omni-clip':
-      content = <OmniClipScene scene={scene} sceneFrames={sceneFrames} />;
+      content = (
+        <OmniClipScene
+          scene={scene}
+          sceneFrames={sceneFrames}
+          usePosterFallback={useOmniPosterFallback}
+        />
+      );
       break;
   }
 
@@ -239,7 +255,10 @@ function computeMusicVolumeAtFrame(
   return vol * edgeFade;
 }
 
-const StoryToldVideoInner: React.FC<{ episode: EpisodeConfig }> = ({ episode }) => {
+const StoryToldVideoInner: React.FC<{
+  episode: EpisodeConfig;
+  useOmniPosterFallback?: boolean;
+}> = ({ episode, useOmniPosterFallback = false }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const theme = useStoryTheme();
@@ -348,6 +367,7 @@ const StoryToldVideoInner: React.FC<{ episode: EpisodeConfig }> = ({ episode }) 
               isShortsPacing={isShortsPacing}
               seamlessLoop={seamlessLoop}
               viralMotion={viralMotion}
+              useOmniPosterFallback={useOmniPosterFallback}
             />
           </Sequence>
         );
@@ -367,14 +387,20 @@ const StoryToldVideoInner: React.FC<{ episode: EpisodeConfig }> = ({ episode }) 
   );
 };
 
-export const StoryToldVideo: React.FC<{ episode: EpisodeConfig }> = ({ episode }) => {
+export const StoryToldVideo: React.FC<{
+  episode: EpisodeConfig;
+  useOmniPosterFallback?: boolean;
+}> = ({ episode, useOmniPosterFallback = false }) => {
   return (
     <StoryThemeProvider
       preset={episode.themePreset || 'modern-radar'}
       accentOverride={episode.accentColor}
       captionStyleOverride={episode.captionStyle}
     >
-      <StoryToldVideoInner episode={episode} />
+      <StoryToldVideoInner
+        episode={episode}
+        useOmniPosterFallback={useOmniPosterFallback}
+      />
     </StoryThemeProvider>
   );
 };

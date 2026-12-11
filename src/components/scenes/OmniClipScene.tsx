@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   AbsoluteFill,
+  Img,
   interpolate,
   OffthreadVideo,
   spring,
@@ -32,7 +33,8 @@ function getGradeCss(mode: OmniClipSceneData['gradeMode']): string {
 export const OmniClipScene: React.FC<{
   scene: OmniClipSceneData;
   sceneFrames: number;
-}> = ({ scene, sceneFrames }) => {
+  usePosterFallback?: boolean;
+}> = ({ scene, sceneFrames, usePosterFallback = false }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const layout = getSafeLayout(width, height);
@@ -44,8 +46,11 @@ export const OmniClipScene: React.FC<{
     extrapolateRight: 'clamp',
   });
 
-  // Gentle cinematic breath scale so transitions feel alive without cropping details
-  const scale = interpolate(progress, [0, 1], [1.0, 1.038]);
+  // Gentle cinematic breath scale (stronger Ken Burns motion in poster animatic preview mode)
+  const scale = usePosterFallback
+    ? interpolate(progress, [0, 1], [1.02, 1.13])
+    : interpolate(progress, [0, 1], [1.0, 1.038]);
+  const driftY = usePosterFallback ? Math.sin(frame * 0.04) * 5 : 0;
 
   const headerEnter = spring({
     frame: Math.max(0, frame - 4),
@@ -64,34 +69,46 @@ export const OmniClipScene: React.FC<{
     extrapolateRight: 'clamp',
   });
 
-  const mediaUrl = staticFile(scene.src);
+  const mediaUrl = staticFile(usePosterFallback && scene.posterSrc ? scene.posterSrc : scene.src);
   const gradeCss = getGradeCss(scene.gradeMode);
   const startFromFrames = Math.max(0, Math.round((scene.trimStartSec ?? 0) * fps));
   const useAmbient = Boolean(scene.ambientAudio);
 
   return (
     <AbsoluteFill style={{ backgroundColor: theme.bg, overflow: 'hidden' }}>
-      {/* Main Full-Bleed Gemini Omni 1.2 Animated Video Clip */}
+      {/* Main Full-Bleed Gemini Omni 1.2 Animated Video Clip (or Animatic Keyframe Preview) */}
       <AbsoluteFill
         style={{
           justifyContent: 'center',
           alignItems: 'center',
-          transform: `scale(${scale.toFixed(4)})`,
+          transform: `translateY(${driftY.toFixed(1)}px) scale(${scale.toFixed(4)})`,
         }}
       >
-        <OffthreadVideo
-          src={mediaUrl}
-          startFrom={startFromFrames}
-          playbackRate={scene.playbackRate ?? 1}
-          muted={!useAmbient}
-          volume={useAmbient ? (scene.ambientVolume ?? 0.22) : 0}
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            filter: gradeCss,
-          }}
-        />
+        {usePosterFallback && scene.posterSrc ? (
+          <Img
+            src={mediaUrl}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              filter: gradeCss,
+            }}
+          />
+        ) : (
+          <OffthreadVideo
+            src={mediaUrl}
+            startFrom={startFromFrames}
+            playbackRate={scene.playbackRate ?? 1}
+            muted={!useAmbient}
+            volume={useAmbient ? (scene.ambientVolume ?? 0.22) : 0}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              filter: gradeCss,
+            }}
+          />
+        )}
       </AbsoluteFill>
 
       {/* Clean Top & Bottom Legibility Vignettes — center 55% remains crystal clear */}
