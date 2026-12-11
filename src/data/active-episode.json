@@ -1,7 +1,7 @@
 {
-  "id": "trieste-1960-hybrid",
+  "id": "chernobyl-3-divers-omni",
   "channelName": "STORYTOLD",
-  "title": "7 Miles Underwater: Their Submarine Window Cracked (Mariana Trench, 1960)",
+  "title": "The 3 Men Who Walked Into Chernobyl's Flooded Basement (1986)",
   "fps": 30,
   "voiceProvider": "elevenlabs",
   "voice": "brian",
@@ -9,112 +9,65 @@
   "seamlessLoop": false,
   "autoSfx": true,
   "viralMotion": true,
-  "hookBanner": "7 MILES DEEP • WINDOW CRACKED",
-  "musicStyle": "abyssal-dive",
+  "hookBanner": "MAY 4, 1986 • REACTOR 4 BASEMENT",
+  "musicStyle": "ticking-doomsday",
   "musicDucking": {
     "enabled": true,
-    "normalVolume": 0.3,
-    "duckedVolume": 0.13
+    "normalVolume": 0.28,
+    "duckedVolume": 0.12
   },
-  "themePreset": "abyssal-ocean",
+  "themePreset": "noir-coldcase",
+  "accentColor": "#F97316",
   "captionStyle": "viral-pop",
   "scenes": [
     {
-      "id": "real-footage-hook",
-      "type": "archival-clip",
-      "src": "archival/trieste/trieste-dive-1960.mp4",
-      "mediaType": "video",
-      "fitMode": "cover",
-      "trimStartSec": 0.5,
-      "playbackRate": 1.15,
-      "muted": true,
-      "filterMode": "authentic",
-      "eraLabel": "REAL 1960 US NAVY 16MM FILM",
-      "sourceCredit": "US NAVY / PUBLIC DOMAIN",
-      "badge": "MARIANA TRENCH • 35,814 FT",
-      "cameraFlash": false,
+      "id": "hook-flooded-basement",
+      "type": "omni-clip",
+      "src": "omni/chernobyl-3-divers/01-hook-basement.mp4",
+      "posterSrc": "omni/chernobyl-3-divers/refs/01-hook-basement.jpg",
+      "ambientAudio": true,
+      "ambientVolume": 0.22,
+      "locationTag": "CHERNOBYL • MAY 4, 1986",
+      "badge": "REACTOR 4 • BUBBLER POOL",
+      "gradeMode": "native",
       "callout": {
-        "x": 50,
-        "y": 54,
-        "radius": 78,
-        "label": "CRACKED AT 30,000 FT",
-        "highlightHeadline": "NO RESCUE POSSIBLE"
+        "highlightHeadline": "3 MEN VS. A SECOND EXPLOSION"
       },
       "sfx": [
         {
           "type": "impact-boom",
-          "atSceneSec": 0.02,
+          "atSceneSec": 0.04,
           "volume": 0.56
         },
         {
           "type": "water-splash",
-          "atSceneSec": 0.25,
-          "volume": 0.32
+          "atSceneSec": 1.2,
+          "volume": 0.26
         }
       ],
-      "narration": "Seven miles beneath the ocean, where water pressure crushes steel instantly—their submarine window suddenly cracked like a gunshot.",
+      "omni": {
+        "durationSec": 10,
+        "firstFrameImage": "omni/chernobyl-3-divers/refs/01-hook-basement.jpg",
+        "styleTag": "arcane-3d-painterly-noir",
+        "prompt": "Animate the attached stylized painterly 3D graphic-novel frame in one continuous cinematic shot, strictly preserving the Arcane-inspired hand-painted brushwork, olive-grey Soviet wetsuits, and teal-and-amber lighting. Smooth slow tracking camera pushes forward behind the three divers as they wade deliberately deeper into the dark rippled radioactive water. Their narrow tungsten flashlight beams sweep slowly across concrete pillars and dripping rusted pipes while glowing molten orange cracks in the ceiling pulse softly, dripping glowing sparks and curling dense steam upward. Subtle underwater ripples expand from every heavy step. Ambient sound only: echoing heavy footsteps sloshing through water, distant deep industrial rumble, faint irregular Geiger counter clicks, dripping water. No spoken dialogue, no music, no text overlays."
+      },
+      "narration": "Nine days after Chernobyl exploded, three engineers waded into pitch-black radioactive water beneath the melting core—believing they wouldn't survive.",
       "startSec": 0.0,
-      "endSec": 7.174,
-      "durationSec": 7.174
+      "endSec": 9.584,
+      "durationSec": 9.584
     },
     {
-      "id": "everest-depth-scale",
-      "type": "animated-scene",
-      "animationId": "trieste-trench-scale",
-      "badge": "DEEPER THAN MOUNT EVEREST",
-      "proofOverlay": {
-        "src": "archival/trieste/trieste-hoisted.jpg",
-        "mediaType": "photo",
-        "caption": "Real Sub: 2-Meter Steel Sphere",
-        "sourceCredit": "US Navy NH 96801 (Public Domain)",
-        "startSec": 1.8,
-        "durationSec": 4.8,
-        "position": "top-right",
-        "tiltDeg": -2.2
-      },
-      "sfx": [
-        {
-          "type": "whoosh",
-          "atSceneSec": 0.0,
-          "volume": 0.3
-        },
-        {
-          "type": "camera-shutter",
-          "atSceneSec": 1.8,
-          "volume": 0.36
-        }
-      ],
-      "narration": "In nineteen sixty, two men squeezed inside a tiny two-meter steel sphere and plunged deeper than Mount Everest upside down—into the Mariana Trench.",
-      "startSec": 7.174,
-      "endSec": 16.095,
-      "durationSec": 8.92
-    },
-    {
-      "id": "real-inside-sphere-footage",
-      "type": "archival-clip",
-      "src": "archival/trieste/trieste-inside-cabin.mp4",
-      "mediaType": "video",
-      "fitMode": "cover",
-      "trimStartSec": 0.0,
-      "playbackRate": 1.0,
-      "muted": true,
-      "filterMode": "authentic",
-      "eraLabel": "REAL FOOTAGE INSIDE THE SUB • 1960",
-      "sourceCredit": "US NAVY / PUBLIC DOMAIN",
-      "badge": "4 HRS 47 MIN • PITCH BLACK",
-      "cameraFlash": false,
-      "proofOverlay": {
-        "src": "archival/trieste/trieste-piccard-walsh.jpg",
-        "mediaType": "photo",
-        "caption": "Don Walsh & Jacques Piccard (1960)",
-        "sourceCredit": "NOAA / Public Domain",
-        "startSec": 2.4,
-        "durationSec": 4.2,
-        "position": "top-right",
-        "tiltDeg": 2.2
-      },
+      "id": "molten-core-threat",
+      "type": "omni-clip",
+      "src": "omni/chernobyl-3-divers/02-core-cutaway.mp4",
+      "posterSrc": "omni/chernobyl-3-divers/refs/02-core-cutaway.jpg",
+      "ambientAudio": true,
+      "ambientVolume": 0.2,
+      "locationTag": "20,000 TONS OF TRAPPED WATER",
+      "badge": "THERMAL STEAM THREAT",
+      "gradeMode": "cinematic-contrast",
       "callout": {
-        "highlightHeadline": "45°F • TINY 2-METER SPHERE"
+        "highlightHeadline": "20,000 TONS OF WATER BELOW"
       },
       "sfx": [
         {
@@ -122,835 +75,859 @@
           "atSceneSec": 0.0,
           "volume": 0.28
         },
-        {
-          "type": "heartbeat",
-          "atSceneSec": 2.1,
-          "volume": 0.38
-        },
-        {
-          "type": "camera-shutter",
-          "atSceneSec": 2.4,
-          "volume": 0.36
-        }
-      ],
-      "narration": "For nearly five freezing hours, Don Walsh and Jacques Piccard sank through pitch-black water—with no rescue possible if anything failed.",
-      "startSec": 16.095,
-      "endSec": 24.738,
-      "durationSec": 8.643
-    },
-    {
-      "id": "viewport-fracture-climax",
-      "type": "animated-scene",
-      "animationId": "trieste-window-crack",
-      "badge": "30,000 FT • 8 TONS PER SQ INCH",
-      "sfx": [
-        {
-          "type": "whoosh",
-          "atSceneSec": 0.0,
-          "volume": 0.28
-        },
-        {
-          "type": "impact-boom",
-          "atSceneSec": 2.46,
-          "volume": 0.68
-        },
-        {
-          "type": "alarm-beep",
-          "atSceneSec": 2.88,
-          "volume": 0.34
-        },
-        {
-          "type": "heartbeat",
-          "atSceneSec": 4.9,
-          "volume": 0.44
-        }
-      ],
-      "narration": "Then, at thirty thousand feet, a deafening crack shook the entire sub. Their outer Plexiglas window had fractured under eight tons of pressure per square inch.",
-      "startSec": 24.738,
-      "endSec": 34.053,
-      "durationSec": 9.315
-    },
-    {
-      "id": "challenger-deep-touchdown",
-      "type": "animated-scene",
-      "animationId": "trieste-seabed-glow",
-      "badge": "35,814 FT • CHALLENGER DEEP",
-      "proofOverlay": {
-        "src": "archival/trieste/trieste-launch-1960.jpg",
-        "mediaType": "photo",
-        "caption": "Real Jan 23, 1960 Launch Site",
-        "sourceCredit": "US Navy USN 710619 (PD)",
-        "startSec": 1.6,
-        "durationSec": 4.4,
-        "position": "top-right",
-        "tiltDeg": -2.0
-      },
-      "sfx": [
         {
           "type": "riser",
-          "atSceneSec": 0.1,
+          "atSceneSec": 3.6,
           "volume": 0.34
-        },
-        {
-          "type": "impact-boom",
-          "atSceneSec": 3.4,
-          "volume": 0.44
-        },
-        {
-          "type": "camera-shutter",
-          "atSceneSec": 1.6,
-          "volume": 0.36
         }
       ],
-      "narration": "Any sane crew would have aborted. Instead, they kept sinking—touching the absolute bottom of Earth at thirty-five thousand eight hundred feet, where something alive swam past.",
-      "startSec": 34.053,
-      "endSec": 44.741,
-      "durationSec": 10.688
+      "omni": {
+        "durationSec": 10,
+        "firstFrameImage": "omni/chernobyl-3-divers/refs/02-core-cutaway.jpg",
+        "styleTag": "arcane-3d-painterly-noir",
+        "prompt": "Animate the attached stylized painterly 3D cutaway diagram in one continuous vertical camera tilt moving slowly downward from the blazing molten reactor core toward the flooded basement chamber below. Keep the exact Arcane hand-painted 3D art style and zero text. White-hot orange-crimson corium oozes and drips slowly through fractured concrete slabs, sending glowing embers and violent bursts of steam downward; tiny glowing droplets fall into the dark teal bubbler pool below, erupting in small hissing splashes as surface ripples spread ominously. Ambient sound only: intense low fiery crackle, concrete groaning under heat, sharp sizzling steam bursts when droplets hit water. No spoken dialogue, no music, no text or labels."
+      },
+      "narration": "Above them, molten fuel was burning through concrete toward twenty thousand tons of trapped water—threatening a catastrophic second steam explosion across Europe.",
+      "startSec": 9.584,
+      "endSec": 19.208,
+      "durationSec": 9.624
     },
     {
-      "id": "surface-payoff-comment-trigger",
-      "type": "archival-clip",
-      "src": "archival/trieste/trieste-surface-1960.mp4",
-      "mediaType": "video",
-      "fitMode": "cover",
-      "trimStartSec": 0.0,
-      "playbackRate": 1.0,
-      "muted": true,
-      "filterMode": "authentic",
-      "eraLabel": "REAL 1960 FOOTAGE • SURVIVED",
-      "sourceCredit": "US NAVY / PUBLIC DOMAIN",
-      "badge": "ZERO REPEATS FOR 52 YEARS",
-      "cameraFlash": false,
+      "id": "three-volunteers",
+      "type": "omni-clip",
+      "src": "omni/chernobyl-3-divers/03-three-volunteers.mp4",
+      "posterSrc": "omni/chernobyl-3-divers/refs/03-three-volunteers.jpg",
+      "ambientAudio": true,
+      "ambientVolume": 0.18,
+      "locationTag": "ANANENKO • BEZPALOV • BARANOV",
+      "badge": "ONLY 3 VOLUNTEERS",
+      "gradeMode": "native",
       "callout": {
-        "highlightHeadline": "ZERO REPEATS FOR 52 YEARS"
+        "highlightHeadline": "ONLY ONE KNEW THE VALVES"
       },
       "sfx": [
         {
           "type": "whoosh",
           "atSceneSec": 0.0,
-          "volume": 0.28
+          "volume": 0.26
         },
         {
+          "type": "heartbeat",
+          "atSceneSec": 2.2,
+          "volume": 0.36
+        }
+      ],
+      "omni": {
+        "durationSec": 10,
+        "firstFrameImage": "omni/chernobyl-3-divers/refs/03-three-volunteers.jpg",
+        "styleTag": "arcane-3d-painterly-noir",
+        "prompt": "Animate the attached stylized painterly 3D character frame smoothly in one steady cinematic push-in shot, preserving the exact faces, olive-grey Soviet wetsuits, respirators, goggles, and hand-painted Arcane texture style. Steam drifts softly behind the three resolute Soviet engineers in the damp concrete corridor. The center engineer clicks on and raises his heavy yellow-brass waterproof lantern, casting a bright warm cone through floating mist while all three exchange a brief solemn nod, pull their protective goggles down over their eyes, and begin stepping forward into the dark corridor. Ambient sound only: metallic lantern switch click, muffled rubber wetsuit creaks, quiet tense breathing, water dripping from overhead pipes. No spoken dialogue, no music, no text overlays."
+      },
+      "narration": "Someone had to drain the pools by hand. Alexei Ananenko—who knew the valve locations—volunteered alongside Valeri Bezpalov and Boris Baranov.",
+      "startSec": 19.208,
+      "endSec": 28.796,
+      "durationSec": 9.588
+    },
+    {
+      "id": "flashlight-blackout",
+      "type": "omni-clip",
+      "src": "omni/chernobyl-3-divers/04-blackout-pipe.mp4",
+      "posterSrc": "omni/chernobyl-3-divers/refs/04-blackout-pipe.jpg",
+      "ambientAudio": true,
+      "ambientVolume": 0.24,
+      "locationTag": "TOTAL DARKNESS • SUB-LEVEL",
+      "badge": "LAMP FAILURE",
+      "gradeMode": "noir-glow",
+      "callout": {
+        "highlightHeadline": "THEIR LIGHT DIED IN THE DARK"
+      },
+      "sfx": [
+        {
+          "type": "whoosh",
+          "atSceneSec": 0.0,
+          "volume": 0.26
+        },
+        {
+          "type": "static-burst",
+          "atSceneSec": 2.9,
+          "volume": 0.42
+        },
+        {
+          "type": "heartbeat",
+          "atSceneSec": 3.7,
+          "volume": 0.48
+        }
+      ],
+      "omni": {
+        "durationSec": 10,
+        "firstFrameImage": "omni/chernobyl-3-divers/refs/04-blackout-pipe.jpg",
+        "referenceImages": [
+          "omni/chernobyl-3-divers/refs/03-three-volunteers.jpg"
+        ],
+        "styleTag": "arcane-3d-painterly-noir",
+        "prompt": "Animate the attached stylized painterly 3D close-up frame in one claustrophobic handheld-feel camera shot, keeping the exact Arcane graphic-novel style and diver suit design. Waist-deep in dark rippling water, the diver slides his black-gloved hand carefully along the wet rusted pipe as steam swirls around his goggles. Three seconds in, his yellow waterproof lantern flickers violently twice with a sharp electrical sputter and dies completely, plunging the corridor into near-total suffocating darkness lit only by faint cold blue-teal reflections on the water and his wet goggles as he keeps feeling blindly forward along the steel pipe. Ambient sound only: frantic rapid Geiger counter crackling, electrical lamp flicker and snap-off, heavy muffled breathing inside respirator, dark water lapping. No spoken dialogue, no music, no text."
+      },
+      "narration": "Inside the flooded labyrinth, Geiger counters screamed—then their waterproof lamp died. Trapped in pitch blackness, they felt blindly along a rusted steel pipe.",
+      "startSec": 28.796,
+      "endSec": 38.661,
+      "durationSec": 9.864
+    },
+    {
+      "id": "valve-turn-climax",
+      "type": "omni-clip",
+      "src": "omni/chernobyl-3-divers/05-valve-climax.mp4",
+      "posterSrc": "omni/chernobyl-3-divers/refs/05-valve-climax.jpg",
+      "ambientAudio": true,
+      "ambientVolume": 0.26,
+      "locationTag": "DRAIN VALVES • OPENED",
+      "badge": "VALVES BROKEN FREE",
+      "gradeMode": "cinematic-contrast",
+      "callout": {
+        "highlightHeadline": "WATER BEGAN TO DRAIN"
+      },
+      "sfx": [
+        {
           "type": "impact-boom",
-          "atSceneSec": 4.4,
+          "atSceneSec": 0.1,
+          "volume": 0.52
+        },
+        {
+          "type": "water-splash",
+          "atSceneSec": 3.4,
           "volume": 0.46
         }
       ],
-      "narration": "With a cracked window, they somehow made it back alive—and nobody dared return for fifty-two years. Be honest: would you have kept diving?",
-      "startSec": 44.741,
-      "endSec": 53.884,
-      "durationSec": 9.144
+      "omni": {
+        "durationSec": 10,
+        "firstFrameImage": "omni/chernobyl-3-divers/refs/05-valve-climax.jpg",
+        "styleTag": "arcane-3d-painterly-noir",
+        "prompt": "Animate the attached stylized painterly 3D close-up frame in one intense dynamic camera shot, strictly preserving the Arcane hand-painted textures and crimson-iron valve wheel. The heavy black-gloved hands grip tightly and strain with trembling force against the rusted red gate-valve wheel; rusty water splashes off the spokes until the jammed wheel suddenly breaks loose with a shudder and spins rapidly counter-clockwise. Immediately, the dark water around the pipe begins swirling furiously downward into a powerful draining vortex with rising mist and dramatic droplets catching warm rim light. Ambient sound only: loud rusted metal screech and clunk as the valve breaks free, followed by the massive thunderous roar of rushing water draining through giant underground pipes. No spoken dialogue, no music, no text."
+      },
+      "narration": "Straining underwater, they found both massive iron valves and wrenched them open—until a deafening roar echoed through the basement. The water was draining.",
+      "startSec": 38.661,
+      "endSec": 47.885,
+      "durationSec": 9.224
+    },
+    {
+      "id": "survivors-dawn-twist",
+      "type": "omni-clip",
+      "src": "omni/chernobyl-3-divers/06-dawn-survivors.mp4",
+      "posterSrc": "omni/chernobyl-3-divers/refs/06-dawn-survivors.jpg",
+      "ambientAudio": true,
+      "ambientVolume": 0.2,
+      "locationTag": "THE UNBELIEVABLE TWIST",
+      "badge": "ALL 3 SURVIVED",
+      "gradeMode": "native",
+      "callout": {
+        "highlightHeadline": "ALL THREE MEN SURVIVED"
+      },
+      "sfx": [
+        {
+          "type": "whoosh",
+          "atSceneSec": 0.0,
+          "volume": 0.24
+        },
+        {
+          "type": "impact-boom",
+          "atSceneSec": 2.4,
+          "volume": 0.44
+        }
+      ],
+      "omni": {
+        "durationSec": 10,
+        "firstFrameImage": "omni/chernobyl-3-divers/refs/06-dawn-survivors.jpg",
+        "referenceImages": [
+          "omni/chernobyl-3-divers/refs/03-three-volunteers.jpg"
+        ],
+        "styleTag": "arcane-3d-painterly-noir",
+        "prompt": "Animate the attached stylized painterly 3D hero frame in one slow triumphant pull-back shot, strictly preserving the Arcane graphic-novel art style and the three engineers' faces and drenched olive-grey wetsuits. Steam curls lazily off their wet suits as the three exhausted men step slowly out of the dark smoky concrete bunker doorway into warm golden morning sunlight. The man on the left rubs his brow in quiet relief, the center man exhales deeply looking up toward the dawn sky, and water drips onto the sunlit concrete floor as golden rays break through mist above the distant cooling tower. Ambient sound only: soft morning wind, gentle water dripping from wetsuits, quiet exhausted exhale, distant calm air. No spoken dialogue, no music, no text."
+      },
+      "narration": "Rumors said they died within weeks. The truth? All three survived—two lived for decades, saving millions. Be honest: would you have walked in?",
+      "startSec": 47.885,
+      "endSec": 58.286,
+      "durationSec": 10.402,
+      "playbackRate": 0.94
     }
   ],
-  "totalDurationSec": 53.884,
+  "totalDurationSec": 58.286,
   "words": [
     {
-      "word": "Seven",
+      "word": "Nine",
       "startSec": 0.06,
       "endSec": 0.408
     },
     {
-      "word": "miles",
-      "startSec": 0.466,
-      "endSec": 0.757
+      "word": "days",
+      "startSec": 0.455,
+      "endSec": 0.745
     },
     {
-      "word": "beneath",
-      "startSec": 0.815,
-      "endSec": 1.07
+      "word": "after",
+      "startSec": 0.803,
+      "endSec": 1.047
     },
     {
-      "word": "the",
-      "startSec": 1.093,
-      "endSec": 1.163
+      "word": "Chernobyl",
+      "startSec": 1.105,
+      "endSec": 1.581
     },
     {
-      "word": "ocean,",
-      "startSec": 1.221,
-      "endSec": 1.651
+      "word": "exploded,",
+      "startSec": 1.639,
+      "endSec": 2.266
     },
     {
-      "word": "where",
-      "startSec": 1.732,
-      "endSec": 1.952
+      "word": "three",
+      "startSec": 2.649,
+      "endSec": 2.916
     },
     {
-      "word": "water",
-      "startSec": 1.999,
-      "endSec": 2.243
+      "word": "engineers",
+      "startSec": 2.962,
+      "endSec": 3.462
     },
     {
-      "word": "pressure",
-      "startSec": 2.289,
-      "endSec": 2.626
+      "word": "waded",
+      "startSec": 3.543,
+      "endSec": 3.949
     },
     {
-      "word": "crushes",
-      "startSec": 2.684,
-      "endSec": 3.079
-    },
-    {
-      "word": "steel",
-      "startSec": 3.125,
-      "endSec": 3.427
-    },
-    {
-      "word": "instantly—their",
-      "startSec": 3.485,
-      "endSec": 4.495
-    },
-    {
-      "word": "submarine",
-      "startSec": 4.553,
-      "endSec": 5.041
-    },
-    {
-      "word": "window",
-      "startSec": 5.087,
-      "endSec": 5.377
-    },
-    {
-      "word": "suddenly",
-      "startSec": 5.47,
-      "endSec": 5.853
-    },
-    {
-      "word": "cracked",
-      "startSec": 5.923,
-      "endSec": 6.237
-    },
-    {
-      "word": "like",
-      "startSec": 6.26,
-      "endSec": 6.411
-    },
-    {
-      "word": "a",
-      "startSec": 6.445,
-      "endSec": 6.505
-    },
-    {
-      "word": "gunshot.",
-      "startSec": 6.527,
-      "endSec": 7.054
-    },
-    {
-      "word": "In",
-      "startSec": 7.174,
-      "endSec": 7.313
-    },
-    {
-      "word": "nineteen",
-      "startSec": 7.383,
-      "endSec": 7.754
-    },
-    {
-      "word": "sixty,",
-      "startSec": 7.813,
-      "endSec": 8.358
-    },
-    {
-      "word": "two",
-      "startSec": 8.683,
-      "endSec": 8.869
-    },
-    {
-      "word": "men",
-      "startSec": 8.95,
-      "endSec": 9.124
-    },
-    {
-      "word": "squeezed",
-      "startSec": 9.183,
-      "endSec": 9.542
-    },
-    {
-      "word": "inside",
-      "startSec": 9.577,
-      "endSec": 9.926
-    },
-    {
-      "word": "a",
-      "startSec": 9.96,
-      "endSec": 10.02
-    },
-    {
-      "word": "tiny",
-      "startSec": 10.042,
-      "endSec": 10.32
-    },
-    {
-      "word": "two-meter",
-      "startSec": 10.39,
-      "endSec": 10.761
-    },
-    {
-      "word": "steel",
-      "startSec": 10.82,
-      "endSec": 11.063
-    },
-    {
-      "word": "sphere",
-      "startSec": 11.121,
-      "endSec": 11.539
-    },
-    {
-      "word": "and",
-      "startSec": 11.748,
-      "endSec": 11.934
-    },
-    {
-      "word": "plunged",
-      "startSec": 12.015,
-      "endSec": 12.387
-    },
-    {
-      "word": "deeper",
-      "startSec": 12.433,
-      "endSec": 12.724
-    },
-    {
-      "word": "than",
-      "startSec": 12.758,
-      "endSec": 12.863
-    },
-    {
-      "word": "Mount",
-      "startSec": 12.921,
-      "endSec": 13.095
-    },
-    {
-      "word": "Everest",
-      "startSec": 13.153,
-      "endSec": 13.478
-    },
-    {
-      "word": "upside",
-      "startSec": 13.536,
-      "endSec": 13.943
-    },
-    {
-      "word": "down—into",
-      "startSec": 13.977,
-      "endSec": 14.929
-    },
-    {
-      "word": "the",
-      "startSec": 14.988,
-      "endSec": 15.057
-    },
-    {
-      "word": "Mariana",
-      "startSec": 15.092,
-      "endSec": 15.533
-    },
-    {
-      "word": "Trench.",
-      "startSec": 15.58,
-      "endSec": 15.974
-    },
-    {
-      "word": "For",
-      "startSec": 16.095,
-      "endSec": 16.263
-    },
-    {
-      "word": "nearly",
-      "startSec": 16.298,
-      "endSec": 16.577
-    },
-    {
-      "word": "five",
-      "startSec": 16.658,
-      "endSec": 17.03
-    },
-    {
-      "word": "freezing",
-      "startSec": 17.088,
-      "endSec": 17.529
-    },
-    {
-      "word": "hours,",
-      "startSec": 17.587,
-      "endSec": 17.993
-    },
-    {
-      "word": "Don",
-      "startSec": 18.04,
-      "endSec": 18.295
-    },
-    {
-      "word": "Walsh",
-      "startSec": 18.388,
-      "endSec": 18.736
-    },
-    {
-      "word": "and",
-      "startSec": 18.771,
-      "endSec": 18.852
-    },
-    {
-      "word": "Jacques",
-      "startSec": 18.922,
-      "endSec": 19.201
-    },
-    {
-      "word": "Piccard",
-      "startSec": 19.224,
-      "endSec": 19.781
-    },
-    {
-      "word": "sank",
-      "startSec": 20.106,
-      "endSec": 20.385
-    },
-    {
-      "word": "through",
-      "startSec": 20.431,
-      "endSec": 20.64
+      "word": "into",
+      "startSec": 4.007,
+      "endSec": 4.17
     },
     {
       "word": "pitch-black",
-      "startSec": 20.687,
-      "endSec": 21.209
+      "startSec": 4.251,
+      "endSec": 4.82
     },
     {
-      "word": "water—with",
-      "startSec": 21.267,
-      "endSec": 22.382
+      "word": "radioactive",
+      "startSec": 4.89,
+      "endSec": 5.633
     },
     {
-      "word": "no",
-      "startSec": 22.44,
-      "endSec": 22.579
+      "word": "water",
+      "startSec": 5.679,
+      "endSec": 5.981
     },
     {
-      "word": "rescue",
-      "startSec": 22.672,
-      "endSec": 23.044
-    },
-    {
-      "word": "possible",
-      "startSec": 23.09,
-      "endSec": 23.612
-    },
-    {
-      "word": "if",
-      "startSec": 23.659,
-      "endSec": 23.81
-    },
-    {
-      "word": "anything",
-      "startSec": 23.88,
-      "endSec": 24.193
-    },
-    {
-      "word": "failed.",
-      "startSec": 24.263,
-      "endSec": 24.618
-    },
-    {
-      "word": "Then,",
-      "startSec": 24.738,
-      "endSec": 25.019
-    },
-    {
-      "word": "at",
-      "startSec": 25.042,
-      "endSec": 25.124
-    },
-    {
-      "word": "thirty",
-      "startSec": 25.193,
-      "endSec": 25.46
-    },
-    {
-      "word": "thousand",
-      "startSec": 25.518,
-      "endSec": 25.867
-    },
-    {
-      "word": "feet,",
-      "startSec": 25.936,
-      "endSec": 26.343
-    },
-    {
-      "word": "a",
-      "startSec": 26.517,
-      "endSec": 26.587
-    },
-    {
-      "word": "deafening",
-      "startSec": 26.679,
-      "endSec": 27.132
-    },
-    {
-      "word": "crack",
-      "startSec": 27.214,
-      "endSec": 27.527
-    },
-    {
-      "word": "shook",
-      "startSec": 27.597,
-      "endSec": 27.829
+      "word": "beneath",
+      "startSec": 6.26,
+      "endSec": 6.585
     },
     {
       "word": "the",
-      "startSec": 27.875,
-      "endSec": 27.945
+      "startSec": 6.62,
+      "endSec": 6.689
     },
     {
-      "word": "entire",
-      "startSec": 28.003,
-      "endSec": 28.421
+      "word": "melting",
+      "startSec": 6.736,
+      "endSec": 7.049
     },
     {
-      "word": "sub.",
-      "startSec": 28.456,
-      "endSec": 28.909
+      "word": "core—believing",
+      "startSec": 7.119,
+      "endSec": 8.431
     },
     {
-      "word": "Their",
-      "startSec": 29.292,
-      "endSec": 29.501
+      "word": "they",
+      "startSec": 8.489,
+      "endSec": 8.605
     },
     {
-      "word": "outer",
-      "startSec": 29.559,
-      "endSec": 29.779
+      "word": "wouldn't",
+      "startSec": 8.64,
+      "endSec": 8.907
     },
     {
-      "word": "Plexiglas",
-      "startSec": 29.837,
-      "endSec": 30.464
+      "word": "survive.",
+      "startSec": 8.942,
+      "endSec": 9.464
     },
     {
-      "word": "window",
-      "startSec": 30.546,
-      "endSec": 30.847
+      "word": "Above",
+      "startSec": 9.584,
+      "endSec": 9.99
     },
     {
-      "word": "had",
-      "startSec": 30.917,
-      "endSec": 31.022
+      "word": "them,",
+      "startSec": 10.025,
+      "endSec": 10.327
     },
     {
-      "word": "fractured",
-      "startSec": 31.08,
-      "endSec": 31.544
+      "word": "molten",
+      "startSec": 10.536,
+      "endSec": 10.942
     },
     {
-      "word": "under",
-      "startSec": 31.602,
-      "endSec": 31.765
+      "word": "fuel",
+      "startSec": 11.035,
+      "endSec": 11.384
     },
     {
-      "word": "eight",
-      "startSec": 31.846,
-      "endSec": 32.067
+      "word": "was",
+      "startSec": 11.442,
+      "endSec": 11.569
+    },
+    {
+      "word": "burning",
+      "startSec": 11.651,
+      "endSec": 11.964
+    },
+    {
+      "word": "through",
+      "startSec": 11.999,
+      "endSec": 12.231
+    },
+    {
+      "word": "concrete",
+      "startSec": 12.278,
+      "endSec": 12.916
+    },
+    {
+      "word": "toward",
+      "startSec": 12.963,
+      "endSec": 13.23
+    },
+    {
+      "word": "twenty",
+      "startSec": 13.276,
+      "endSec": 13.589
+    },
+    {
+      "word": "thousand",
+      "startSec": 13.647,
+      "endSec": 14.007
     },
     {
       "word": "tons",
-      "startSec": 32.113,
-      "endSec": 32.403
+      "startSec": 14.065,
+      "endSec": 14.356
     },
     {
       "word": "of",
-      "startSec": 32.45,
-      "endSec": 32.51
+      "startSec": 14.402,
+      "endSec": 14.462
     },
     {
-      "word": "pressure",
-      "startSec": 32.566,
-      "endSec": 32.949
+      "word": "trapped",
+      "startSec": 14.518,
+      "endSec": 14.855
     },
     {
-      "word": "per",
-      "startSec": 33.123,
-      "endSec": 33.297
-    },
-    {
-      "word": "square",
-      "startSec": 33.344,
-      "endSec": 33.634
-    },
-    {
-      "word": "inch.",
-      "startSec": 33.68,
-      "endSec": 33.933
-    },
-    {
-      "word": "Any",
-      "startSec": 34.053,
-      "endSec": 34.297
-    },
-    {
-      "word": "sane",
-      "startSec": 34.378,
-      "endSec": 34.657
-    },
-    {
-      "word": "crew",
-      "startSec": 34.703,
-      "endSec": 34.924
-    },
-    {
-      "word": "would",
-      "startSec": 34.947,
-      "endSec": 35.063
-    },
-    {
-      "word": "have",
-      "startSec": 35.086,
-      "endSec": 35.179
-    },
-    {
-      "word": "aborted.",
-      "startSec": 35.202,
-      "endSec": 35.748
-    },
-    {
-      "word": "Instead,",
-      "startSec": 36.131,
-      "endSec": 36.758
-    },
-    {
-      "word": "they",
-      "startSec": 37.002,
-      "endSec": 37.164
-    },
-    {
-      "word": "kept",
-      "startSec": 37.211,
-      "endSec": 37.397
-    },
-    {
-      "word": "sinking—touching",
-      "startSec": 37.443,
-      "endSec": 38.685
-    },
-    {
-      "word": "the",
-      "startSec": 38.732,
-      "endSec": 38.813
-    },
-    {
-      "word": "absolute",
-      "startSec": 38.906,
-      "endSec": 39.486
-    },
-    {
-      "word": "bottom",
-      "startSec": 39.521,
-      "endSec": 39.812
-    },
-    {
-      "word": "of",
-      "startSec": 39.87,
-      "endSec": 39.93
-    },
-    {
-      "word": "Earth",
-      "startSec": 39.986,
-      "endSec": 40.23
-    },
-    {
-      "word": "at",
-      "startSec": 40.288,
-      "endSec": 40.369
-    },
-    {
-      "word": "thirty-five",
-      "startSec": 40.45,
-      "endSec": 41.031
-    },
-    {
-      "word": "thousand",
-      "startSec": 41.065,
-      "endSec": 41.437
-    },
-    {
-      "word": "eight",
-      "startSec": 41.495,
-      "endSec": 41.669
-    },
-    {
-      "word": "hundred",
-      "startSec": 41.704,
-      "endSec": 41.959
-    },
-    {
-      "word": "feet,",
-      "startSec": 42.006,
-      "endSec": 42.424
-    },
-    {
-      "word": "where",
-      "startSec": 42.702,
-      "endSec": 42.923
-    },
-    {
-      "word": "something",
-      "startSec": 42.969,
-      "endSec": 43.353
-    },
-    {
-      "word": "alive",
-      "startSec": 43.411,
-      "endSec": 43.829
-    },
-    {
-      "word": "swam",
-      "startSec": 43.875,
-      "endSec": 44.13
-    },
-    {
-      "word": "past.",
-      "startSec": 44.2,
-      "endSec": 44.621
-    },
-    {
-      "word": "With",
-      "startSec": 44.741,
-      "endSec": 44.917
+      "word": "water—threatening",
+      "startSec": 14.89,
+      "endSec": 16.132
     },
     {
       "word": "a",
-      "startSec": 44.963,
-      "endSec": 45.023
+      "startSec": 16.202,
+      "endSec": 16.262
     },
     {
-      "word": "cracked",
-      "startSec": 45.045,
-      "endSec": 45.381
+      "word": "catastrophic",
+      "startSec": 16.295,
+      "endSec": 17.072
     },
     {
-      "word": "window,",
-      "startSec": 45.428,
-      "endSec": 45.799
+      "word": "second",
+      "startSec": 17.165,
+      "endSec": 17.525
+    },
+    {
+      "word": "steam",
+      "startSec": 17.595,
+      "endSec": 17.874
+    },
+    {
+      "word": "explosion",
+      "startSec": 17.92,
+      "endSec": 18.396
+    },
+    {
+      "word": "across",
+      "startSec": 18.442,
+      "endSec": 18.767
+    },
+    {
+      "word": "Europe.",
+      "startSec": 18.826,
+      "endSec": 19.088
+    },
+    {
+      "word": "Someone",
+      "startSec": 19.208,
+      "endSec": 19.614
+    },
+    {
+      "word": "had",
+      "startSec": 19.649,
+      "endSec": 19.777
+    },
+    {
+      "word": "to",
+      "startSec": 19.812,
+      "endSec": 19.872
+    },
+    {
+      "word": "drain",
+      "startSec": 19.916,
+      "endSec": 20.137
+    },
+    {
+      "word": "the",
+      "startSec": 20.183,
+      "endSec": 20.253
+    },
+    {
+      "word": "pools",
+      "startSec": 20.288,
+      "endSec": 20.613
+    },
+    {
+      "word": "by",
+      "startSec": 20.659,
+      "endSec": 20.787
+    },
+    {
+      "word": "hand.",
+      "startSec": 20.857,
+      "endSec": 21.263
+    },
+    {
+      "word": "Alexei",
+      "startSec": 21.704,
+      "endSec": 22.366
+    },
+    {
+      "word": "Ananenko—who",
+      "startSec": 22.459,
+      "endSec": 23.353
+    },
+    {
+      "word": "knew",
+      "startSec": 23.399,
+      "endSec": 23.539
+    },
+    {
+      "word": "the",
+      "startSec": 23.585,
+      "endSec": 23.655
+    },
+    {
+      "word": "valve",
+      "startSec": 23.713,
+      "endSec": 23.98
+    },
+    {
+      "word": "locations—volunteered",
+      "startSec": 24.003,
+      "endSec": 25.652
+    },
+    {
+      "word": "alongside",
+      "startSec": 25.686,
+      "endSec": 26.325
+    },
+    {
+      "word": "Valeri",
+      "startSec": 26.371,
+      "endSec": 26.801
+    },
+    {
+      "word": "Bezpalov",
+      "startSec": 26.871,
+      "endSec": 27.498
+    },
+    {
+      "word": "and",
+      "startSec": 27.59,
+      "endSec": 27.741
+    },
+    {
+      "word": "Boris",
+      "startSec": 27.799,
+      "endSec": 28.066
+    },
+    {
+      "word": "Baranov.",
+      "startSec": 28.136,
+      "endSec": 28.676
+    },
+    {
+      "word": "Inside",
+      "startSec": 28.796,
+      "endSec": 29.353
+    },
+    {
+      "word": "the",
+      "startSec": 29.388,
+      "endSec": 29.458
+    },
+    {
+      "word": "flooded",
+      "startSec": 29.504,
+      "endSec": 29.829
+    },
+    {
+      "word": "labyrinth,",
+      "startSec": 29.876,
+      "endSec": 30.317
+    },
+    {
+      "word": "Geiger",
+      "startSec": 30.387,
+      "endSec": 30.77
+    },
+    {
+      "word": "counters",
+      "startSec": 30.839,
+      "endSec": 31.199
+    },
+    {
+      "word": "screamed—then",
+      "startSec": 31.222,
+      "endSec": 32.407
+    },
+    {
+      "word": "their",
+      "startSec": 32.442,
+      "endSec": 32.592
+    },
+    {
+      "word": "waterproof",
+      "startSec": 32.651,
+      "endSec": 33.196
+    },
+    {
+      "word": "lamp",
+      "startSec": 33.289,
+      "endSec": 33.533
+    },
+    {
+      "word": "died.",
+      "startSec": 33.614,
+      "endSec": 34.113
+    },
+    {
+      "word": "Trapped",
+      "startSec": 34.555,
+      "endSec": 34.961
+    },
+    {
+      "word": "in",
+      "startSec": 34.996,
+      "endSec": 35.065
+    },
+    {
+      "word": "pitch",
+      "startSec": 35.135,
+      "endSec": 35.39
+    },
+    {
+      "word": "blackness,",
+      "startSec": 35.449,
+      "endSec": 36.041
     },
     {
       "word": "they",
-      "startSec": 45.823,
-      "endSec": 45.939
+      "startSec": 36.134,
+      "endSec": 36.284
     },
     {
-      "word": "somehow",
-      "startSec": 46.02,
-      "endSec": 46.368
+      "word": "felt",
+      "startSec": 36.342,
+      "endSec": 36.551
     },
     {
-      "word": "made",
-      "startSec": 46.438,
-      "endSec": 46.624
+      "word": "blindly",
+      "startSec": 36.621,
+      "endSec": 37.109
     },
     {
-      "word": "it",
-      "startSec": 46.658,
-      "endSec": 46.718
+      "word": "along",
+      "startSec": 37.167,
+      "endSec": 37.399
     },
     {
-      "word": "back",
-      "startSec": 46.751,
-      "endSec": 46.937
+      "word": "a",
+      "startSec": 37.457,
+      "endSec": 37.517
     },
     {
-      "word": "alive—and",
-      "startSec": 47.007,
-      "endSec": 48.017
+      "word": "rusted",
+      "startSec": 37.562,
+      "endSec": 37.91
     },
     {
-      "word": "nobody",
-      "startSec": 48.11,
-      "endSec": 48.493
+      "word": "steel",
+      "startSec": 37.956,
+      "endSec": 38.212
     },
     {
-      "word": "dared",
-      "startSec": 48.586,
-      "endSec": 48.911
+      "word": "pipe.",
+      "startSec": 38.281,
+      "endSec": 38.54
     },
     {
-      "word": "return",
-      "startSec": 48.969,
-      "endSec": 49.352
+      "word": "Straining",
+      "startSec": 38.661,
+      "endSec": 39.207
+    },
+    {
+      "word": "underwater,",
+      "startSec": 39.265,
+      "endSec": 39.938
+    },
+    {
+      "word": "they",
+      "startSec": 40.182,
+      "endSec": 40.333
+    },
+    {
+      "word": "found",
+      "startSec": 40.414,
+      "endSec": 40.646
+    },
+    {
+      "word": "both",
+      "startSec": 40.704,
+      "endSec": 40.902
+    },
+    {
+      "word": "massive",
+      "startSec": 41.018,
+      "endSec": 41.471
+    },
+    {
+      "word": "iron",
+      "startSec": 41.529,
+      "endSec": 41.796
+    },
+    {
+      "word": "valves",
+      "startSec": 41.865,
+      "endSec": 42.237
+    },
+    {
+      "word": "and",
+      "startSec": 42.283,
+      "endSec": 42.376
+    },
+    {
+      "word": "wrenched",
+      "startSec": 42.423,
+      "endSec": 42.713
+    },
+    {
+      "word": "them",
+      "startSec": 42.736,
+      "endSec": 42.841
+    },
+    {
+      "word": "open—until",
+      "startSec": 42.899,
+      "endSec": 44.071
+    },
+    {
+      "word": "a",
+      "startSec": 44.129,
+      "endSec": 44.189
+    },
+    {
+      "word": "deafening",
+      "startSec": 44.222,
+      "endSec": 44.629
+    },
+    {
+      "word": "roar",
+      "startSec": 44.698,
+      "endSec": 44.977
+    },
+    {
+      "word": "echoed",
+      "startSec": 45.093,
+      "endSec": 45.441
+    },
+    {
+      "word": "through",
+      "startSec": 45.464,
+      "endSec": 45.65
+    },
+    {
+      "word": "the",
+      "startSec": 45.673,
+      "endSec": 45.743
+    },
+    {
+      "word": "basement.",
+      "startSec": 45.766,
+      "endSec": 46.289
+    },
+    {
+      "word": "The",
+      "startSec": 46.672,
+      "endSec": 46.811
+    },
+    {
+      "word": "water",
+      "startSec": 46.869,
+      "endSec": 47.136
+    },
+    {
+      "word": "was",
+      "startSec": 47.183,
+      "endSec": 47.276
+    },
+    {
+      "word": "draining.",
+      "startSec": 47.322,
+      "endSec": 47.765
+    },
+    {
+      "word": "Rumors",
+      "startSec": 47.885,
+      "endSec": 48.291
+    },
+    {
+      "word": "said",
+      "startSec": 48.326,
+      "endSec": 48.5
+    },
+    {
+      "word": "they",
+      "startSec": 48.535,
+      "endSec": 48.651
+    },
+    {
+      "word": "died",
+      "startSec": 48.709,
+      "endSec": 48.918
+    },
+    {
+      "word": "within",
+      "startSec": 48.942,
+      "endSec": 49.162
+    },
+    {
+      "word": "weeks.",
+      "startSec": 49.232,
+      "endSec": 49.731
+    },
+    {
+      "word": "The",
+      "startSec": 49.905,
+      "endSec": 50.033
+    },
+    {
+      "word": "truth?",
+      "startSec": 50.068,
+      "endSec": 50.544
+    },
+    {
+      "word": "All",
+      "startSec": 51.055,
+      "endSec": 51.287
+    },
+    {
+      "word": "three",
+      "startSec": 51.356,
+      "endSec": 51.6
+    },
+    {
+      "word": "survived—two",
+      "startSec": 51.647,
+      "endSec": 52.842
+    },
+    {
+      "word": "lived",
+      "startSec": 52.924,
+      "endSec": 53.144
     },
     {
       "word": "for",
-      "startSec": 49.41,
-      "endSec": 49.515
+      "startSec": 53.168,
+      "endSec": 53.284
     },
     {
-      "word": "fifty-two",
-      "startSec": 49.573,
-      "endSec": 50.025
+      "word": "decades,",
+      "startSec": 53.353,
+      "endSec": 53.876
     },
     {
-      "word": "years.",
-      "startSec": 50.107,
-      "endSec": 50.594
+      "word": "saving",
+      "startSec": 53.992,
+      "endSec": 54.317
+    },
+    {
+      "word": "millions.",
+      "startSec": 54.363,
+      "endSec": 54.909
     },
     {
       "word": "Be",
-      "startSec": 51.035,
-      "endSec": 51.186
+      "startSec": 55.42,
+      "endSec": 55.571
     },
     {
       "word": "honest:",
-      "startSec": 51.233,
-      "endSec": 51.767
+      "startSec": 55.617,
+      "endSec": 56.116
     },
     {
       "word": "would",
-      "startSec": 51.941,
-      "endSec": 52.15
+      "startSec": 56.442,
+      "endSec": 56.639
     },
     {
       "word": "you",
-      "startSec": 52.173,
-      "endSec": 52.243
+      "startSec": 56.662,
+      "endSec": 56.732
     },
     {
       "word": "have",
-      "startSec": 52.289,
-      "endSec": 52.382
+      "startSec": 56.778,
+      "endSec": 56.918
     },
     {
-      "word": "kept",
-      "startSec": 52.417,
-      "endSec": 52.626
+      "word": "walked",
+      "startSec": 56.952,
+      "endSec": 57.231
     },
     {
-      "word": "diving?",
-      "startSec": 52.661,
-      "endSec": 53.135
+      "word": "in?",
+      "startSec": 57.277,
+      "endSec": 57.537
     }
   ],
   "speechIntervals": [
     [
       0.06,
-      7.054
+      9.464
     ],
     [
-      7.174,
-      15.975
+      9.584,
+      19.088
     ],
     [
-      16.095,
-      24.618
+      19.208,
+      28.676
     ],
     [
-      24.738,
-      33.933
+      28.796,
+      38.541
     ],
     [
-      34.053,
-      44.621
+      38.661,
+      47.765
     ],
     [
-      44.741,
-      53.134
+      47.885,
+      57.536
     ]
   ],
-  "voiceoverSrc": "audio/trieste-1960-hybrid-voiceover.wav",
-  "musicSrc": "audio/trieste-1960-hybrid-abyssal-dive.wav"
+  "voiceoverSrc": "audio/chernobyl-3-divers-omni-voiceover.wav",
+  "musicSrc": "audio/chernobyl-3-divers-omni-ticking-doomsday.wav"
 }

@@ -11,6 +11,8 @@
     "gen:sfx": ".venv/bin/python scripts/sfx_generator.py",
     "gen:music-previews": ".venv/bin/python scripts/music_library.py --preview",
     "backup": "python3 scripts/backup_snapshot.py",
+    "omni:dry-run": "python3 scripts/produce_omni_episode.py episodes/chernobyl-3-divers-omni.json --dry-run",
+    "omni:produce": "python3 scripts/produce_omni_episode.py episodes/chernobyl-3-divers-omni.json --backend gflow --resolution 720p",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

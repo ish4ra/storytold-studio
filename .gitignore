@@ -16,5 +16,8 @@ public/archival/**/*.mov
 public/archival/**/*.webm
 public/archival/**/*.mkv
 public/archival/fischer/
+public/omni/**/*.mp4
+public/omni/**/*.part
+public/omni/**/.omni-manifest.json
 __pycache__/
 *.pyc

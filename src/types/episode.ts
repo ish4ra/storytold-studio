@@ -124,7 +124,8 @@ export type SceneType =
   | 'evidence-card'
   | 'split-reveal'
   | 'animated-scene'
-  | 'archival-clip';
+  | 'archival-clip'
+  | 'omni-clip';
 
 export type ArchivalMediaType = 'photo' | 'video';
 
@@ -309,6 +310,45 @@ export interface ArchivalClipScene extends BaseScene {
   cameraFlash?: boolean;
 }
 
+export interface OmniGenerationSpec {
+  /** Detailed cinematic animation prompt for Gemini Omni 1.2 Flash */
+  prompt: string;
+  /** Desired clip duration in whole seconds (3..15, default 10) */
+  durationSec?: number;
+  /** Reference image paths relative to public/ (up to 6 images for style/character consistency) */
+  referenceImages?: string[];
+  /** Optional first-frame image path relative to public/ (first-frame-to-video animation) */
+  firstFrameImage?: string;
+  /** Optional creative style tag */
+  styleTag?: string;
+}
+
+export interface OmniClipScene extends BaseScene {
+  type: 'omni-clip';
+  /** Relative path under public/, e.g. "omni/chernobyl-divers/01-hook.mp4" */
+  src: string;
+  /** Optional fallback poster image relative to public/ */
+  posterSrc?: string;
+  /** Video trim start in seconds */
+  trimStartSec?: number;
+  /** Video playback speed (default 1.0) */
+  playbackRate?: number;
+  /** Keep subtle native Omni ambient audio underneath narration (default false) */
+  ambientAudio?: boolean;
+  /** Native ambient audio volume when ambientAudio is true (default 0.22) */
+  ambientVolume?: number;
+  /** Optional sleek top-left cinematic location/date pill */
+  locationTag?: string;
+  /** Optional bold headline overlay */
+  title?: string;
+  /** Optional animated highlight callout or tactical focus ring */
+  callout?: ArchivalCallout;
+  /** Color grade look: 'native' (untouched) | 'cinematic-contrast' | 'noir-glow' */
+  gradeMode?: 'native' | 'cinematic-contrast' | 'noir-glow';
+  /** Gemini Omni 1.2 Flash generation recipe consumed by scripts/generate_omni_clips.py */
+  omni?: OmniGenerationSpec;
+}
+
 export type EpisodeScene =
   | TitleCardScene
   | IllustratedScene
@@ -319,7 +359,8 @@ export type EpisodeScene =
   | EvidenceCardScene
   | SplitRevealScene
   | AnimatedStoryScene
-  | ArchivalClipScene;
+  | ArchivalClipScene
+  | OmniClipScene;
 
 export interface MusicDuckingConfig {
   enabled: boolean;

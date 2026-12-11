@@ -21,6 +21,7 @@ import { EvidenceCardScene } from './components/scenes/EvidenceCardScene';
 import { SplitRevealScene } from './components/scenes/SplitRevealScene';
 import { AnimatedStoryScene } from './components/scenes/AnimatedStoryScene';
 import { ArchivalClipScene } from './components/scenes/ArchivalClipScene';
+import { OmniClipScene } from './components/scenes/OmniClipScene';
 import { ArchivalProofOverlay } from './components/ArchivalProofOverlay';
 import { KineticCaptions } from './components/KineticCaptions';
 import { CinematicOverlay } from './components/CinematicOverlay';
@@ -111,6 +112,9 @@ const SceneWrapper: React.FC<{
       break;
     case 'archival-clip':
       content = <ArchivalClipScene scene={scene} sceneFrames={sceneFrames} />;
+      break;
+    case 'omni-clip':
+      content = <OmniClipScene scene={scene} sceneFrames={sceneFrames} />;
       break;
   }
 

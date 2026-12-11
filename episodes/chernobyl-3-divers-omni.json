@@ -1,0 +1,234 @@
+{
+  "id": "chernobyl-3-divers-omni",
+  "channelName": "STORYTOLD",
+  "title": "The 3 Men Who Walked Into Chernobyl's Flooded Basement (1986)",
+  "fps": 30,
+  "voiceProvider": "elevenlabs",
+  "voice": "brian",
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": true,
+  "viralMotion": true,
+  "hookBanner": "MAY 4, 1986 • REACTOR 4 BASEMENT",
+  "musicStyle": "ticking-doomsday",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.28,
+    "duckedVolume": 0.12
+  },
+  "themePreset": "noir-coldcase",
+  "accentColor": "#F97316",
+  "captionStyle": "viral-pop",
+  "scenes": [
+    {
+      "id": "hook-flooded-basement",
+      "type": "omni-clip",
+      "src": "omni/chernobyl-3-divers/01-hook-basement.mp4",
+      "posterSrc": "omni/chernobyl-3-divers/refs/01-hook-basement.jpg",
+      "ambientAudio": true,
+      "ambientVolume": 0.22,
+      "locationTag": "CHERNOBYL • MAY 4, 1986",
+      "badge": "REACTOR 4 • BUBBLER POOL",
+      "gradeMode": "native",
+      "callout": {
+        "highlightHeadline": "3 MEN VS. A SECOND EXPLOSION"
+      },
+      "sfx": [
+        {
+          "type": "impact-boom",
+          "atSceneSec": 0.04,
+          "volume": 0.56
+        },
+        {
+          "type": "water-splash",
+          "atSceneSec": 1.2,
+          "volume": 0.26
+        }
+      ],
+      "omni": {
+        "durationSec": 10,
+        "firstFrameImage": "omni/chernobyl-3-divers/refs/01-hook-basement.jpg",
+        "styleTag": "arcane-3d-painterly-noir",
+        "prompt": "Animate the attached stylized painterly 3D graphic-novel frame in one continuous cinematic shot, strictly preserving the Arcane-inspired hand-painted brushwork, olive-grey Soviet wetsuits, and teal-and-amber lighting. Smooth slow tracking camera pushes forward behind the three divers as they wade deliberately deeper into the dark rippled radioactive water. Their narrow tungsten flashlight beams sweep slowly across concrete pillars and dripping rusted pipes while glowing molten orange cracks in the ceiling pulse softly, dripping glowing sparks and curling dense steam upward. Subtle underwater ripples expand from every heavy step. Ambient sound only: echoing heavy footsteps sloshing through water, distant deep industrial rumble, faint irregular Geiger counter clicks, dripping water. No spoken dialogue, no music, no text overlays."
+      },
+      "narration": "Nine days after Chernobyl exploded, three engineers waded into pitch-black radioactive water beneath the melting core—believing they wouldn't survive."
+    },
+    {
+      "id": "molten-core-threat",
+      "type": "omni-clip",
+      "src": "omni/chernobyl-3-divers/02-core-cutaway.mp4",
+      "posterSrc": "omni/chernobyl-3-divers/refs/02-core-cutaway.jpg",
+      "ambientAudio": true,
+      "ambientVolume": 0.2,
+      "locationTag": "20,000 TONS OF TRAPPED WATER",
+      "badge": "THERMAL STEAM THREAT",
+      "gradeMode": "cinematic-contrast",
+      "callout": {
+        "highlightHeadline": "20,000 TONS OF WATER BELOW"
+      },
+      "sfx": [
+        {
+          "type": "whoosh",
+          "atSceneSec": 0.0,
+          "volume": 0.28
+        },
+        {
+          "type": "riser",
+          "atSceneSec": 3.6,
+          "volume": 0.34
+        }
+      ],
+      "omni": {
+        "durationSec": 10,
+        "firstFrameImage": "omni/chernobyl-3-divers/refs/02-core-cutaway.jpg",
+        "styleTag": "arcane-3d-painterly-noir",
+        "prompt": "Animate the attached stylized painterly 3D cutaway diagram in one continuous vertical camera tilt moving slowly downward from the blazing molten reactor core toward the flooded basement chamber below. Keep the exact Arcane hand-painted 3D art style and zero text. White-hot orange-crimson corium oozes and drips slowly through fractured concrete slabs, sending glowing embers and violent bursts of steam downward; tiny glowing droplets fall into the dark teal bubbler pool below, erupting in small hissing splashes as surface ripples spread ominously. Ambient sound only: intense low fiery crackle, concrete groaning under heat, sharp sizzling steam bursts when droplets hit water. No spoken dialogue, no music, no text or labels."
+      },
+      "narration": "Above them, molten fuel was burning through concrete toward twenty thousand tons of trapped water—threatening a catastrophic second steam explosion across Europe."
+    },
+    {
+      "id": "three-volunteers",
+      "type": "omni-clip",
+      "src": "omni/chernobyl-3-divers/03-three-volunteers.mp4",
+      "posterSrc": "omni/chernobyl-3-divers/refs/03-three-volunteers.jpg",
+      "ambientAudio": true,
+      "ambientVolume": 0.18,
+      "locationTag": "ANANENKO • BEZPALOV • BARANOV",
+      "badge": "ONLY 3 VOLUNTEERS",
+      "gradeMode": "native",
+      "callout": {
+        "highlightHeadline": "ONLY ONE KNEW THE VALVES"
+      },
+      "sfx": [
+        {
+          "type": "whoosh",
+          "atSceneSec": 0.0,
+          "volume": 0.26
+        },
+        {
+          "type": "heartbeat",
+          "atSceneSec": 2.2,
+          "volume": 0.36
+        }
+      ],
+      "omni": {
+        "durationSec": 10,
+        "firstFrameImage": "omni/chernobyl-3-divers/refs/03-three-volunteers.jpg",
+        "styleTag": "arcane-3d-painterly-noir",
+        "prompt": "Animate the attached stylized painterly 3D character frame smoothly in one steady cinematic push-in shot, preserving the exact faces, olive-grey Soviet wetsuits, respirators, goggles, and hand-painted Arcane texture style. Steam drifts softly behind the three resolute Soviet engineers in the damp concrete corridor. The center engineer clicks on and raises his heavy yellow-brass waterproof lantern, casting a bright warm cone through floating mist while all three exchange a brief solemn nod, pull their protective goggles down over their eyes, and begin stepping forward into the dark corridor. Ambient sound only: metallic lantern switch click, muffled rubber wetsuit creaks, quiet tense breathing, water dripping from overhead pipes. No spoken dialogue, no music, no text overlays."
+      },
+      "narration": "Someone had to drain the pools by hand. Alexei Ananenko—who knew the valve locations—volunteered alongside Valeri Bezpalov and Boris Baranov."
+    },
+    {
+      "id": "flashlight-blackout",
+      "type": "omni-clip",
+      "src": "omni/chernobyl-3-divers/04-blackout-pipe.mp4",
+      "posterSrc": "omni/chernobyl-3-divers/refs/04-blackout-pipe.jpg",
+      "ambientAudio": true,
+      "ambientVolume": 0.24,
+      "locationTag": "TOTAL DARKNESS • SUB-LEVEL",
+      "badge": "LAMP FAILURE",
+      "gradeMode": "noir-glow",
+      "callout": {
+        "highlightHeadline": "THEIR LIGHT DIED IN THE DARK"
+      },
+      "sfx": [
+        {
+          "type": "whoosh",
+          "atSceneSec": 0.0,
+          "volume": 0.26
+        },
+        {
+          "type": "static-burst",
+          "atSceneSec": 2.9,
+          "volume": 0.42
+        },
+        {
+          "type": "heartbeat",
+          "atSceneSec": 3.7,
+          "volume": 0.48
+        }
+      ],
+      "omni": {
+        "durationSec": 10,
+        "firstFrameImage": "omni/chernobyl-3-divers/refs/04-blackout-pipe.jpg",
+        "referenceImages": [
+          "omni/chernobyl-3-divers/refs/03-three-volunteers.jpg"
+        ],
+        "styleTag": "arcane-3d-painterly-noir",
+        "prompt": "Animate the attached stylized painterly 3D close-up frame in one claustrophobic handheld-feel camera shot, keeping the exact Arcane graphic-novel style and diver suit design. Waist-deep in dark rippling water, the diver slides his black-gloved hand carefully along the wet rusted pipe as steam swirls around his goggles. Three seconds in, his yellow waterproof lantern flickers violently twice with a sharp electrical sputter and dies completely, plunging the corridor into near-total suffocating darkness lit only by faint cold blue-teal reflections on the water and his wet goggles as he keeps feeling blindly forward along the steel pipe. Ambient sound only: frantic rapid Geiger counter crackling, electrical lamp flicker and snap-off, heavy muffled breathing inside respirator, dark water lapping. No spoken dialogue, no music, no text."
+      },
+      "narration": "Inside the flooded labyrinth, Geiger counters screamed—then their waterproof lamp died. Trapped in pitch blackness, they felt blindly along a rusted steel pipe."
+    },
+    {
+      "id": "valve-turn-climax",
+      "type": "omni-clip",
+      "src": "omni/chernobyl-3-divers/05-valve-climax.mp4",
+      "posterSrc": "omni/chernobyl-3-divers/refs/05-valve-climax.jpg",
+      "ambientAudio": true,
+      "ambientVolume": 0.26,
+      "locationTag": "DRAIN VALVES • OPENED",
+      "badge": "VALVES BROKEN FREE",
+      "gradeMode": "cinematic-contrast",
+      "callout": {
+        "highlightHeadline": "WATER BEGAN TO DRAIN"
+      },
+      "sfx": [
+        {
+          "type": "impact-boom",
+          "atSceneSec": 0.1,
+          "volume": 0.52
+        },
+        {
+          "type": "water-splash",
+          "atSceneSec": 3.4,
+          "volume": 0.46
+        }
+      ],
+      "omni": {
+        "durationSec": 10,
+        "firstFrameImage": "omni/chernobyl-3-divers/refs/05-valve-climax.jpg",
+        "styleTag": "arcane-3d-painterly-noir",
+        "prompt": "Animate the attached stylized painterly 3D close-up frame in one intense dynamic camera shot, strictly preserving the Arcane hand-painted textures and crimson-iron valve wheel. The heavy black-gloved hands grip tightly and strain with trembling force against the rusted red gate-valve wheel; rusty water splashes off the spokes until the jammed wheel suddenly breaks loose with a shudder and spins rapidly counter-clockwise. Immediately, the dark water around the pipe begins swirling furiously downward into a powerful draining vortex with rising mist and dramatic droplets catching warm rim light. Ambient sound only: loud rusted metal screech and clunk as the valve breaks free, followed by the massive thunderous roar of rushing water draining through giant underground pipes. No spoken dialogue, no music, no text."
+      },
+      "narration": "Straining underwater, they found both massive iron valves and wrenched them open—until a deafening roar echoed through the basement. The water was draining."
+    },
+    {
+      "id": "survivors-dawn-twist",
+      "type": "omni-clip",
+      "src": "omni/chernobyl-3-divers/06-dawn-survivors.mp4",
+      "posterSrc": "omni/chernobyl-3-divers/refs/06-dawn-survivors.jpg",
+      "ambientAudio": true,
+      "ambientVolume": 0.2,
+      "locationTag": "THE UNBELIEVABLE TWIST",
+      "badge": "ALL 3 SURVIVED",
+      "gradeMode": "native",
+      "callout": {
+        "highlightHeadline": "ALL THREE MEN SURVIVED"
+      },
+      "sfx": [
+        {
+          "type": "whoosh",
+          "atSceneSec": 0.0,
+          "volume": 0.24
+        },
+        {
+          "type": "impact-boom",
+          "atSceneSec": 2.4,
+          "volume": 0.44
+        }
+      ],
+      "omni": {
+        "durationSec": 10,
+        "firstFrameImage": "omni/chernobyl-3-divers/refs/06-dawn-survivors.jpg",
+        "referenceImages": [
+          "omni/chernobyl-3-divers/refs/03-three-volunteers.jpg"
+        ],
+        "styleTag": "arcane-3d-painterly-noir",
+        "prompt": "Animate the attached stylized painterly 3D hero frame in one slow triumphant pull-back shot, strictly preserving the Arcane graphic-novel art style and the three engineers' faces and drenched olive-grey wetsuits. Steam curls lazily off their wet suits as the three exhausted men step slowly out of the dark smoky concrete bunker doorway into warm golden morning sunlight. The man on the left rubs his brow in quiet relief, the center man exhales deeply looking up toward the dawn sky, and water drips onto the sunlit concrete floor as golden rays break through mist above the distant cooling tower. Ambient sound only: soft morning wind, gentle water dripping from wetsuits, quiet exhausted exhale, distant calm air. No spoken dialogue, no music, no text."
+      },
+      "narration": "Rumors said they died within weeks. The truth? All three survived—two lived for decades, saving millions. Be honest: would you have walked in?",
+      "playbackRate": 0.94
+    }
+  ]
+}
