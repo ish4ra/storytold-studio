@@ -1,0 +1,425 @@
+{
+ "episode": "yamaguchi-1945-higgsfield",
+ "note": "Job IDs and result URLs for reproducibility; fetch with scripts/yamaguchi/fetch_assets.py",
+ "keyframes": {
+  "H01": {
+   "job_id": "08acd25c-9e85-423e-a173-f3e63237f7c2",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "1k"
+   },
+   "credits": 1.25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184206_08acd25c-9e85-423e-a173-f3e63237f7c2.png"
+  },
+  "H02": {
+   "job_id": "2090463d-880f-47a3-853c-152d1adedf24",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "1k"
+   },
+   "credits": 1.25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184210_2090463d-880f-47a3-853c-152d1adedf24.png"
+  },
+  "H03": {
+   "job_id": "b67741ec-028c-461d-996f-4bf3db2a9046",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "1k"
+   },
+   "credits": 1.25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184358_b67741ec-028c-461d-996f-4bf3db2a9046.png",
+   "rejected": [
+    {
+     "job_id": "8435c554-f275-495a-83fd-79b9a8287717",
+     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184211_8435c554-f275-495a-83fd-79b9a8287717.png",
+     "reason": "rising-sun flag"
+    }
+   ]
+  },
+  "H04": {
+   "job_id": "29603245-aace-40d0-b160-923f42dc3363",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "1k"
+   },
+   "credits": 1.25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184208_29603245-aace-40d0-b160-923f42dc3363.png"
+  },
+  "H05": {
+   "job_id": "10d84cf0-ca87-40a1-8391-e675bc40ba10",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "1k"
+   },
+   "credits": 1.25,
+   "rejected": [
+    {
+     "job_id": "631cac42-1e8a-4f39-8809-abb5609d8032",
+     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184206_631cac42-1e8a-4f39-8809-abb5609d8032.png",
+     "reason": "rising-sun naval ensign in background"
+    }
+   ],
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184330_10d84cf0-ca87-40a1-8391-e675bc40ba10.png"
+  },
+  "H06": {
+   "job_id": "325d575f-c8b2-4a3f-b819-7144e55403d5",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "1k"
+   },
+   "credits": 1.25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184358_325d575f-c8b2-4a3f-b819-7144e55403d5.png",
+   "rejected": [
+    {
+     "job_id": "143c1634-426d-47db-ae98-ead3dc994a96",
+     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184210_143c1634-426d-47db-ae98-ead3dc994a96.png",
+     "reason": "rising-sun flag"
+    }
+   ]
+  },
+  "H07": {
+   "job_id": "d1f0bc6b-6b9e-4f3f-8262-60789e13ad81",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "1k"
+   },
+   "credits": 1.25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184205_d1f0bc6b-6b9e-4f3f-8262-60789e13ad81.png"
+  },
+  "H08": {
+   "job_id": "b962eb27-78b1-42f2-9394-30514f4e05f8",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "1k"
+   },
+   "credits": 1.25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184203_b962eb27-78b1-42f2-9394-30514f4e05f8.png"
+  },
+  "H09": {
+   "job_id": "1cddb817-e252-41cf-9859-fa5a971fb71c",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "1k"
+   },
+   "credits": 1.25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184210_1cddb817-e252-41cf-9859-fa5a971fb71c.png"
+  },
+  "H10": {
+   "job_id": "09f6f0a0-e536-4510-9f96-9909e24ffefa",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "1k"
+   },
+   "credits": 1.25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184205_09f6f0a0-e536-4510-9f96-9909e24ffefa.png"
+  },
+  "H11": {
+   "job_id": "1b9871ea-dca5-421f-ab01-38715093d842",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "1k"
+   },
+   "credits": 1.25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184204_1b9871ea-dca5-421f-ab01-38715093d842.png"
+  },
+  "H12": {
+   "job_id": "94b35cdb-05f7-4333-a6b0-558640ff58e4",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "1k"
+   },
+   "credits": 1.25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184204_94b35cdb-05f7-4333-a6b0-558640ff58e4.png"
+  },
+  "H13": {
+   "job_id": "86e6c1a8-86c6-4702-8d55-5aa4be357fcc",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "1k"
+   },
+   "credits": 1.25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184356_86e6c1a8-86c6-4702-8d55-5aa4be357fcc.png",
+   "rejected": [
+    {
+     "job_id": "8ae7ef52-4131-4cf5-8b8a-871fc3a28be8",
+     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184213_8ae7ef52-4131-4cf5-8b8a-871fc3a28be8.png",
+     "reason": "rising-sun flag on wall"
+    }
+   ]
+  },
+  "H14": {
+   "job_id": "cb720ffe-7986-4349-a065-09190bbeaaec",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "1k"
+   },
+   "credits": 1.25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184214_cb720ffe-7986-4349-a065-09190bbeaaec.png"
+  },
+  "H15": {
+   "job_id": "9c157896-2e5d-44ee-8fb5-ef82fae747e5",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "1k"
+   },
+   "credits": 1.25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185012_9c157896-2e5d-44ee-8fb5-ef82fae747e5.png"
+  }
+ },
+ "clips": {
+  "H10": {
+   "job_id": "9934b9d5-2ded-41f3-8647-89de22b03e1d",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184407_9934b9d5-2ded-41f3-8647-89de22b03e1d.mp4",
+   "credits": 25,
+   "model": "cinematic_studio_3_0"
+  },
+  "H10B": {
+   "job_id": "66fce29f-6bfe-4b11-b787-2c69edbc33e7",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184408_66fce29f-6bfe-4b11-b787-2c69edbc33e7.mp4",
+   "credits": 35,
+   "model": "seedance_2_5"
+  },
+  "H01": {
+   "job_id": "a545a00b-829d-44ab-81bb-b6b888929012",
+   "model": "cinematic_studio_3_0",
+   "credits": 25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185038_a545a00b-829d-44ab-81bb-b6b888929012.mp4"
+  },
+  "H02": {
+   "job_id": "405a5449-1e93-4137-9df3-f6ae1625235e",
+   "model": "cinematic_studio_3_0",
+   "credits": 25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185038_405a5449-1e93-4137-9df3-f6ae1625235e.mp4"
+  },
+  "H03": {
+   "job_id": "17352e76-695b-461d-bd9a-1f4e7fa2f432",
+   "model": "cinematic_studio_3_0",
+   "credits": 25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185038_17352e76-695b-461d-bd9a-1f4e7fa2f432.mp4"
+  },
+  "H04": {
+   "job_id": "536be8ed-ce77-4436-ad38-9dda7170b297",
+   "model": "cinematic_studio_3_0",
+   "credits": 25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185038_536be8ed-ce77-4436-ad38-9dda7170b297.mp4"
+  },
+  "H05": {
+   "job_id": "306b5e7a-2623-4b0f-a8ec-b233c9fa16de",
+   "model": "cinematic_studio_3_0",
+   "credits": 25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185038_306b5e7a-2623-4b0f-a8ec-b233c9fa16de.mp4"
+  },
+  "H06": {
+   "job_id": "65abf80d-943a-45e9-96a4-87e6d56d6116",
+   "model": "cinematic_studio_3_0",
+   "credits": 25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185039_65abf80d-943a-45e9-96a4-87e6d56d6116.mp4"
+  },
+  "H07": {
+   "job_id": "073060f1-0733-4ab9-83a7-496e35b73b4a",
+   "model": "cinematic_studio_3_0",
+   "credits": 25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185038_073060f1-0733-4ab9-83a7-496e35b73b4a.mp4"
+  },
+  "H08": {
+   "job_id": "8401ece9-973a-4c8d-a58d-38ae42adb055",
+   "model": "cinematic_studio_3_0",
+   "credits": 25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185038_8401ece9-973a-4c8d-a58d-38ae42adb055.mp4"
+  },
+  "H09": {
+   "job_id": "491ce87e-7ba1-4d25-8306-e439d56d38a3",
+   "model": "cinematic_studio_3_0",
+   "credits": 25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185038_491ce87e-7ba1-4d25-8306-e439d56d38a3.mp4"
+  },
+  "H11": {
+   "job_id": "4cb8d82f-2383-4ecd-8fea-49e1bdbfd4fb",
+   "model": "cinematic_studio_3_0",
+   "credits": 25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185038_4cb8d82f-2383-4ecd-8fea-49e1bdbfd4fb.mp4"
+  },
+  "H12": {
+   "job_id": "f2b33a2b-28d1-4faf-bf34-1cadcb8d19b0",
+   "model": "cinematic_studio_3_0",
+   "credits": 25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185038_f2b33a2b-28d1-4faf-bf34-1cadcb8d19b0.mp4"
+  },
+  "H13": {
+   "job_id": "e8571294-680c-476c-a8d6-691fc5bcc283",
+   "model": "cinematic_studio_3_0",
+   "credits": 25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185038_e8571294-680c-476c-a8d6-691fc5bcc283.mp4"
+  },
+  "H14": {
+   "job_id": "ff4bfe82-c90f-4eae-940a-f3e9776bb17b",
+   "model": "cinematic_studio_3_0",
+   "credits": 25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185041_ff4bfe82-c90f-4eae-940a-f3e9776bb17b.mp4"
+  },
+  "H15": {
+   "job_id": "be3a55ea-be1f-4665-b2d4-0717a5e37666",
+   "model": "cinematic_studio_3_0",
+   "credits": 25,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185101_be3a55ea-be1f-4665-b2d4-0717a5e37666.mp4"
+  }
+ },
+ "thumbnails": {
+  "T1_9x16": {
+   "job_id": "9a35fad9-ce88-45f0-8d48-408dfc79dbfe",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "2k"
+   },
+   "credits": 2,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185128_9a35fad9-ce88-45f0-8d48-408dfc79dbfe.png"
+  },
+  "T1_16x9": {
+   "job_id": "6fdf463f-f85a-4112-9e65-e3a12cb91261",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k"
+   },
+   "credits": 2,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185129_6fdf463f-f85a-4112-9e65-e3a12cb91261.png"
+  },
+  "T2_9x16": {
+   "job_id": "498e9c93-a744-4498-bf26-c66f9c77419e",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "2k"
+   },
+   "credits": 2,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185129_498e9c93-a744-4498-bf26-c66f9c77419e.png"
+  },
+  "T2_16x9": {
+   "job_id": "04c94c8c-5f37-4b1f-986c-ef9c58760015",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k"
+   },
+   "credits": 2,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185130_04c94c8c-5f37-4b1f-986c-ef9c58760015.png"
+  },
+  "T3_9x16": {
+   "job_id": "a4e49880-ff91-4fe0-b57c-95e3e0faa888",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "resolution": "2k"
+   },
+   "credits": 2,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185131_a4e49880-ff91-4fe0-b57c-95e3e0faa888.png"
+  },
+  "T3_16x9": {
+   "job_id": "9883b86c-b465-417e-b94d-0717fc562d2e",
+   "model": "gpt_image_2_6",
+   "params": {
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k"
+   },
+   "credits": 2,
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_185130_9883b86c-b465-417e-b94d-0717fc562d2e.png"
+  }
+ },
+ "ledger": [
+  {
+   "item": "14 keyframes gpt_image_2_6 high 1k",
+   "credits": 17.5
+  },
+  {
+   "item": "H05 keyframe re-roll (remove flag)",
+   "credits": 1.25
+  },
+  {
+   "item": "H03/H06/H13 keyframe re-rolls (remove flags)",
+   "credits": 3.75
+  },
+  {
+   "item": "A/B test H10: Cinema Studio 3.0 (25) + Seedance 2.5 (35)",
+   "credits": 60
+  },
+  {
+   "item": "13 clips Cinema Studio 3.0 720p 5s (H01-H09, H11-H14)",
+   "credits": 325
+  },
+  {
+   "item": "H15 keyframe",
+   "credits": 1.25
+  },
+  {
+   "item": "H15 clip Cinema Studio 3.0",
+   "credits": 25
+  },
+  {
+   "item": "6 thumbnail plates gpt_image_2_6 high 2k (3 concepts x 9:16/16:9)",
+   "credits": 12
+  }
+ ],
+ "ab_test": {
+  "shot": "H10",
+  "start_image_job": "09f6f0a0-e536-4510-9f96-9909e24ffefa",
+  "cinematic_studio_3_0": {
+   "job_id": "9934b9d5-2ded-41f3-8647-89de22b03e1d",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184407_9934b9d5-2ded-41f3-8647-89de22b03e1d.mp4",
+   "credits": 25
+  },
+  "seedance_2_5": {
+   "job_id": "66fce29f-6bfe-4b11-b787-2c69edbc33e7",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LxkJ35C4BTSDwwmXS5EJliUAoo/hf_20261211_184408_66fce29f-6bfe-4b11-b787-2c69edbc33e7.mp4",
+   "credits": 35
+  },
+  "winner": "cinematic_studio_3_0",
+  "verdict": "Both held the painted cel look from the keyframe. Cinema Studio: crisper ink linework, richer parallax (poles/houses pass the window), cheaper. Seedance: softer lines, subtler motion. Seedance take kept as alternate H10B."
+ },
+ "video_params": {
+  "model": "cinematic_studio_3_0",
+  "resolution": "720p",
+  "aspect_ratio": "9:16",
+  "duration": 5,
+  "genre": "drama",
+  "generate_audio": false,
+  "media_role": "start_image"
+ },
+ "motion_suffix": "Keep the exact hand-painted 1990s anime film look of the start frame: flat cel shading, ink linework, painterly watercolor background, 35mm film grain, NOT photorealistic, NOT 3D, NOT black and white"
+}

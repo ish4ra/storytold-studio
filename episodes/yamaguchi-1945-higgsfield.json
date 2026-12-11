@@ -1,0 +1,201 @@
+{
+  "id": "yamaguchi-1945-higgsfield",
+  "channelName": "STORYTOLD",
+  "title": "The Man Who Survived Both Atomic Bombs (Tsutomu Yamaguchi, 1945)",
+  "renderer": "ffmpeg-python (no Remotion)",
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "codec": "libx264",
+    "profile": "high",
+    "pix_fmt": "yuv420p",
+    "crf": 18,
+    "colorspace": "bt709"
+  },
+  "voice": {
+    "provider": "elevenlabs",
+    "voice": "george",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model_id": "eleven_multilingual_v2",
+    "voice_settings": {
+      "stability": 0.48,
+      "similarity_boost": 0.78,
+      "style": 0.2,
+      "use_speaker_boost": true
+    }
+  },
+  "audio": {
+    "lufs": -14.0,
+    "true_peak": -1.0,
+    "aac_kbps": 192,
+    "sample_rate": 48000,
+    "music_duck_db": -20,
+    "music_arc": [
+      "aftermath-rain",
+      "survival-tension",
+      "ticking-doomsday",
+      "near-silence",
+      "valor-elegy"
+    ]
+  },
+  "captions": {
+    "font": "Inter ExtraBold",
+    "words_per_line": [
+      2,
+      4
+    ],
+    "y_center_pct": 66,
+    "side_margin_px": 90,
+    "base_color": "#FFFFFF",
+    "active_color": "#FFB300",
+    "outline_px": 3
+  },
+  "higgsfield": {
+    "keyframe_model": "gpt_image_2_6",
+    "keyframe_params": {
+      "aspect_ratio": "9:16",
+      "quality": "high",
+      "resolution": "1k"
+    },
+    "video_model_candidates": [
+      "cinematic_studio_3_0",
+      "seedance_2_5"
+    ],
+    "video_params": {
+      "resolution": "720p",
+      "aspect_ratio": "9:16",
+      "duration": 5,
+      "generate_audio": false
+    },
+    "style_suffix": "1990s hand-drawn theatrical anime film style, painterly cel-shaded backgrounds, expressive dramatic lighting, 35mm film grain, rich 1945 Japan atmosphere, emotional cinematic storytelling, NOT photorealistic, NOT black and white",
+    "keyframe_suffix": "vertical 9:16 composition, a single hand-painted anime feature film frame, visible watercolor and gouache background brushwork, clean ink linework on characters, flat cel shading, no 3D render, no photograph, no text, no watermark, no subtitles, no flags or banners anywhere",
+    "character": "a slim 29-year-old Japanese engineer with short neat black hair, white open-collar shirt with rolled sleeves, khaki work trousers, a cloth field cap and a canvas satchel",
+    "budget_cap_credits": 500,
+    "video_model": "cinematic_studio_3_0",
+    "ab_test": "H10 animated on both candidates; Cinema Studio 3.0 kept crisper linework and richer parallax at 25 vs 35 credits"
+  },
+  "script": [
+    "August 6th, 1945. Hiroshima. Mitsubishi engineer Tsutomu Yamaguchi, 29, is ending a three-month business trip.",
+    "At 8:15, walking to the shipyard, he hears a plane. He looks up... and sees two small parachutes drifting down.",
+    "Then... a flash. \"Like a giant magnesium flare.\"",
+    "He dives into a ditch, 3 kilometers from ground zero. The blast ruptures his eardrums and burns his upper body. When he stands, the city is gone. Only ash and smoke.",
+    "After a night in a shelter, bandaged and exhausted, he boards an overnight train home... to Nagasaki.",
+    "August 9th. Badly injured, he reports to work. He tells his director: one bomb destroyed Hiroshima.",
+    "His boss laughs. \"You're an engineer. How could one bomb destroy a whole city?\"",
+    "11:02 a.m. At that exact moment... the window turns white.",
+    "The second atomic bomb. He hits the floor. And survives. Again.",
+    "He lived to 93... the only person Japan officially recognized as surviving both bombings. He spent his final years speaking for peace.",
+    "He saw the world end twice. Will we make sure no one ever sees it a third time?"
+  ],
+  "shots": [
+    {
+      "id": "H01",
+      "name": "hiroshima-morning",
+      "keyframe": "A sunny summer morning street in 1945 Hiroshima, wooden two-storey shophouses with dark tiled roofs and cloth noren curtains, a green streetcar on rails, telegraph poles and wires, a few people in summer clothes and bicycles, distant green mountains, shimmering cicada-summer haze, warm amber and fresh green light",
+      "motion": "Slow gentle push-in down the street, the streetcar glides forward, heat haze shimmers, a cyclist passes, peaceful"
+    },
+    {
+      "id": "H02",
+      "name": "walk-to-shipyard",
+      "keyframe": "Seen from behind, a slim 29-year-old Japanese engineer with short neat black hair, white open-collar shirt with rolled sleeves, khaki work trousers, a cloth field cap and a canvas satchel walking along a dusty road between lush green sweet-potato fields toward distant shipyard cranes by the sea, bright morning sun casting a long shadow, warm amber light, blue sky with tall white clouds",
+      "motion": "Camera follows slowly behind the man as he walks away down the road, grass and leaves sway in the breeze, gentle and calm"
+    },
+    {
+      "id": "H03",
+      "name": "bomber-high",
+      "keyframe": "Looking straight up from the ground: a single tiny silver four-engine bomber very high in a brilliant clear blue summer sky, a thin white contrail behind it, framed by telegraph wires and a dark pine branch in the foreground, towering white cumulus clouds at the edges",
+      "motion": "The tiny silver bomber crawls slowly across the sky leaving a thin contrail, pine needles sway gently, camera static"
+    },
+    {
+      "id": "H04",
+      "name": "parachutes",
+      "keyframe": "Two small white parachutes drifting slowly down through a vast brilliant blue summer sky high above the tiled rooftops of a 1945 Japanese river city, a fading contrail far above, eerie calm, sunlight glinting",
+      "motion": "The two small parachutes sway and drift slowly downward, camera slowly tilts down with them, eerie stillness"
+    },
+    {
+      "id": "H05",
+      "name": "looks-up-flash",
+      "keyframe": "Low-angle close-up of a slim young Japanese engineer in a cloth field cap and white shirt shading his eyes with one hand, squinting up at the bright summer sky, expressive anime eyes, warm sunlight on his face, blue sky and white clouds behind him",
+      "motion": "He squints upward, then a blinding pure white flash floods the entire frame from the sky, washing everything out to white, his figure burns into a dark silhouette"
+    },
+    {
+      "id": "H06",
+      "name": "ditch-shockwave",
+      "keyframe": "A young man in a white shirt and khaki trousers throwing himself face-down into a shallow irrigation ditch beside a sweet-potato field, arms over his head, a violent wall of hot wind and dust sweeping over him, crops flattened, the sky behind glowing intense white and ember orange, dramatic diagonal composition",
+      "motion": "A powerful shockwave of wind and dust sweeps across the field over the man in the ditch, leaves and debris fly past, crops flatten, camera shakes"
+    },
+    {
+      "id": "H15",
+      "name": "rising-from-ditch",
+      "keyframe": "Close-up of a dazed young Japanese man in a torn, scorched white shirt slowly pushing himself up out of a muddy irrigation ditch, soot on his face and forearms, both hands pressed over his ears, eyes unfocused in shock, grey ash falling like snow around him, a hazy ember-orange and ash-grey sky behind, no blood, no gore, deeply emotional",
+      "motion": "Grey ash falls slowly like snow, the dazed young man presses his hands over his ears and slowly rises from the ditch, his eyes unfocused, smoke drifts across the burning horizon, very slow push-in, muffled stillness"
+    },
+    {
+      "id": "H07",
+      "name": "mushroom-cloud",
+      "keyframe": "A colossal towering mushroom cloud rising over a distant city on a river delta, seen from far away across dark green hills, the cloud roiling in ash grey and glowing ember orange, the whole sky stained amber, a tiny silhouetted figure standing on a hillside in the foreground for scale, awe and horror",
+      "motion": "The enormous cloud slowly billows and churns upward, its glow pulsing ember orange, the tiny silhouette stands still, very slow push-in"
+    },
+    {
+      "id": "H08",
+      "name": "city-of-ash",
+      "keyframe": "A lone silhouette of a young man with a white bandaged arm standing amid a flattened city of grey ash and charred timber, smoldering embers drifting in the air, the skeletal steel dome of a ruined building far in the distance, a smoke-darkened sky with an ember-orange glow at the horizon, mournful",
+      "motion": "Glowing embers and ash drift slowly through the air, smoke rolls across the ruins, the figure sways slightly, slow lateral camera drift"
+    },
+    {
+      "id": "H09",
+      "name": "shelter-night",
+      "keyframe": "Inside a cramped earthen air-raid shelter at night, a young Japanese man with white cloth bandages wrapped around his head and both forearms sits hunched against the dirt wall, knees drawn up, a single small oil lantern glowing warm amber beside him, other weary survivors as dark shapes in deep blue shadow",
+      "motion": "The lantern flame flickers, dust falls softly from the ceiling, the man slowly lowers his head, very slow push-in"
+    },
+    {
+      "id": "H10",
+      "name": "night-train",
+      "keyframe": "Interior of a crowded 1945 Japanese steam train carriage at twilight, wooden bench seats packed with exhausted passengers, a young man with bandages around his head and arms leaning his head against the window, cool twilight blue light, the dusk countryside and a crescent moon outside the window, his faint reflection in the glass",
+      "motion": "The carriage rocks gently, the twilight landscape and telegraph poles slide past outside the window, steam drifts by, the passengers sway"
+    },
+    {
+      "id": "H11",
+      "name": "nagasaki-harbor",
+      "keyframe": "Nagasaki harbor in 1945 on a hazy summer morning, steep green hills dotted with tiled-roof houses rising around a narrow bay, shipyard gantry cranes and a large steel ship under construction at the water's edge, calm water, warm hazy light, deceptively peaceful",
+      "motion": "Slow aerial drift over the bay toward the shipyard, gentle ripples on the water, wisps of smoke from a chimney, birds glide past"
+    },
+    {
+      "id": "H12",
+      "name": "office-disbelief",
+      "keyframe": "Inside a 1940s Japanese company office with dark wooden desks, stacked paper files and a tall slatted window, seen over the shoulder of a young engineer with bandaged head and arms facing his middle-aged director in a grey suit and round glasses who leans back laughing in disbelief, tense shadowed warm wooden interior, a bright window behind them",
+      "motion": "The director laughs and gestures dismissively, the bandaged engineer stays still, dust floats in the light from the window, very slow push-in"
+    },
+    {
+      "id": "H13",
+      "name": "window-white",
+      "keyframe": "A 1940s Japanese wooden office with a tall slatted window suddenly blazing with pure blinding white light, papers bursting into the air, the silhouettes of two men thrown down toward the floor, the window glass starting to shatter inward, overwhelming white glare",
+      "motion": "The white light from the window swells and floods the room, papers and glass blow inward, the two silhouettes drop to the floor, the frame burns to white"
+    },
+    {
+      "id": "H14",
+      "name": "epilogue-peace",
+      "keyframe": "An elderly Japanese man with white hair in a simple dark jacket seen from behind, standing at dusk beside a quiet river covered with floating glowing paper lanterns, strings of colorful origami paper peace cranes hanging in the foreground, soft warm lantern light against a deep blue twilight sky, mournful and hopeful",
+      "motion": "The paper lanterns drift slowly downriver, the paper cranes sway in a gentle breeze, very slow push-in toward the old man"
+    }
+  ],
+  "thumbnails": [
+    {
+      "id": "T1",
+      "name": "white-sky",
+      "prompt": "A small dark silhouette of a young man in a cloth cap standing in a green field, looking up as the entire sky above him explodes into blinding pure white light, the white flash fills the upper two thirds of the frame and fades into amber at the horizon, his long shadow stretching toward the viewer, epic scale, iconic and haunting"
+    },
+    {
+      "id": "T2",
+      "name": "twilight-train",
+      "prompt": "Close portrait in profile of a young Japanese man with white cloth bandages around his head and forearm, sitting at a steam train window at twilight, staring out with exhausted haunted eyes, cool deep blue twilight light on his face, a single warm amber reflection in the glass, the dusk landscape blurring past, intimate and emotional"
+    },
+    {
+      "id": "T3",
+      "name": "office-window",
+      "prompt": "A young bandaged Japanese engineer seen from behind in silhouette standing in a dark 1940s wooden office, facing a tall slatted window that is blazing with blinding white light, the white glare streaming around his silhouette, papers frozen mid-air, dramatic high contrast, the moment before the second blast"
+    }
+  ],
+  "script_note": "Condensed from the approved 1,192-char draft to fit the remaining ElevenLabs character quota (1,075): digits for dates/times/numbers, same story beats."
+}
