@@ -326,4 +326,6 @@ def reticle(ov: OV, cx, cy, r, tl, start, color="#ff2a2a", label=None, a=1.0):
         ov.line([(x0, y0), (x0, y0 - sy * L)], color, 5, a * k)
     ov.circle(cx, cy, 5, fill=color, a=a * k)
     if label and k > 0.5:
-        ov.text((cx - rr, cy - rr - 44), label, "monob", 28, color, a * k)
+        tw = ov.d.textlength(label, font=font("monob", 28))
+        lx = max(40, min(cx - rr, W - 40 - tw))
+        ov.text((lx, cy - rr - 44), label, "monob", 28, color, a * k)
