@@ -21,3 +21,10 @@ public/omni/**/*.part
 public/omni/**/.omni-manifest.json
 __pycache__/
 *.pyc
+
+# fbi-missions render scratch
+fbi-missions/**/build/.work/
+fbi-missions/**/build/.render.log
+fbi-missions/**/audio/tts_cache/
+__pycache__/
+fbi-missions/**/audio/vo_raw.wav
