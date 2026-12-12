@@ -28,3 +28,4 @@ fbi-missions/**/build/.render.log
 fbi-missions/**/audio/tts_cache/
 __pycache__/
 fbi-missions/**/audio/vo_raw.wav
+fbi-missions/**/build/.mux.log
