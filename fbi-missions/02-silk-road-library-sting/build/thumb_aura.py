@@ -111,9 +111,9 @@ def compose():
     for branded in (True, False):
         im = base.copy()
         PT.kicker(im, 235, "SILK ROAD · SAN FRANCISCO · 2013", (255, 70, 60), size=28)
-        PT.headline(im, [("THE FBI FAKED A FIGHT", (255, 255, 255)), ("TO STEAL HIS LAPTOP.", (255, 59, 48))],
-                    290, size=128, glow=(255, 40, 20))
-        PT.tag(im, (540, 600), "THE DARK-WEB KING · STILL LOGGED IN", (20, 16, 12), fg=(255, 196, 140), size=24)
+        PT.headline(im, [("THE FBI FAKED", (255, 255, 255)), ("A LOVERS' FIGHT", (255, 255, 255)),
+                         ("FOR HIS LAPTOP.", (255, 59, 48))], 285, size=172, glow=(255, 40, 20))
+        PT.tag(im, (540, 790), "THE DARK-WEB KING · STILL LOGGED IN", (20, 16, 12), fg=(255, 196, 140), size=24)
         PT.statline(im, 1760, ["$1.2 BILLION EMPIRE", "GLEN PARK LIBRARY", "OCT 1, 2013"])
         if branded:
             PT.brand(im, 1845)
