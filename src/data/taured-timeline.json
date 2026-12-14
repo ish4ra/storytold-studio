@@ -1,0 +1,244 @@
+{
+  "narrationSrc": "taured/audio/narration.wav",
+  "speechEnd": 57.189,
+  "tempo": 1.0593,
+  "phrases": [
+    {
+      "text": "The passport looked real.",
+      "start": 0.3,
+      "end": 1.926
+    },
+    {
+      "text": "The country on it...",
+      "start": 2.376,
+      "end": 3.354
+    },
+    {
+      "text": "did not exist.",
+      "start": 3.804,
+      "end": 4.918
+    },
+    {
+      "text": "According to the story,",
+      "start": 5.818,
+      "end": 7.21
+    },
+    {
+      "text": "it was July, nineteen fifty-four.",
+      "start": 7.41,
+      "end": 10.264
+    },
+    {
+      "text": "A traveler landed in Tokyo.",
+      "start": 10.714,
+      "end": 12.62
+    },
+    {
+      "text": "His passport was stamped from earlier visits.",
+      "start": 13.17,
+      "end": 15.838
+    },
+    {
+      "text": "But it had been issued by a country called...",
+      "start": 16.288,
+      "end": 18.719
+    },
+    {
+      "text": "Taured.",
+      "start": 19.269,
+      "end": 20.073
+    },
+    {
+      "text": "No one had heard of it.",
+      "start": 21.023,
+      "end": 22.265
+    },
+    {
+      "text": "So they handed him a map.",
+      "start": 22.715,
+      "end": 24.189
+    },
+    {
+      "text": "He pointed between France and Spain.",
+      "start": 24.689,
+      "end": 27.03
+    },
+    {
+      "text": "But the map said...",
+      "start": 27.38,
+      "end": 28.467
+    },
+    {
+      "text": "Andorra.",
+      "start": 28.917,
+      "end": 29.779
+    },
+    {
+      "text": "He'd never heard of it.",
+      "start": 30.429,
+      "end": 31.54
+    },
+    {
+      "text": "His country,",
+      "start": 31.94,
+      "end": 33.579
+    },
+    {
+      "text": "he insisted, was a thousand years old.",
+      "start": 33.729,
+      "end": 35.559
+    },
+    {
+      "text": "That night,",
+      "start": 36.159,
+      "end": 36.876
+    },
+    {
+      "text": "they held him in a hotel room.",
+      "start": 37.026,
+      "end": 38.718
+    },
+    {
+      "text": "Guards at the only door.",
+      "start": 39.018,
+      "end": 40.605
+    },
+    {
+      "text": "By morning, the legend says...",
+      "start": 41.405,
+      "end": 43.115
+    },
+    {
+      "text": "the room was empty.",
+      "start": 43.665,
+      "end": 44.821
+    },
+    {
+      "text": "His papers had vanished too.",
+      "start": 46.021,
+      "end": 47.922
+    },
+    {
+      "text": "No record of him has ever been found.",
+      "start": 48.472,
+      "end": 50.931
+    },
+    {
+      "text": "So...",
+      "start": 51.731,
+      "end": 52.379
+    },
+    {
+      "text": "was he never there at all?",
+      "start": 52.679,
+      "end": 54.236
+    },
+    {
+      "text": "Or did he simply...",
+      "start": 54.786,
+      "end": 56.021
+    },
+    {
+      "text": "go home?",
+      "start": 56.471,
+      "end": 57.189
+    }
+  ],
+  "captions": [
+    {
+      "text": "The passport looked real.",
+      "start": 0.3,
+      "end": 1.926
+    },
+    {
+      "text": "The country on it... did not exist.",
+      "start": 2.376,
+      "end": 4.918
+    },
+    {
+      "text": "According to the story, it was July, nineteen fifty-four.",
+      "start": 5.818,
+      "end": 10.264
+    },
+    {
+      "text": "A traveler landed in Tokyo.",
+      "start": 10.714,
+      "end": 12.62
+    },
+    {
+      "text": "His passport was stamped from earlier visits.",
+      "start": 13.17,
+      "end": 15.838
+    },
+    {
+      "text": "But it had been issued by a country called... Taured.",
+      "start": 16.288,
+      "end": 20.073
+    },
+    {
+      "text": "No one had heard of it.",
+      "start": 21.023,
+      "end": 22.265
+    },
+    {
+      "text": "So they handed him a map.",
+      "start": 22.715,
+      "end": 24.189
+    },
+    {
+      "text": "He pointed between France and Spain.",
+      "start": 24.689,
+      "end": 27.03
+    },
+    {
+      "text": "But the map said... Andorra.",
+      "start": 27.38,
+      "end": 29.779
+    },
+    {
+      "text": "He'd never heard of it.",
+      "start": 30.429,
+      "end": 31.54
+    },
+    {
+      "text": "His country, he insisted, was a thousand years old.",
+      "start": 31.94,
+      "end": 35.559
+    },
+    {
+      "text": "That night, they held him in a hotel room.",
+      "start": 36.159,
+      "end": 38.718
+    },
+    {
+      "text": "Guards at the only door.",
+      "start": 39.018,
+      "end": 40.605
+    },
+    {
+      "text": "By morning, the legend says... the room was empty.",
+      "start": 41.405,
+      "end": 44.821
+    },
+    {
+      "text": "His papers had vanished too.",
+      "start": 46.021,
+      "end": 47.922
+    },
+    {
+      "text": "No record of him has ever been found.",
+      "start": 48.472,
+      "end": 50.931
+    },
+    {
+      "text": "So... was he never there at all?",
+      "start": 51.731,
+      "end": 54.236
+    },
+    {
+      "text": "Or did he simply... go home?",
+      "start": 54.786,
+      "end": 57.189
+    }
+  ]
+}

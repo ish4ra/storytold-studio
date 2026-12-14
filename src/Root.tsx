@@ -5,6 +5,8 @@ import { ThumbnailStill, ThumbnailStillProps } from './components/ThumbnailStill
 import { FischerAuraEdit } from './components/edit/FischerAuraEdit';
 import { FischerPosterThumb, FischerPosterThumbProps } from './components/edit/FischerPosterThumb';
 import { TriestePosterThumb, TriestePosterThumbProps } from './components/animations/trieste/TriestePosterThumb';
+import { TauredFilm, TAURED_DURATION_SEC, TAURED_FPS } from './components/animations/taured/TauredFilm';
+import { TauredPosterThumb, TauredPosterThumbProps } from './components/animations/taured/TauredPosterThumb';
 import { EpisodeConfig } from './types/episode';
 import activeEpisodeRaw from './data/active-episode.json';
 import fischerManifestRaw from './data/fischer-aura-manifest.json';
@@ -156,6 +158,21 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ branded: false } satisfies TriestePosterThumbProps}
+      />
+      <Composition
+        id="StoryTold-Taured-Vertical"
+        component={TauredFilm}
+        durationInFrames={Math.round(TAURED_DURATION_SEC * TAURED_FPS)}
+        fps={TAURED_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="StoryTold-Thumb-Taured-Vertical"
+        component={TauredPosterThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ branded: true } satisfies TauredPosterThumbProps}
       />
     </>
   );
