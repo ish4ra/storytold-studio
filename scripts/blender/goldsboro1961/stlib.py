@@ -1,8 +1,9 @@
 """Shared helpers for the Goldsboro 1961 Blender scenes (bpy 5.x, headless EEVEE).
 
-Usage (from repo root):
-    python scripts/blender/goldsboro1961/<scene>.py --still 120   # one test keyframe PNG
-    python scripts/blender/goldsboro1961/<scene>.py               # full MP4 render
+Usage (from repo root), either with the Blender app or a Python that has `pip install bpy==5.3.1`:
+    blender -b --python scripts/blender/goldsboro1961/<scene>.py -- --still 120   # one test keyframe PNG
+    python  scripts/blender/goldsboro1961/<scene>.py --still 120
+    scripts/blender/goldsboro1961/render_clip.sh <scene>.py <name>.mp4 <frames>    # full clip -> MP4
 
 Requires the `bpy` module (pip install bpy==5.3.1, Python 3.13). On machines without a GPU,
 install Mesa (libegl1 libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers) so EEVEE can run on llvmpipe.
@@ -168,7 +169,10 @@ def cli_and_render(scene, name: str):
     ap.add_argument("--pct", type=int, default=100)
     ap.add_argument("--range", default=None, help="start:end subset (debug)")
     ap.add_argument("--save-blend", action="store_true")
-    a = ap.parse_args(sys.argv[1:])
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+    if bpy.app.binary_path and not sys.argv[0].endswith(".py") and "--" not in sys.argv:
+        argv = []  # launched by the Blender app without script args
+    a = ap.parse_args(argv)
     scene.render.resolution_percentage = a.pct
     if a.save_blend:
         bpy.ops.wm.save_as_mainfile(filepath=str(OUT_DIR / name.replace(".mp4", ".blend")))
