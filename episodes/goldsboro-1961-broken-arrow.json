@@ -1,0 +1,119 @@
+{
+  "id": "goldsboro-1961-broken-arrow",
+  "channelName": "STORYTOLD",
+  "title": "The Day America Almost Nuked Itself (North Carolina, 1961)",
+  "fps": 30,
+  "voiceProvider": "elevenlabs",
+  "voice": "brian",
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": true,
+  "viralMotion": true,
+  "hookBanner": "JAN 24, 1961 • NORTH CAROLINA",
+  "musicStyle": "ticking-doomsday",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.28,
+    "duckedVolume": 0.12
+  },
+  "themePreset": "noir-coldcase",
+  "accentColor": "#EF4444",
+  "captionStyle": "viral-pop",
+  "scenes": [
+    {
+      "id": "scene-01-hook",
+      "type": "omni-clip",
+      "src": "blender/goldsboro1961/01-b52-breakup.mp4",
+      "ambientAudio": false,
+      "gradeMode": "cinematic-contrast",
+      "badge": "BROKEN ARROW • LIVE NUKES",
+      "callout": {
+        "highlightHeadline": "2 LIVE H-BOMBS DROPPED ON THE U.S."
+      },
+      "sfx": [
+        { "type": "impact-boom", "atSceneSec": 0.04, "volume": 0.56 }
+      ],
+      "narration": "In nineteen sixty-one, America accidentally dropped two live hydrogen bombs on North Carolina—and a single tiny switch saved millions."
+    },
+    {
+      "id": "scene-02-breakup",
+      "type": "omni-clip",
+      "src": "blender/goldsboro1961/02-bomb-descent.mp4",
+      "ambientAudio": false,
+      "gradeMode": "cinematic-contrast",
+      "badge": "B-52G STRATOFORTRESS",
+      "callout": {
+        "highlightHeadline": "B-52 TORE APART IN MID-AIR"
+      },
+      "sfx": [
+        { "type": "alarm-beep", "atSceneSec": 0.6, "volume": 0.38 }
+      ],
+      "narration": "Just after midnight on January twenty-fourth, a B-fifty-two bomber broke apart mid-air, hurling two Mark thirty-nine bombs into the winter sky."
+    },
+    {
+      "id": "scene-03-real-photo",
+      "type": "archival-clip",
+      "src": "archival/goldsboro1961/bomb-1-field.jpg",
+      "mediaType": "photo",
+      "fitMode": "dossier-frame",
+      "sourceCredit": "U.S. Air Force / Public Domain",
+      "badge": "REAL PHOTOGRAPH",
+      "callout": {
+        "highlightHeadline": "250x MORE POWERFUL THAN HIROSHIMA"
+      },
+      "sfx": [
+        { "type": "camera-shutter", "atSceneSec": 0.15, "volume": 0.5 }
+      ],
+      "narration": "Look at this real Air Force photograph. Each bomb packed two hundred fifty times the power of Hiroshima—and one parachute opened."
+    },
+    {
+      "id": "scene-04-arming-sequence",
+      "type": "omni-clip",
+      "src": "blender/goldsboro1961/03-arming-switches.mp4",
+      "ambientAudio": false,
+      "gradeMode": "cinematic-contrast",
+      "badge": "3 OF 4 SAFETIES FAILED",
+      "callout": {
+        "highlightHeadline": "LIVE FIRING SIGNAL SENT"
+      },
+      "sfx": [
+        { "type": "heartbeat", "atSceneSec": 0.3, "volume": 0.46 }
+      ],
+      "narration": "As it drifted into a farm field, the bomb began arming itself. Three of four safety switches failed—sending a live firing signal."
+    },
+    {
+      "id": "scene-05-the-switch",
+      "type": "archival-clip",
+      "src": "archival/goldsboro1961/arm-safe-switch.jpg",
+      "mediaType": "photo",
+      "fitMode": "dossier-frame",
+      "filterMode": "tactical-dark",
+      "sourceCredit": "Sandia National Laboratories / Public Domain",
+      "badge": "ONE SWITCH LEFT",
+      "callout": {
+        "highlightHeadline": "ONE LOW-VOLTAGE SWITCH HELD"
+      },
+      "sfx": [
+        { "type": "tick-tock", "atSceneSec": 0.2, "volume": 0.44 }
+      ],
+      "narration": "A secret government report later admitted it: one single low-voltage switch was all that stopped a nuclear catastrophe."
+    },
+    {
+      "id": "scene-06-buried-twist",
+      "type": "archival-clip",
+      "src": "archival/goldsboro1961/buried-bomb-site.jpg",
+      "mediaType": "photo",
+      "fitMode": "dossier-frame",
+      "filterMode": "film-warm",
+      "sourceCredit": "U.S. Air Force / Public Domain",
+      "badge": "UNRECOVERED CORE",
+      "callout": {
+        "highlightHeadline": "PART OF IT IS STILL UNDERGROUND"
+      },
+      "sfx": [
+        { "type": "impact-boom", "atSceneSec": 0.1, "volume": 0.5 }
+      ],
+      "narration": "And the second bomb? It slammed underground so deep they couldn't dig it out. Part of it is still buried there today. Would you live nearby?"
+    }
+  ]
+}

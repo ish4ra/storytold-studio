@@ -21,3 +21,7 @@ public/omni/**/*.part
 public/omni/**/.omni-manifest.json
 __pycache__/
 *.pyc
+
+# Blender renders (regenerate with scripts/blender/goldsboro1961/render_clip.sh)
+public/blender/**/_frames/
+public/blender/**/_test_*.png
