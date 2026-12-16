@@ -10,7 +10,7 @@
   "autoSfx": true,
   "viralMotion": true,
   "hookBanner": "MAY 4, 1986 • REACTOR 4 BASEMENT",
-  "musicStyle": "ticking-doomsday",
+  "musicStyle": "tragic-requiem",
   "musicDucking": {
     "enabled": true,
     "normalVolume": 0.28,
@@ -930,5 +930,5 @@
     ]
   ],
   "voiceoverSrc": "audio/chernobyl-3-divers-omni-voiceover.wav",
-  "musicSrc": "audio/chernobyl-3-divers-omni-ticking-doomsday.wav"
+  "musicSrc": "audio/chernobyl-3-divers-omni-tragic-requiem.wav"
 }
