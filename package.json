@@ -1,7 +1,7 @@
 {
   "name": "storytold-studio",
-  "version": "3.0.0",
-  "description": "Reusable Remotion Studio video engine for high-retention StoryTold animated documentaries (9:16 & 16:9)",
+  "version": "4.0.0",
+  "description": "Reusable Remotion Studio video engine for high-retention StoryTold cinematic documentaries (9:16 & 16:9) — v4 hudStyle identities, 10 caption styles, 29 tick-free scores",
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",

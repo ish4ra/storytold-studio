@@ -70,6 +70,17 @@ ELEVENLABS_VOICES: Dict[str, str] = {
     "callum": "N2lVS1w4EtoT3dr4eOWO",   # Hoarse, suspenseful mystery narrator
 }
 
+# Gemini 2.5 Flash TTS: primary free / low-cost cinematic narrator backup when ElevenLabs credits are low
+GEMINI_CINEMATIC_VOICES: Tuple[str, ...] = ("Charon", "Fenrir", "Orus")
+GEMINI_DEFAULT_STYLE_PROMPT = (
+    "Narrate like a seasoned cinematic documentary voice: deep, warm, low-pitched and grounded. "
+    "Calm controlled intensity, natural breathing, deliberate pacing with subtle dramatic pauses "
+    "before key facts. Never rushed, never theatrical, never salesy."
+)
+
+MUSIC_PREVIEW_DIR = ROOT / "out" / "music-previews"
+MUSIC_PREVIEW_SEC = 15.0
+
 KOKORO_MODEL_URL = (
     "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx"
 )
@@ -342,7 +353,12 @@ def synth_scene_gemini(
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY is not set.")
 
-    voice_name = voice if voice[0].isupper() else "Charon"
+    voice_name = voice if voice and voice[0].isupper() else "Charon"
+    if voice_name not in GEMINI_CINEMATIC_VOICES:
+        print(
+            f"  [Gemini TTS] Note: '{voice_name}' is not a curated cinematic narrator. "
+            f"StoryTold recommends {', '.join(GEMINI_CINEMATIC_VOICES)} with a voiceStylePrompt."
+        )
     url = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
         f"gemini-2.5-flash-preview-tts:generateContent?key={api_key}"
@@ -652,6 +668,7 @@ def build_episode(
     music_src_override: str | None = None,
     music_start_override: float | None = None,
     music_only: bool = False,
+    allow_deprecated_music: bool = False,
 ) -> None:
     AUDIO_OUT_DIR.mkdir(parents=True, exist_ok=True)
     DATA_OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -662,13 +679,13 @@ def build_episode(
         from sfx_generator import generate_all_sfx
         generate_all_sfx(force=False)
     except Exception as exc:
-        print(f"[StoryTold v3] SFX generator skipped: {exc}")
+        print(f"[StoryTold v4] SFX generator skipped: {exc}")
 
     if music_only and active_out.exists():
         with open(active_out, "r", encoding="utf-8") as f:
             episode: Dict[str, Any] = json.load(f)
         ep_id = episode["id"]
-        print(f"[StoryTold v3] Music-only swap for '{ep_id}' (0 TTS credits used)")
+        print(f"[StoryTold v4] Music-only swap for '{ep_id}' (0 TTS credits used)")
     else:
         with open(episode_path, "r", encoding="utf-8") as f:
             episode = json.load(f)
@@ -720,11 +737,13 @@ def build_episode(
         kokoro_speed = float(episode.get("kokoroSpeed", 0.92))
         style_prompt = episode.get(
             "voiceStylePrompt",
-            "Read in a deep, calm, suspenseful documentary narrator voice with natural pacing and subtle dramatic pauses.",
+            GEMINI_DEFAULT_STYLE_PROMPT
+            if provider == "gemini"
+            else "Read in a deep, calm, suspenseful documentary narrator voice with natural pacing and subtle dramatic pauses.",
         )
 
         print(
-            f"[StoryTold v3] Building '{ep_id}' | pacing={pacing} | provider={provider} "
+            f"[StoryTold v4] Building '{ep_id}' | pacing={pacing} | provider={provider} "
             f"| voice={voice} | ffmpeg={ffmpeg_bin or 'afconvert'}"
         )
 
@@ -856,7 +875,7 @@ def build_episode(
             wf.setframerate(SR)
             wf.writeframes(combined_pcm)
         episode["voiceoverSrc"] = vo_rel
-        print(f"[StoryTold v3] Voiceover ready: {vo_out} ({total_dur:.2f}s, {len(all_words)} words)")
+        print(f"[StoryTold v4] Voiceover ready: {vo_out} ({total_dur:.2f}s, {len(all_words)} words)")
         if is_shorts and total_dur > 75.0:
             print(
                 f"  [!] SHORTS RETENTION WARNING: {total_dur:.1f}s exceeds the 50–75s high-APV sweet spot! "
@@ -880,15 +899,22 @@ def build_episode(
             "musicDucking",
             {"enabled": True, "normalVolume": 0.30, "duckedVolume": 0.13},
         )
-        print(f"[StoryTold v3] Attached external copyright-free music: {music_src_override}")
+        print(f"[StoryTold v4] Attached external copyright-free music: {music_src_override}")
     elif music_style_override or not episode.get("musicSrc"):
         from music_library import synthesize_music_preset
 
+        from music_library import resolve_music_style
+
         requested_style = music_style_override or episode.get("musicStyle", "snowfall")
-        music_rel = f"audio/{ep_id}-{requested_style}.wav"
+        # Deprecated presets (ticking-doomsday) are swapped for a tick-free replacement unless allowed
+        resolved_style = resolve_music_style(requested_style, allow_deprecated=allow_deprecated_music)
+        music_rel = f"audio/{ep_id}-{resolved_style}.wav"
         music_out = PUBLIC_DIR / music_rel
         used_style = synthesize_music_preset(
-            requested_style, music_out, float(episode["totalDurationSec"]) + 1.0
+            resolved_style,
+            music_out,
+            float(episode["totalDurationSec"]) + 1.0,
+            allow_deprecated=allow_deprecated_music,
         )
         episode["musicStyle"] = used_style
         episode["musicSrc"] = music_rel
@@ -896,11 +922,117 @@ def build_episode(
             "musicDucking",
             {"enabled": True, "normalVolume": 0.32, "duckedVolume": 0.14},
         )
-        print(f"[StoryTold v3] Synthesized copyright-free '{used_style}' score: {music_out}")
+        print(f"[StoryTold v4] Synthesized copyright-free '{used_style}' score: {music_out}")
 
     with open(active_out, "w", encoding="utf-8") as f:
         json.dump(episode, f, indent=2, ensure_ascii=False)
-    print(f"[StoryTold v3] Updated Remotion manifest: {active_out}")
+    print(f"[StoryTold v4] Updated Remotion manifest: {active_out}")
+
+
+def _encode_mp3_preview(
+    src: Path,
+    dest: Path,
+    start_sec: float = 0.0,
+    duration_sec: float = MUSIC_PREVIEW_SEC,
+) -> Path:
+    """Encode a short faded MP3 audition clip (falls back to WAV when no MP3-capable ffmpeg exists)."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    fade_out_start = max(0.0, duration_sec - 1.2)
+    found_bin, found_env = find_ffmpeg()
+    candidates: List[Tuple[str, Dict[str, str] | None]] = []
+    if found_bin:
+        candidates.append((found_bin, found_env))
+    if found_bin != "ffmpeg":
+        candidates.append(("ffmpeg", None))
+
+    for ff_bin, ff_env in candidates:
+        cmd = [
+            ff_bin, "-y", "-hide_banner", "-loglevel", "error",
+            "-ss", f"{start_sec:.3f}", "-t", f"{duration_sec:.3f}", "-i", str(src),
+            "-af", f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_start:.2f}:d=1.2",
+            "-ar", "44100", "-ac", "2", "-c:a", "libmp3lame", "-b:a", "192k", str(dest),
+        ]
+        try:
+            res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=ff_env, timeout=120)
+            if res.returncode == 0 and dest.exists() and dest.stat().st_size > 0:
+                return dest
+        except Exception:
+            continue
+
+    wav_dest = dest.with_suffix(".wav")
+    print(f"  [!] No MP3-capable ffmpeg found — saving WAV preview instead: {wav_dest.name}")
+    with wave.open(str(src), "rb") as wf_in:
+        sr = wf_in.getframerate()
+        wf_in.setpos(min(wf_in.getnframes(), int(start_sec * sr)))
+        frames = wf_in.readframes(int(duration_sec * sr))
+        params = wf_in.getparams()
+    with wave.open(str(wav_dest), "wb") as wf_out:
+        wf_out.setparams(params)
+        wf_out.writeframes(frames)
+    return wav_dest
+
+
+def export_music_previews(
+    episode_path: Path,
+    styles_arg: str,
+    music_style_override: str | None = None,
+    music_src_override: str | None = None,
+    music_start_override: float | None = None,
+    allow_deprecated_music: bool = False,
+) -> List[Path]:
+    """
+    `--preview-music`: export quick 15-second MP3 auditions so the owner can pick a score
+    BEFORE the final render. Spends zero TTS credits and leaves active-episode.json untouched.
+    """
+    from music_library import MUSIC_PRESETS, PRESET_BY_NAME, synthesize_music_preset
+
+    with open(episode_path, "r", encoding="utf-8") as f:
+        episode = json.load(f)
+    ep_id = episode.get("id", episode_path.stem)
+    outputs: List[Path] = []
+
+    styles = [s.strip() for s in (styles_arg or "").split(",") if s.strip()]
+    if not styles:
+        if music_style_override:
+            styles = [music_style_override]
+        elif music_src_override or (episode.get("musicStyle") == "custom" and episode.get("musicSrc")):
+            src_rel = music_src_override or episode["musicSrc"]
+            src = PUBLIC_DIR / src_rel
+            if not src.exists():
+                raise FileNotFoundError(f"External music file not found under public/: {src}")
+            start = float(music_start_override if music_start_override is not None else episode.get("musicStartSec", 0.0))
+            out = _encode_mp3_preview(src, MUSIC_PREVIEW_DIR / f"{ep_id}-{Path(src_rel).stem}-preview.mp3", start)
+            print(f"[StoryTold v4] Music preview ready (external {src_rel} @ {start:.1f}s): {out}")
+            return [out]
+        else:
+            styles = [episode.get("musicStyle") or "snowfall"]
+
+    for style in styles:
+        if style not in PRESET_BY_NAME:
+            raise SystemExit(
+                f"[StoryTold v4] Unknown music preset '{style}'. Choose from: {', '.join(MUSIC_PRESETS)}"
+            )
+        if PRESET_BY_NAME[style].deprecated and not allow_deprecated_music:
+            raise SystemExit(
+                f"[StoryTold v4] '{style}' is DEPRECATED / DO-NOT-USE-BY-DEFAULT (owner dislikes repetitive "
+                "ticking/clicking). Pass --allow-deprecated-music only if the owner explicitly asked for it."
+            )
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        for style in styles:
+            tmp_wav = Path(tmpdir) / f"{style}.wav"
+            # +1.5s tail so the 15s clip never reaches the synthesized end-of-track fade
+            synthesize_music_preset(style, tmp_wav, MUSIC_PREVIEW_SEC + 1.5, allow_deprecated=allow_deprecated_music)
+            out = _encode_mp3_preview(tmp_wav, MUSIC_PREVIEW_DIR / f"{ep_id}-{style}-preview.mp3")
+            outputs.append(out)
+            desc = PRESET_BY_NAME[style].description
+            print(f"[StoryTold v4] Music preview ready: {out.relative_to(ROOT)}  — {desc}")
+
+    print(
+        f"[StoryTold v4] {len(outputs)} preview(s) in {MUSIC_PREVIEW_DIR.relative_to(ROOT)}/ — "
+        "listen and confirm the final score with the owner before rendering."
+    )
+    return outputs
 
 
 if __name__ == "__main__":
@@ -918,7 +1050,10 @@ if __name__ == "__main__":
         "--music-style",
         choices=list(MUSIC_PRESETS),
         default=None,
-        help="Override built-in copyright-free procedural music preset (20 presets available)",
+        help=(
+            "Override built-in copyright-free procedural music preset (29 active presets; "
+            "'ticking-doomsday' is deprecated and needs --allow-deprecated-music)"
+        ),
     )
     parser.add_argument(
         "--music-src",
@@ -937,7 +1072,34 @@ if __name__ == "__main__":
         action="store_true",
         help="Swap background music on active-episode.json without regenerating TTS (0 credits)",
     )
+    parser.add_argument(
+        "--preview-music",
+        nargs="?",
+        const="",
+        default=None,
+        metavar="STYLE[,STYLE...]",
+        help=(
+            "Export 15s MP3 auditions to out/music-previews/ and exit (no TTS, no manifest write). "
+            "Alone: previews --music-style / the episode's musicStyle / --music-src. "
+            "With a comma list: previews each option, e.g. zimmer-sub-drone,melancholic-cello,noir-piano-rain"
+        ),
+    )
+    parser.add_argument(
+        "--allow-deprecated-music",
+        action="store_true",
+        help="Permit deprecated presets (ticking-doomsday) — ONLY when the owner explicitly requests it",
+    )
     args = parser.parse_args()
+    if args.preview_music is not None:
+        export_music_previews(
+            Path(args.episode).resolve(),
+            args.preview_music,
+            music_style_override=args.music_style,
+            music_src_override=args.music_src,
+            music_start_override=args.music_start,
+            allow_deprecated_music=args.allow_deprecated_music,
+        )
+        sys.exit(0)
     build_episode(
         Path(args.episode).resolve(),
         provider_override=args.provider,
@@ -945,4 +1107,5 @@ if __name__ == "__main__":
         music_src_override=args.music_src,
         music_start_override=args.music_start,
         music_only=args.music_only,
+        allow_deprecated_music=args.allow_deprecated_music,
     )

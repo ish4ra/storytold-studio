@@ -18,6 +18,7 @@
   },
   "themePreset": "modern-radar",
   "captionStyle": "viral-pop",
+  "hudStyle": "tactical-hud",
   "scenes": [
     {
       "id": "real-photo-hook",

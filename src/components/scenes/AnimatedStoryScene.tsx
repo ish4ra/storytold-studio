@@ -34,6 +34,8 @@ import {
   TriesteWindowCrackAnim,
 } from '../animations/trieste/TriesteScenes';
 import { useStoryTheme } from '../../theme';
+import { useHud } from '../../hud';
+import { SceneHeadline } from '../hud/SceneHeadline';
 
 export interface AnimatedSceneProps {
   sceneFrames: number;
@@ -69,6 +71,7 @@ export const AnimatedStoryScene: React.FC<{
   sceneFrames: number;
 }> = ({ scene, sceneFrames }) => {
   const theme = useStoryTheme();
+  const hud = useHud();
   const AnimComponent = ANIMATION_REGISTRY[scene.animationId];
 
   if (!AnimComponent) {
@@ -87,5 +90,15 @@ export const AnimatedStoryScene: React.FC<{
     );
   }
 
-  return <AnimComponent sceneFrames={sceneFrames} />;
+  // Legacy tactical-hud keeps the v3 look (animations carry their own labels).
+  if (hud.id === 'tactical-hud') {
+    return <AnimComponent sceneFrames={sceneFrames} />;
+  }
+
+  return (
+    <AbsoluteFill>
+      <AnimComponent sceneFrames={sceneFrames} />
+      <SceneHeadline kicker={scene.eyebrow ?? scene.badge} title={scene.headline} subtitle={scene.captionNote} />
+    </AbsoluteFill>
+  );
 };

@@ -19,6 +19,7 @@
   "themePreset": "noir-coldcase",
   "accentColor": "#F97316",
   "captionStyle": "viral-pop",
+  "hudStyle": "tactical-hud",
   "scenes": [
     {
       "id": "hook-flooded-basement",

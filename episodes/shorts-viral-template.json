@@ -17,7 +17,8 @@
     "duckedVolume": 0.14
   },
   "themePreset": "misty-mountain",
-  "captionStyle": "viral-pop",
+  "captionStyle": "netflix-clean",
+  "hudStyle": "minimal-cinema",
   "scenes": [
     {
       "id": "hook-0-3s",
