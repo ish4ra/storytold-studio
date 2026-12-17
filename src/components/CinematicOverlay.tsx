@@ -1,13 +1,97 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { getSafeLayout, useStoryTheme } from '../theme';
+import { EpisodeScene, HudStyle } from '../types/episode';
 
 interface CinematicOverlayProps {
   channelName: string;
   badge?: string;
+  hudStyle?: HudStyle;
+  scenes?: EpisodeScene[];
 }
 
-export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({ channelName, badge }) => {
+/**
+ * 'netflix-doc' HUD: a single clean documentary lower-third (location / depth) that wipes in
+ * shortly after each scene cut. No top pills, no highlighter bars, no progress track.
+ */
+const NetflixDocLowerThird: React.FC<{ scenes: EpisodeScene[] }> = ({ scenes }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const layout = getSafeLayout(width, height);
+  const theme = useStoryTheme();
+  const t = frame / fps;
+
+  const scene = scenes.find(
+    (s) => t >= (s.startSec ?? 0) && t < (s.endSec ?? Number.MAX_SAFE_INTEGER)
+  );
+  if (!scene?.locationTag) return null;
+
+  const start = (scene.startSec ?? 0) + 0.35;
+  const end = scene.endSec ?? start + 4;
+  const local = t - start;
+  const reveal = interpolate(local, [0, 0.55], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const exit = interpolate(t, [end - 0.45, end - 0.1], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const eased = 1 - Math.pow(1 - reveal, 3);
+  const opacity = Math.min(eased, exit);
+  if (opacity <= 0.001) return null;
+
+  const accent = theme.accentPrimary;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: layout.padX,
+        bottom: layout.isVertical ? 440 : 150,
+        maxWidth: layout.isVertical ? width * 0.7 : width * 0.5,
+        opacity,
+        transform: `translateX(${(1 - eased) * -18}px)`,
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'stretch', gap: 16 }}>
+        <div
+          style={{
+            width: 3,
+            borderRadius: 2,
+            background: accent,
+            boxShadow: `0 0 14px ${accent}AA`,
+            transform: `scaleY(${eased})`,
+            transformOrigin: 'bottom',
+          }}
+        />
+        <div
+          style={{
+            fontFamily: '"Inter Display", "Inter", system-ui, sans-serif',
+            fontSize: layout.isVertical ? 27 : 24,
+            fontWeight: 600,
+            letterSpacing: '0.2em',
+            textTransform: 'uppercase',
+            color: 'rgba(240, 253, 250, 0.94)',
+            textShadow: '0 2px 12px rgba(0,0,0,0.85)',
+            lineHeight: 1.25,
+            padding: '4px 0',
+            clipPath: `inset(0 ${(1 - eased) * 100}% 0 0)`,
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {scene.locationTag}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({
+  channelName,
+  badge,
+  hudStyle = 'classic',
+  scenes = [],
+}) => {
   const frame = useCurrentFrame();
   const { width, height, durationInFrames } = useVideoConfig();
   const layout = getSafeLayout(width, height);
@@ -22,6 +106,21 @@ export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({ channelName,
   const grainOffsetX = ((frame * 37) % 120) - 60;
   const grainOffsetY = ((frame * 53) % 120) - 60;
   const isVintage = theme.overlayStyle === 'vintage-film';
+
+  if (hudStyle === 'netflix-doc') {
+    return (
+      <AbsoluteFill style={{ pointerEvents: 'none' }}>
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 50%, ${theme.vignetteTint} 100%)`,
+          }}
+        />
+        <NetflixDocLowerThird scenes={scenes} />
+      </AbsoluteFill>
+    );
+  }
 
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>

@@ -8,22 +8,28 @@
     "render:vertical": "remotion render src/index.ts StoryTold-Vertical out/episode-9x16.mp4",
     "render:landscape": "remotion render src/index.ts StoryTold-Landscape out/episode-16x9.mp4",
     "render:both": "npm run render:vertical && npm run render:landscape",
+    "render:thumbs:dark-oxygen": "remotion still src/index.ts StoryTold-Thumb-DarkOxygen-YT out/dark-oxygen-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-DarkOxygen-TikTok out/dark-oxygen-thumb-tiktok.png",
     "gen:sfx": ".venv/bin/python scripts/sfx_generator.py",
     "gen:music-previews": ".venv/bin/python scripts/music_library.py --preview",
+    "gen:music-previews:v4": ".venv/bin/python scripts/music_library.py --preview-music deep-ocean-abyss zimmer-sub-drone midnight-mystery",
     "backup": "python3 scripts/backup_snapshot.py",
     "omni:dry-run": "python3 scripts/produce_omni_episode.py episodes/chernobyl-3-divers-omni.json --dry-run",
     "omni:produce": "python3 scripts/produce_omni_episode.py episodes/chernobyl-3-divers-omni.json --backend gflow --resolution 720p",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@react-three/fiber": "^8.17.10",
     "@remotion/cli": "^4.0.242",
     "@remotion/media-utils": "^4.0.242",
+    "@remotion/three": "^4.0.548",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remotion": "^4.0.242"
+    "remotion": "^4.0.242",
+    "three": "^0.171.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",
+    "@types/three": "^0.171.0",
     "typescript": "^5.7.2"
   }
 }

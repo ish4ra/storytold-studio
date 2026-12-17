@@ -208,8 +208,23 @@ def align_words_whisper(wav_path: Path, fallback_text: str, audio_dur: float) ->
             print("[StoryTold] Loading local faster-whisper (tiny.en) for word-level caption sync...")
             _WHISPER_MODEL = WhisperModel("tiny.en", device="cpu", compute_type="int8")
 
+        # Decode the WAV ourselves (16 kHz mono float32) so alignment never depends on the
+        # installed PyAV version (newer PyAV releases break faster-whisper's file decoder).
+        with wave.open(str(wav_path), "rb") as wf:
+            sr_in = wf.getframerate()
+            ch = wf.getnchannels()
+            pcm = np.frombuffer(wf.readframes(wf.getnframes()), dtype="<i2").astype(np.float32) / 32768.0
+        if ch > 1:
+            pcm = pcm.reshape(-1, ch).mean(axis=1)
+        if sr_in != 16000 and len(pcm) > 1:
+            n16 = int(round(len(pcm) * 16000.0 / sr_in))
+            pcm = np.interp(
+                np.linspace(0.0, 1.0, n16, endpoint=False),
+                np.linspace(0.0, 1.0, len(pcm), endpoint=False),
+                pcm,
+            ).astype(np.float32)
         segments, _ = _WHISPER_MODEL.transcribe(
-            str(wav_path),
+            pcm,
             language="en",
             word_timestamps=True,
             vad_filter=False,
@@ -256,6 +271,52 @@ def align_words_whisper(wav_path: Path, fallback_text: str, audio_dur: float) ->
 # ---------------------------------------------------------------------------
 # Provider 1: ElevenLabs (/with-timestamps for real voice actor aura)
 # ---------------------------------------------------------------------------
+def reconcile_words_with_script(script_text: str, timed: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """
+    Keep whisper's timings but restore the exact script wording (fixes mishearings such as
+    "Plastered" for "Clustered", split numerals like "13 ,000", or lost capitalisation).
+    Matching runs are copied 1:1; mismatched spans are re-timed proportionally by length.
+    """
+    import difflib
+    import re
+
+    script = script_text.split()
+    if not script or not timed:
+        return timed
+
+    def norm(tok: str) -> str:
+        return re.sub(r"[^a-z0-9]", "", tok.lower())
+
+    a = [norm(w) for w in script]
+    b = [norm(w["word"]) for w in timed]
+    out: List[Dict[str, Any]] = []
+    sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1):
+                w = timed[j1 + k]
+                out.append({"word": script[i1 + k], "startSec": w["startSec"], "endSec": w["endSec"]})
+            continue
+        if i2 == i1:
+            continue  # whisper hallucinated extra tokens: drop them
+        if j2 > j1:
+            span_start = float(timed[j1]["startSec"])
+            span_end = float(timed[j2 - 1]["endSec"])
+        else:
+            prev_end = float(out[-1]["endSec"]) if out else float(timed[0]["startSec"])
+            nxt = float(timed[j1]["startSec"]) if j1 < len(timed) else prev_end + 0.3 * (i2 - i1)
+            span_start, span_end = prev_end, max(nxt, prev_end + 0.12 * (i2 - i1))
+        toks = script[i1:i2]
+        weights = [max(len(t), 2) for t in toks]
+        total = float(sum(weights))
+        cur = span_start
+        for tok, wgt in zip(toks, weights):
+            dur = (span_end - span_start) * (wgt / total)
+            out.append({"word": tok, "startSec": round(cur, 3), "endSec": round(cur + max(dur, 0.06), 3)})
+            cur += dur
+    return out
+
+
 def synth_scene_elevenlabs(
     text: str,
     voice: str,
@@ -715,6 +776,18 @@ def build_episode(
     else:
         provider = resolve_provider(provider_override or episode.get("voiceProvider", "auto"))
         voice = episode.get("voice", "bm_george")
+        # v4.0: graceful Gemini -> Kokoro fallback when no Gemini key is configured
+        if provider == "gemini" and not (
+            os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+        ):
+            fb = episode.get("fallbackVoice") or {}
+            provider = fb.get("provider", "kokoro")
+            voice = fb.get("voice", "bm_george")
+            print(
+                f"[StoryTold v4] GEMINI_API_KEY not set -> falling back to {provider} ({voice})"
+            )
+        episode["resolvedVoiceProvider"] = provider
+        episode["resolvedVoice"] = voice
         rate = episode.get("voiceRate", "-3%")
         pitch = episode.get("voicePitch", "-2Hz")
         kokoro_speed = float(episode.get("kokoroSpeed", 0.92))
@@ -761,6 +834,8 @@ def build_episode(
                         audio_dur, word_events = synth_scene_edge(
                             narration, voice, rate, pitch, wav_path, tmp, ffmpeg_bin, ffmpeg_env
                         )
+
+                    word_events = reconcile_words_with_script(narration, word_events)
 
                     # In Shorts pacing mode, strip dead air from every clip for maximum APV!
                     if is_shorts:
@@ -918,7 +993,7 @@ if __name__ == "__main__":
         "--music-style",
         choices=list(MUSIC_PRESETS),
         default=None,
-        help="Override built-in copyright-free procedural music preset (20 presets available)",
+        help="Override built-in copyright-free procedural music preset",
     )
     parser.add_argument(
         "--music-src",
@@ -933,11 +1008,23 @@ if __name__ == "__main__":
         help="Start offset in seconds for background music track",
     )
     parser.add_argument(
+        "--preview-music",
+        nargs="+",
+        choices=list(MUSIC_PRESETS),
+        metavar="STYLE",
+        default=None,
+        help="Also render 15s audition WAVs for these presets into out/music-previews/",
+    )
+    parser.add_argument(
         "--music-only",
         action="store_true",
         help="Swap background music on active-episode.json without regenerating TTS (0 credits)",
     )
     args = parser.parse_args()
+    if args.preview_music:
+        from music_library import generate_all_previews
+
+        generate_all_previews(ROOT / "out" / "music-previews", 15.0, only=args.preview_music)
     build_episode(
         Path(args.episode).resolve(),
         provider_override=args.provider,

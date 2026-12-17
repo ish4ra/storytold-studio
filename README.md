@@ -90,6 +90,16 @@ Every scene adapts cleanly to both **9:16** and **16:9** safe zones and supports
 | `timeline-stat` | Scale, impact & chronology | Animated number counters + chronological milestone cards |
 | `illustrated-scene` | Narrative art & atmospheric plates | 2.5D Ken Burns camera motion, atmospheric particles, stat cards & outro CTA |
 
+### v4.0 Advanced 3D Cinema Mode (`three-scene` · `@remotion/three`)
+100% procedural React Three Fiber worlds rendered frame-accurately by Remotion — zero footage, zero photo textures, zero HDRIs:
+- **`three-scene` scene type:** `{ "type": "three-scene", "animationId": "ocean3d-hook-descent", "variant": "a" }`, with optional `chainAnimationId` + `chainAtRatio` to cross-dissolve into a second 3D shot inside one narration beat.
+- **Abyssal Bioluminescent scene set (`src/components/three/abyss/`):** `ocean3d-hook-descent`, `ocean3d-sensor-anomaly`, `ocean3d-geobattery-macro`, `ocean3d-electrolysis-split`, `ocean3d-dark-moon-twist`, `ocean3d-final-wonder` — GPU marine snow, instanced fresnel O₂ bubble streams, displaced botryoidal manganese nodules with crawling cyan emissive veins, seeded micro-lightning arcs, holographic waveform ribbons, and an icy ocean moon shader.
+- **`hudStyle: "netflix-doc"`:** a single clean lower-third `locationTag` label per scene — no top pills, no highlighter bars, no progress track.
+- **`captionStyle: "editorial-highlight"`:** sentence-case editorial captions with an accent marker sweep; clause-aware balanced chunking guarantees zero single-word cards or line breaks.
+- **v4.0 scores:** `deep-ocean-abyss` · `zimmer-sub-drone` · `midnight-mystery` (audition with `npm run gen:music-previews:v4` or `build_episode.py ... --preview-music <styles>`).
+- **Gemini → Kokoro fallback:** set `fallbackVoice` and the build switches automatically when `GEMINI_API_KEY` is missing; captions are reconciled to the exact script text after whisper alignment.
+- **Rendering:** WebGL uses Chromium's ANGLE backend (`remotion.config.ts`). On Linux machines without a bundled browser, add `--browser-executable=/path/to/chrome-headless-shell`.
+
 ### v3.2 Hybrid Archival Evidence Mode (`public/archival/`)
 Switch seamlessly between **pure 2D animation**, **full-frame real archival footage/photos**, or **hybrid 70/30 documentary storytelling**:
 - **Full-Frame `archival-clip` Scenes:** Layer Ken Burns motion, 4 documentary color grades (`authentic`, `vintage-bw`, `film-warm`, `tactical-dark`), pulsing red focus rings, animated yellow highlighter bars, and clean `SOURCE` pills over NASA, Wikimedia Commons, Internet Archive, or Pexels/Pixabay media.

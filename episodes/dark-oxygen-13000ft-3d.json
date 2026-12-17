@@ -1,0 +1,100 @@
+{
+  "id": "dark-oxygen-13000ft-3d",
+  "channelName": "STORYTOLD",
+  "title": "Scientists Found Oxygen 13,000 Feet Underwater With Zero Sunlight",
+  "fps": 30,
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": true,
+  "viralMotion": false,
+  "hudStyle": "netflix-doc",
+  "themePreset": "abyssal-ocean",
+  "accentColor": "#22D3EE",
+  "captionStyle": "editorial-highlight",
+  "musicStyle": "deep-ocean-abyss",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.28,
+    "duckedVolume": 0.12
+  },
+  "voiceProvider": "gemini",
+  "voice": "Fenrir",
+  "voiceStylePrompt": "Narrate like a deep, captivating deep-sea science documentary narrator—calm authority, subtle wonder and mystery, rich resonant tone, natural breathing pauses.",
+  "fallbackVoice": {
+    "provider": "kokoro",
+    "voice": "bm_george"
+  },
+  "kokoroSpeed": 1.0,
+  "sources": [
+    "Sweetman, A.K. et al. (2024). Evidence of dark oxygen production at the abyssal seafloor. Nature Geoscience 17, 737–739. doi:10.1038/s41561-024-01480-8"
+  ],
+  "scenes": [
+    {
+      "id": "scene-01-hook",
+      "type": "three-scene",
+      "animationId": "ocean3d-hook-descent",
+      "locationTag": "PACIFIC OCEAN • 13,000 FT DEEP",
+      "narration": "Thirteen thousand feet beneath the Pacific Ocean, in total pitch darkness, scientists discovered something that should be impossible.",
+      "sfx": [
+        {
+          "type": "impact-boom",
+          "atSceneSec": 0.05,
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "id": "scene-02-anomaly",
+      "type": "three-scene",
+      "animationId": "ocean3d-sensor-anomaly",
+      "locationTag": "CLARION CLIPPERTON ZONE",
+      "narration": "Oxygen was being produced on the freezing seabed, with zero sunlight and zero plants anywhere near it.",
+      "sfx": [
+        {
+          "type": "water-splash",
+          "atSceneSec": 0.4,
+          "volume": 0.2
+        }
+      ]
+    },
+    {
+      "id": "scene-03-sensors",
+      "type": "three-scene",
+      "animationId": "ocean3d-geobattery-macro",
+      "variant": "a",
+      "locationTag": "10 YEARS OF MYSTERY",
+      "narration": "For ten years, marine biologist Andrew Sweetman thought his deep sea sensors were broken. Then a backup test proved the readings were real."
+    },
+    {
+      "id": "scene-04-nodules",
+      "type": "three-scene",
+      "animationId": "ocean3d-geobattery-macro",
+      "variant": "b",
+      "locationTag": "0.95 VOLTS • SEABED BATTERIES",
+      "narration": "The source was sitting right on the ocean floor. Strange metallic rocks called nodules were generating nearly one volt of natural electricity.",
+      "sfx": [
+        {
+          "type": "riser",
+          "atSceneSec": 0.2,
+          "volume": 0.26
+        }
+      ]
+    },
+    {
+      "id": "scene-05-electrolysis",
+      "type": "three-scene",
+      "animationId": "ocean3d-electrolysis-split",
+      "locationTag": "DARK ELECTROLYSIS",
+      "narration": "Clustered together like living batteries, those rocks were splitting seawater straight into pure oxygen in the dark."
+    },
+    {
+      "id": "scene-06-alien-oceans",
+      "type": "three-scene",
+      "animationId": "ocean3d-dark-moon-twist",
+      "chainAnimationId": "ocean3d-final-wonder",
+      "chainAtRatio": 0.66,
+      "locationTag": "EUROPA • ALIEN OCEANS",
+      "narration": "That discovery just rewrote biology. Because if dark oceans can make oxygen without sunlight, alien oceans on distant moons could hold life right now. Do you think we are really alone?"
+    }
+  ]
+}

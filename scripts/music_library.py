@@ -35,6 +35,14 @@ across 5 curated categories (20 distinct presets):
     19. ticking-doomsday   — C minor 112 BPM high-urgency thriller clockwork + taut staccato bass
     20. shadow-stalker     — F Phrygian 82 BPM eerie horror minor-2nd clusters + metallic dread knocks
 
+  F. v4.0 Cinematic Atmosphere (3D documentary scores):
+    21. deep-ocean-abyss   — D Aeolian 54 BPM bioluminescent abyss choir + rising bubble glints + ocean hush
+    22. zimmer-sub-drone   — C minor 60 BPM massive brass "braam" swells + cello ostinato + sub pressure
+    23. midnight-mystery   — B minor 68 BPM nocturnal glass-harmonic mystery + soft clock pulse + dark air
+
+Audition only selected presets (15s stereo WAVs -> out/music-previews/):
+  .venv/bin/python scripts/music_library.py --preview-music deep-ocean-abyss zimmer-sub-drone midnight-mystery
+
 Run directly to audition all 20 presets (15s stereo WAVs -> out/music-previews/):
   .venv/bin/python scripts/music_library.py --preview
   .venv/bin/python scripts/music_library.py --list
@@ -530,6 +538,79 @@ PRESET_SPECS: Tuple[PresetSpec, ...] = (
         texture_gain=0.028,
         reverb_mix=1.45,
     ),
+
+    # ==================== F. v4.0 CINEMATIC ATMOSPHERE ====================
+    PresetSpec(
+        name="deep-ocean-abyss",
+        category="v4.0 Cinematic Atmosphere",
+        description="Bioluminescent D-Aeolian abyss choir + rising bubble glints + slow sub swells + deep ocean hush",
+        seed=611,
+        bpm=54.0,
+        chord_beats=8.0,
+        chords=(
+            (36.71, 73.42, 110.00, 146.83, 174.61, 220.00),   # Dm(add9) low
+            (29.14, 58.27, 116.54, 146.83, 174.61, 220.00),   # Bbmaj7
+            (43.65, 87.31, 130.81, 174.61, 220.00, 261.63),   # F(add9)
+            (32.70, 65.41, 98.00, 130.81, 164.81, 196.00),    # C(sus2) suspended lift
+        ),
+        pad_timbre="choir",
+        bass_mode="sub_drone",
+        lead_mode="bio_bubble",
+        lead_notes=(587.33, 659.25, 880.00, 698.46, 783.99, 587.33, 1046.50, 880.00),
+        tick_mode="none",
+        texture="ocean",
+        texture_gain=0.030,
+        reverb_mix=1.60,
+        target_peak=0.74,
+        fade_in_sec=1.4,
+    ),
+    PresetSpec(
+        name="zimmer-sub-drone",
+        category="v4.0 Cinematic Atmosphere",
+        description="Epic C-minor brass 'braam' swells + driving cello ostinato + seismic sub pressure",
+        seed=622,
+        bpm=60.0,
+        chord_beats=8.0,
+        chords=(
+            (32.70, 65.41, 98.00, 130.81, 155.56, 196.00),    # Cm
+            (25.96, 51.91, 103.83, 130.81, 155.56, 207.65),   # Ab
+            (38.89, 77.78, 116.54, 155.56, 196.00, 233.08),   # Eb
+            (29.14, 58.27, 116.54, 146.83, 174.61, 233.08),   # Bb
+        ),
+        pad_timbre="cello",
+        bass_mode="braam",
+        lead_mode="none",
+        lead_notes=(),
+        tick_mode="none",
+        texture="air",
+        texture_gain=0.014,
+        reverb_mix=1.35,
+        target_peak=0.80,
+        fade_in_sec=0.8,
+    ),
+    PresetSpec(
+        name="midnight-mystery",
+        category="v4.0 Cinematic Atmosphere",
+        description="Nocturnal B-minor glass-harmonic mystery + soft clock pulse + creeping cello + dark air",
+        seed=633,
+        bpm=68.0,
+        chord_beats=8.0,
+        chords=(
+            (61.74, 123.47, 146.83, 185.00, 220.00, 277.18),  # Bm9
+            (49.00, 98.00, 146.83, 185.00, 246.94, 293.66),   # Gmaj7
+            (55.00, 110.00, 130.81, 164.81, 220.00, 246.94),  # Am(add9) borrowed
+            (46.25, 92.50, 138.59, 174.61, 220.00, 277.18),   # F#7(b9) feel
+        ),
+        pad_timbre="cello",
+        bass_mode="pulse_8th",
+        lead_mode="glass",
+        lead_notes=(739.99, 659.25, 587.33, 554.37),
+        tick_mode="soft_clock",
+        texture="air",
+        texture_gain=0.018,
+        reverb_mix=1.40,
+        target_peak=0.76,
+    ),
 )
 
 PRESET_BY_NAME: Dict[str, PresetSpec] = {spec.name: spec for spec in PRESET_SPECS}
@@ -678,6 +759,20 @@ def _render_bass_layer(
             np.sin(2.0 * np.pi * root_f * ts) + 0.18 * np.sin(2.0 * np.pi * root_f * 2.0 * ts)
         )
 
+    if mode == "braam":
+        # Massive cinematic brass 'braam': slow swell on every chord, saturated detuned saws + sub
+        swell = np.clip(ts / 1.6, 0.0, 1.0) ** 1.6 * np.exp(-np.maximum(ts - 2.2, 0.0) * 0.55)
+        tail = np.maximum(np.sin(np.pi * np.clip(ts / chord_dur, 0.0, 1.0)), 0.0) ** 0.8
+        env = np.maximum(swell, 0.35 * tail)
+        raw = np.zeros_like(ts)
+        for det in (0.996, 1.0, 1.004):
+            ph = (root_f * 2.0 * det * ts) % 1.0
+            raw += 2.0 * ph - 1.0
+        raw += 0.6 * np.sin(2.0 * np.pi * root_f * 3.0 * ts)
+        brass = np.tanh(1.8 * raw / 3.0)
+        sub_tone = np.sin(2.0 * np.pi * root_f * ts)
+        return env * (0.16 * brass + 0.24 * sub_tone)
+
     if mode in ("808", "808_glide"):
         bar_sec = beat_sec * 4.0
         hits = (0.0, bar_sec, bar_sec + beat_sec * 2.5) if mode == "808" else (
@@ -800,6 +895,32 @@ def _render_lead_layer(
         gl = 0.075 * env * np.sin(2.0 * np.pi * nf * vib * ts)
         gr = 0.075 * env * np.sin(2.0 * np.pi * nf * (2.0 - vib) * ts + 0.7)
         return gl, gr
+
+    if mode == "bio_bubble":
+        # Rising bioluminescent bubble glints: short upward-gliding sine blips scattered across the chord
+        rng_b = np.random.default_rng(9000 + c_idx)
+        n_blips = int(max(3, chord_dur / (beat_sec * 0.75)))
+        for b_i in range(n_blips):
+            st = float(rng_b.uniform(0.0, max(0.1, chord_dur - 0.8)))
+            s0 = int(st * SR)
+            dur_b = float(rng_b.uniform(0.35, 0.9))
+            s1 = min(len(ts), int((st + dur_b) * SR))
+            if s0 >= len(ts) or s1 <= s0:
+                continue
+            nt = np.arange(s1 - s0, dtype=np.float32) / SR
+            nf = notes[(c_idx * 3 + b_i) % len(notes)]
+            glide = 1.0 + 0.35 * (nt / dur_b) ** 1.5
+            phase = 2.0 * np.pi * nf * np.cumsum(glide) / SR
+            env = np.clip(nt / 0.01, 0.0, 1.0) * np.exp(-nt * 4.0)
+            tone = 0.045 * env * (np.sin(phase) + 0.22 * np.sin(2.0 * phase))
+            pan = float(rng_b.uniform(0.15, 0.85))
+            l_out[s0:s1] += tone * (1.0 - pan)
+            r_out[s0:s1] += tone * pan
+        # Long glassy bioluminescent shimmer under the blips
+        nf = notes[c_idx % len(notes)] * 0.5
+        env = np.maximum(np.sin(np.pi * np.clip(ts / chord_dur, 0.0, 1.0)), 0.0) ** 1.5
+        sh = 0.030 * env * np.sin(2.0 * np.pi * nf * ts + 0.4 * np.sin(2.0 * np.pi * 0.3 * ts))
+        return l_out + sh, r_out + sh * 0.92
 
     if mode in ("sonar", "radar_ping"):
         ping_every = beat_sec * (4.0 if mode == "sonar" else 2.0)
@@ -1033,17 +1154,21 @@ def synthesize_from_spec(spec: PresetSpec, out_path: Path, duration_sec: float) 
 
 
 def synthesize_music_preset(style: str, out_path: Path, duration_sec: float) -> str:
-    """Synthesize any of the 20 built-in presets (falls back to snowfall if unknown)."""
+    """Synthesize any built-in preset (falls back to snowfall if unknown)."""
     chosen = style if style in PRESET_BY_NAME else "snowfall"
     synthesize_from_spec(PRESET_BY_NAME[chosen], out_path, duration_sec)
     return chosen
 
 
-def generate_all_previews(out_dir: Path, duration_sec: float = 15.0) -> Dict[str, Path]:
-    """Render stereo audition WAVs for all 20 built-in copyright-free presets."""
+def generate_all_previews(
+    out_dir: Path, duration_sec: float = 15.0, only: Sequence[str] | None = None
+) -> Dict[str, Path]:
+    """Render stereo audition WAVs for all built-in presets (or only the named subset)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     outputs: Dict[str, Path] = {}
     for idx, spec in enumerate(PRESET_SPECS, start=1):
+        if only and spec.name not in only:
+            continue
         target = out_dir / f"{idx:02d}-{spec.name}.wav"
         synthesize_from_spec(spec, target, duration_sec)
         outputs[spec.name] = target
@@ -1062,9 +1187,16 @@ def print_catalog() -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="StoryTold Studio 20-Preset Procedural Music Library")
-    parser.add_argument("--preview", action="store_true", help="Generate 15s preview WAVs for all 20 presets")
-    parser.add_argument("--list", action="store_true", help="List all 20 built-in presets by category")
+    parser = argparse.ArgumentParser(description="StoryTold Studio Procedural Music Library")
+    parser.add_argument("--preview", action="store_true", help="Generate 15s preview WAVs for all presets")
+    parser.add_argument(
+        "--preview-music",
+        nargs="+",
+        choices=list(MUSIC_PRESETS),
+        metavar="STYLE",
+        help="Generate 15s preview WAVs for only the named presets",
+    )
+    parser.add_argument("--list", action="store_true", help="List all built-in presets by category")
     parser.add_argument("--style", choices=list(MUSIC_PRESETS), help="Generate a single preset track")
     parser.add_argument("--duration", type=float, default=15.0, help="Duration in seconds (default 15)")
     parser.add_argument("--out", type=str, help="Output file or folder path")
@@ -1072,6 +1204,9 @@ if __name__ == "__main__":
 
     if args.list:
         print_catalog()
+    elif args.preview_music:
+        target_dir = Path(args.out) if args.out else (ROOT / "out" / "music-previews")
+        generate_all_previews(target_dir, duration_sec=args.duration, only=args.preview_music)
     elif args.preview or not args.style:
         target_dir = Path(args.out) if args.out else (ROOT / "out" / "music-previews")
         generate_all_previews(target_dir, duration_sec=args.duration)

@@ -22,8 +22,10 @@ import { SplitRevealScene } from './components/scenes/SplitRevealScene';
 import { AnimatedStoryScene } from './components/scenes/AnimatedStoryScene';
 import { ArchivalClipScene } from './components/scenes/ArchivalClipScene';
 import { OmniClipScene } from './components/scenes/OmniClipScene';
+import { ThreeStoryScene } from './components/scenes/ThreeStoryScene';
 import { ArchivalProofOverlay } from './components/ArchivalProofOverlay';
 import { KineticCaptions } from './components/KineticCaptions';
+import { EditorialCaptions } from './components/EditorialCaptions';
 import { CinematicOverlay } from './components/CinematicOverlay';
 
 const SceneWrapper: React.FC<{
@@ -131,6 +133,9 @@ const SceneWrapper: React.FC<{
           usePosterFallback={useOmniPosterFallback}
         />
       );
+      break;
+    case 'three-scene':
+      content = <ThreeStoryScene scene={scene} sceneFrames={sceneFrames} />;
       break;
   }
 
@@ -374,14 +379,23 @@ const StoryToldVideoInner: React.FC<{
       })}
 
       {/* Persistent Documentary HUD & Vignette */}
-      <CinematicOverlay channelName={episode.channelName} badge={activeScene?.badge} />
+      <CinematicOverlay
+        channelName={episode.channelName}
+        badge={activeScene?.badge}
+        hudStyle={episode.hudStyle}
+        scenes={episode.scenes}
+      />
 
       {/* Optional First-2-Second Pattern-Interrupt Hook Banner */}
       {episode.hookBanner ? <HookBannerOverlay text={episode.hookBanner} /> : null}
 
       {/* Auto-Synced Word-by-Word Kinetic Captions */}
       {episode.words && episode.words.length > 0 ? (
-        <KineticCaptions words={episode.words} />
+        theme.captionStyle === 'editorial-highlight' ? (
+          <EditorialCaptions words={episode.words} />
+        ) : (
+          <KineticCaptions words={episode.words} />
+        )
       ) : null}
     </AbsoluteFill>
   );

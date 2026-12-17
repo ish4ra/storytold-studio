@@ -14,7 +14,15 @@ export type CaptionStyle =
   | 'cinema-subtitle'
   | 'bold-impact'
   | 'archival-bar'
-  | 'viral-pop';
+  | 'viral-pop'
+  | 'editorial-highlight';
+
+/**
+ * Persistent HUD chrome style.
+ * - 'classic'     : channel pill + top badge pill + bottom progress track (v3 default)
+ * - 'netflix-doc' : clean minimal lower-third location/depth label only (no top pills, no highlighter bars)
+ */
+export type HudStyle = 'classic' | 'netflix-doc';
 
 export type PacingMode = 'shorts' | 'cinematic';
 
@@ -63,6 +71,9 @@ export type MusicStyle =
   | 'cosmic-horizon'
   | 'ticking-doomsday'
   | 'shadow-stalker'
+  | 'deep-ocean-abyss'
+  | 'zimmer-sub-drone'
+  | 'midnight-mystery'
   | 'drone'
   | 'custom';
 
@@ -125,7 +136,8 @@ export type SceneType =
   | 'split-reveal'
   | 'animated-scene'
   | 'archival-clip'
-  | 'omni-clip';
+  | 'omni-clip'
+  | 'three-scene';
 
 export type ArchivalMediaType = 'photo' | 'video';
 
@@ -181,6 +193,8 @@ export interface BaseScene {
   endSec?: number;
   /** Optional small top badge (e.g., "01:21 MYT • SOUTH CHINA SEA") */
   badge?: string;
+  /** Optional location / depth label (lower-third in 'netflix-doc' HUD, top-left pill in omni clips) */
+  locationTag?: string;
 }
 
 export interface TitleCardScene extends BaseScene {
@@ -337,8 +351,6 @@ export interface OmniClipScene extends BaseScene {
   ambientAudio?: boolean;
   /** Native ambient audio volume when ambientAudio is true (default 0.22) */
   ambientVolume?: number;
-  /** Optional sleek top-left cinematic location/date pill */
-  locationTag?: string;
   /** Optional bold headline overlay */
   title?: string;
   /** Optional animated highlight callout or tactical focus ring */
@@ -347,6 +359,18 @@ export interface OmniClipScene extends BaseScene {
   gradeMode?: 'native' | 'cinematic-contrast' | 'noir-glow';
   /** Gemini Omni 1.2 Flash generation recipe consumed by scripts/generate_omni_clips.py */
   omni?: OmniGenerationSpec;
+}
+
+export interface ThreeStoryScene extends BaseScene {
+  type: 'three-scene';
+  /** Registered @remotion/three 3D scene ID (e.g. "ocean3d-hook-descent") */
+  animationId: string;
+  /** Optional per-scene variation of the same 3D set (camera path / intensity) */
+  variant?: 'a' | 'b';
+  /** Optional second 3D scene cross-dissolved in near the end of this scene (e.g. a final orbit) */
+  chainAnimationId?: string;
+  /** 0..1 fraction of the scene duration where the chained 3D scene takes over (default 0.6) */
+  chainAtRatio?: number;
 }
 
 export type EpisodeScene =
@@ -360,7 +384,8 @@ export type EpisodeScene =
   | SplitRevealScene
   | AnimatedStoryScene
   | ArchivalClipScene
-  | OmniClipScene;
+  | OmniClipScene
+  | ThreeStoryScene;
 
 export interface MusicDuckingConfig {
   enabled: boolean;
@@ -397,6 +422,10 @@ export interface EpisodeConfig {
   themePreset?: ThemePresetId;
   /** Caption visual style override */
   captionStyle?: CaptionStyle;
+  /** Persistent HUD chrome style (default 'classic') */
+  hudStyle?: HudStyle;
+  /** Voice used when the requested provider is unavailable (e.g. no GEMINI_API_KEY) */
+  fallbackVoice?: { provider: VoiceProvider; voice: string };
   /** Pacing preset: 'shorts' (zero dead air, 50-75s high-retention) or 'cinematic' (long-form) */
   pacing?: PacingMode;
   /** Disable end fade-out so last frame & narration loop seamlessly back to frame 0 */
