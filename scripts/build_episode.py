@@ -406,7 +406,7 @@ def synth_scene_gemini(
     voice_name = voice if voice[0].isupper() else "Charon"
     url = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"gemini-2.5-flash-preview-tts:generateContent?key={api_key}"
+        "gemini-2.5-flash-preview-tts:generateContent"
     )
     prompt_text = f"{style_prompt}\n\n{text}" if style_prompt else text
     payload = json.dumps(
@@ -424,7 +424,9 @@ def synth_scene_gemini(
     req = urllib.request.Request(
         url,
         data=payload,
-        headers={"Content-Type": "application/json"},
+        # Key travels in the x-goog-api-key header (never in the URL, so it stays out of logs;
+        # also lets a network proxy inject a stored secret in place of a placeholder value).
+        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=90) as resp:
