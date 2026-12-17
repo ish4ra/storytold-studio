@@ -11,7 +11,7 @@
   "seamlessLoop": false,
   "autoSfx": true,
   "viralMotion": false,
-  "musicStyle": "melancholic-cello",
+  "musicStyle": "midnight-mystery",
   "musicDucking": {
     "enabled": true,
     "normalVolume": 0.28,
@@ -824,5 +824,5 @@
     ]
   ],
   "voiceoverSrc": "audio/brain-final-30-seconds-3d-voiceover.wav",
-  "musicSrc": "audio/brain-final-30-seconds-3d-melancholic-cello.wav"
+  "musicSrc": "audio/brain-final-30-seconds-3d-midnight-mystery.wav"
 }
