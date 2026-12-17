@@ -219,8 +219,20 @@ def align_words_whisper(wav_path: Path, fallback_text: str, audio_dur: float) ->
             print("[StoryTold] Loading local faster-whisper (tiny.en) for word-level caption sync...")
             _WHISPER_MODEL = WhisperModel("tiny.en", device="cpu", compute_type="int8")
 
+        # Decode ourselves (16 kHz mono float32) so newer PyAV releases that dropped
+        # av.open(metadata_errors=...) can't break faster-whisper's own decoder.
+        import soundfile as sf
+
+        audio, sr = sf.read(str(wav_path), dtype="float32", always_2d=True)
+        audio = audio.mean(axis=1)
+        if sr != 16000:
+            n_out = int(round(len(audio) * 16000 / sr))
+            audio = np.interp(
+                np.linspace(0, len(audio) - 1, n_out), np.arange(len(audio)), audio
+            ).astype(np.float32)
+
         segments, _ = _WHISPER_MODEL.transcribe(
-            str(wav_path),
+            audio,
             language="en",
             word_timestamps=True,
             vad_filter=False,
@@ -232,6 +244,11 @@ def align_words_whisper(wav_path: Path, fallback_text: str, audio_dur: float) ->
             for w in seg.words:
                 token = w.word.strip()
                 if not token:
+                    continue
+                # Whisper splits compounds like "87-year-old" into "87", "-year", "-old": rejoin them
+                if token.startswith("-") and words:
+                    words[-1]["word"] += token
+                    words[-1]["endSec"] = round(max(words[-1]["endSec"], float(w.end)), 3)
                     continue
                 words.append(
                     {
@@ -361,7 +378,7 @@ def synth_scene_gemini(
         )
     url = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"gemini-2.5-flash-preview-tts:generateContent?key={api_key}"
+        "gemini-2.5-flash-preview-tts:generateContent"
     )
     prompt_text = f"{style_prompt}\n\n{text}" if style_prompt else text
     payload = json.dumps(
@@ -379,7 +396,7 @@ def synth_scene_gemini(
     req = urllib.request.Request(
         url,
         data=payload,
-        headers={"Content-Type": "application/json"},
+        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=90) as resp:

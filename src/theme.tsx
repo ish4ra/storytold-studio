@@ -3,6 +3,8 @@ import { AspectMode, CaptionStyle, HudStyle, ThemePresetId } from './types/episo
 import { getHudProfile, HudProvider } from './hud';
 
 export interface StoryTheme {
+  /** True when the episode supplied its own accentColor (v4 captions prefer it for keywords) */
+  accentOverridden?: boolean;
   id: ThemePresetId;
   name: string;
   bg: string;
@@ -207,6 +209,7 @@ export const StoryThemeProvider: React.FC<{
   const merged: StoryTheme = {
     ...base,
     accentPrimary: accentOverride || base.accentPrimary,
+    accentOverridden: Boolean(accentOverride),
     captionStyle: captionStyleOverride || hud.pairedCaption || base.captionStyle,
   };
   return (

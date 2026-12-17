@@ -50,6 +50,56 @@ function groupIntoPhrases(words: WordTimestamp[], maxWords: number): CaptionPhra
   return phrases;
 }
 
+/**
+ * v4: never show a lone single-word caption. A 1-word phrase joins its previous
+ * neighbour (if that stays within maxWords + 1), otherwise the next one.
+ */
+function mergeOrphans(phrases: CaptionPhrase[], maxWords: number): CaptionPhrase[] {
+  const out: CaptionPhrase[] = phrases.map((p) => ({ ...p, words: [...p.words] }));
+  let i = 0;
+  while (i < out.length) {
+    if (out[i].words.length === 1 && out.length > 1) {
+      const prev = out[i - 1];
+      const next = out[i + 1];
+      const target =
+        prev && prev.words.length + 1 <= maxWords + 1 ? prev : next ?? prev;
+      if (target === prev) {
+        prev.words.push(...out[i].words);
+        prev.endSec = out[i].endSec;
+      } else {
+        next.words.unshift(...out[i].words);
+        next.startSec = out[i].startSec;
+      }
+      out.splice(i, 1);
+      continue;
+    }
+    i++;
+  }
+  return out;
+}
+
+/**
+ * Split a phrase into display lines so no line ever holds a single orphan word:
+ * one line if it fits, otherwise two balanced lines of >= 2 words each.
+ */
+function balanceLines<T extends { word: string }>(
+  words: T[],
+  fits: (chars: number) => boolean
+): T[][] {
+  const chars = (ws: T[]) => ws.reduce((n, w) => n + w.word.length, 0) + Math.max(0, ws.length - 1);
+  if (words.length < 4 || fits(chars(words))) return [words];
+  let best = 2;
+  let bestDiff = Infinity;
+  for (let k = 2; k <= words.length - 2; k++) {
+    const diff = Math.abs(chars(words.slice(0, k)) - chars(words.slice(k)));
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      best = k;
+    }
+  }
+  return [words.slice(0, best), words.slice(best)];
+}
+
 type V4CaptionStyle = 'cinema-serif' | 'bold-kinetic' | 'netflix-clean' | 'noir-minimal' | 'editorial-highlight';
 
 const V4_STYLES: ReadonlySet<CaptionStyle> = new Set<CaptionStyle>([
@@ -352,7 +402,10 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
   const spec = V4_CAPTION_SPECS[styleMode];
   const t = frame / fps;
 
-  const phrases = useMemo(() => groupIntoPhrases(words, spec.maxWords), [words, spec.maxWords]);
+  const phrases = useMemo(
+    () => mergeOrphans(groupIntoPhrases(words, spec.maxWords), spec.maxWords),
+    [words, spec.maxWords]
+  );
   const activePhrase = phrases.find((p) => t >= p.startSec - 0.06 && t <= p.endSec + 0.22);
   if (!activePhrase) return null;
 
@@ -365,9 +418,25 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
   const opacity = Math.min(enter, exit);
   const translateY = interpolate(enter, [0, 1], [styleMode === 'cinema-serif' ? 10 : 8, 0]);
 
-  const fontSize = layout.captionSize + spec.sizeDelta;
+  const baseFontSize = layout.captionSize + spec.sizeDelta;
   const keywordIdx = styleMode === 'noir-minimal' ? pickKeywordIndex(activePhrase) : -1;
   const accent = theme.accentPrimary;
+  const keywordColor = theme.accentOverridden ? theme.accentPrimary : theme.accentAlert;
+
+  // noir-minimal: wide tracked caps -> explicit balanced lines (never a lone word on a line)
+  const availWidth = (width - layout.padX * 2) * (layout.isVertical ? 0.92 : 0.74) - 32;
+  const trackingEm = parseFloat(spec.letterSpacing) || 0;
+  const charWidth = (size: number) => size * ((spec.uppercase ? 0.66 : 0.56) + trackingEm);
+  const fitsAt = (size: number) => (chars: number) => chars * charWidth(size) <= availWidth;
+  let fontSize = baseFontSize;
+  let lines: WordTimestamp[][] = [activePhrase.words];
+  if (styleMode === 'noir-minimal') {
+    lines = balanceLines(activePhrase.words, fitsAt(baseFontSize));
+    const longest = Math.max(
+      ...lines.map((ln) => ln.reduce((n, w) => n + w.word.length, 0) + ln.length - 1)
+    );
+    while (fontSize > baseFontSize * 0.7 && !fitsAt(fontSize)(longest)) fontSize -= 1;
+  }
 
   const containerStyle: React.CSSProperties = {
     display: 'inline-flex',
@@ -397,8 +466,17 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
         transform: `translateY(${translateY.toFixed(2)}px)`,
       }}
     >
-      <div style={containerStyle}>
-        {activePhrase.words.map((w, i) => {
+      <div
+        style={
+          styleMode === 'noir-minimal'
+            ? { ...containerStyle, flexDirection: 'column', flexWrap: 'nowrap', alignItems: 'center' }
+            : containerStyle
+        }
+      >
+        {(styleMode === 'noir-minimal' ? lines : [activePhrase.words]).map((lineWords, li, all) => {
+          const offset = all.slice(0, li).reduce((n, ln) => n + ln.length, 0);
+          const rendered = lineWords.map((w, j) => {
+          const i = offset + j;
           const level = wordLevel(t, w);
           const spoken = t > w.endSec + 0.1;
           const reached = spoken || level > 0;
@@ -467,7 +545,7 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
                   key={key}
                   style={{
                     ...base,
-                    color: i === keywordIdx ? theme.accentAlert : '#F4F4F5',
+                    color: i === keywordIdx ? keywordColor : '#F4F4F5',
                     opacity: reached ? 1 : 0.55,
                     textShadow: '0 2px 16px rgba(0,0,0,0.95)',
                   }}
@@ -504,6 +582,17 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
                 </span>
               );
           }
+          });
+          return styleMode === 'noir-minimal' ? (
+            <div
+              key={`line-${li}`}
+              style={{ display: 'flex', flexWrap: 'nowrap', justifyContent: 'center', gap: spec.gap.split(' ').pop() }}
+            >
+              {rendered}
+            </div>
+          ) : (
+            <React.Fragment key={`line-${li}`}>{rendered}</React.Fragment>
+          );
         })}
       </div>
     </div>

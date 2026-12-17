@@ -11,6 +11,8 @@ StoryTold Studio is a Remotion (React + TypeScript) engine that turns JSON story
    This writes 15s MP3s to `out/music-previews/`. Wait for the owner's pick before the final build or render.
 4. **NEVER hand-code crude primitive 3D vehicles or objects from scratch in Blender Python.** Use real CC0 `.glb` models, high-detail AI keyframes, or verified archival media instead.
 5. **Gemini TTS is the primary free / low-cost cinematic narrator backup** when ElevenLabs credits are low. Use `"voiceProvider": "gemini"` (or `--provider gemini`) with voice `Charon`, `Fenrir` or `Orus` plus a `voiceStylePrompt`. `GEMINI_API_KEY` goes in `.env`.
+6. **Real/archival footage is OPTIONAL — only used when the owner asks for it.** Pure 3D/animated episodes (e.g. `brain3d-*` / `@remotion/three` scenes) stay 100% custom animation: never force archival photos/clips, `archival-clip` scenes or `proofOverlay` PiPs into them.
+
 
 ## Key Commands
 
@@ -29,6 +31,12 @@ npm run gen:music-previews    # 15s WAV previews of every active music preset
 ```
 
 Python setup: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`. The music library only needs `numpy`.
+
+### 3D scenes (`@remotion/three`)
+
+- `animated-scene` IDs `brain3d-hook-ignition`, `brain3d-eeg-capture`, `brain3d-heart-stop`, `brain3d-gamma-surge`, `brain3d-memory-echo`, `brain3d-final-question` live in `src/components/animations/brain3d/` (seeded point-cloud geometry in `brainData.ts`, GLSL in `shaders.ts`, reusable `Brain3DStage` / `GlowPoints` / `Filaments` / `GlowRibbon` / `GlowOrb` in `Brain3DStage.tsx`). Drive everything from `useCurrentFrame()` — never `useFrame` or `Math.random` — so renders stay deterministic.
+- `@remotion/three` must match the installed `remotion` version exactly (`npm ls remotion`). R3F stays on v8 while we are on React 18.
+- WebGL renderer is set in `remotion.config.ts`: `angle` on macOS, `swangle` (CPU SwiftShader) on Linux; override with `REMOTION_GL=angle|swangle|egl`. `REMOTION_BROWSER=/path/to/chrome-headless-shell` points Remotion at a preinstalled browser (cloud sessions use the Playwright headless shell under `/opt/pw-browsers/`).
 
 ## v4.0 Style Matrix
 

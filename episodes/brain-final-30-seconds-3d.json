@@ -1,0 +1,65 @@
+{
+  "id": "brain-final-30-seconds-3d",
+  "channelName": "STORYTOLD",
+  "title": "What Happens to Your Brain in the Final 30 Seconds of Life",
+  "fps": 30,
+  "voiceProvider": "gemini",
+  "voice": "Charon",
+  "kokoroSpeed": 1.0,
+  "voiceStylePrompt": "Narrate like a hushed, awe-inspired Netflix science documentary narrator—warm, deep, intimate, unhurried, with natural breathing pauses and quiet emotional gravity.",
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": true,
+  "viralMotion": false,
+  "musicStyle": "melancholic-cello",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.28,
+    "duckedVolume": 0.12
+  },
+  "themePreset": "apollo-space",
+  "accentColor": "#FBBF24",
+  "captionStyle": "noir-minimal",
+  "hudStyle": "minimal-cinema",
+  "scenes": [
+    {
+      "id": "scene-01-hook",
+      "type": "animated-scene",
+      "animationId": "brain3d-hook-ignition",
+      "sfx": [{ "type": "impact-boom", "atSceneSec": 0.05, "volume": 0.35 }],
+      "narration": "In twenty twenty-two, doctors accidentally recorded a human brain at the exact moment of death—and what they saw stunned science."
+    },
+    {
+      "id": "scene-02-eeg",
+      "type": "animated-scene",
+      "animationId": "brain3d-eeg-capture",
+      "narration": "An eighty-seven-year-old patient in Kentucky was hooked up to an E-E-G scanner when his heart suddenly stopped beating."
+    },
+    {
+      "id": "scene-03-silence",
+      "type": "animated-scene",
+      "animationId": "brain3d-heart-stop",
+      "sfx": [{ "type": "heartbeat", "atSceneSec": 0.2, "volume": 0.3 }],
+      "narration": "Everyone expected his brain to shut down instantly into darkness. Instead, for thirty full seconds after his heart stopped—something woke up."
+    },
+    {
+      "id": "scene-04-gamma-storm",
+      "type": "animated-scene",
+      "animationId": "brain3d-gamma-surge",
+      "sfx": [{ "type": "riser", "atSceneSec": 0.1, "volume": 0.28 }],
+      "narration": "His brain erupted with a sudden surge of gamma waves—the exact high-frequency pattern linked to vivid dreams, deep focus, and memory recall."
+    },
+    {
+      "id": "scene-05-michigan",
+      "type": "animated-scene",
+      "animationId": "brain3d-memory-echo",
+      "narration": "In twenty twenty-three, University of Michigan researchers saw the same hidden storm in other patients—as if the brain replays your life one final time."
+    },
+    {
+      "id": "scene-06-ending",
+      "type": "animated-scene",
+      "animationId": "brain3d-final-question",
+      "narration": "Before the lights go out forever, your mind may give you one last peaceful movie of everyone you loved. What memory would you want to see?"
+    }
+  ]
+}

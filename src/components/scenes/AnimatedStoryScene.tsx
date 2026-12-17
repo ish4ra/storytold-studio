@@ -33,6 +33,14 @@ import {
   TriesteTrenchScaleAnim,
   TriesteWindowCrackAnim,
 } from '../animations/trieste/TriesteScenes';
+import {
+  Brain3DEegCapture,
+  Brain3DFinalQuestion,
+  Brain3DGammaSurge,
+  Brain3DHeartStop,
+  Brain3DHookIgnition,
+  Brain3DMemoryEcho,
+} from '../animations/brain3d';
 import { useStoryTheme } from '../../theme';
 import { useHud } from '../../hud';
 import { SceneHeadline } from '../hud/SceneHeadline';
@@ -64,6 +72,13 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'trieste-trench-scale': TriesteTrenchScaleAnim,
   'trieste-window-crack': TriesteWindowCrackAnim,
   'trieste-seabed-glow': TriesteSeabedGlowAnim,
+  // Pure @remotion/three cinematic scenes (WebGL — render with --gl=angle / swangle)
+  'brain3d-hook-ignition': Brain3DHookIgnition,
+  'brain3d-eeg-capture': Brain3DEegCapture,
+  'brain3d-heart-stop': Brain3DHeartStop,
+  'brain3d-gamma-surge': Brain3DGammaSurge,
+  'brain3d-memory-echo': Brain3DMemoryEcho,
+  'brain3d-final-question': Brain3DFinalQuestion,
 };
 
 export const AnimatedStoryScene: React.FC<{
