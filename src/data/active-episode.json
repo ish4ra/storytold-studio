@@ -19,7 +19,7 @@
   },
   "voiceProvider": "gemini",
   "voice": "Fenrir",
-  "voiceStylePrompt": "Narrate like a deep, captivating deep-sea science documentary narrator—calm authority, subtle wonder and mystery, rich resonant tone, natural breathing pauses.",
+  "voiceStylePrompt": "Narrate like a deep, captivating deep-sea science documentary narrator. Calm authority, subtle wonder and mystery, rich resonant tone, natural breathing pauses.",
   "fallbackVoice": {
     "provider": "kokoro",
     "voice": "bm_george"
@@ -38,13 +38,13 @@
       "sfx": [
         {
           "type": "impact-boom",
-          "atSceneSec": 0.05,
+          "atSceneSec": 0.042,
           "volume": 0.36
         }
       ],
       "startSec": 0.0,
-      "endSec": 8.693,
-      "durationSec": 8.693
+      "endSec": 9.5,
+      "durationSec": 9.5
     },
     {
       "id": "scene-02-anomaly",
@@ -60,13 +60,13 @@
         },
         {
           "type": "water-splash",
-          "atSceneSec": 0.4,
+          "atSceneSec": 0.333,
           "volume": 0.2
         }
       ],
-      "startSec": 8.693,
-      "endSec": 15.934,
-      "durationSec": 7.242
+      "startSec": 9.5,
+      "endSec": 17.189,
+      "durationSec": 7.689
     },
     {
       "id": "scene-03-sensors",
@@ -82,9 +82,9 @@
           "volume": 0.28
         }
       ],
-      "startSec": 15.934,
-      "endSec": 25.138,
-      "durationSec": 9.204
+      "startSec": 17.189,
+      "endSec": 27.227,
+      "durationSec": 10.038
     },
     {
       "id": "scene-04-nodules",
@@ -101,13 +101,13 @@
         },
         {
           "type": "riser",
-          "atSceneSec": 0.2,
+          "atSceneSec": 0.167,
           "volume": 0.26
         }
       ],
-      "startSec": 25.138,
-      "endSec": 34.817,
-      "durationSec": 9.679
+      "startSec": 27.227,
+      "endSec": 37.102,
+      "durationSec": 9.875
     },
     {
       "id": "scene-05-electrolysis",
@@ -122,9 +122,9 @@
           "volume": 0.28
         }
       ],
-      "startSec": 34.817,
-      "endSec": 42.077,
-      "durationSec": 7.26
+      "startSec": 37.102,
+      "endSec": 44.691,
+      "durationSec": 7.589
     },
     {
       "id": "scene-06-alien-oceans",
@@ -141,682 +141,683 @@
           "volume": 0.28
         }
       ],
-      "startSec": 42.077,
-      "endSec": 55.373,
-      "durationSec": 13.296
+      "startSec": 44.691,
+      "endSec": 59.052,
+      "durationSec": 14.361
     }
   ],
-  "resolvedVoiceProvider": "kokoro",
-  "resolvedVoice": "bm_george",
-  "totalDurationSec": 55.373,
+  "resolvedVoiceProvider": "gemini",
+  "resolvedVoice": "Fenrir",
+  "totalDurationSec": 59.052,
   "words": [
     {
       "word": "Thirteen",
-      "startSec": 0.06,
-      "endSec": 0.596
+      "startSec": 0.05,
+      "endSec": 0.537
     },
     {
       "word": "thousand",
-      "startSec": 0.596,
-      "endSec": 1.136
+      "startSec": 0.537,
+      "endSec": 1.545
     },
     {
       "word": "feet",
-      "startSec": 1.136,
-      "endSec": 1.596
+      "startSec": 1.545,
+      "endSec": 1.945
     },
     {
       "word": "beneath",
-      "startSec": 1.596,
-      "endSec": 1.996
+      "startSec": 1.945,
+      "endSec": 2.445
     },
     {
       "word": "the",
-      "startSec": 1.996,
-      "endSec": 2.496
+      "startSec": 2.445,
+      "endSec": 3.078
     },
     {
       "word": "Pacific",
-      "startSec": 2.496,
-      "endSec": 2.576
+      "startSec": 3.078,
+      "endSec": 3.145
     },
     {
       "word": "Ocean,",
-      "startSec": 2.556,
-      "endSec": 3.116
+      "startSec": 3.095,
+      "endSec": 3.728
     },
     {
       "word": "in",
-      "startSec": 3.636,
-      "endSec": 3.716
+      "startSec": 3.728,
+      "endSec": 4.312
     },
     {
       "word": "total",
-      "startSec": 3.716,
-      "endSec": 4.076
+      "startSec": 4.312,
+      "endSec": 4.778
     },
     {
       "word": "pitch",
-      "startSec": 4.076,
-      "endSec": 4.436
+      "startSec": 4.778,
+      "endSec": 5.178
     },
     {
       "word": "darkness,",
-      "startSec": 4.436,
-      "endSec": 4.936
+      "startSec": 5.178,
+      "endSec": 5.728
     },
     {
       "word": "scientists",
-      "startSec": 5.696,
-      "endSec": 5.976
+      "startSec": 6.762,
+      "endSec": 6.878
     },
     {
       "word": "discovered",
-      "startSec": 5.976,
-      "endSec": 6.496
+      "startSec": 6.878,
+      "endSec": 7.395
     },
     {
       "word": "something",
-      "startSec": 6.496,
-      "endSec": 7.096
+      "startSec": 7.395,
+      "endSec": 7.862
     },
     {
       "word": "that",
-      "startSec": 7.096,
-      "endSec": 7.496
+      "startSec": 7.862,
+      "endSec": 8.162
     },
     {
       "word": "should",
-      "startSec": 7.496,
-      "endSec": 7.676
+      "startSec": 8.162,
+      "endSec": 8.395
     },
     {
       "word": "be",
-      "startSec": 7.676,
-      "endSec": 7.996
+      "startSec": 8.395,
+      "endSec": 8.878
     },
     {
       "word": "impossible.",
-      "startSec": 7.996,
-      "endSec": 8.276
+      "startSec": 8.878,
+      "endSec": 9.212
     },
     {
       "word": "Oxygen",
-      "startSec": 8.693,
-      "endSec": 9.393
+      "startSec": 9.5,
+      "endSec": 10.34
     },
     {
       "word": "was",
-      "startSec": 9.393,
-      "endSec": 9.693
+      "startSec": 10.34,
+      "endSec": 10.657
     },
     {
       "word": "being",
-      "startSec": 9.693,
-      "endSec": 9.973
+      "startSec": 10.657,
+      "endSec": 11.007
     },
     {
       "word": "produced",
-      "startSec": 9.973,
-      "endSec": 10.433
+      "startSec": 11.007,
+      "endSec": 11.557
     },
     {
       "word": "on",
-      "startSec": 10.433,
-      "endSec": 10.813
+      "startSec": 11.557,
+      "endSec": 11.823
     },
     {
       "word": "the",
-      "startSec": 10.813,
-      "endSec": 11.373
+      "startSec": 11.823,
+      "endSec": 12.107
     },
     {
       "word": "freezing",
-      "startSec": 11.373,
-      "endSec": 11.453
+      "startSec": 12.107,
+      "endSec": 12.44
     },
     {
       "word": "seabed,",
-      "startSec": 11.373,
-      "endSec": 11.993
+      "startSec": 12.44,
+      "endSec": 13.207
     },
     {
       "word": "with",
-      "startSec": 11.993,
-      "endSec": 12.573
+      "startSec": 13.207,
+      "endSec": 13.707
     },
     {
       "word": "zero",
-      "startSec": 12.573,
-      "endSec": 13.033
+      "startSec": 13.707,
+      "endSec": 14.19
     },
     {
       "word": "sunlight",
-      "startSec": 13.033,
-      "endSec": 13.493
+      "startSec": 14.19,
+      "endSec": 14.673
     },
     {
       "word": "and",
-      "startSec": 13.493,
-      "endSec": 14.073
+      "startSec": 14.673,
+      "endSec": 15.223
     },
     {
       "word": "zero",
-      "startSec": 14.073,
-      "endSec": 14.433
+      "startSec": 15.223,
+      "endSec": 15.59
     },
     {
       "word": "plants",
-      "startSec": 14.433,
-      "endSec": 14.833
+      "startSec": 15.59,
+      "endSec": 16.14
     },
     {
       "word": "anywhere",
-      "startSec": 14.833,
-      "endSec": 15.233
+      "startSec": 16.14,
+      "endSec": 16.557
     },
     {
       "word": "near",
-      "startSec": 15.233,
-      "endSec": 15.633
+      "startSec": 16.557,
+      "endSec": 16.857
     },
     {
       "word": "it.",
-      "startSec": 15.633,
-      "endSec": 15.815
+      "startSec": 16.857,
+      "endSec": 17.089
     },
     {
       "word": "For",
-      "startSec": 15.934,
-      "endSec": 16.191
+      "startSec": 17.189,
+      "endSec": 17.549
     },
     {
       "word": "ten",
-      "startSec": 16.191,
-      "endSec": 16.431
+      "startSec": 17.549,
+      "endSec": 17.899
     },
     {
       "word": "years,",
-      "startSec": 16.431,
-      "endSec": 17.111
+      "startSec": 17.899,
+      "endSec": 18.482
     },
     {
       "word": "marine",
-      "startSec": 17.191,
-      "endSec": 17.631
+      "startSec": 18.816,
+      "endSec": 19.049
     },
     {
       "word": "biologist",
-      "startSec": 17.631,
-      "endSec": 18.291
+      "startSec": 19.049,
+      "endSec": 19.716
     },
     {
       "word": "Andrew",
-      "startSec": 18.291,
-      "endSec": 18.831
+      "startSec": 19.716,
+      "endSec": 20.299
     },
     {
       "word": "Sweetman",
-      "startSec": 18.831,
-      "endSec": 19.451
+      "startSec": 20.299,
+      "endSec": 20.966
     },
     {
       "word": "thought",
-      "startSec": 19.451,
-      "endSec": 19.871
+      "startSec": 20.966,
+      "endSec": 21.332
     },
     {
       "word": "his",
-      "startSec": 19.871,
-      "endSec": 20.111
+      "startSec": 21.332,
+      "endSec": 21.616
     },
     {
       "word": "deep",
-      "startSec": 20.111,
-      "endSec": 20.371
+      "startSec": 21.616,
+      "endSec": 21.899
     },
     {
       "word": "sea",
-      "startSec": 20.371,
-      "endSec": 20.611
+      "startSec": 21.899,
+      "endSec": 22.149
     },
     {
       "word": "sensors",
-      "startSec": 20.611,
-      "endSec": 21.031
+      "startSec": 22.149,
+      "endSec": 22.616
     },
     {
       "word": "were",
-      "startSec": 21.031,
-      "endSec": 21.351
+      "startSec": 22.616,
+      "endSec": 22.949
     },
     {
       "word": "broken.",
-      "startSec": 21.351,
-      "endSec": 21.751
+      "startSec": 22.949,
+      "endSec": 23.399
     },
     {
       "word": "Then",
-      "startSec": 22.291,
-      "endSec": 22.511
+      "startSec": 23.999,
+      "endSec": 24.499
     },
     {
       "word": "a",
-      "startSec": 22.511,
-      "endSec": 22.791
+      "startSec": 24.633,
+      "endSec": 24.732
     },
     {
       "word": "backup",
-      "startSec": 22.791,
-      "endSec": 22.951
+      "startSec": 24.732,
+      "endSec": 24.949
     },
     {
       "word": "test",
-      "startSec": 22.951,
-      "endSec": 23.471
+      "startSec": 24.949,
+      "endSec": 25.499
     },
     {
       "word": "proved",
-      "startSec": 23.471,
-      "endSec": 23.851
+      "startSec": 25.499,
+      "endSec": 25.966
     },
     {
       "word": "the",
-      "startSec": 23.851,
-      "endSec": 24.351
+      "startSec": 25.966,
+      "endSec": 26.283
     },
     {
       "word": "readings",
-      "startSec": 24.351,
-      "endSec": 24.431
+      "startSec": 26.283,
+      "endSec": 26.549
     },
     {
       "word": "were",
-      "startSec": 24.371,
-      "endSec": 24.691
+      "startSec": 26.549,
+      "endSec": 26.866
     },
     {
       "word": "real.",
-      "startSec": 24.691,
-      "endSec": 24.931
+      "startSec": 26.866,
+      "endSec": 27.127
     },
     {
       "word": "The",
-      "startSec": 25.138,
-      "endSec": 25.409
+      "startSec": 27.227,
+      "endSec": 27.538
     },
     {
       "word": "source",
-      "startSec": 25.409,
-      "endSec": 25.669
+      "startSec": 27.538,
+      "endSec": 28.022
     },
     {
       "word": "was",
-      "startSec": 25.669,
-      "endSec": 25.909
+      "startSec": 28.022,
+      "endSec": 28.405
     },
     {
       "word": "sitting",
-      "startSec": 25.909,
-      "endSec": 26.169
+      "startSec": 28.405,
+      "endSec": 28.672
     },
     {
       "word": "right",
-      "startSec": 26.169,
-      "endSec": 26.569
+      "startSec": 28.672,
+      "endSec": 29.188
     },
     {
       "word": "on",
-      "startSec": 26.569,
-      "endSec": 26.829
+      "startSec": 29.188,
+      "endSec": 29.405
     },
     {
       "word": "the",
-      "startSec": 26.829,
-      "endSec": 26.949
+      "startSec": 29.405,
+      "endSec": 29.538
     },
     {
       "word": "ocean",
-      "startSec": 26.949,
-      "endSec": 27.329
+      "startSec": 29.538,
+      "endSec": 29.888
     },
     {
       "word": "floor.",
-      "startSec": 27.329,
-      "endSec": 27.949
+      "startSec": 29.888,
+      "endSec": 30.422
     },
     {
       "word": "Strange",
-      "startSec": 28.889,
-      "endSec": 28.969
+      "startSec": 31.038,
+      "endSec": 31.388
     },
     {
       "word": "metallic",
-      "startSec": 28.889,
-      "endSec": 29.429
+      "startSec": 31.388,
+      "endSec": 31.938
     },
     {
       "word": "rocks",
-      "startSec": 29.429,
-      "endSec": 29.889
+      "startSec": 31.938,
+      "endSec": 32.322
     },
     {
       "word": "called",
-      "startSec": 30.049,
-      "endSec": 30.249
+      "startSec": 32.322,
+      "endSec": 32.705
     },
     {
       "word": "nodules",
-      "startSec": 30.249,
-      "endSec": 30.869
+      "startSec": 32.705,
+      "endSec": 33.322
     },
     {
       "word": "were",
-      "startSec": 31.229,
-      "endSec": 31.329
+      "startSec": 33.322,
+      "endSec": 33.788
     },
     {
       "word": "generating",
-      "startSec": 31.329,
-      "endSec": 31.809
+      "startSec": 33.788,
+      "endSec": 34.255
     },
     {
       "word": "nearly",
-      "startSec": 31.809,
-      "endSec": 32.229
+      "startSec": 34.255,
+      "endSec": 34.722
     },
     {
       "word": "one",
-      "startSec": 32.229,
-      "endSec": 32.569
+      "startSec": 34.722,
+      "endSec": 35.072
     },
     {
       "word": "volt",
-      "startSec": 32.569,
-      "endSec": 32.949
+      "startSec": 35.072,
+      "endSec": 35.438
     },
     {
       "word": "of",
-      "startSec": 32.949,
-      "endSec": 33.449
+      "startSec": 35.438,
+      "endSec": 35.822
     },
     {
       "word": "natural",
-      "startSec": 33.449,
-      "endSec": 33.889
+      "startSec": 35.822,
+      "endSec": 36.288
     },
     {
       "word": "electricity.",
-      "startSec": 33.889,
-      "endSec": 34.369
+      "startSec": 36.288,
+      "endSec": 36.822
     },
     {
       "word": "Clustered",
-      "startSec": 34.817,
-      "endSec": 35.257
+      "startSec": 37.102,
+      "endSec": 37.806
     },
     {
       "word": "together",
-      "startSec": 35.257,
-      "endSec": 35.817
+      "startSec": 37.806,
+      "endSec": 38.289
     },
     {
       "word": "like",
-      "startSec": 35.817,
-      "endSec": 36.277
+      "startSec": 38.289,
+      "endSec": 38.756
     },
     {
       "word": "living",
-      "startSec": 36.277,
-      "endSec": 36.577
+      "startSec": 38.756,
+      "endSec": 39.106
     },
     {
       "word": "batteries,",
-      "startSec": 36.577,
-      "endSec": 37.097
+      "startSec": 39.106,
+      "endSec": 39.623
     },
     {
       "word": "those",
-      "startSec": 37.737,
-      "endSec": 37.897
+      "startSec": 40.189,
+      "endSec": 40.389
     },
     {
       "word": "rocks",
-      "startSec": 37.897,
-      "endSec": 38.197
+      "startSec": 40.389,
+      "endSec": 40.739
     },
     {
       "word": "were",
-      "startSec": 38.197,
-      "endSec": 38.477
+      "startSec": 40.739,
+      "endSec": 41.106
     },
     {
       "word": "splitting",
-      "startSec": 38.477,
-      "endSec": 38.857
+      "startSec": 41.106,
+      "endSec": 41.422
     },
     {
       "word": "seawater",
-      "startSec": 38.857,
-      "endSec": 39.397
+      "startSec": 41.422,
+      "endSec": 42.039
     },
     {
       "word": "straight",
-      "startSec": 39.397,
-      "endSec": 39.957
+      "startSec": 42.039,
+      "endSec": 42.556
     },
     {
       "word": "into",
-      "startSec": 39.957,
-      "endSec": 40.417
+      "startSec": 42.556,
+      "endSec": 42.823
     },
     {
       "word": "pure",
-      "startSec": 40.417,
-      "endSec": 40.737
+      "startSec": 42.823,
+      "endSec": 43.289
     },
     {
       "word": "oxygen",
-      "startSec": 40.737,
-      "endSec": 41.177
+      "startSec": 43.289,
+      "endSec": 43.723
     },
     {
       "word": "in",
-      "startSec": 41.177,
-      "endSec": 41.597
+      "startSec": 43.723,
+      "endSec": 44.123
     },
     {
       "word": "the",
-      "startSec": 41.597,
-      "endSec": 41.797
+      "startSec": 44.123,
+      "endSec": 44.322
     },
     {
       "word": "dark.",
-      "startSec": 41.797,
-      "endSec": 41.957
+      "startSec": 44.322,
+      "endSec": 44.573
     },
     {
       "word": "That",
-      "startSec": 42.077,
-      "endSec": 42.557
+      "startSec": 44.691,
+      "endSec": 45.162
     },
     {
       "word": "discovery",
-      "startSec": 42.557,
-      "endSec": 42.797
+      "startSec": 45.162,
+      "endSec": 45.745
     },
     {
       "word": "just",
-      "startSec": 42.797,
-      "endSec": 43.297
+      "startSec": 45.745,
+      "endSec": 46.612
     },
     {
       "word": "rewrote",
-      "startSec": 43.297,
-      "endSec": 43.777
+      "startSec": 46.612,
+      "endSec": 47.262
     },
     {
       "word": "biology.",
-      "startSec": 43.777,
-      "endSec": 44.317
+      "startSec": 47.262,
+      "endSec": 47.828
     },
     {
       "word": "Because",
-      "startSec": 44.977,
-      "endSec": 45.177
+      "startSec": 48.445,
+      "endSec": 48.845
     },
     {
       "word": "if",
-      "startSec": 45.177,
-      "endSec": 45.417
+      "startSec": 48.845,
+      "endSec": 49.162
     },
     {
       "word": "dark",
-      "startSec": 45.417,
-      "endSec": 45.717
+      "startSec": 49.162,
+      "endSec": 49.462
     },
     {
       "word": "oceans",
-      "startSec": 45.717,
-      "endSec": 46.137
+      "startSec": 49.462,
+      "endSec": 49.862
     },
     {
       "word": "can",
-      "startSec": 46.137,
-      "endSec": 46.437
+      "startSec": 49.862,
+      "endSec": 50.145
     },
     {
       "word": "make",
-      "startSec": 46.437,
-      "endSec": 46.657
+      "startSec": 50.145,
+      "endSec": 50.428
     },
     {
       "word": "oxygen",
-      "startSec": 46.657,
-      "endSec": 47.097
+      "startSec": 50.428,
+      "endSec": 50.845
     },
     {
       "word": "without",
-      "startSec": 47.097,
-      "endSec": 47.697
+      "startSec": 50.845,
+      "endSec": 51.378
     },
     {
       "word": "sunlight,",
-      "startSec": 47.697,
-      "endSec": 48.397
+      "startSec": 51.378,
+      "endSec": 51.995
     },
     {
       "word": "alien",
-      "startSec": 48.757,
-      "endSec": 48.957
+      "startSec": 52.545,
+      "endSec": 52.695
     },
     {
       "word": "oceans",
-      "startSec": 48.957,
-      "endSec": 49.497
+      "startSec": 52.695,
+      "endSec": 53.195
     },
     {
       "word": "on",
-      "startSec": 49.497,
-      "endSec": 49.877
+      "startSec": 53.195,
+      "endSec": 53.512
     },
     {
       "word": "distant",
-      "startSec": 49.877,
-      "endSec": 50.237
+      "startSec": 53.512,
+      "endSec": 53.895
     },
     {
       "word": "moons",
-      "startSec": 50.237,
-      "endSec": 50.697
+      "startSec": 53.895,
+      "endSec": 54.328
     },
     {
       "word": "could",
-      "startSec": 50.697,
-      "endSec": 51.157
+      "startSec": 54.328,
+      "endSec": 54.612
     },
     {
       "word": "hold",
-      "startSec": 51.157,
-      "endSec": 51.437
+      "startSec": 54.612,
+      "endSec": 54.862
     },
     {
       "word": "life",
-      "startSec": 51.437,
-      "endSec": 51.817
+      "startSec": 54.862,
+      "endSec": 55.262
     },
     {
       "word": "right",
-      "startSec": 51.817,
-      "endSec": 52.157
+      "startSec": 55.262,
+      "endSec": 55.578
     },
     {
       "word": "now.",
-      "startSec": 52.157,
-      "endSec": 52.697
+      "startSec": 55.578,
+      "endSec": 56.062
     },
     {
       "word": "Do",
-      "startSec": 52.957,
-      "endSec": 53.097
+      "startSec": 56.595,
+      "endSec": 56.795
     },
     {
       "word": "you",
-      "startSec": 53.097,
-      "endSec": 53.257
+      "startSec": 56.795,
+      "endSec": 56.995
     },
     {
       "word": "think",
-      "startSec": 53.257,
-      "endSec": 53.457
+      "startSec": 56.995,
+      "endSec": 57.245
     },
     {
       "word": "we",
-      "startSec": 53.457,
-      "endSec": 53.617
+      "startSec": 57.245,
+      "endSec": 57.445
     },
     {
       "word": "are",
-      "startSec": 53.617,
-      "endSec": 53.797
+      "startSec": 57.445,
+      "endSec": 57.712
     },
     {
       "word": "really",
-      "startSec": 53.797,
-      "endSec": 54.117
+      "startSec": 57.712,
+      "endSec": 57.928
     },
     {
       "word": "alone?",
-      "startSec": 54.117,
-      "endSec": 54.477
+      "startSec": 57.928,
+      "endSec": 58.378
     }
   ],
   "speechIntervals": [
     [
-      0.06,
-      8.573
+      0.05,
+      9.4
     ],
     [
-      8.693,
-      15.814
+      9.5,
+      17.089
     ],
     [
-      15.934,
-      25.018
+      17.189,
+      27.127
     ],
     [
-      25.138,
-      34.697
+      27.227,
+      37.002
     ],
     [
-      34.817,
-      41.957
+      37.102,
+      44.591
     ],
     [
-      42.077,
-      54.623
+      44.691,
+      58.427
     ]
   ],
   "voiceoverSrc": "audio/dark-oxygen-13000ft-3d-voiceover.wav",
-  "musicSrc": "audio/dark-oxygen-13000ft-3d-deep-ocean-abyss.wav"
+  "musicSrc": "audio/dark-oxygen-13000ft-3d-deep-ocean-abyss.wav",
+  "voiceTempo": 1.2
 }

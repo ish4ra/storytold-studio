@@ -19,7 +19,8 @@
   },
   "voiceProvider": "gemini",
   "voice": "Fenrir",
-  "voiceStylePrompt": "Narrate like a deep, captivating deep-sea science documentary narrator—calm authority, subtle wonder and mystery, rich resonant tone, natural breathing pauses.",
+  "voiceStylePrompt": "Narrate like a deep, captivating deep-sea science documentary narrator. Calm authority, subtle wonder and mystery, rich resonant tone, natural breathing pauses.",
+  "voiceTempo": 1.2,
   "fallbackVoice": {
     "provider": "kokoro",
     "voice": "bm_george"

@@ -170,6 +170,33 @@ def audio_to_pcm_wav(
         return wf.getnframes() / float(wf.getframerate())
 
 
+def apply_voice_tempo(
+    wav_path: Path,
+    word_events: List[Dict[str, Any]],
+    tempo: float,
+    ffmpeg_bin: str | None,
+    ffmpeg_env: Dict[str, str] | None,
+) -> Tuple[float, List[Dict[str, Any]]]:
+    """Pitch-preserving time-stretch (ffmpeg atempo) of a scene WAV; word timestamps scale by 1/tempo."""
+    if abs(tempo - 1.0) < 1e-3 or not ffmpeg_bin:
+        with wave.open(str(wav_path), "rb") as wf:
+            return wf.getnframes() / float(wf.getframerate()), word_events
+    out = wav_path.with_name(wav_path.stem + "_tempo.wav")
+    subprocess.run(
+        [ffmpeg_bin, "-y", "-i", str(wav_path), "-filter:a", f"atempo={tempo:.4f}",
+         "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(out)],
+        check=True, env=ffmpeg_env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    out.replace(wav_path)
+    with wave.open(str(wav_path), "rb") as wf:
+        dur = wf.getnframes() / float(wf.getframerate())
+    scaled = [
+        {**ev, "startSec": round(ev["startSec"] / tempo, 3), "endSec": round(ev["endSec"] / tempo, 3)}
+        for ev in word_events
+    ]
+    return dur, scaled
+
+
 def write_float_mono_wav(samples: np.ndarray, sample_rate: int, out_path: Path) -> float:
     """Resample float32 mono array to 44.1kHz 16-bit PCM WAV with gentle broadcast normalization."""
     arr = np.asarray(samples, dtype=np.float32).flatten()
@@ -393,6 +420,36 @@ def synth_scene_elevenlabs(
 # ---------------------------------------------------------------------------
 # Provider 2: Gemini 2.5 Flash Preview TTS (human cinematic narration + prompt)
 # ---------------------------------------------------------------------------
+def _gemini_request_with_retry(req: urllib.request.Request, max_attempts: int = 6) -> Dict[str, Any]:
+    """POST to Gemini, retrying 429/5xx with backoff (honours the API's RetryInfo.retryDelay)."""
+    import re
+    import time
+    import urllib.error
+
+    for attempt in range(1, max_attempts + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as err:
+            body = err.read().decode("utf-8", errors="replace")
+            retryable = err.code == 429 or 500 <= err.code < 600
+            if not retryable or attempt == max_attempts:
+                raise RuntimeError(f"Gemini TTS HTTP {err.code}: {body[:600]}") from err
+            m = re.search(r'"retryDelay":\s*"(\d+(?:\.\d+)?)s"', body)
+            delay = float(m.group(1)) + 1.0 if m else min(60.0, 5.0 * 2 ** (attempt - 1))
+            if delay > 120.0:
+                # Daily (per-day) quota exhausted: the API asks us to wait hours. Fail fast instead.
+                raise RuntimeError(
+                    f"Gemini TTS quota exhausted (retry suggested in {delay / 3600:.1f}h): {body[:400]}"
+                ) from err
+            print(
+                f"  [Gemini] HTTP {err.code} (attempt {attempt}/{max_attempts}); retrying in {delay:.0f}s...",
+                flush=True,
+            )
+            time.sleep(delay)
+    raise RuntimeError("unreachable")
+
+
 def synth_scene_gemini(
     text: str,
     voice: str,
@@ -429,8 +486,7 @@ def synth_scene_gemini(
         headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    data = _gemini_request_with_retry(req)
 
     part = data["candidates"][0]["content"]["parts"][0]["inlineData"]
     pcm_raw = base64.b64decode(part["data"])
@@ -793,6 +849,7 @@ def build_episode(
         rate = episode.get("voiceRate", "-3%")
         pitch = episode.get("voicePitch", "-2Hz")
         kokoro_speed = float(episode.get("kokoroSpeed", 0.92))
+        voice_tempo = min(2.0, max(0.5, float(episode.get("voiceTempo", 1.0))))
         style_prompt = episode.get(
             "voiceStylePrompt",
             "Read in a deep, calm, suspenseful documentary narrator voice with natural pacing and subtle dramatic pauses.",
@@ -835,6 +892,12 @@ def build_episode(
                     else:
                         audio_dur, word_events = synth_scene_edge(
                             narration, voice, rate, pitch, wav_path, tmp, ffmpeg_bin, ffmpeg_env
+                        )
+
+                    # Optional pitch-preserving speed-up (e.g. slow, deliberate Gemini narrators)
+                    if abs(voice_tempo - 1.0) >= 1e-3:
+                        audio_dur, word_events = apply_voice_tempo(
+                            wav_path, word_events, voice_tempo, ffmpeg_bin, ffmpeg_env
                         )
 
                     word_events = reconcile_words_with_script(narration, word_events)
