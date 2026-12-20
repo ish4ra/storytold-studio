@@ -17,11 +17,11 @@ export type BrainPosterThumbProps = {
   branded?: boolean;
 };
 
-const ANTON = 'StoryToldAnton';
+export const ANTON = 'StoryToldAnton';
 const SANS = '"Inter Display", "Inter", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif';
 
 /** Loads the bundled OFL Anton display face before the still is captured */
-function useAntonFont(): boolean {
+export function useAntonFont(): boolean {
   const [ready, setReady] = useState(false);
   const [handle] = useState(() => delayRender('Loading Anton display font'));
   useEffect(() => {

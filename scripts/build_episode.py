@@ -26,6 +26,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 import wave
@@ -209,6 +210,53 @@ def write_float_mono_wav(samples: np.ndarray, sample_rate: int, out_path: Path) 
 _WHISPER_MODEL = None
 
 
+def _norm_token(tok: str) -> str:
+    return "".join(ch for ch in tok.lower() if ch.isalnum())
+
+
+def snap_to_script(heard: List[Dict[str, Any]], script_text: str) -> List[Dict[str, Any]]:
+    """
+    Keep Whisper's timings but display the exact script words. Whisper (tiny.en) can mishear
+    ("fear center panics" -> "fierce interpanics") or split compounds ("brainstem" -> "brain stem");
+    captions must always show what the narration actually says. Matching runs are copied 1:1;
+    mismatched runs share their heard time span, weighted by character length.
+    """
+    import difflib
+
+    tokens = script_text.split()
+    if not tokens or not heard:
+        return heard
+    a = [_norm_token(t) for t in tokens]
+    b = [_norm_token(w["word"]) for w in heard]
+    out: List[Dict[str, Any]] = [dict(word=t, startSec=0.0, endSec=0.0) for t in tokens]
+    sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if i1 == i2:
+            continue  # Whisper heard extra words: their time folds into neighbours
+        if tag == "equal":
+            for k in range(i2 - i1):
+                out[i1 + k]["startSec"] = heard[j1 + k]["startSec"]
+                out[i1 + k]["endSec"] = heard[j1 + k]["endSec"]
+            continue
+        if j2 > j1:
+            span0, span1 = float(heard[j1]["startSec"]), float(heard[j2 - 1]["endSec"])
+        else:
+            span0 = float(heard[j1 - 1]["endSec"]) if j1 > 0 else 0.0
+            span1 = float(heard[j1]["startSec"]) if j1 < len(heard) else span0 + 0.3 * (i2 - i1)
+        weights = [max(len(t), 2) for t in tokens[i1:i2]]
+        total = float(sum(weights))
+        cursor = span0
+        for k, wgt in enumerate(weights):
+            dur = (span1 - span0) * wgt / total
+            out[i1 + k]["startSec"] = cursor
+            out[i1 + k]["endSec"] = cursor + max(dur, 0.06)
+            cursor += dur
+    for w in out:
+        w["startSec"] = round(float(w["startSec"]), 3)
+        w["endSec"] = round(max(float(w["endSec"]), w["startSec"] + 0.06), 3)
+    return out
+
+
 def align_words_whisper(wav_path: Path, fallback_text: str, audio_dur: float) -> List[Dict[str, Any]]:
     """Extract millisecond-accurate word timestamps locally using faster-whisper."""
     global _WHISPER_MODEL
@@ -258,7 +306,7 @@ def align_words_whisper(wav_path: Path, fallback_text: str, audio_dur: float) ->
                     }
                 )
         if words:
-            return words
+            return snap_to_script(words, fallback_text)
     except Exception as exc:
         print(f"[StoryTold] Whisper alignment fallback ({exc}); using weighted word pacing.")
 
@@ -360,17 +408,71 @@ def synth_scene_elevenlabs(
 # ---------------------------------------------------------------------------
 # Provider 2: Gemini 2.5 Flash Preview TTS (human cinematic narration + prompt)
 # ---------------------------------------------------------------------------
+TTS_CACHE_DIR = ROOT / ".cache" / "tts"
+
+
+def apply_voice_tempo(
+    wav_path: Path, tempo: float, ffmpeg_bin: str | None, ffmpeg_env: Dict[str, str] | None
+) -> float:
+    """
+    Pitch-preserving time-stretch (ffmpeg atempo/WSOLA) of a 44.1kHz mono WAV in place.
+    Lets a slow, breathy narrator take hit the Shorts window without re-synthesis or
+    changing the voice's pitch. Returns the new duration in seconds.
+    """
+    if abs(tempo - 1.0) < 1e-3:
+        with wave.open(str(wav_path), "rb") as wf:
+            return wf.getnframes() / float(wf.getframerate())
+    if not ffmpeg_bin:
+        raise RuntimeError("voiceTempo needs ffmpeg (npm install provides Remotion's bundled ffmpeg).")
+    # atempo accepts 0.5..2.0 per instance; chain for anything outside
+    filters: List[str] = []
+    rem = tempo
+    while rem > 2.0:
+        filters.append("atempo=2.0")
+        rem /= 2.0
+    while rem < 0.5:
+        filters.append("atempo=0.5")
+        rem /= 0.5
+    filters.append(f"atempo={rem:.5f}")
+    tmp_out = wav_path.with_name(wav_path.stem + "-tempo.wav")
+    subprocess.run(
+        [ffmpeg_bin, "-y", "-loglevel", "error", "-i", str(wav_path), "-filter:a", ",".join(filters),
+         "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(tmp_out)],
+        check=True,
+        env=ffmpeg_env,
+    )
+    tmp_out.replace(wav_path)
+    with wave.open(str(wav_path), "rb") as wf:
+        return wf.getnframes() / float(wf.getframerate())
+
+
 def synth_scene_gemini(
     text: str,
     voice: str,
     style_prompt: str,
     wav_path: Path,
+    tempo: float = 1.0,
+    ffmpeg_bin: str | None = None,
+    ffmpeg_env: Dict[str, str] | None = None,
 ) -> Tuple[float, List[Dict[str, Any]]]:
+    import hashlib
+
+    voice_name = voice if voice and voice[0].isupper() else "Charon"
+    # Raw Gemini takes are cached per (voice, style, text) so tempo/music rebuilds cost 0 API calls.
+    # Delete .cache/tts/ (or edit the narration) to force a fresh take.
+    cache_key = hashlib.sha1(f"gemini|{voice_name}|{style_prompt}|{text}".encode("utf-8")).hexdigest()[:20]
+    cache_pcm = TTS_CACHE_DIR / f"gemini-{cache_key}.pcm"
+    if cache_pcm.exists():
+        print(f"  [Gemini TTS] Reusing cached take {cache_pcm.name}")
+        samples = np.frombuffer(cache_pcm.read_bytes(), dtype="<i2").astype(np.float32) / 32768.0
+        write_float_mono_wav(samples, 24000, wav_path)
+        dur = apply_voice_tempo(wav_path, tempo, ffmpeg_bin, ffmpeg_env)
+        return dur, align_words_whisper(wav_path, text, dur)
+
     api_key = (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "").strip()
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY is not set.")
 
-    voice_name = voice if voice and voice[0].isupper() else "Charon"
     if voice_name not in GEMINI_CINEMATIC_VOICES:
         print(
             f"  [Gemini TTS] Note: '{voice_name}' is not a curated cinematic narrator. "
@@ -380,33 +482,73 @@ def synth_scene_gemini(
         "https://generativelanguage.googleapis.com/v1beta/models/"
         "gemini-2.5-flash-preview-tts:generateContent"
     )
-    prompt_text = f"{style_prompt}\n\n{text}" if style_prompt else text
-    payload = json.dumps(
-        {
-            "contents": [{"parts": [{"text": prompt_text}]}],
-            "generationConfig": {
-                "responseModalities": ["AUDIO"],
-                "speechConfig": {
-                    "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}
+    def _request(prompt_text: str) -> Dict[str, Any]:
+        payload = json.dumps(
+            {
+                "contents": [{"parts": [{"text": prompt_text}]}],
+                "generationConfig": {
+                    "responseModalities": ["AUDIO"],
+                    "speechConfig": {
+                        "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}
+                    },
                 },
-            },
-        }
-    ).encode("utf-8")
+            }
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            return json.loads(resp.read().decode("utf-8"))
 
-    req = urllib.request.Request(
-        url,
-        data=payload,
-        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    # Gemini TTS occasionally returns a candidate with no audio (finishReason OTHER) or
+    # stalls; retry with backoff, and after two misses frame the text explicitly as a script.
+    part = None
+    last_err = ""
+    for attempt in range(6):
+        if style_prompt and attempt >= 2:
+            prompt_text = f"{style_prompt}\n\nRead aloud the following narration exactly as written:\n\n{text}"
+        else:
+            prompt_text = f"{style_prompt}\n\n{text}" if style_prompt else text
+        try:
+            data = _request(prompt_text)
+            cand = (data.get("candidates") or [{}])[0]
+            parts = (cand.get("content") or {}).get("parts") or []
+            if parts and "inlineData" in parts[0]:
+                part = parts[0]["inlineData"]
+                break
+            last_err = f"no audio in response (finishReason={cand.get('finishReason')})"
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", "replace")
+            last_err = f"HTTP {exc.code}"
+            hinted = 0.0
+            if exc.code == 429:
+                import re as _re
 
-    part = data["candidates"][0]["content"]["parts"][0]["inlineData"]
+                if "PerDay" in body:
+                    raise RuntimeError(f"Gemini TTS daily quota exhausted: {body[:400]}")
+                m = _re.search(r'"retryDelay":\s*"(\d+(?:\.\d+)?)s"', body)
+                hinted = float(m.group(1)) + 2.0 if m else 0.0
+            wait = max(hinted, 6 * (attempt + 1))
+            print(f"  [Gemini TTS] Attempt {attempt + 1} failed: {last_err}; retrying in {wait:.0f}s...")
+            time.sleep(wait)
+            continue
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_err = str(exc)
+        wait = 6 * (attempt + 1)
+        print(f"  [Gemini TTS] Attempt {attempt + 1} failed: {last_err}; retrying in {wait}s...")
+        time.sleep(wait)
+    if part is None:
+        raise RuntimeError(f"Gemini TTS failed after retries: {last_err}")
     pcm_raw = base64.b64decode(part["data"])
+    TTS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    cache_pcm.write_bytes(pcm_raw)
     # Gemini 2.5 Flash TTS returns 24kHz 16-bit mono signed PCM
     samples = np.frombuffer(pcm_raw, dtype="<i2").astype(np.float32) / 32768.0
-    dur = write_float_mono_wav(samples, 24000, wav_path)
+    write_float_mono_wav(samples, 24000, wav_path)
+    dur = apply_voice_tempo(wav_path, tempo, ffmpeg_bin, ffmpeg_env)
     words = align_words_whisper(wav_path, text, dur)
     return dur, words
 
@@ -752,6 +894,10 @@ def build_episode(
         rate = episode.get("voiceRate", "-3%")
         pitch = episode.get("voicePitch", "-2Hz")
         kokoro_speed = float(episode.get("kokoroSpeed", 0.92))
+        # Optional pitch-preserving narration speed-up (Gemini takes), e.g. 1.2
+        voice_tempo = float(episode.get("voiceTempo", 1.0))
+        if abs(voice_tempo - 1.0) > 1e-3:
+            print(f"[StoryTold v4] voiceTempo={voice_tempo:.3f} (pitch-preserving time-stretch)")
         style_prompt = episode.get(
             "voiceStylePrompt",
             GEMINI_DEFAULT_STYLE_PROMPT
@@ -787,7 +933,8 @@ def build_episode(
                         )
                     elif provider == "gemini":
                         audio_dur, word_events = synth_scene_gemini(
-                            narration, voice, style_prompt, wav_path
+                            narration, voice, style_prompt, wav_path,
+                            tempo=voice_tempo, ffmpeg_bin=ffmpeg_bin, ffmpeg_env=ffmpeg_env,
                         )
                     elif provider == "kokoro":
                         audio_dur, word_events = synth_scene_kokoro(

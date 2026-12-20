@@ -210,6 +210,16 @@ const StoryToldVideoInner: React.FC<{
   const hud = useHud();
   const currentSec = frame / fps;
 
+  // Pure WebGL episodes (brain3d-* / sleep3d-*) carry exact art-directed light colors:
+  // keep the HUD's contrast grade but never desaturate them.
+  const isWebGlEpisode = episode.scenes.every(
+    (s) => s.type === 'animated-scene' && /^(brain3d|sleep3d)-/.test(s.animationId)
+  );
+  const sceneFilter =
+    isWebGlEpisode && hud.sceneFilter
+      ? hud.sceneFilter.replace(/saturate\([^)]*\)\s*/g, '').trim() || undefined
+      : hud.sceneFilter;
+
   const isShortsPacing = episode.pacing === 'shorts';
   const seamlessLoop = Boolean(episode.seamlessLoop);
   const viralMotion = Boolean(episode.viralMotion ?? isShortsPacing);
@@ -291,7 +301,7 @@ const StoryToldVideoInner: React.FC<{
       })}
 
       {/* Visual Scene Timeline (noir-cinema grades the whole scene layer) */}
-      <AbsoluteFill style={{ filter: hud.sceneFilter }}>
+      <AbsoluteFill style={{ filter: sceneFilter }}>
         {episode.scenes.map((scene, idx) => {
           const startFrame = Math.round((scene.startSec ?? 0) * fps);
           const endFrame = Math.round(

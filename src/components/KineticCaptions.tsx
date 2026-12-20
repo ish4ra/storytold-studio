@@ -423,14 +423,16 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
   const accent = theme.accentPrimary;
   const keywordColor = theme.accentOverridden ? theme.accentPrimary : theme.accentAlert;
 
-  // noir-minimal: wide tracked caps -> explicit balanced lines (never a lone word on a line)
+  // noir-minimal & bold-kinetic: explicit balanced lines that never wrap, so no line ever
+  // holds a lone word (short phrases shrink to fit one line instead of breaking 2+1)
+  const balanced = styleMode === 'noir-minimal' || styleMode === 'bold-kinetic';
   const availWidth = (width - layout.padX * 2) * (layout.isVertical ? 0.92 : 0.74) - 32;
   const trackingEm = parseFloat(spec.letterSpacing) || 0;
   const charWidth = (size: number) => size * ((spec.uppercase ? 0.66 : 0.56) + trackingEm);
   const fitsAt = (size: number) => (chars: number) => chars * charWidth(size) <= availWidth;
   let fontSize = baseFontSize;
   let lines: WordTimestamp[][] = [activePhrase.words];
-  if (styleMode === 'noir-minimal') {
+  if (balanced) {
     lines = balanceLines(activePhrase.words, fitsAt(baseFontSize));
     const longest = Math.max(
       ...lines.map((ln) => ln.reduce((n, w) => n + w.word.length, 0) + ln.length - 1)
@@ -468,12 +470,12 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
     >
       <div
         style={
-          styleMode === 'noir-minimal'
+          balanced
             ? { ...containerStyle, flexDirection: 'column', flexWrap: 'nowrap', alignItems: 'center' }
             : containerStyle
         }
       >
-        {(styleMode === 'noir-minimal' ? lines : [activePhrase.words]).map((lineWords, li, all) => {
+        {(balanced ? lines : [activePhrase.words]).map((lineWords, li, all) => {
           const offset = all.slice(0, li).reduce((n, ln) => n + ln.length, 0);
           const rendered = lineWords.map((w, j) => {
           const i = offset + j;
@@ -518,7 +520,7 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
                     WebkitTextStroke: '3px #000000',
                     paintOrder: 'stroke fill',
                     textShadow: `0 4px 12px rgba(0,0,0,0.75)${level > 0.3 ? `, 0 0 ${Math.round(18 * level)}px ${accent}66` : ''}`,
-                    transform: `scale(${(1 + 0.12 * level).toFixed(4)})`,
+                    transform: `scale(${(1 + 0.08 * level).toFixed(4)})`,
                     transformOrigin: 'center bottom',
                   }}
                 >
@@ -583,10 +585,16 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
               );
           }
           });
-          return styleMode === 'noir-minimal' ? (
+          return balanced ? (
             <div
               key={`line-${li}`}
-              style={{ display: 'flex', flexWrap: 'nowrap', justifyContent: 'center', gap: spec.gap.split(' ').pop() }}
+              style={{
+                display: 'flex',
+                flexWrap: 'nowrap',
+                justifyContent: 'center',
+                // bold-kinetic pops the active word (scale), so keep a font-relative gap that it can't eat
+                gap: styleMode === 'bold-kinetic' ? `${Math.round(fontSize * 0.4)}px` : spec.gap.split(' ').pop(),
+              }}
             >
               {rendered}
             </div>

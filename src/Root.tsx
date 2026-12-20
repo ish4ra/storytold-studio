@@ -6,6 +6,10 @@ import { FischerAuraEdit } from './components/edit/FischerAuraEdit';
 import { FischerPosterThumb, FischerPosterThumbProps } from './components/edit/FischerPosterThumb';
 import { TriestePosterThumb, TriestePosterThumbProps } from './components/animations/trieste/TriestePosterThumb';
 import { BrainPosterThumb, BrainPosterThumbProps } from './components/animations/brain3d/BrainPosterThumb';
+import {
+  SleepParalysisPosterThumb,
+  SleepParalysisPosterThumbProps,
+} from './components/animations/sleep3d/SleepParalysisPosterThumb';
 import { EpisodeConfig } from './types/episode';
 import activeEpisodeRaw from './data/active-episode.json';
 import fischerManifestRaw from './data/fischer-aura-manifest.json';
@@ -171,6 +175,20 @@ export const RemotionRoot: React.FC = () => {
         width={1280}
         height={720}
         defaultProps={{ branded: true } satisfies BrainPosterThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-SleepParalysis-YT"
+        component={SleepParalysisPosterThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'yt', branded: true } satisfies SleepParalysisPosterThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-SleepParalysis-TikTok"
+        component={SleepParalysisPosterThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'tiktok', branded: false } satisfies SleepParalysisPosterThumbProps}
       />
     </>
   );

@@ -41,6 +41,14 @@ import {
   Brain3DHookIgnition,
   Brain3DMemoryEcho,
 } from '../animations/brain3d';
+import {
+  Sleep3DGlitchAwake,
+  Sleep3DHookAwakening,
+  Sleep3DParalysisSwitch,
+  Sleep3DReleaseEnding,
+  Sleep3DRemDreams,
+  Sleep3DShadowAmygdala,
+} from '../animations/sleep3d';
 import { useStoryTheme } from '../../theme';
 import { useHud } from '../../hud';
 import { SceneHeadline } from '../hud/SceneHeadline';
@@ -79,6 +87,13 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'brain3d-gamma-surge': Brain3DGammaSurge,
   'brain3d-memory-echo': Brain3DMemoryEcho,
   'brain3d-final-question': Brain3DFinalQuestion,
+  // Sleep Paralysis — pure @remotion/three midnight neuroscience thriller scenes
+  'sleep3d-hook-awakening': Sleep3DHookAwakening,
+  'sleep3d-rem-dreams': Sleep3DRemDreams,
+  'sleep3d-paralysis-switch': Sleep3DParalysisSwitch,
+  'sleep3d-glitch-awake': Sleep3DGlitchAwake,
+  'sleep3d-shadow-amygdala': Sleep3DShadowAmygdala,
+  'sleep3d-release-ending': Sleep3DReleaseEnding,
 };
 
 export const AnimatedStoryScene: React.FC<{

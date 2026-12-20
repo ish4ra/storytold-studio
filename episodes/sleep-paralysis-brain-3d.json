@@ -1,0 +1,66 @@
+{
+  "id": "sleep-paralysis-brain-3d",
+  "channelName": "STORYTOLD",
+  "title": "What Actually Happens to Your Brain During Sleep Paralysis",
+  "fps": 30,
+  "voiceProvider": "gemini",
+  "voice": "Charon",
+  "voiceStylePrompt": "Narrate like a hushed, gripping late-night Netflix neuroscience documentary narrator. Deep resonant voice, eerie calm authority, natural breathing pauses, subtle tension.",
+  "voiceTempo": 1.24,
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": true,
+  "viralMotion": false,
+  "musicStyle": "midnight-mystery",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.28,
+    "duckedVolume": 0.12
+  },
+  "themePreset": "noir-coldcase",
+  "accentColor": "#EF4444",
+  "captionStyle": "bold-kinetic",
+  "hudStyle": "noir-cinema",
+  "scenes": [
+    {
+      "id": "scene-01-hook",
+      "type": "animated-scene",
+      "animationId": "sleep3d-hook-awakening",
+      "sfx": [{ "type": "impact-boom", "atSceneSec": 0.05, "volume": 0.36 }],
+      "narration": "You wake up at three in the morning. Your eyes are wide open, your mind is completely awake, yet you cannot move a single muscle."
+    },
+    {
+      "id": "scene-02-intro",
+      "type": "animated-scene",
+      "animationId": "sleep3d-rem-dreams",
+      "narration": "This is sleep paralysis, and what is happening inside your brain during those seconds is terrifying."
+    },
+    {
+      "id": "scene-03-rem-atonia",
+      "type": "animated-scene",
+      "animationId": "sleep3d-paralysis-switch",
+      "sfx": [{ "type": "heartbeat", "atSceneSec": 0.3, "volume": 0.28 }],
+      "narration": "Every night during vivid dreaming, your brainstem releases special chemicals that shut down your spinal cord, paralyzing your body so you do not act out your dreams."
+    },
+    {
+      "id": "scene-04-glitch",
+      "type": "animated-scene",
+      "animationId": "sleep3d-glitch-awake",
+      "keyBeat": true,
+      "sfx": [{ "type": "riser", "atSceneSec": 0.1, "volume": 0.28 }],
+      "narration": "Normally, that switch turns off before you wake up. Sometimes, your conscious brain glitches and wakes up seconds too early while the paralysis lock is still on."
+    },
+    {
+      "id": "scene-05-hallucinations",
+      "type": "animated-scene",
+      "animationId": "sleep3d-shadow-amygdala",
+      "narration": "Trapped in a frozen body, your brain's fear center panics and starts blending leftover dreams into your dark room, creating shadows or a heavy weight on your chest."
+    },
+    {
+      "id": "scene-06-ending",
+      "type": "animated-scene",
+      "animationId": "sleep3d-release-ending",
+      "narration": "It feels like a nightmare, but it is just your brain waking up in the wrong order. Has this ever happened to you?"
+    }
+  ]
+}

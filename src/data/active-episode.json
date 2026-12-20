@@ -1,12 +1,12 @@
 {
-  "id": "brain-final-30-seconds-3d",
+  "id": "sleep-paralysis-brain-3d",
   "channelName": "STORYTOLD",
-  "title": "What Happens to Your Brain in the Final 30 Seconds of Life",
+  "title": "What Actually Happens to Your Brain During Sleep Paralysis",
   "fps": 30,
   "voiceProvider": "gemini",
   "voice": "Charon",
-  "kokoroSpeed": 1.0,
-  "voiceStylePrompt": "Narrate like a hushed, awe-inspired Netflix science documentary narrator—warm, deep, intimate, unhurried, with natural breathing pauses and quiet emotional gravity.",
+  "voiceStylePrompt": "Narrate like a hushed, gripping late-night Netflix neuroscience documentary narrator. Deep resonant voice, eerie calm authority, natural breathing pauses, subtle tension.",
+  "voiceTempo": 1.24,
   "pacing": "shorts",
   "seamlessLoop": false,
   "autoSfx": true,
@@ -17,32 +17,32 @@
     "normalVolume": 0.28,
     "duckedVolume": 0.12
   },
-  "themePreset": "apollo-space",
-  "accentColor": "#FBBF24",
-  "captionStyle": "noir-minimal",
-  "hudStyle": "minimal-cinema",
+  "themePreset": "noir-coldcase",
+  "accentColor": "#EF4444",
+  "captionStyle": "bold-kinetic",
+  "hudStyle": "noir-cinema",
   "scenes": [
     {
       "id": "scene-01-hook",
       "type": "animated-scene",
-      "animationId": "brain3d-hook-ignition",
+      "animationId": "sleep3d-hook-awakening",
       "sfx": [
         {
           "type": "impact-boom",
           "atSceneSec": 0.05,
-          "volume": 0.35
+          "volume": 0.36
         }
       ],
-      "narration": "In twenty twenty-two, doctors accidentally recorded a human brain at the exact moment of death—and what they saw stunned science.",
+      "narration": "You wake up at three in the morning. Your eyes are wide open, your mind is completely awake, yet you cannot move a single muscle.",
       "startSec": 0.0,
-      "endSec": 8.92,
-      "durationSec": 8.92
+      "endSec": 9.939,
+      "durationSec": 9.939
     },
     {
-      "id": "scene-02-eeg",
+      "id": "scene-02-intro",
       "type": "animated-scene",
-      "animationId": "brain3d-eeg-capture",
-      "narration": "An eighty-seven-year-old patient in Kentucky was hooked up to an E-E-G scanner when his heart suddenly stopped beating.",
+      "animationId": "sleep3d-rem-dreams",
+      "narration": "This is sleep paralysis, and what is happening inside your brain during those seconds is terrifying.",
       "sfx": [
         {
           "type": "whoosh",
@@ -50,14 +50,14 @@
           "volume": 0.28
         }
       ],
-      "startSec": 8.92,
-      "endSec": 16.702,
-      "durationSec": 7.782
+      "startSec": 9.939,
+      "endSec": 17.16,
+      "durationSec": 7.221
     },
     {
-      "id": "scene-03-silence",
+      "id": "scene-03-rem-atonia",
       "type": "animated-scene",
-      "animationId": "brain3d-heart-stop",
+      "animationId": "sleep3d-paralysis-switch",
       "sfx": [
         {
           "type": "whoosh",
@@ -66,19 +66,20 @@
         },
         {
           "type": "heartbeat",
-          "atSceneSec": 0.2,
-          "volume": 0.3
+          "atSceneSec": 0.3,
+          "volume": 0.28
         }
       ],
-      "narration": "Everyone expected his brain to shut down instantly into darkness. Instead, for thirty full seconds after his heart stopped—something woke up.",
-      "startSec": 16.702,
-      "endSec": 26.152,
-      "durationSec": 9.449
+      "narration": "Every night during vivid dreaming, your brainstem releases special chemicals that shut down your spinal cord, paralyzing your body so you do not act out your dreams.",
+      "startSec": 17.16,
+      "endSec": 26.733,
+      "durationSec": 9.573
     },
     {
-      "id": "scene-04-gamma-storm",
+      "id": "scene-04-glitch",
       "type": "animated-scene",
-      "animationId": "brain3d-gamma-surge",
+      "animationId": "sleep3d-glitch-awake",
+      "keyBeat": true,
       "sfx": [
         {
           "type": "riser",
@@ -86,16 +87,16 @@
           "volume": 0.28
         }
       ],
-      "narration": "His brain erupted with a sudden surge of gamma waves—the exact high-frequency pattern linked to vivid dreams, deep focus, and memory recall.",
-      "startSec": 26.152,
-      "endSec": 35.921,
-      "durationSec": 9.769
+      "narration": "Normally, that switch turns off before you wake up. Sometimes, your conscious brain glitches and wakes up seconds too early while the paralysis lock is still on.",
+      "startSec": 26.733,
+      "endSec": 40.054,
+      "durationSec": 13.322
     },
     {
-      "id": "scene-05-michigan",
+      "id": "scene-05-hallucinations",
       "type": "animated-scene",
-      "animationId": "brain3d-memory-echo",
-      "narration": "In twenty twenty-three, University of Michigan researchers saw the same hidden storm in other patients—as if the brain replays your life one final time.",
+      "animationId": "sleep3d-shadow-amygdala",
+      "narration": "Trapped in a frozen body, your brain's fear center panics and starts blending leftover dreams into your dark room, creating shadows or a heavy weight on your chest.",
       "sfx": [
         {
           "type": "whoosh",
@@ -103,15 +104,15 @@
           "volume": 0.28
         }
       ],
-      "startSec": 35.921,
-      "endSec": 46.733,
-      "durationSec": 10.812
+      "startSec": 40.054,
+      "endSec": 50.274,
+      "durationSec": 10.219
     },
     {
       "id": "scene-06-ending",
       "type": "animated-scene",
-      "animationId": "brain3d-final-question",
-      "narration": "Before the lights go out forever, your mind may give you one last peaceful movie of everyone you loved. What memory would you want to see?",
+      "animationId": "sleep3d-release-ending",
+      "narration": "It feels like a nightmare, but it is just your brain waking up in the wrong order. Has this ever happened to you?",
       "sfx": [
         {
           "type": "whoosh",
@@ -119,710 +120,770 @@
           "volume": 0.28
         }
       ],
-      "startSec": 46.733,
-      "endSec": 55.903,
-      "durationSec": 9.17
+      "startSec": 50.274,
+      "endSec": 58.495,
+      "durationSec": 8.222
     }
   ],
-  "totalDurationSec": 55.903,
+  "totalDurationSec": 58.495,
   "words": [
     {
-      "word": "In",
+      "word": "You",
       "startSec": 0.06,
       "endSec": 0.34
     },
     {
-      "word": "2022,",
+      "word": "wake",
       "startSec": 0.34,
-      "endSec": 1.34
-    },
-    {
-      "word": "doctors",
-      "startSec": 1.82,
-      "endSec": 2.02
-    },
-    {
-      "word": "accidentally",
-      "startSec": 2.02,
-      "endSec": 2.76
-    },
-    {
-      "word": "recorded",
-      "startSec": 2.76,
-      "endSec": 3.26
-    },
-    {
-      "word": "a",
-      "startSec": 3.26,
-      "endSec": 3.64
-    },
-    {
-      "word": "human",
-      "startSec": 3.64,
-      "endSec": 3.94
-    },
-    {
-      "word": "brain",
-      "startSec": 3.94,
-      "endSec": 4.42
-    },
-    {
-      "word": "at",
-      "startSec": 4.42,
-      "endSec": 4.84
-    },
-    {
-      "word": "the",
-      "startSec": 4.84,
-      "endSec": 5.08
-    },
-    {
-      "word": "exact",
-      "startSec": 5.08,
-      "endSec": 5.38
-    },
-    {
-      "word": "moment",
-      "startSec": 5.38,
-      "endSec": 5.76
-    },
-    {
-      "word": "of",
-      "startSec": 5.76,
-      "endSec": 6.02
-    },
-    {
-      "word": "death",
-      "startSec": 6.02,
-      "endSec": 6.42
-    },
-    {
-      "word": "and",
-      "startSec": 6.42,
-      "endSec": 6.94
-    },
-    {
-      "word": "what",
-      "startSec": 6.94,
-      "endSec": 7.14
-    },
-    {
-      "word": "they",
-      "startSec": 7.14,
-      "endSec": 7.36
-    },
-    {
-      "word": "saw",
-      "startSec": 7.36,
-      "endSec": 7.72
-    },
-    {
-      "word": "stunned",
-      "startSec": 7.72,
-      "endSec": 8.18
-    },
-    {
-      "word": "science.",
-      "startSec": 8.18,
-      "endSec": 8.64
-    },
-    {
-      "word": "An",
-      "startSec": 8.92,
-      "endSec": 9.2
-    },
-    {
-      "word": "87-year-old",
-      "startSec": 9.2,
-      "endSec": 10.38
-    },
-    {
-      "word": "patient",
-      "startSec": 10.38,
-      "endSec": 10.84
-    },
-    {
-      "word": "in",
-      "startSec": 10.84,
-      "endSec": 11.2
-    },
-    {
-      "word": "Kentucky",
-      "startSec": 11.2,
-      "endSec": 11.54
-    },
-    {
-      "word": "was",
-      "startSec": 11.54,
-      "endSec": 12.32
-    },
-    {
-      "word": "hooked",
-      "startSec": 12.32,
-      "endSec": 12.44
+      "endSec": 0.54
     },
     {
       "word": "up",
-      "startSec": 12.44,
-      "endSec": 12.76
+      "startSec": 0.54,
+      "endSec": 1.08
     },
     {
-      "word": "to",
-      "startSec": 12.76,
-      "endSec": 12.98
+      "word": "at",
+      "startSec": 1.08,
+      "endSec": 1.36
     },
     {
-      "word": "an",
-      "startSec": 12.98,
-      "endSec": 13.22
-    },
-    {
-      "word": "EEG",
-      "startSec": 13.22,
-      "endSec": 13.66
-    },
-    {
-      "word": "scanner",
-      "startSec": 13.66,
-      "endSec": 14.14
-    },
-    {
-      "word": "when",
-      "startSec": 14.14,
-      "endSec": 14.74
-    },
-    {
-      "word": "his",
-      "startSec": 14.74,
-      "endSec": 14.96
-    },
-    {
-      "word": "heart",
-      "startSec": 14.96,
-      "endSec": 15.26
-    },
-    {
-      "word": "suddenly",
-      "startSec": 15.26,
-      "endSec": 15.8
-    },
-    {
-      "word": "stopped",
-      "startSec": 15.8,
-      "endSec": 16.12
-    },
-    {
-      "word": "beating.",
-      "startSec": 16.12,
-      "endSec": 16.42
-    },
-    {
-      "word": "Everyone",
-      "startSec": 16.702,
-      "endSec": 17.202
-    },
-    {
-      "word": "expected",
-      "startSec": 17.202,
-      "endSec": 17.722
-    },
-    {
-      "word": "his",
-      "startSec": 17.722,
-      "endSec": 18.062
-    },
-    {
-      "word": "brain",
-      "startSec": 18.062,
-      "endSec": 18.402
-    },
-    {
-      "word": "to",
-      "startSec": 18.402,
-      "endSec": 18.622
-    },
-    {
-      "word": "shut",
-      "startSec": 18.622,
-      "endSec": 18.842
-    },
-    {
-      "word": "down",
-      "startSec": 18.842,
-      "endSec": 19.242
-    },
-    {
-      "word": "instantly",
-      "startSec": 19.242,
-      "endSec": 19.802
-    },
-    {
-      "word": "into",
-      "startSec": 19.802,
-      "endSec": 20.202
-    },
-    {
-      "word": "darkness.",
-      "startSec": 20.202,
-      "endSec": 20.722
-    },
-    {
-      "word": "Instead,",
-      "startSec": 21.482,
-      "endSec": 21.802
-    },
-    {
-      "word": "for",
-      "startSec": 22.302,
-      "endSec": 22.442
-    },
-    {
-      "word": "thirty",
-      "startSec": 22.442,
-      "endSec": 22.782
-    },
-    {
-      "word": "full",
-      "startSec": 22.782,
-      "endSec": 23.082
-    },
-    {
-      "word": "seconds,",
-      "startSec": 23.082,
-      "endSec": 23.542
-    },
-    {
-      "word": "after",
-      "startSec": 23.902,
-      "endSec": 23.982
-    },
-    {
-      "word": "his",
-      "startSec": 23.942,
-      "endSec": 24.182
-    },
-    {
-      "word": "heart",
-      "startSec": 24.182,
-      "endSec": 24.442
-    },
-    {
-      "word": "stopped,",
-      "startSec": 24.442,
-      "endSec": 24.942
-    },
-    {
-      "word": "something",
-      "startSec": 25.342,
-      "endSec": 25.542
-    },
-    {
-      "word": "woke",
-      "startSec": 25.542,
-      "endSec": 25.802
-    },
-    {
-      "word": "up.",
-      "startSec": 25.802,
-      "endSec": 26.031
-    },
-    {
-      "word": "His",
-      "startSec": 26.152,
-      "endSec": 26.48
-    },
-    {
-      "word": "brain",
-      "startSec": 26.48,
-      "endSec": 26.84
-    },
-    {
-      "word": "erupted",
-      "startSec": 26.84,
-      "endSec": 27.26
-    },
-    {
-      "word": "with",
-      "startSec": 27.26,
-      "endSec": 27.68
-    },
-    {
-      "word": "a",
-      "startSec": 27.68,
-      "endSec": 27.84
-    },
-    {
-      "word": "sudden",
-      "startSec": 27.84,
-      "endSec": 28.14
-    },
-    {
-      "word": "surge",
-      "startSec": 28.14,
-      "endSec": 28.48
-    },
-    {
-      "word": "of",
-      "startSec": 28.48,
-      "endSec": 29.0
-    },
-    {
-      "word": "gamma",
-      "startSec": 29.0,
-      "endSec": 29.08
-    },
-    {
-      "word": "waves.",
-      "startSec": 29.02,
-      "endSec": 29.46
-    },
-    {
-      "word": "The",
-      "startSec": 30.08,
-      "endSec": 30.26
-    },
-    {
-      "word": "exact",
-      "startSec": 30.26,
-      "endSec": 30.58
-    },
-    {
-      "word": "high",
-      "startSec": 30.58,
-      "endSec": 30.9
-    },
-    {
-      "word": "frequency",
-      "startSec": 30.9,
-      "endSec": 31.3
-    },
-    {
-      "word": "pattern",
-      "startSec": 31.3,
-      "endSec": 31.88
-    },
-    {
-      "word": "linked",
-      "startSec": 31.88,
-      "endSec": 32.2
-    },
-    {
-      "word": "to",
-      "startSec": 32.2,
-      "endSec": 32.48
-    },
-    {
-      "word": "vivid",
-      "startSec": 32.48,
-      "endSec": 32.64
-    },
-    {
-      "word": "dreams,",
-      "startSec": 32.64,
-      "endSec": 33.2
-    },
-    {
-      "word": "deep",
-      "startSec": 33.72,
-      "endSec": 33.88
-    },
-    {
-      "word": "focus,",
-      "startSec": 33.88,
-      "endSec": 34.36
-    },
-    {
-      "word": "and",
-      "startSec": 34.82,
-      "endSec": 34.98
-    },
-    {
-      "word": "memory",
-      "startSec": 34.98,
-      "endSec": 35.26
-    },
-    {
-      "word": "recall.",
-      "startSec": 35.26,
-      "endSec": 35.64
-    },
-    {
-      "word": "In",
-      "startSec": 35.921,
-      "endSec": 36.181
-    },
-    {
-      "word": "2023,",
-      "startSec": 36.181,
-      "endSec": 37.201
-    },
-    {
-      "word": "University",
-      "startSec": 37.761,
-      "endSec": 38.101
-    },
-    {
-      "word": "of",
-      "startSec": 38.101,
-      "endSec": 38.801
-    },
-    {
-      "word": "Michigan",
-      "startSec": 38.801,
-      "endSec": 38.881
-    },
-    {
-      "word": "researchers",
-      "startSec": 38.821,
-      "endSec": 39.541
-    },
-    {
-      "word": "saw",
-      "startSec": 39.541,
-      "endSec": 40.141
-    },
-    {
-      "word": "the",
-      "startSec": 40.141,
-      "endSec": 40.421
-    },
-    {
-      "word": "same",
-      "startSec": 40.421,
-      "endSec": 40.701
-    },
-    {
-      "word": "hidden",
-      "startSec": 40.701,
-      "endSec": 41.141
-    },
-    {
-      "word": "storm",
-      "startSec": 41.141,
-      "endSec": 41.581
+      "word": "three",
+      "startSec": 1.36,
+      "endSec": 1.7
     },
     {
       "word": "in",
-      "startSec": 41.581,
-      "endSec": 41.841
-    },
-    {
-      "word": "other",
-      "startSec": 41.841,
-      "endSec": 42.061
-    },
-    {
-      "word": "patients,",
-      "startSec": 42.061,
-      "endSec": 42.661
-    },
-    {
-      "word": "as",
-      "startSec": 43.061,
-      "endSec": 43.261
-    },
-    {
-      "word": "if",
-      "startSec": 43.261,
-      "endSec": 43.481
+      "startSec": 1.7,
+      "endSec": 1.88
     },
     {
       "word": "the",
-      "startSec": 43.481,
-      "endSec": 43.621
+      "startSec": 1.88,
+      "endSec": 2.0
     },
     {
-      "word": "brain",
-      "startSec": 43.621,
-      "endSec": 43.921
+      "word": "morning.",
+      "startSec": 2.0,
+      "endSec": 2.38
     },
     {
-      "word": "replays",
-      "startSec": 43.921,
-      "endSec": 44.401
+      "word": "Your",
+      "startSec": 3.12,
+      "endSec": 3.2
     },
     {
-      "word": "your",
-      "startSec": 44.401,
-      "endSec": 44.681
+      "word": "eyes",
+      "startSec": 3.18,
+      "endSec": 3.52
     },
     {
-      "word": "life",
-      "startSec": 44.681,
-      "endSec": 45.261
+      "word": "are",
+      "startSec": 3.52,
+      "endSec": 3.78
     },
     {
-      "word": "one",
-      "startSec": 45.261,
-      "endSec": 45.761
+      "word": "wide",
+      "startSec": 3.78,
+      "endSec": 4.06
     },
     {
-      "word": "final",
-      "startSec": 45.761,
-      "endSec": 46.101
-    },
-    {
-      "word": "time.",
-      "startSec": 46.101,
-      "endSec": 46.541
-    },
-    {
-      "word": "Before",
-      "startSec": 46.733,
-      "endSec": 47.033
-    },
-    {
-      "word": "the",
-      "startSec": 47.033,
-      "endSec": 47.273
-    },
-    {
-      "word": "lights",
-      "startSec": 47.273,
-      "endSec": 47.473
-    },
-    {
-      "word": "go",
-      "startSec": 47.473,
-      "endSec": 47.713
-    },
-    {
-      "word": "out",
-      "startSec": 47.713,
-      "endSec": 47.913
-    },
-    {
-      "word": "forever,",
-      "startSec": 47.913,
-      "endSec": 48.473
+      "word": "open,",
+      "startSec": 4.06,
+      "endSec": 4.5
     },
     {
       "word": "your",
-      "startSec": 48.933,
-      "endSec": 49.013
+      "startSec": 5.0,
+      "endSec": 5.12
     },
     {
       "word": "mind",
-      "startSec": 48.973,
-      "endSec": 49.293
+      "startSec": 5.12,
+      "endSec": 5.54
     },
     {
-      "word": "may",
-      "startSec": 49.293,
-      "endSec": 49.493
+      "word": "is",
+      "startSec": 5.54,
+      "endSec": 6.14
     },
     {
-      "word": "give",
-      "startSec": 49.493,
-      "endSec": 49.713
+      "word": "completely",
+      "startSec": 6.14,
+      "endSec": 6.24
     },
     {
-      "word": "you",
-      "startSec": 49.713,
-      "endSec": 49.933
+      "word": "awake,",
+      "startSec": 6.24,
+      "endSec": 6.72
     },
     {
-      "word": "one",
-      "startSec": 49.933,
-      "endSec": 50.153
-    },
-    {
-      "word": "last",
-      "startSec": 50.153,
-      "endSec": 50.513
-    },
-    {
-      "word": "peaceful",
-      "startSec": 50.513,
-      "endSec": 50.973
-    },
-    {
-      "word": "movie",
-      "startSec": 50.973,
-      "endSec": 51.493
-    },
-    {
-      "word": "of",
-      "startSec": 51.493,
-      "endSec": 51.913
-    },
-    {
-      "word": "everyone",
-      "startSec": 51.913,
-      "endSec": 52.273
+      "word": "yet",
+      "startSec": 7.34,
+      "endSec": 7.62
     },
     {
       "word": "you",
-      "startSec": 52.273,
-      "endSec": 52.613
+      "startSec": 7.62,
+      "endSec": 7.82
     },
     {
-      "word": "loved.",
-      "startSec": 52.613,
-      "endSec": 52.953
+      "word": "cannot",
+      "startSec": 7.82,
+      "endSec": 8.14
     },
     {
-      "word": "What",
-      "startSec": 53.473,
-      "endSec": 53.713
+      "word": "move",
+      "startSec": 8.14,
+      "endSec": 8.64
     },
     {
-      "word": "memory",
-      "startSec": 53.713,
-      "endSec": 54.013
+      "word": "a",
+      "startSec": 8.64,
+      "endSec": 9.06
     },
     {
-      "word": "would",
-      "startSec": 54.013,
-      "endSec": 54.353
+      "word": "single",
+      "startSec": 9.06,
+      "endSec": 9.38
+    },
+    {
+      "word": "muscle.",
+      "startSec": 9.38,
+      "endSec": 9.66
+    },
+    {
+      "word": "This",
+      "startSec": 9.939,
+      "endSec": 10.579
+    },
+    {
+      "word": "is",
+      "startSec": 10.579,
+      "endSec": 10.939
+    },
+    {
+      "word": "sleep",
+      "startSec": 10.939,
+      "endSec": 11.239
+    },
+    {
+      "word": "paralysis,",
+      "startSec": 11.239,
+      "endSec": 11.739
+    },
+    {
+      "word": "and",
+      "startSec": 11.739,
+      "endSec": 12.559
+    },
+    {
+      "word": "what",
+      "startSec": 12.559,
+      "endSec": 12.739
+    },
+    {
+      "word": "is",
+      "startSec": 12.739,
+      "endSec": 12.939
+    },
+    {
+      "word": "happening",
+      "startSec": 12.939,
+      "endSec": 13.359
+    },
+    {
+      "word": "inside",
+      "startSec": 13.359,
+      "endSec": 13.939
+    },
+    {
+      "word": "your",
+      "startSec": 13.939,
+      "endSec": 14.279
+    },
+    {
+      "word": "brain",
+      "startSec": 14.279,
+      "endSec": 14.619
+    },
+    {
+      "word": "during",
+      "startSec": 14.619,
+      "endSec": 15.019
+    },
+    {
+      "word": "those",
+      "startSec": 15.019,
+      "endSec": 15.319
+    },
+    {
+      "word": "seconds",
+      "startSec": 15.319,
+      "endSec": 15.799
+    },
+    {
+      "word": "is",
+      "startSec": 15.799,
+      "endSec": 16.459
+    },
+    {
+      "word": "terrifying.",
+      "startSec": 16.459,
+      "endSec": 16.879
+    },
+    {
+      "word": "Every",
+      "startSec": 17.16,
+      "endSec": 17.52
+    },
+    {
+      "word": "night",
+      "startSec": 17.52,
+      "endSec": 17.92
+    },
+    {
+      "word": "during",
+      "startSec": 17.92,
+      "endSec": 18.28
+    },
+    {
+      "word": "vivid",
+      "startSec": 18.28,
+      "endSec": 18.54
+    },
+    {
+      "word": "dreaming,",
+      "startSec": 18.54,
+      "endSec": 19.02
+    },
+    {
+      "word": "your",
+      "startSec": 19.52,
+      "endSec": 19.6
+    },
+    {
+      "word": "brainstem",
+      "startSec": 19.56,
+      "endSec": 20.1
+    },
+    {
+      "word": "releases",
+      "startSec": 20.1,
+      "endSec": 20.42
+    },
+    {
+      "word": "special",
+      "startSec": 20.42,
+      "endSec": 20.9
+    },
+    {
+      "word": "chemicals",
+      "startSec": 20.9,
+      "endSec": 21.38
+    },
+    {
+      "word": "that",
+      "startSec": 21.38,
+      "endSec": 21.84
+    },
+    {
+      "word": "shut",
+      "startSec": 21.84,
+      "endSec": 22.06
+    },
+    {
+      "word": "down",
+      "startSec": 22.06,
+      "endSec": 22.38
+    },
+    {
+      "word": "your",
+      "startSec": 22.38,
+      "endSec": 22.62
+    },
+    {
+      "word": "spinal",
+      "startSec": 22.62,
+      "endSec": 22.92
+    },
+    {
+      "word": "cord,",
+      "startSec": 22.92,
+      "endSec": 23.42
+    },
+    {
+      "word": "paralyzing",
+      "startSec": 23.82,
+      "endSec": 24.12
+    },
+    {
+      "word": "your",
+      "startSec": 24.12,
+      "endSec": 24.38
+    },
+    {
+      "word": "body",
+      "startSec": 24.38,
+      "endSec": 24.66
+    },
+    {
+      "word": "so",
+      "startSec": 24.66,
+      "endSec": 25.02
     },
     {
       "word": "you",
-      "startSec": 54.353,
-      "endSec": 54.533
+      "startSec": 25.02,
+      "endSec": 25.18
     },
     {
-      "word": "want",
-      "startSec": 54.533,
-      "endSec": 54.673
+      "word": "do",
+      "startSec": 25.18,
+      "endSec": 25.26
+    },
+    {
+      "word": "not",
+      "startSec": 25.24,
+      "endSec": 25.46
+    },
+    {
+      "word": "act",
+      "startSec": 25.46,
+      "endSec": 25.62
+    },
+    {
+      "word": "out",
+      "startSec": 25.62,
+      "endSec": 25.96
+    },
+    {
+      "word": "your",
+      "startSec": 25.96,
+      "endSec": 26.16
+    },
+    {
+      "word": "dreams.",
+      "startSec": 26.16,
+      "endSec": 26.58
+    },
+    {
+      "word": "Normally,",
+      "startSec": 26.733,
+      "endSec": 27.433
+    },
+    {
+      "word": "that",
+      "startSec": 28.113,
+      "endSec": 28.473
+    },
+    {
+      "word": "switch",
+      "startSec": 28.473,
+      "endSec": 28.893
+    },
+    {
+      "word": "turns",
+      "startSec": 28.893,
+      "endSec": 29.413
+    },
+    {
+      "word": "off",
+      "startSec": 29.413,
+      "endSec": 29.873
+    },
+    {
+      "word": "before",
+      "startSec": 29.873,
+      "endSec": 30.493
+    },
+    {
+      "word": "you",
+      "startSec": 30.493,
+      "endSec": 30.813
+    },
+    {
+      "word": "wake",
+      "startSec": 30.813,
+      "endSec": 30.933
+    },
+    {
+      "word": "up.",
+      "startSec": 30.933,
+      "endSec": 31.873
+    },
+    {
+      "word": "Sometimes,",
+      "startSec": 32.693,
+      "endSec": 32.773
+    },
+    {
+      "word": "your",
+      "startSec": 32.693,
+      "endSec": 33.313
+    },
+    {
+      "word": "conscious",
+      "startSec": 33.313,
+      "endSec": 33.753
+    },
+    {
+      "word": "brain",
+      "startSec": 33.753,
+      "endSec": 34.353
+    },
+    {
+      "word": "glitches",
+      "startSec": 34.353,
+      "endSec": 34.833
+    },
+    {
+      "word": "and",
+      "startSec": 34.833,
+      "endSec": 35.493
+    },
+    {
+      "word": "wakes",
+      "startSec": 35.493,
+      "endSec": 35.693
+    },
+    {
+      "word": "up",
+      "startSec": 35.693,
+      "endSec": 36.073
+    },
+    {
+      "word": "seconds",
+      "startSec": 36.073,
+      "endSec": 36.533
+    },
+    {
+      "word": "too",
+      "startSec": 36.533,
+      "endSec": 36.873
+    },
+    {
+      "word": "early",
+      "startSec": 36.873,
+      "endSec": 37.293
+    },
+    {
+      "word": "while",
+      "startSec": 37.693,
+      "endSec": 37.873
+    },
+    {
+      "word": "the",
+      "startSec": 37.873,
+      "endSec": 38.053
+    },
+    {
+      "word": "paralysis",
+      "startSec": 38.053,
+      "endSec": 38.393
+    },
+    {
+      "word": "lock",
+      "startSec": 38.393,
+      "endSec": 38.873
+    },
+    {
+      "word": "is",
+      "startSec": 38.873,
+      "endSec": 39.253
+    },
+    {
+      "word": "still",
+      "startSec": 39.253,
+      "endSec": 39.613
+    },
+    {
+      "word": "on.",
+      "startSec": 39.613,
+      "endSec": 39.913
+    },
+    {
+      "word": "Trapped",
+      "startSec": 40.054,
+      "endSec": 40.634
+    },
+    {
+      "word": "in",
+      "startSec": 40.634,
+      "endSec": 40.834
+    },
+    {
+      "word": "a",
+      "startSec": 40.834,
+      "endSec": 40.974
+    },
+    {
+      "word": "frozen",
+      "startSec": 40.974,
+      "endSec": 41.214
+    },
+    {
+      "word": "body,",
+      "startSec": 41.214,
+      "endSec": 41.754
+    },
+    {
+      "word": "your",
+      "startSec": 42.154,
+      "endSec": 42.234
+    },
+    {
+      "word": "brain's",
+      "startSec": 42.214,
+      "endSec": 42.854
+    },
+    {
+      "word": "fear",
+      "startSec": 42.854,
+      "endSec": 43.099
+    },
+    {
+      "word": "center",
+      "startSec": 43.099,
+      "endSec": 43.467
+    },
+    {
+      "word": "panics",
+      "startSec": 43.467,
+      "endSec": 43.834
+    },
+    {
+      "word": "and",
+      "startSec": 43.834,
+      "endSec": 44.214
+    },
+    {
+      "word": "starts",
+      "startSec": 44.214,
+      "endSec": 44.434
+    },
+    {
+      "word": "blending",
+      "startSec": 44.434,
+      "endSec": 44.854
+    },
+    {
+      "word": "leftover",
+      "startSec": 44.854,
+      "endSec": 45.234
+    },
+    {
+      "word": "dreams",
+      "startSec": 45.234,
+      "endSec": 45.774
+    },
+    {
+      "word": "into",
+      "startSec": 45.774,
+      "endSec": 46.134
+    },
+    {
+      "word": "your",
+      "startSec": 46.134,
+      "endSec": 46.474
+    },
+    {
+      "word": "dark",
+      "startSec": 46.474,
+      "endSec": 46.614
+    },
+    {
+      "word": "room,",
+      "startSec": 46.614,
+      "endSec": 47.154
+    },
+    {
+      "word": "creating",
+      "startSec": 47.594,
+      "endSec": 47.774
+    },
+    {
+      "word": "shadows",
+      "startSec": 47.774,
+      "endSec": 48.314
+    },
+    {
+      "word": "or",
+      "startSec": 48.314,
+      "endSec": 48.794
+    },
+    {
+      "word": "a",
+      "startSec": 48.794,
+      "endSec": 48.914
+    },
+    {
+      "word": "heavy",
+      "startSec": 48.914,
+      "endSec": 49.134
+    },
+    {
+      "word": "weight",
+      "startSec": 49.134,
+      "endSec": 49.434
+    },
+    {
+      "word": "on",
+      "startSec": 49.434,
+      "endSec": 49.634
+    },
+    {
+      "word": "your",
+      "startSec": 49.634,
+      "endSec": 49.854
+    },
+    {
+      "word": "chest.",
+      "startSec": 49.854,
+      "endSec": 50.114
+    },
+    {
+      "word": "It",
+      "startSec": 50.274,
+      "endSec": 50.574
+    },
+    {
+      "word": "feels",
+      "startSec": 50.574,
+      "endSec": 51.014
+    },
+    {
+      "word": "like",
+      "startSec": 51.014,
+      "endSec": 51.314
+    },
+    {
+      "word": "a",
+      "startSec": 51.314,
+      "endSec": 51.574
+    },
+    {
+      "word": "nightmare,",
+      "startSec": 51.574,
+      "endSec": 51.834
+    },
+    {
+      "word": "but",
+      "startSec": 52.434,
+      "endSec": 52.674
+    },
+    {
+      "word": "it",
+      "startSec": 52.674,
+      "endSec": 52.854
+    },
+    {
+      "word": "is",
+      "startSec": 52.854,
+      "endSec": 53.094
+    },
+    {
+      "word": "just",
+      "startSec": 53.094,
+      "endSec": 53.294
+    },
+    {
+      "word": "your",
+      "startSec": 53.294,
+      "endSec": 53.534
+    },
+    {
+      "word": "brain",
+      "startSec": 53.534,
+      "endSec": 53.974
+    },
+    {
+      "word": "waking",
+      "startSec": 53.974,
+      "endSec": 54.234
+    },
+    {
+      "word": "up",
+      "startSec": 54.234,
+      "endSec": 54.694
+    },
+    {
+      "word": "in",
+      "startSec": 54.694,
+      "endSec": 54.894
+    },
+    {
+      "word": "the",
+      "startSec": 54.894,
+      "endSec": 55.054
+    },
+    {
+      "word": "wrong",
+      "startSec": 55.054,
+      "endSec": 55.314
+    },
+    {
+      "word": "order.",
+      "startSec": 55.314,
+      "endSec": 55.874
+    },
+    {
+      "word": "Has",
+      "startSec": 56.454,
+      "endSec": 56.654
+    },
+    {
+      "word": "this",
+      "startSec": 56.654,
+      "endSec": 56.874
+    },
+    {
+      "word": "ever",
+      "startSec": 56.874,
+      "endSec": 57.074
+    },
+    {
+      "word": "happened",
+      "startSec": 57.074,
+      "endSec": 57.414
     },
     {
       "word": "to",
-      "startSec": 54.673,
-      "endSec": 54.913
+      "startSec": 57.414,
+      "endSec": 57.634
     },
     {
-      "word": "see?",
-      "startSec": 54.913,
-      "endSec": 55.113
+      "word": "you?",
+      "startSec": 57.634,
+      "endSec": 57.714
     }
   ],
   "speechIntervals": [
     [
       0.06,
-      8.8
+      9.819
     ],
     [
-      8.92,
-      16.582
+      9.939,
+      17.04
     ],
     [
-      16.702,
-      26.032
+      17.16,
+      26.613
     ],
     [
-      26.152,
-      35.801
+      26.733,
+      39.934
     ],
     [
-      35.921,
-      46.613
+      40.054,
+      50.154
     ],
     [
-      46.733,
-      55.153
+      50.274,
+      57.745
     ]
   ],
-  "voiceoverSrc": "audio/brain-final-30-seconds-3d-voiceover.wav",
-  "musicSrc": "audio/brain-final-30-seconds-3d-midnight-mystery.wav"
+  "voiceoverSrc": "audio/sleep-paralysis-brain-3d-voiceover.wav",
+  "musicSrc": "audio/sleep-paralysis-brain-3d-midnight-mystery.wav"
 }

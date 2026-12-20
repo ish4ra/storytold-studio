@@ -32,9 +32,15 @@ npm run gen:music-previews    # 15s WAV previews of every active music preset
 
 Python setup: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`. The music library only needs `numpy`.
 
+Narration notes:
+- Raw Gemini TTS takes are cached in `.cache/tts/` (keyed by voice + style prompt + text), so music/tempo rebuilds cost 0 API calls. The free tier allows only a handful of TTS requests per day: avoid needless full rebuilds.
+- `"voiceTempo": 1.2` (episode JSON) applies a pitch-preserving ffmpeg `atempo` stretch to slow takes so a Short lands in its 50–60s window without rewriting the script.
+- Captions always display the exact script words: Whisper only supplies timings (`snap_to_script`).
+
 ### 3D scenes (`@remotion/three`)
 
 - `animated-scene` IDs `brain3d-hook-ignition`, `brain3d-eeg-capture`, `brain3d-heart-stop`, `brain3d-gamma-surge`, `brain3d-memory-echo`, `brain3d-final-question` live in `src/components/animations/brain3d/` (seeded point-cloud geometry in `brainData.ts`, GLSL in `shaders.ts`, reusable `Brain3DStage` / `GlowPoints` / `Filaments` / `GlowRibbon` / `GlowOrb` in `Brain3DStage.tsx`). Drive everything from `useCurrentFrame()` — never `useFrame` or `Math.random` — so renders stay deterministic.
+- `sleep3d-hook-awakening`, `sleep3d-rem-dreams`, `sleep3d-paralysis-switch`, `sleep3d-glitch-awake`, `sleep3d-shadow-amygdala`, `sleep3d-release-ending` (Sleep Paralysis Short) live in `src/components/animations/sleep3d/`. They reuse the brain3d kit plus a spinal cord / lock-barrier / aurora / smoke / silhouette geometry module (`sleepData.ts`, cord built in a local frame so `waveZ` travels down it), time-driven GLSL (`sleepShaders.ts`) and a generic `FxPoints` renderer (`blend="normal"` + negative `renderOrder` for dark occluders). Thumbnails: `StoryTold-Thumb-SleepParalysis-YT` / `-TikTok` (`npm run thumbs:sleep`).
 - `@remotion/three` must match the installed `remotion` version exactly (`npm ls remotion`). R3F stays on v8 while we are on React 18.
 - WebGL renderer is set in `remotion.config.ts`: `angle` on macOS, `swangle` (CPU SwiftShader) on Linux; override with `REMOTION_GL=angle|swangle|egl`. `REMOTION_BROWSER=/path/to/chrome-headless-shell` points Remotion at a preinstalled browser (cloud sessions use the Playwright headless shell under `/opt/pw-browsers/`).
 

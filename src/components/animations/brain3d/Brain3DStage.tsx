@@ -77,14 +77,18 @@ export const Brain3DStage: React.FC<{
   nebula?: number;
   /** Optional full-frame color wash (e.g. crimson pulse) as [hex, opacity] */
   wash?: [string, number];
-}> = ({ camera, children, nebula = 0.5, wash }) => {
+  /** Void background color (default brain3d deep-space navy) */
+  bg?: string;
+  /** Nebula haze tints as "r,g,b" strings: [upper-left, lower-right, core] (defaults = brain3d cyan/gold/navy) */
+  hazeColors?: [string, string, string];
+}> = ({ camera, children, nebula = 0.5, wash, bg = VOID_BG, hazeColors = ['56,189,248', '251,191,36', '30,58,138'] }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const pxScale = height / (2 * Math.tan((camera.fov * Math.PI) / 360));
   const ctx = useMemo(() => ({ pxScale, time: frame / fps }), [pxScale, frame, fps]);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: VOID_BG }}>
+    <AbsoluteFill style={{ backgroundColor: bg }}>
       <ThreeCanvas
         width={width}
         height={height}
@@ -92,7 +96,7 @@ export const Brain3DStage: React.FC<{
         gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
         camera={{ fov: camera.fov, near: 0.01, far: 400, position: camera.position }}
       >
-        <color attach="background" args={[VOID_BG]} />
+        <color attach="background" args={[bg]} />
         <CameraRig {...camera} />
         <Brain3DContext.Provider value={ctx}>{children}</Brain3DContext.Provider>
       </ThreeCanvas>
@@ -103,9 +107,9 @@ export const Brain3DStage: React.FC<{
           mixBlendMode: 'screen',
           opacity: nebula,
           background: [
-            `radial-gradient(ellipse 70% 38% at 30% 22%, rgba(56,189,248,0.10) 0%, rgba(56,189,248,0) 70%)`,
-            `radial-gradient(ellipse 60% 34% at 76% 70%, rgba(251,191,36,0.07) 0%, rgba(251,191,36,0) 70%)`,
-            `radial-gradient(ellipse 90% 50% at 50% 42%, rgba(30,58,138,0.16) 0%, rgba(3,6,14,0) 75%)`,
+            `radial-gradient(ellipse 70% 38% at 30% 22%, rgba(${hazeColors[0]},0.10) 0%, rgba(${hazeColors[0]},0) 70%)`,
+            `radial-gradient(ellipse 60% 34% at 76% 70%, rgba(${hazeColors[1]},0.07) 0%, rgba(${hazeColors[1]},0) 70%)`,
+            `radial-gradient(ellipse 90% 50% at 50% 42%, rgba(${hazeColors[2]},0.16) 0%, rgba(3,6,14,0) 75%)`,
           ].join(','),
           pointerEvents: 'none',
         }}
@@ -278,6 +282,9 @@ export interface FilamentUniforms {
   goldBias?: number;
   focus?: number;
   dof?: number;
+  /** Optional palette override (defaults: brain3d cyan / gold) */
+  cyan?: string;
+  gold?: string;
 }
 
 export const Filaments: React.FC<{
@@ -345,6 +352,8 @@ export const Filaments: React.FC<{
   un.uGoldBias.value = u.goldBias ?? 0.45;
   un.uFocus.value = u.focus ?? 2;
   un.uDof.value = u.dof ?? 0;
+  (un.uCyan.value as THREE.Vector3).set(...hexToVec3(u.cyan ?? BRAIN_CYAN));
+  (un.uGold.value as THREE.Vector3).set(...hexToVec3(u.gold ?? BRAIN_GOLD));
   obj.rotation.set(...rotation);
 
   return <primitive object={obj} />;

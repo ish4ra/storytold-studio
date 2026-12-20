@@ -423,6 +423,8 @@ export interface EpisodeConfig {
   /** Acting direction prompt for Gemini 2.5 Flash TTS */
   voiceStylePrompt?: string;
   voiceRate?: string;
+  /** Pitch-preserving narration time-stretch applied after TTS (e.g. 1.2 = 20% faster). Default 1.0 */
+  voiceTempo?: number;
   voicePitch?: string;
   /** Optional external pre-recorded voiceover file (relative to public/) */
   externalVoiceoverSrc?: string;
