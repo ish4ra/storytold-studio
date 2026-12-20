@@ -11,7 +11,7 @@
   "seamlessLoop": false,
   "autoSfx": true,
   "viralMotion": false,
-  "musicStyle": "midnight-mystery",
+  "musicStyle": "industrial-dread",
   "musicDucking": {
     "enabled": true,
     "normalVolume": 0.28,
@@ -885,5 +885,5 @@
     ]
   ],
   "voiceoverSrc": "audio/sleep-paralysis-brain-3d-voiceover.wav",
-  "musicSrc": "audio/sleep-paralysis-brain-3d-midnight-mystery.wav"
+  "musicSrc": "audio/sleep-paralysis-brain-3d-industrial-dread.wav"
 }
