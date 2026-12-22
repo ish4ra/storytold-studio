@@ -14,6 +14,7 @@
   },
   "themePreset": "apollo-space",
   "captionStyle": "cinema-subtitle",
+  "hudStyle": "tactical-hud",
   "scenes": [
     {
       "id": "liftoff",

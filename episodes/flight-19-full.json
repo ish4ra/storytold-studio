@@ -15,6 +15,7 @@
   },
   "themePreset": "vintage-archive",
   "captionStyle": "cinema-subtitle",
+  "hudStyle": "tactical-hud",
   "scenes": [
     {
       "id": "hook-title",

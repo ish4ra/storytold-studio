@@ -10,7 +10,8 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { EpisodeConfig, EpisodeScene } from './types/episode';
-import { getSafeLayout, StoryThemeProvider, useStoryTheme } from './theme';
+import { StoryThemeProvider, useStoryTheme } from './theme';
+import { resolveHudStyle, useHud } from './hud';
 import { TitleCardScene } from './components/scenes/TitleCardScene';
 import { IllustratedScene } from './components/scenes/IllustratedScene';
 import { RadarMapScene } from './components/scenes/RadarMapScene';
@@ -24,7 +25,7 @@ import { ArchivalClipScene } from './components/scenes/ArchivalClipScene';
 import { OmniClipScene } from './components/scenes/OmniClipScene';
 import { ArchivalProofOverlay } from './components/ArchivalProofOverlay';
 import { KineticCaptions } from './components/KineticCaptions';
-import { CinematicOverlay } from './components/CinematicOverlay';
+import { HudChrome } from './components/hud/HudChrome';
 
 const SceneWrapper: React.FC<{
   scene: EpisodeScene;
@@ -147,62 +148,6 @@ const SceneWrapper: React.FC<{
   );
 };
 
-const HookBannerOverlay: React.FC<{ text: string }> = ({ text }) => {
-  const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
-  const layout = getSafeLayout(width, height);
-  const theme = useStoryTheme();
-
-  // Pattern-interrupt banner stays visible for first 2.4s then snaps away cleanly
-  const maxFrames = Math.round(fps * 2.4);
-  if (frame > maxFrames) return null;
-
-  const enter = spring({
-    frame,
-    fps,
-    config: { damping: 14, stiffness: 240, mass: 0.55 },
-  });
-  const exit = interpolate(frame, [maxFrames - 8, maxFrames], [1, 0], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        top: layout.isVertical ? 264 : 184,
-        left: layout.padX,
-        right: layout.padX,
-        display: 'flex',
-        justifyContent: 'center',
-        pointerEvents: 'none',
-        opacity: Math.min(enter, exit),
-        transform: `scale(${interpolate(enter, [0, 1], [0.88, 1])}) translateY(${interpolate(enter, [0, 1], [-18, 0])}px)`,
-      }}
-    >
-      <div
-        style={{
-          padding: '14px 26px',
-          borderRadius: 12,
-          background: `${theme.accentAlert}E6`,
-          border: `2px solid #FFFFFFCC`,
-          boxShadow: `0 12px 36px ${theme.accentAlert}88, 0 4px 18px rgba(0,0,0,0.75)`,
-          fontFamily: theme.fontDisplay,
-          fontSize: layout.isVertical ? 34 : 30,
-          fontWeight: 900,
-          letterSpacing: '0.06em',
-          textTransform: 'uppercase',
-          color: '#FFFFFF',
-          textAlign: 'center',
-        }}
-      >
-        {text}
-      </div>
-    </div>
-  );
-};
-
 function computeMusicVolumeAtFrame(
   f: number,
   fps: number,
@@ -262,7 +207,18 @@ const StoryToldVideoInner: React.FC<{
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const theme = useStoryTheme();
+  const hud = useHud();
   const currentSec = frame / fps;
+
+  // Pure WebGL episodes (brain3d-* / sleep3d-*) carry exact art-directed light colors:
+  // keep the HUD's contrast grade but never desaturate them.
+  const isWebGlEpisode = episode.scenes.every(
+    (s) => s.type === 'animated-scene' && /^(brain3d|sleep3d)-/.test(s.animationId)
+  );
+  const sceneFilter =
+    isWebGlEpisode && hud.sceneFilter
+      ? hud.sceneFilter.replace(/saturate\([^)]*\)\s*/g, '').trim() || undefined
+      : hud.sceneFilter;
 
   const isShortsPacing = episode.pacing === 'shorts';
   const seamlessLoop = Boolean(episode.seamlessLoop);
@@ -344,40 +300,43 @@ const StoryToldVideoInner: React.FC<{
         });
       })}
 
-      {/* Visual Scene Timeline */}
-      {episode.scenes.map((scene, idx) => {
-        const startFrame = Math.round((scene.startSec ?? 0) * fps);
-        const endFrame = Math.round(
-          (scene.endSec ?? (scene.startSec ?? 0) + (scene.durationSec ?? 5)) * fps
-        );
-        const sceneDurFrames = Math.max(1, endFrame - startFrame);
+      {/* Visual Scene Timeline (noir-cinema grades the whole scene layer) */}
+      <AbsoluteFill style={{ filter: sceneFilter }}>
+        {episode.scenes.map((scene, idx) => {
+          const startFrame = Math.round((scene.startSec ?? 0) * fps);
+          const endFrame = Math.round(
+            (scene.endSec ?? (scene.startSec ?? 0) + (scene.durationSec ?? 5)) * fps
+          );
+          const sceneDurFrames = Math.max(1, endFrame - startFrame);
 
-        return (
-          <Sequence
-            key={scene.id}
-            from={startFrame}
-            durationInFrames={sceneDurFrames}
-            name={`${idx + 1}. ${scene.type} (${scene.id})`}
-          >
-            <SceneWrapper
-              scene={scene}
-              sceneFrames={sceneDurFrames}
-              isFirst={idx === 0}
-              isLast={idx === episode.scenes.length - 1}
-              isShortsPacing={isShortsPacing}
-              seamlessLoop={seamlessLoop}
-              viralMotion={viralMotion}
-              useOmniPosterFallback={useOmniPosterFallback}
-            />
-          </Sequence>
-        );
-      })}
+          return (
+            <Sequence
+              key={scene.id}
+              from={startFrame}
+              durationInFrames={sceneDurFrames}
+              name={`${idx + 1}. ${scene.type} (${scene.id})`}
+            >
+              <SceneWrapper
+                scene={scene}
+                sceneFrames={sceneDurFrames}
+                isFirst={idx === 0}
+                isLast={idx === episode.scenes.length - 1}
+                isShortsPacing={isShortsPacing}
+                seamlessLoop={seamlessLoop}
+                viralMotion={viralMotion}
+                useOmniPosterFallback={useOmniPosterFallback}
+              />
+            </Sequence>
+          );
+        })}
+      </AbsoluteFill>
 
-      {/* Persistent Documentary HUD & Vignette */}
-      <CinematicOverlay channelName={episode.channelName} badge={activeScene?.badge} />
-
-      {/* Optional First-2-Second Pattern-Interrupt Hook Banner */}
-      {episode.hookBanner ? <HookBannerOverlay text={episode.hookBanner} /> : null}
+      {/* v4 Persistent HUD Chrome (hudStyle identity) + First-Seconds Hook Treatment */}
+      <HudChrome
+        episode={episode}
+        activeScene={activeScene}
+        sceneStartFrame={Math.round((activeScene?.startSec ?? 0) * fps)}
+      />
 
       {/* Auto-Synced Word-by-Word Kinetic Captions */}
       {episode.words && episode.words.length > 0 ? (
@@ -396,6 +355,7 @@ export const StoryToldVideo: React.FC<{
       preset={episode.themePreset || 'modern-radar'}
       accentOverride={episode.accentColor}
       captionStyleOverride={episode.captionStyle}
+      hudStyle={resolveHudStyle(episode)}
     >
       <StoryToldVideoInner
         episode={episode}

@@ -1,74 +1,63 @@
 {
-  "id": "chernobyl-3-divers-omni",
+  "id": "sleep-paralysis-brain-3d",
   "channelName": "STORYTOLD",
-  "title": "The 3 Men Who Walked Into Chernobyl's Flooded Basement (1986)",
+  "title": "What Actually Happens to Your Brain During Sleep Paralysis",
   "fps": 30,
-  "voiceProvider": "elevenlabs",
-  "voice": "brian",
+  "voiceProvider": "gemini",
+  "voice": "Charon",
+  "voiceStylePrompt": "Narrate like a hushed, gripping late-night Netflix neuroscience documentary narrator. Deep resonant voice, eerie calm authority, natural breathing pauses, subtle tension.",
+  "voiceTempo": 1.24,
   "pacing": "shorts",
   "seamlessLoop": false,
   "autoSfx": true,
-  "viralMotion": true,
-  "hookBanner": "MAY 4, 1986 • REACTOR 4 BASEMENT",
-  "musicStyle": "ticking-doomsday",
+  "viralMotion": false,
+  "musicStyle": "industrial-dread",
   "musicDucking": {
     "enabled": true,
     "normalVolume": 0.28,
     "duckedVolume": 0.12
   },
   "themePreset": "noir-coldcase",
-  "accentColor": "#F97316",
-  "captionStyle": "viral-pop",
+  "accentColor": "#EF4444",
+  "captionStyle": "bold-kinetic",
+  "hudStyle": "noir-cinema",
   "scenes": [
     {
-      "id": "hook-flooded-basement",
-      "type": "omni-clip",
-      "src": "omni/chernobyl-3-divers/01-hook-basement.mp4",
-      "posterSrc": "omni/chernobyl-3-divers/refs/01-hook-basement.jpg",
-      "ambientAudio": true,
-      "ambientVolume": 0.22,
-      "locationTag": "CHERNOBYL • MAY 4, 1986",
-      "badge": "REACTOR 4 • BUBBLER POOL",
-      "gradeMode": "native",
-      "callout": {
-        "highlightHeadline": "3 MEN VS. A SECOND EXPLOSION"
-      },
+      "id": "scene-01-hook",
+      "type": "animated-scene",
+      "animationId": "sleep3d-hook-awakening",
       "sfx": [
         {
           "type": "impact-boom",
-          "atSceneSec": 0.04,
-          "volume": 0.56
-        },
-        {
-          "type": "water-splash",
-          "atSceneSec": 1.2,
-          "volume": 0.26
+          "atSceneSec": 0.05,
+          "volume": 0.36
         }
       ],
-      "omni": {
-        "durationSec": 10,
-        "firstFrameImage": "omni/chernobyl-3-divers/refs/01-hook-basement.jpg",
-        "styleTag": "arcane-3d-painterly-noir",
-        "prompt": "Animate the attached stylized painterly 3D graphic-novel frame in one continuous cinematic shot, strictly preserving the Arcane-inspired hand-painted brushwork, olive-grey Soviet wetsuits, and teal-and-amber lighting. Smooth slow tracking camera pushes forward behind the three divers as they wade deliberately deeper into the dark rippled radioactive water. Their narrow tungsten flashlight beams sweep slowly across concrete pillars and dripping rusted pipes while glowing molten orange cracks in the ceiling pulse softly, dripping glowing sparks and curling dense steam upward. Subtle underwater ripples expand from every heavy step. Ambient sound only: echoing heavy footsteps sloshing through water, distant deep industrial rumble, faint irregular Geiger counter clicks, dripping water. No spoken dialogue, no music, no text overlays."
-      },
-      "narration": "Nine days after Chernobyl exploded, three engineers waded into pitch-black radioactive water beneath the melting core—believing they wouldn't survive.",
+      "narration": "You wake up at three in the morning. Your eyes are wide open, your mind is completely awake, yet you cannot move a single muscle.",
       "startSec": 0.0,
-      "endSec": 9.584,
-      "durationSec": 9.584
+      "endSec": 9.939,
+      "durationSec": 9.939
     },
     {
-      "id": "molten-core-threat",
-      "type": "omni-clip",
-      "src": "omni/chernobyl-3-divers/02-core-cutaway.mp4",
-      "posterSrc": "omni/chernobyl-3-divers/refs/02-core-cutaway.jpg",
-      "ambientAudio": true,
-      "ambientVolume": 0.2,
-      "locationTag": "20,000 TONS OF TRAPPED WATER",
-      "badge": "THERMAL STEAM THREAT",
-      "gradeMode": "cinematic-contrast",
-      "callout": {
-        "highlightHeadline": "20,000 TONS OF WATER BELOW"
-      },
+      "id": "scene-02-intro",
+      "type": "animated-scene",
+      "animationId": "sleep3d-rem-dreams",
+      "narration": "This is sleep paralysis, and what is happening inside your brain during those seconds is terrifying.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "atSceneSec": 0.0,
+          "volume": 0.28
+        }
+      ],
+      "startSec": 9.939,
+      "endSec": 17.16,
+      "durationSec": 7.221
+    },
+    {
+      "id": "scene-03-rem-atonia",
+      "type": "animated-scene",
+      "animationId": "sleep3d-paralysis-switch",
       "sfx": [
         {
           "type": "whoosh",
@@ -76,858 +65,825 @@
           "volume": 0.28
         },
         {
+          "type": "heartbeat",
+          "atSceneSec": 0.3,
+          "volume": 0.28
+        }
+      ],
+      "narration": "Every night during vivid dreaming, your brainstem releases special chemicals that shut down your spinal cord, paralyzing your body so you do not act out your dreams.",
+      "startSec": 17.16,
+      "endSec": 26.733,
+      "durationSec": 9.573
+    },
+    {
+      "id": "scene-04-glitch",
+      "type": "animated-scene",
+      "animationId": "sleep3d-glitch-awake",
+      "keyBeat": true,
+      "sfx": [
+        {
           "type": "riser",
-          "atSceneSec": 3.6,
-          "volume": 0.34
-        }
-      ],
-      "omni": {
-        "durationSec": 10,
-        "firstFrameImage": "omni/chernobyl-3-divers/refs/02-core-cutaway.jpg",
-        "styleTag": "arcane-3d-painterly-noir",
-        "prompt": "Animate the attached stylized painterly 3D cutaway diagram in one continuous vertical camera tilt moving slowly downward from the blazing molten reactor core toward the flooded basement chamber below. Keep the exact Arcane hand-painted 3D art style and zero text. White-hot orange-crimson corium oozes and drips slowly through fractured concrete slabs, sending glowing embers and violent bursts of steam downward; tiny glowing droplets fall into the dark teal bubbler pool below, erupting in small hissing splashes as surface ripples spread ominously. Ambient sound only: intense low fiery crackle, concrete groaning under heat, sharp sizzling steam bursts when droplets hit water. No spoken dialogue, no music, no text or labels."
-      },
-      "narration": "Above them, molten fuel was burning through concrete toward twenty thousand tons of trapped water—threatening a catastrophic second steam explosion across Europe.",
-      "startSec": 9.584,
-      "endSec": 19.208,
-      "durationSec": 9.624
-    },
-    {
-      "id": "three-volunteers",
-      "type": "omni-clip",
-      "src": "omni/chernobyl-3-divers/03-three-volunteers.mp4",
-      "posterSrc": "omni/chernobyl-3-divers/refs/03-three-volunteers.jpg",
-      "ambientAudio": true,
-      "ambientVolume": 0.18,
-      "locationTag": "ANANENKO • BEZPALOV • BARANOV",
-      "badge": "ONLY 3 VOLUNTEERS",
-      "gradeMode": "native",
-      "callout": {
-        "highlightHeadline": "ONLY ONE KNEW THE VALVES"
-      },
-      "sfx": [
-        {
-          "type": "whoosh",
-          "atSceneSec": 0.0,
-          "volume": 0.26
-        },
-        {
-          "type": "heartbeat",
-          "atSceneSec": 2.2,
-          "volume": 0.36
-        }
-      ],
-      "omni": {
-        "durationSec": 10,
-        "firstFrameImage": "omni/chernobyl-3-divers/refs/03-three-volunteers.jpg",
-        "styleTag": "arcane-3d-painterly-noir",
-        "prompt": "Animate the attached stylized painterly 3D character frame smoothly in one steady cinematic push-in shot, preserving the exact faces, olive-grey Soviet wetsuits, respirators, goggles, and hand-painted Arcane texture style. Steam drifts softly behind the three resolute Soviet engineers in the damp concrete corridor. The center engineer clicks on and raises his heavy yellow-brass waterproof lantern, casting a bright warm cone through floating mist while all three exchange a brief solemn nod, pull their protective goggles down over their eyes, and begin stepping forward into the dark corridor. Ambient sound only: metallic lantern switch click, muffled rubber wetsuit creaks, quiet tense breathing, water dripping from overhead pipes. No spoken dialogue, no music, no text overlays."
-      },
-      "narration": "Someone had to drain the pools by hand. Alexei Ananenko—who knew the valve locations—volunteered alongside Valeri Bezpalov and Boris Baranov.",
-      "startSec": 19.208,
-      "endSec": 28.796,
-      "durationSec": 9.588
-    },
-    {
-      "id": "flashlight-blackout",
-      "type": "omni-clip",
-      "src": "omni/chernobyl-3-divers/04-blackout-pipe.mp4",
-      "posterSrc": "omni/chernobyl-3-divers/refs/04-blackout-pipe.jpg",
-      "ambientAudio": true,
-      "ambientVolume": 0.24,
-      "locationTag": "TOTAL DARKNESS • SUB-LEVEL",
-      "badge": "LAMP FAILURE",
-      "gradeMode": "noir-glow",
-      "callout": {
-        "highlightHeadline": "THEIR LIGHT DIED IN THE DARK"
-      },
-      "sfx": [
-        {
-          "type": "whoosh",
-          "atSceneSec": 0.0,
-          "volume": 0.26
-        },
-        {
-          "type": "static-burst",
-          "atSceneSec": 2.9,
-          "volume": 0.42
-        },
-        {
-          "type": "heartbeat",
-          "atSceneSec": 3.7,
-          "volume": 0.48
-        }
-      ],
-      "omni": {
-        "durationSec": 10,
-        "firstFrameImage": "omni/chernobyl-3-divers/refs/04-blackout-pipe.jpg",
-        "referenceImages": [
-          "omni/chernobyl-3-divers/refs/03-three-volunteers.jpg"
-        ],
-        "styleTag": "arcane-3d-painterly-noir",
-        "prompt": "Animate the attached stylized painterly 3D close-up frame in one claustrophobic handheld-feel camera shot, keeping the exact Arcane graphic-novel style and diver suit design. Waist-deep in dark rippling water, the diver slides his black-gloved hand carefully along the wet rusted pipe as steam swirls around his goggles. Three seconds in, his yellow waterproof lantern flickers violently twice with a sharp electrical sputter and dies completely, plunging the corridor into near-total suffocating darkness lit only by faint cold blue-teal reflections on the water and his wet goggles as he keeps feeling blindly forward along the steel pipe. Ambient sound only: frantic rapid Geiger counter crackling, electrical lamp flicker and snap-off, heavy muffled breathing inside respirator, dark water lapping. No spoken dialogue, no music, no text."
-      },
-      "narration": "Inside the flooded labyrinth, Geiger counters screamed—then their waterproof lamp died. Trapped in pitch blackness, they felt blindly along a rusted steel pipe.",
-      "startSec": 28.796,
-      "endSec": 38.661,
-      "durationSec": 9.864
-    },
-    {
-      "id": "valve-turn-climax",
-      "type": "omni-clip",
-      "src": "omni/chernobyl-3-divers/05-valve-climax.mp4",
-      "posterSrc": "omni/chernobyl-3-divers/refs/05-valve-climax.jpg",
-      "ambientAudio": true,
-      "ambientVolume": 0.26,
-      "locationTag": "DRAIN VALVES • OPENED",
-      "badge": "VALVES BROKEN FREE",
-      "gradeMode": "cinematic-contrast",
-      "callout": {
-        "highlightHeadline": "WATER BEGAN TO DRAIN"
-      },
-      "sfx": [
-        {
-          "type": "impact-boom",
           "atSceneSec": 0.1,
-          "volume": 0.52
-        },
-        {
-          "type": "water-splash",
-          "atSceneSec": 3.4,
-          "volume": 0.46
+          "volume": 0.28
         }
       ],
-      "omni": {
-        "durationSec": 10,
-        "firstFrameImage": "omni/chernobyl-3-divers/refs/05-valve-climax.jpg",
-        "styleTag": "arcane-3d-painterly-noir",
-        "prompt": "Animate the attached stylized painterly 3D close-up frame in one intense dynamic camera shot, strictly preserving the Arcane hand-painted textures and crimson-iron valve wheel. The heavy black-gloved hands grip tightly and strain with trembling force against the rusted red gate-valve wheel; rusty water splashes off the spokes until the jammed wheel suddenly breaks loose with a shudder and spins rapidly counter-clockwise. Immediately, the dark water around the pipe begins swirling furiously downward into a powerful draining vortex with rising mist and dramatic droplets catching warm rim light. Ambient sound only: loud rusted metal screech and clunk as the valve breaks free, followed by the massive thunderous roar of rushing water draining through giant underground pipes. No spoken dialogue, no music, no text."
-      },
-      "narration": "Straining underwater, they found both massive iron valves and wrenched them open—until a deafening roar echoed through the basement. The water was draining.",
-      "startSec": 38.661,
-      "endSec": 47.885,
-      "durationSec": 9.224
+      "narration": "Normally, that switch turns off before you wake up. Sometimes, your conscious brain glitches and wakes up seconds too early while the paralysis lock is still on.",
+      "startSec": 26.733,
+      "endSec": 40.054,
+      "durationSec": 13.322
     },
     {
-      "id": "survivors-dawn-twist",
-      "type": "omni-clip",
-      "src": "omni/chernobyl-3-divers/06-dawn-survivors.mp4",
-      "posterSrc": "omni/chernobyl-3-divers/refs/06-dawn-survivors.jpg",
-      "ambientAudio": true,
-      "ambientVolume": 0.2,
-      "locationTag": "THE UNBELIEVABLE TWIST",
-      "badge": "ALL 3 SURVIVED",
-      "gradeMode": "native",
-      "callout": {
-        "highlightHeadline": "ALL THREE MEN SURVIVED"
-      },
+      "id": "scene-05-hallucinations",
+      "type": "animated-scene",
+      "animationId": "sleep3d-shadow-amygdala",
+      "narration": "Trapped in a frozen body, your brain's fear center panics and starts blending leftover dreams into your dark room, creating shadows or a heavy weight on your chest.",
       "sfx": [
         {
           "type": "whoosh",
           "atSceneSec": 0.0,
-          "volume": 0.24
-        },
-        {
-          "type": "impact-boom",
-          "atSceneSec": 2.4,
-          "volume": 0.44
+          "volume": 0.28
         }
       ],
-      "omni": {
-        "durationSec": 10,
-        "firstFrameImage": "omni/chernobyl-3-divers/refs/06-dawn-survivors.jpg",
-        "referenceImages": [
-          "omni/chernobyl-3-divers/refs/03-three-volunteers.jpg"
-        ],
-        "styleTag": "arcane-3d-painterly-noir",
-        "prompt": "Animate the attached stylized painterly 3D hero frame in one slow triumphant pull-back shot, strictly preserving the Arcane graphic-novel art style and the three engineers' faces and drenched olive-grey wetsuits. Steam curls lazily off their wet suits as the three exhausted men step slowly out of the dark smoky concrete bunker doorway into warm golden morning sunlight. The man on the left rubs his brow in quiet relief, the center man exhales deeply looking up toward the dawn sky, and water drips onto the sunlit concrete floor as golden rays break through mist above the distant cooling tower. Ambient sound only: soft morning wind, gentle water dripping from wetsuits, quiet exhausted exhale, distant calm air. No spoken dialogue, no music, no text."
-      },
-      "narration": "Rumors said they died within weeks. The truth? All three survived—two lived for decades, saving millions. Be honest: would you have walked in?",
-      "startSec": 47.885,
-      "endSec": 58.286,
-      "durationSec": 10.402,
-      "playbackRate": 0.94
+      "startSec": 40.054,
+      "endSec": 50.274,
+      "durationSec": 10.219
+    },
+    {
+      "id": "scene-06-ending",
+      "type": "animated-scene",
+      "animationId": "sleep3d-release-ending",
+      "narration": "It feels like a nightmare, but it is just your brain waking up in the wrong order. Has this ever happened to you?",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "atSceneSec": 0.0,
+          "volume": 0.28
+        }
+      ],
+      "startSec": 50.274,
+      "endSec": 58.495,
+      "durationSec": 8.222
     }
   ],
-  "totalDurationSec": 58.286,
+  "totalDurationSec": 58.495,
   "words": [
     {
-      "word": "Nine",
+      "word": "You",
       "startSec": 0.06,
-      "endSec": 0.408
+      "endSec": 0.34
     },
     {
-      "word": "days",
-      "startSec": 0.455,
-      "endSec": 0.745
+      "word": "wake",
+      "startSec": 0.34,
+      "endSec": 0.54
     },
     {
-      "word": "after",
-      "startSec": 0.803,
-      "endSec": 1.047
+      "word": "up",
+      "startSec": 0.54,
+      "endSec": 1.08
     },
     {
-      "word": "Chernobyl",
-      "startSec": 1.105,
-      "endSec": 1.581
-    },
-    {
-      "word": "exploded,",
-      "startSec": 1.639,
-      "endSec": 2.266
+      "word": "at",
+      "startSec": 1.08,
+      "endSec": 1.36
     },
     {
       "word": "three",
-      "startSec": 2.649,
-      "endSec": 2.916
-    },
-    {
-      "word": "engineers",
-      "startSec": 2.962,
-      "endSec": 3.462
-    },
-    {
-      "word": "waded",
-      "startSec": 3.543,
-      "endSec": 3.949
-    },
-    {
-      "word": "into",
-      "startSec": 4.007,
-      "endSec": 4.17
-    },
-    {
-      "word": "pitch-black",
-      "startSec": 4.251,
-      "endSec": 4.82
-    },
-    {
-      "word": "radioactive",
-      "startSec": 4.89,
-      "endSec": 5.633
-    },
-    {
-      "word": "water",
-      "startSec": 5.679,
-      "endSec": 5.981
-    },
-    {
-      "word": "beneath",
-      "startSec": 6.26,
-      "endSec": 6.585
-    },
-    {
-      "word": "the",
-      "startSec": 6.62,
-      "endSec": 6.689
-    },
-    {
-      "word": "melting",
-      "startSec": 6.736,
-      "endSec": 7.049
-    },
-    {
-      "word": "core—believing",
-      "startSec": 7.119,
-      "endSec": 8.431
-    },
-    {
-      "word": "they",
-      "startSec": 8.489,
-      "endSec": 8.605
-    },
-    {
-      "word": "wouldn't",
-      "startSec": 8.64,
-      "endSec": 8.907
-    },
-    {
-      "word": "survive.",
-      "startSec": 8.942,
-      "endSec": 9.464
-    },
-    {
-      "word": "Above",
-      "startSec": 9.584,
-      "endSec": 9.99
-    },
-    {
-      "word": "them,",
-      "startSec": 10.025,
-      "endSec": 10.327
-    },
-    {
-      "word": "molten",
-      "startSec": 10.536,
-      "endSec": 10.942
-    },
-    {
-      "word": "fuel",
-      "startSec": 11.035,
-      "endSec": 11.384
-    },
-    {
-      "word": "was",
-      "startSec": 11.442,
-      "endSec": 11.569
-    },
-    {
-      "word": "burning",
-      "startSec": 11.651,
-      "endSec": 11.964
-    },
-    {
-      "word": "through",
-      "startSec": 11.999,
-      "endSec": 12.231
-    },
-    {
-      "word": "concrete",
-      "startSec": 12.278,
-      "endSec": 12.916
-    },
-    {
-      "word": "toward",
-      "startSec": 12.963,
-      "endSec": 13.23
-    },
-    {
-      "word": "twenty",
-      "startSec": 13.276,
-      "endSec": 13.589
-    },
-    {
-      "word": "thousand",
-      "startSec": 13.647,
-      "endSec": 14.007
-    },
-    {
-      "word": "tons",
-      "startSec": 14.065,
-      "endSec": 14.356
-    },
-    {
-      "word": "of",
-      "startSec": 14.402,
-      "endSec": 14.462
-    },
-    {
-      "word": "trapped",
-      "startSec": 14.518,
-      "endSec": 14.855
-    },
-    {
-      "word": "water—threatening",
-      "startSec": 14.89,
-      "endSec": 16.132
-    },
-    {
-      "word": "a",
-      "startSec": 16.202,
-      "endSec": 16.262
-    },
-    {
-      "word": "catastrophic",
-      "startSec": 16.295,
-      "endSec": 17.072
-    },
-    {
-      "word": "second",
-      "startSec": 17.165,
-      "endSec": 17.525
-    },
-    {
-      "word": "steam",
-      "startSec": 17.595,
-      "endSec": 17.874
-    },
-    {
-      "word": "explosion",
-      "startSec": 17.92,
-      "endSec": 18.396
-    },
-    {
-      "word": "across",
-      "startSec": 18.442,
-      "endSec": 18.767
-    },
-    {
-      "word": "Europe.",
-      "startSec": 18.826,
-      "endSec": 19.088
-    },
-    {
-      "word": "Someone",
-      "startSec": 19.208,
-      "endSec": 19.614
-    },
-    {
-      "word": "had",
-      "startSec": 19.649,
-      "endSec": 19.777
-    },
-    {
-      "word": "to",
-      "startSec": 19.812,
-      "endSec": 19.872
-    },
-    {
-      "word": "drain",
-      "startSec": 19.916,
-      "endSec": 20.137
-    },
-    {
-      "word": "the",
-      "startSec": 20.183,
-      "endSec": 20.253
-    },
-    {
-      "word": "pools",
-      "startSec": 20.288,
-      "endSec": 20.613
-    },
-    {
-      "word": "by",
-      "startSec": 20.659,
-      "endSec": 20.787
-    },
-    {
-      "word": "hand.",
-      "startSec": 20.857,
-      "endSec": 21.263
-    },
-    {
-      "word": "Alexei",
-      "startSec": 21.704,
-      "endSec": 22.366
-    },
-    {
-      "word": "Ananenko—who",
-      "startSec": 22.459,
-      "endSec": 23.353
-    },
-    {
-      "word": "knew",
-      "startSec": 23.399,
-      "endSec": 23.539
-    },
-    {
-      "word": "the",
-      "startSec": 23.585,
-      "endSec": 23.655
-    },
-    {
-      "word": "valve",
-      "startSec": 23.713,
-      "endSec": 23.98
-    },
-    {
-      "word": "locations—volunteered",
-      "startSec": 24.003,
-      "endSec": 25.652
-    },
-    {
-      "word": "alongside",
-      "startSec": 25.686,
-      "endSec": 26.325
-    },
-    {
-      "word": "Valeri",
-      "startSec": 26.371,
-      "endSec": 26.801
-    },
-    {
-      "word": "Bezpalov",
-      "startSec": 26.871,
-      "endSec": 27.498
-    },
-    {
-      "word": "and",
-      "startSec": 27.59,
-      "endSec": 27.741
-    },
-    {
-      "word": "Boris",
-      "startSec": 27.799,
-      "endSec": 28.066
-    },
-    {
-      "word": "Baranov.",
-      "startSec": 28.136,
-      "endSec": 28.676
-    },
-    {
-      "word": "Inside",
-      "startSec": 28.796,
-      "endSec": 29.353
-    },
-    {
-      "word": "the",
-      "startSec": 29.388,
-      "endSec": 29.458
-    },
-    {
-      "word": "flooded",
-      "startSec": 29.504,
-      "endSec": 29.829
-    },
-    {
-      "word": "labyrinth,",
-      "startSec": 29.876,
-      "endSec": 30.317
-    },
-    {
-      "word": "Geiger",
-      "startSec": 30.387,
-      "endSec": 30.77
-    },
-    {
-      "word": "counters",
-      "startSec": 30.839,
-      "endSec": 31.199
-    },
-    {
-      "word": "screamed—then",
-      "startSec": 31.222,
-      "endSec": 32.407
-    },
-    {
-      "word": "their",
-      "startSec": 32.442,
-      "endSec": 32.592
-    },
-    {
-      "word": "waterproof",
-      "startSec": 32.651,
-      "endSec": 33.196
-    },
-    {
-      "word": "lamp",
-      "startSec": 33.289,
-      "endSec": 33.533
-    },
-    {
-      "word": "died.",
-      "startSec": 33.614,
-      "endSec": 34.113
-    },
-    {
-      "word": "Trapped",
-      "startSec": 34.555,
-      "endSec": 34.961
+      "startSec": 1.36,
+      "endSec": 1.7
     },
     {
       "word": "in",
-      "startSec": 34.996,
-      "endSec": 35.065
-    },
-    {
-      "word": "pitch",
-      "startSec": 35.135,
-      "endSec": 35.39
-    },
-    {
-      "word": "blackness,",
-      "startSec": 35.449,
-      "endSec": 36.041
-    },
-    {
-      "word": "they",
-      "startSec": 36.134,
-      "endSec": 36.284
-    },
-    {
-      "word": "felt",
-      "startSec": 36.342,
-      "endSec": 36.551
-    },
-    {
-      "word": "blindly",
-      "startSec": 36.621,
-      "endSec": 37.109
-    },
-    {
-      "word": "along",
-      "startSec": 37.167,
-      "endSec": 37.399
-    },
-    {
-      "word": "a",
-      "startSec": 37.457,
-      "endSec": 37.517
-    },
-    {
-      "word": "rusted",
-      "startSec": 37.562,
-      "endSec": 37.91
-    },
-    {
-      "word": "steel",
-      "startSec": 37.956,
-      "endSec": 38.212
-    },
-    {
-      "word": "pipe.",
-      "startSec": 38.281,
-      "endSec": 38.54
-    },
-    {
-      "word": "Straining",
-      "startSec": 38.661,
-      "endSec": 39.207
-    },
-    {
-      "word": "underwater,",
-      "startSec": 39.265,
-      "endSec": 39.938
-    },
-    {
-      "word": "they",
-      "startSec": 40.182,
-      "endSec": 40.333
-    },
-    {
-      "word": "found",
-      "startSec": 40.414,
-      "endSec": 40.646
-    },
-    {
-      "word": "both",
-      "startSec": 40.704,
-      "endSec": 40.902
-    },
-    {
-      "word": "massive",
-      "startSec": 41.018,
-      "endSec": 41.471
-    },
-    {
-      "word": "iron",
-      "startSec": 41.529,
-      "endSec": 41.796
-    },
-    {
-      "word": "valves",
-      "startSec": 41.865,
-      "endSec": 42.237
-    },
-    {
-      "word": "and",
-      "startSec": 42.283,
-      "endSec": 42.376
-    },
-    {
-      "word": "wrenched",
-      "startSec": 42.423,
-      "endSec": 42.713
-    },
-    {
-      "word": "them",
-      "startSec": 42.736,
-      "endSec": 42.841
-    },
-    {
-      "word": "open—until",
-      "startSec": 42.899,
-      "endSec": 44.071
-    },
-    {
-      "word": "a",
-      "startSec": 44.129,
-      "endSec": 44.189
-    },
-    {
-      "word": "deafening",
-      "startSec": 44.222,
-      "endSec": 44.629
-    },
-    {
-      "word": "roar",
-      "startSec": 44.698,
-      "endSec": 44.977
-    },
-    {
-      "word": "echoed",
-      "startSec": 45.093,
-      "endSec": 45.441
-    },
-    {
-      "word": "through",
-      "startSec": 45.464,
-      "endSec": 45.65
+      "startSec": 1.7,
+      "endSec": 1.88
     },
     {
       "word": "the",
-      "startSec": 45.673,
-      "endSec": 45.743
+      "startSec": 1.88,
+      "endSec": 2.0
     },
     {
-      "word": "basement.",
-      "startSec": 45.766,
-      "endSec": 46.289
+      "word": "morning.",
+      "startSec": 2.0,
+      "endSec": 2.38
     },
     {
-      "word": "The",
-      "startSec": 46.672,
-      "endSec": 46.811
+      "word": "Your",
+      "startSec": 3.12,
+      "endSec": 3.2
     },
     {
-      "word": "water",
-      "startSec": 46.869,
-      "endSec": 47.136
+      "word": "eyes",
+      "startSec": 3.18,
+      "endSec": 3.52
     },
     {
-      "word": "was",
-      "startSec": 47.183,
-      "endSec": 47.276
+      "word": "are",
+      "startSec": 3.52,
+      "endSec": 3.78
     },
     {
-      "word": "draining.",
-      "startSec": 47.322,
-      "endSec": 47.765
+      "word": "wide",
+      "startSec": 3.78,
+      "endSec": 4.06
     },
     {
-      "word": "Rumors",
-      "startSec": 47.885,
-      "endSec": 48.291
+      "word": "open,",
+      "startSec": 4.06,
+      "endSec": 4.5
     },
     {
-      "word": "said",
-      "startSec": 48.326,
-      "endSec": 48.5
+      "word": "your",
+      "startSec": 5.0,
+      "endSec": 5.12
     },
     {
-      "word": "they",
-      "startSec": 48.535,
-      "endSec": 48.651
+      "word": "mind",
+      "startSec": 5.12,
+      "endSec": 5.54
     },
     {
-      "word": "died",
-      "startSec": 48.709,
-      "endSec": 48.918
+      "word": "is",
+      "startSec": 5.54,
+      "endSec": 6.14
     },
     {
-      "word": "within",
-      "startSec": 48.942,
-      "endSec": 49.162
+      "word": "completely",
+      "startSec": 6.14,
+      "endSec": 6.24
     },
     {
-      "word": "weeks.",
-      "startSec": 49.232,
-      "endSec": 49.731
+      "word": "awake,",
+      "startSec": 6.24,
+      "endSec": 6.72
     },
     {
-      "word": "The",
-      "startSec": 49.905,
-      "endSec": 50.033
-    },
-    {
-      "word": "truth?",
-      "startSec": 50.068,
-      "endSec": 50.544
-    },
-    {
-      "word": "All",
-      "startSec": 51.055,
-      "endSec": 51.287
-    },
-    {
-      "word": "three",
-      "startSec": 51.356,
-      "endSec": 51.6
-    },
-    {
-      "word": "survived—two",
-      "startSec": 51.647,
-      "endSec": 52.842
-    },
-    {
-      "word": "lived",
-      "startSec": 52.924,
-      "endSec": 53.144
-    },
-    {
-      "word": "for",
-      "startSec": 53.168,
-      "endSec": 53.284
-    },
-    {
-      "word": "decades,",
-      "startSec": 53.353,
-      "endSec": 53.876
-    },
-    {
-      "word": "saving",
-      "startSec": 53.992,
-      "endSec": 54.317
-    },
-    {
-      "word": "millions.",
-      "startSec": 54.363,
-      "endSec": 54.909
-    },
-    {
-      "word": "Be",
-      "startSec": 55.42,
-      "endSec": 55.571
-    },
-    {
-      "word": "honest:",
-      "startSec": 55.617,
-      "endSec": 56.116
-    },
-    {
-      "word": "would",
-      "startSec": 56.442,
-      "endSec": 56.639
+      "word": "yet",
+      "startSec": 7.34,
+      "endSec": 7.62
     },
     {
       "word": "you",
-      "startSec": 56.662,
-      "endSec": 56.732
+      "startSec": 7.62,
+      "endSec": 7.82
     },
     {
-      "word": "have",
-      "startSec": 56.778,
-      "endSec": 56.918
+      "word": "cannot",
+      "startSec": 7.82,
+      "endSec": 8.14
     },
     {
-      "word": "walked",
-      "startSec": 56.952,
-      "endSec": 57.231
+      "word": "move",
+      "startSec": 8.14,
+      "endSec": 8.64
     },
     {
-      "word": "in?",
-      "startSec": 57.277,
-      "endSec": 57.537
+      "word": "a",
+      "startSec": 8.64,
+      "endSec": 9.06
+    },
+    {
+      "word": "single",
+      "startSec": 9.06,
+      "endSec": 9.38
+    },
+    {
+      "word": "muscle.",
+      "startSec": 9.38,
+      "endSec": 9.66
+    },
+    {
+      "word": "This",
+      "startSec": 9.939,
+      "endSec": 10.579
+    },
+    {
+      "word": "is",
+      "startSec": 10.579,
+      "endSec": 10.939
+    },
+    {
+      "word": "sleep",
+      "startSec": 10.939,
+      "endSec": 11.239
+    },
+    {
+      "word": "paralysis,",
+      "startSec": 11.239,
+      "endSec": 11.739
+    },
+    {
+      "word": "and",
+      "startSec": 11.739,
+      "endSec": 12.559
+    },
+    {
+      "word": "what",
+      "startSec": 12.559,
+      "endSec": 12.739
+    },
+    {
+      "word": "is",
+      "startSec": 12.739,
+      "endSec": 12.939
+    },
+    {
+      "word": "happening",
+      "startSec": 12.939,
+      "endSec": 13.359
+    },
+    {
+      "word": "inside",
+      "startSec": 13.359,
+      "endSec": 13.939
+    },
+    {
+      "word": "your",
+      "startSec": 13.939,
+      "endSec": 14.279
+    },
+    {
+      "word": "brain",
+      "startSec": 14.279,
+      "endSec": 14.619
+    },
+    {
+      "word": "during",
+      "startSec": 14.619,
+      "endSec": 15.019
+    },
+    {
+      "word": "those",
+      "startSec": 15.019,
+      "endSec": 15.319
+    },
+    {
+      "word": "seconds",
+      "startSec": 15.319,
+      "endSec": 15.799
+    },
+    {
+      "word": "is",
+      "startSec": 15.799,
+      "endSec": 16.459
+    },
+    {
+      "word": "terrifying.",
+      "startSec": 16.459,
+      "endSec": 16.879
+    },
+    {
+      "word": "Every",
+      "startSec": 17.16,
+      "endSec": 17.52
+    },
+    {
+      "word": "night",
+      "startSec": 17.52,
+      "endSec": 17.92
+    },
+    {
+      "word": "during",
+      "startSec": 17.92,
+      "endSec": 18.28
+    },
+    {
+      "word": "vivid",
+      "startSec": 18.28,
+      "endSec": 18.54
+    },
+    {
+      "word": "dreaming,",
+      "startSec": 18.54,
+      "endSec": 19.02
+    },
+    {
+      "word": "your",
+      "startSec": 19.52,
+      "endSec": 19.6
+    },
+    {
+      "word": "brainstem",
+      "startSec": 19.56,
+      "endSec": 20.1
+    },
+    {
+      "word": "releases",
+      "startSec": 20.1,
+      "endSec": 20.42
+    },
+    {
+      "word": "special",
+      "startSec": 20.42,
+      "endSec": 20.9
+    },
+    {
+      "word": "chemicals",
+      "startSec": 20.9,
+      "endSec": 21.38
+    },
+    {
+      "word": "that",
+      "startSec": 21.38,
+      "endSec": 21.84
+    },
+    {
+      "word": "shut",
+      "startSec": 21.84,
+      "endSec": 22.06
+    },
+    {
+      "word": "down",
+      "startSec": 22.06,
+      "endSec": 22.38
+    },
+    {
+      "word": "your",
+      "startSec": 22.38,
+      "endSec": 22.62
+    },
+    {
+      "word": "spinal",
+      "startSec": 22.62,
+      "endSec": 22.92
+    },
+    {
+      "word": "cord,",
+      "startSec": 22.92,
+      "endSec": 23.42
+    },
+    {
+      "word": "paralyzing",
+      "startSec": 23.82,
+      "endSec": 24.12
+    },
+    {
+      "word": "your",
+      "startSec": 24.12,
+      "endSec": 24.38
+    },
+    {
+      "word": "body",
+      "startSec": 24.38,
+      "endSec": 24.66
+    },
+    {
+      "word": "so",
+      "startSec": 24.66,
+      "endSec": 25.02
+    },
+    {
+      "word": "you",
+      "startSec": 25.02,
+      "endSec": 25.18
+    },
+    {
+      "word": "do",
+      "startSec": 25.18,
+      "endSec": 25.26
+    },
+    {
+      "word": "not",
+      "startSec": 25.24,
+      "endSec": 25.46
+    },
+    {
+      "word": "act",
+      "startSec": 25.46,
+      "endSec": 25.62
+    },
+    {
+      "word": "out",
+      "startSec": 25.62,
+      "endSec": 25.96
+    },
+    {
+      "word": "your",
+      "startSec": 25.96,
+      "endSec": 26.16
+    },
+    {
+      "word": "dreams.",
+      "startSec": 26.16,
+      "endSec": 26.58
+    },
+    {
+      "word": "Normally,",
+      "startSec": 26.733,
+      "endSec": 27.433
+    },
+    {
+      "word": "that",
+      "startSec": 28.113,
+      "endSec": 28.473
+    },
+    {
+      "word": "switch",
+      "startSec": 28.473,
+      "endSec": 28.893
+    },
+    {
+      "word": "turns",
+      "startSec": 28.893,
+      "endSec": 29.413
+    },
+    {
+      "word": "off",
+      "startSec": 29.413,
+      "endSec": 29.873
+    },
+    {
+      "word": "before",
+      "startSec": 29.873,
+      "endSec": 30.493
+    },
+    {
+      "word": "you",
+      "startSec": 30.493,
+      "endSec": 30.813
+    },
+    {
+      "word": "wake",
+      "startSec": 30.813,
+      "endSec": 30.933
+    },
+    {
+      "word": "up.",
+      "startSec": 30.933,
+      "endSec": 31.873
+    },
+    {
+      "word": "Sometimes,",
+      "startSec": 32.693,
+      "endSec": 32.773
+    },
+    {
+      "word": "your",
+      "startSec": 32.693,
+      "endSec": 33.313
+    },
+    {
+      "word": "conscious",
+      "startSec": 33.313,
+      "endSec": 33.753
+    },
+    {
+      "word": "brain",
+      "startSec": 33.753,
+      "endSec": 34.353
+    },
+    {
+      "word": "glitches",
+      "startSec": 34.353,
+      "endSec": 34.833
+    },
+    {
+      "word": "and",
+      "startSec": 34.833,
+      "endSec": 35.493
+    },
+    {
+      "word": "wakes",
+      "startSec": 35.493,
+      "endSec": 35.693
+    },
+    {
+      "word": "up",
+      "startSec": 35.693,
+      "endSec": 36.073
+    },
+    {
+      "word": "seconds",
+      "startSec": 36.073,
+      "endSec": 36.533
+    },
+    {
+      "word": "too",
+      "startSec": 36.533,
+      "endSec": 36.873
+    },
+    {
+      "word": "early",
+      "startSec": 36.873,
+      "endSec": 37.293
+    },
+    {
+      "word": "while",
+      "startSec": 37.693,
+      "endSec": 37.873
+    },
+    {
+      "word": "the",
+      "startSec": 37.873,
+      "endSec": 38.053
+    },
+    {
+      "word": "paralysis",
+      "startSec": 38.053,
+      "endSec": 38.393
+    },
+    {
+      "word": "lock",
+      "startSec": 38.393,
+      "endSec": 38.873
+    },
+    {
+      "word": "is",
+      "startSec": 38.873,
+      "endSec": 39.253
+    },
+    {
+      "word": "still",
+      "startSec": 39.253,
+      "endSec": 39.613
+    },
+    {
+      "word": "on.",
+      "startSec": 39.613,
+      "endSec": 39.913
+    },
+    {
+      "word": "Trapped",
+      "startSec": 40.054,
+      "endSec": 40.634
+    },
+    {
+      "word": "in",
+      "startSec": 40.634,
+      "endSec": 40.834
+    },
+    {
+      "word": "a",
+      "startSec": 40.834,
+      "endSec": 40.974
+    },
+    {
+      "word": "frozen",
+      "startSec": 40.974,
+      "endSec": 41.214
+    },
+    {
+      "word": "body,",
+      "startSec": 41.214,
+      "endSec": 41.754
+    },
+    {
+      "word": "your",
+      "startSec": 42.154,
+      "endSec": 42.234
+    },
+    {
+      "word": "brain's",
+      "startSec": 42.214,
+      "endSec": 42.854
+    },
+    {
+      "word": "fear",
+      "startSec": 42.854,
+      "endSec": 43.099
+    },
+    {
+      "word": "center",
+      "startSec": 43.099,
+      "endSec": 43.467
+    },
+    {
+      "word": "panics",
+      "startSec": 43.467,
+      "endSec": 43.834
+    },
+    {
+      "word": "and",
+      "startSec": 43.834,
+      "endSec": 44.214
+    },
+    {
+      "word": "starts",
+      "startSec": 44.214,
+      "endSec": 44.434
+    },
+    {
+      "word": "blending",
+      "startSec": 44.434,
+      "endSec": 44.854
+    },
+    {
+      "word": "leftover",
+      "startSec": 44.854,
+      "endSec": 45.234
+    },
+    {
+      "word": "dreams",
+      "startSec": 45.234,
+      "endSec": 45.774
+    },
+    {
+      "word": "into",
+      "startSec": 45.774,
+      "endSec": 46.134
+    },
+    {
+      "word": "your",
+      "startSec": 46.134,
+      "endSec": 46.474
+    },
+    {
+      "word": "dark",
+      "startSec": 46.474,
+      "endSec": 46.614
+    },
+    {
+      "word": "room,",
+      "startSec": 46.614,
+      "endSec": 47.154
+    },
+    {
+      "word": "creating",
+      "startSec": 47.594,
+      "endSec": 47.774
+    },
+    {
+      "word": "shadows",
+      "startSec": 47.774,
+      "endSec": 48.314
+    },
+    {
+      "word": "or",
+      "startSec": 48.314,
+      "endSec": 48.794
+    },
+    {
+      "word": "a",
+      "startSec": 48.794,
+      "endSec": 48.914
+    },
+    {
+      "word": "heavy",
+      "startSec": 48.914,
+      "endSec": 49.134
+    },
+    {
+      "word": "weight",
+      "startSec": 49.134,
+      "endSec": 49.434
+    },
+    {
+      "word": "on",
+      "startSec": 49.434,
+      "endSec": 49.634
+    },
+    {
+      "word": "your",
+      "startSec": 49.634,
+      "endSec": 49.854
+    },
+    {
+      "word": "chest.",
+      "startSec": 49.854,
+      "endSec": 50.114
+    },
+    {
+      "word": "It",
+      "startSec": 50.274,
+      "endSec": 50.574
+    },
+    {
+      "word": "feels",
+      "startSec": 50.574,
+      "endSec": 51.014
+    },
+    {
+      "word": "like",
+      "startSec": 51.014,
+      "endSec": 51.314
+    },
+    {
+      "word": "a",
+      "startSec": 51.314,
+      "endSec": 51.574
+    },
+    {
+      "word": "nightmare,",
+      "startSec": 51.574,
+      "endSec": 51.834
+    },
+    {
+      "word": "but",
+      "startSec": 52.434,
+      "endSec": 52.674
+    },
+    {
+      "word": "it",
+      "startSec": 52.674,
+      "endSec": 52.854
+    },
+    {
+      "word": "is",
+      "startSec": 52.854,
+      "endSec": 53.094
+    },
+    {
+      "word": "just",
+      "startSec": 53.094,
+      "endSec": 53.294
+    },
+    {
+      "word": "your",
+      "startSec": 53.294,
+      "endSec": 53.534
+    },
+    {
+      "word": "brain",
+      "startSec": 53.534,
+      "endSec": 53.974
+    },
+    {
+      "word": "waking",
+      "startSec": 53.974,
+      "endSec": 54.234
+    },
+    {
+      "word": "up",
+      "startSec": 54.234,
+      "endSec": 54.694
+    },
+    {
+      "word": "in",
+      "startSec": 54.694,
+      "endSec": 54.894
+    },
+    {
+      "word": "the",
+      "startSec": 54.894,
+      "endSec": 55.054
+    },
+    {
+      "word": "wrong",
+      "startSec": 55.054,
+      "endSec": 55.314
+    },
+    {
+      "word": "order.",
+      "startSec": 55.314,
+      "endSec": 55.874
+    },
+    {
+      "word": "Has",
+      "startSec": 56.454,
+      "endSec": 56.654
+    },
+    {
+      "word": "this",
+      "startSec": 56.654,
+      "endSec": 56.874
+    },
+    {
+      "word": "ever",
+      "startSec": 56.874,
+      "endSec": 57.074
+    },
+    {
+      "word": "happened",
+      "startSec": 57.074,
+      "endSec": 57.414
+    },
+    {
+      "word": "to",
+      "startSec": 57.414,
+      "endSec": 57.634
+    },
+    {
+      "word": "you?",
+      "startSec": 57.634,
+      "endSec": 57.714
     }
   ],
   "speechIntervals": [
     [
       0.06,
-      9.464
+      9.819
     ],
     [
-      9.584,
-      19.088
+      9.939,
+      17.04
     ],
     [
-      19.208,
-      28.676
+      17.16,
+      26.613
     ],
     [
-      28.796,
-      38.541
+      26.733,
+      39.934
     ],
     [
-      38.661,
-      47.765
+      40.054,
+      50.154
     ],
     [
-      47.885,
-      57.536
+      50.274,
+      57.745
     ]
   ],
-  "voiceoverSrc": "audio/chernobyl-3-divers-omni-voiceover.wav",
-  "musicSrc": "audio/chernobyl-3-divers-omni-ticking-doomsday.wav"
+  "voiceoverSrc": "audio/sleep-paralysis-brain-3d-voiceover.wav",
+  "musicSrc": "audio/sleep-paralysis-brain-3d-industrial-dread.wav"
 }

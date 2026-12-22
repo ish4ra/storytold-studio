@@ -10,6 +10,8 @@ import {
 } from 'remotion';
 import { IllustratedScene as IllustratedSceneData } from '../../types/episode';
 import { getAccentHex, getSafeLayout, useStoryTheme } from '../../theme';
+import { useHud } from '../../hud';
+import { SceneHeadline } from '../hud/SceneHeadline';
 
 const PARTICLES = Array.from({ length: 24 }, (_, idx) => ({
   x: (idx * 43 + 17) % 100,
@@ -24,6 +26,8 @@ export const IllustratedScene: React.FC<{ scene: IllustratedSceneData }> = ({ sc
   const { fps, width, height, durationInFrames } = useVideoConfig();
   const layout = getSafeLayout(width, height);
   const theme = useStoryTheme();
+  const hud = useHud();
+  const isTactical = hud.id === 'tactical-hud';
 
   const progress = interpolate(frame, [0, Math.max(durationInFrames, 1)], [0, 1], {
     extrapolateLeft: 'clamp',
@@ -101,7 +105,11 @@ export const IllustratedScene: React.FC<{ scene: IllustratedSceneData }> = ({ sc
         })}
       </svg>
 
-      {scene.headline ? (
+      {!isTactical ? (
+        <SceneHeadline kicker={scene.sublabel ?? scene.badge} title={scene.headline} sourceCredit={scene.citation} />
+      ) : null}
+
+      {isTactical && scene.headline ? (
         <div
           style={{
             position: 'absolute',
@@ -222,19 +230,32 @@ export const IllustratedScene: React.FC<{ scene: IllustratedSceneData }> = ({ sc
           }}
         >
           <span
-            style={{
-              display: 'inline-block',
-              padding: '10px 22px',
-              borderRadius: 999,
-              background: `${theme.accentPrimary}22`,
-              border: `1px solid ${theme.accentPrimary}77`,
-              fontFamily: theme.fontMono,
-              fontSize: 20,
-              fontWeight: 700,
-              letterSpacing: '0.16em',
-              color: theme.accentPrimary,
-              textTransform: 'uppercase',
-            }}
+            style={
+              isTactical
+                ? {
+                    display: 'inline-block',
+                    padding: '10px 22px',
+                    borderRadius: 999,
+                    background: `${theme.accentPrimary}22`,
+                    border: `1px solid ${theme.accentPrimary}77`,
+                    fontFamily: theme.fontMono,
+                    fontSize: 20,
+                    fontWeight: 700,
+                    letterSpacing: '0.16em',
+                    color: theme.accentPrimary,
+                    textTransform: 'uppercase',
+                  }
+                : {
+                    display: 'inline-block',
+                    fontFamily: '"Inter", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif',
+                    fontSize: 20,
+                    fontWeight: 500,
+                    letterSpacing: '0.3em',
+                    color: 'rgba(255,255,255,0.82)',
+                    textTransform: 'uppercase',
+                    textShadow: '0 2px 12px rgba(0,0,0,0.9)',
+                  }
+            }
           >
             {scene.outroTagline}
           </span>

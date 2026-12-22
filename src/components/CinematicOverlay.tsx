@@ -5,9 +5,14 @@ import { getSafeLayout, useStoryTheme } from '../theme';
 interface CinematicOverlayProps {
   channelName: string;
   badge?: string;
+  /**
+   * v4 tactical-hud: when set, render exactly ONE top tag (this text) instead of the
+   * channel pill + badge pair, so tags never stack.
+   */
+  singleTag?: string;
 }
 
-export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({ channelName, badge }) => {
+export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({ channelName, badge, singleTag }) => {
   const frame = useCurrentFrame();
   const { width, height, durationInFrames } = useVideoConfig();
   const layout = getSafeLayout(width, height);
@@ -105,11 +110,11 @@ export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({ channelName,
               color: theme.textPrimary,
             }}
           >
-            {channelName}
+            {singleTag ?? channelName}
           </span>
         </div>
 
-        {badge ? (
+        {badge && singleTag === undefined ? (
           <div
             style={{
               padding: '8px 16px',

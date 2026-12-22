@@ -1,7 +1,10 @@
 import React, { createContext, useContext } from 'react';
-import { AspectMode, CaptionStyle, ThemePresetId } from './types/episode';
+import { AspectMode, CaptionStyle, HudStyle, ThemePresetId } from './types/episode';
+import { getHudProfile, HudProvider } from './hud';
 
 export interface StoryTheme {
+  /** True when the episode supplied its own accentColor (v4 captions prefer it for keywords) */
+  accentOverridden?: boolean;
   id: ThemePresetId;
   name: string;
   bg: string;
@@ -197,15 +200,23 @@ export const StoryThemeProvider: React.FC<{
   preset?: ThemePresetId;
   accentOverride?: string;
   captionStyleOverride?: CaptionStyle;
+  /** v4 visual identity; omitted captionStyle falls back to the HUD's paired caption */
+  hudStyle?: HudStyle;
   children: React.ReactNode;
-}> = ({ preset = 'modern-radar', accentOverride, captionStyleOverride, children }) => {
+}> = ({ preset = 'modern-radar', accentOverride, captionStyleOverride, hudStyle, children }) => {
   const base = THEME_PRESETS[preset] || THEME_PRESETS['modern-radar'];
+  const hud = getHudProfile(hudStyle);
   const merged: StoryTheme = {
     ...base,
     accentPrimary: accentOverride || base.accentPrimary,
-    captionStyle: captionStyleOverride || base.captionStyle,
+    accentOverridden: Boolean(accentOverride),
+    captionStyle: captionStyleOverride || hud.pairedCaption || base.captionStyle,
   };
-  return <ThemeContext.Provider value={merged}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={merged}>
+      <HudProvider hudStyle={hud.id}>{children}</HudProvider>
+    </ThemeContext.Provider>
+  );
 };
 
 export function useStoryTheme(): StoryTheme {

@@ -3,6 +3,7 @@
   "channelName": "STORYTOLD",
   "title": "Flight MH370 — 38 Minutes to Silence",
   "fps": 30,
+  "hudStyle": "tactical-hud",
   "voice": "en-US-ChristopherNeural",
   "voiceRate": "-3%",
   "voicePitch": "-2Hz",

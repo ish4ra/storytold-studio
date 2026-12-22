@@ -33,7 +33,25 @@ import {
   TriesteTrenchScaleAnim,
   TriesteWindowCrackAnim,
 } from '../animations/trieste/TriesteScenes';
+import {
+  Brain3DEegCapture,
+  Brain3DFinalQuestion,
+  Brain3DGammaSurge,
+  Brain3DHeartStop,
+  Brain3DHookIgnition,
+  Brain3DMemoryEcho,
+} from '../animations/brain3d';
+import {
+  Sleep3DGlitchAwake,
+  Sleep3DHookAwakening,
+  Sleep3DParalysisSwitch,
+  Sleep3DReleaseEnding,
+  Sleep3DRemDreams,
+  Sleep3DShadowAmygdala,
+} from '../animations/sleep3d';
 import { useStoryTheme } from '../../theme';
+import { useHud } from '../../hud';
+import { SceneHeadline } from '../hud/SceneHeadline';
 
 export interface AnimatedSceneProps {
   sceneFrames: number;
@@ -62,6 +80,20 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'trieste-trench-scale': TriesteTrenchScaleAnim,
   'trieste-window-crack': TriesteWindowCrackAnim,
   'trieste-seabed-glow': TriesteSeabedGlowAnim,
+  // Pure @remotion/three cinematic scenes (WebGL — render with --gl=angle / swangle)
+  'brain3d-hook-ignition': Brain3DHookIgnition,
+  'brain3d-eeg-capture': Brain3DEegCapture,
+  'brain3d-heart-stop': Brain3DHeartStop,
+  'brain3d-gamma-surge': Brain3DGammaSurge,
+  'brain3d-memory-echo': Brain3DMemoryEcho,
+  'brain3d-final-question': Brain3DFinalQuestion,
+  // Sleep Paralysis — pure @remotion/three midnight neuroscience thriller scenes
+  'sleep3d-hook-awakening': Sleep3DHookAwakening,
+  'sleep3d-rem-dreams': Sleep3DRemDreams,
+  'sleep3d-paralysis-switch': Sleep3DParalysisSwitch,
+  'sleep3d-glitch-awake': Sleep3DGlitchAwake,
+  'sleep3d-shadow-amygdala': Sleep3DShadowAmygdala,
+  'sleep3d-release-ending': Sleep3DReleaseEnding,
 };
 
 export const AnimatedStoryScene: React.FC<{
@@ -69,6 +101,7 @@ export const AnimatedStoryScene: React.FC<{
   sceneFrames: number;
 }> = ({ scene, sceneFrames }) => {
   const theme = useStoryTheme();
+  const hud = useHud();
   const AnimComponent = ANIMATION_REGISTRY[scene.animationId];
 
   if (!AnimComponent) {
@@ -87,5 +120,15 @@ export const AnimatedStoryScene: React.FC<{
     );
   }
 
-  return <AnimComponent sceneFrames={sceneFrames} />;
+  // Legacy tactical-hud keeps the v3 look (animations carry their own labels).
+  if (hud.id === 'tactical-hud') {
+    return <AnimComponent sceneFrames={sceneFrames} />;
+  }
+
+  return (
+    <AbsoluteFill>
+      <AnimComponent sceneFrames={sceneFrames} />
+      <SceneHeadline kicker={scene.eyebrow ?? scene.badge} title={scene.headline} subtitle={scene.captionNote} />
+    </AbsoluteFill>
+  );
 };
