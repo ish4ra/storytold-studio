@@ -1,0 +1,162 @@
+# StoryTold Studio — Permanent v4.0 Production & Engineering Rules
+
+This repository (`ish4ra/storytold-studio`) is the reusable Remotion documentary & Shorts video engine for StoryTold Studio (9:16 Vertical Shorts/Reels/TikTok and 16:9 Landscape YouTube documentaries).
+
+All contributors and AI coding/production agents working on `main` or any feature branch **must** follow these permanent StoryTold v4.0 creative, YPP monetization-safety, audio, 3D visual, and dual-thumbnail standards.
+
+---
+
+## 1. YPP Monetization & Anti-Repetitive Content Rules (MANDATORY)
+
+1. **Zero Back-to-Back Styling Reuse:**
+   - **NEVER** reuse the exact same combination of `hudStyle` + `captionStyle` + `musicStyle` + thumbnail layout two episodes in a row.
+   - Always check the most recently published/committed episode under `episodes/` before picking visual, caption, HUD, music, and thumbnail settings for a new episode.
+2. **Format Rotation Across Uploads:**
+   - Rotate across distinct production formats so the channel demonstrates clear original creative variety:
+     - **Pure `@remotion/three` 3D Science** (physics, materials, cutaway explainers, structural mechanics)
+     - **3D Engineering / Construction ASMR** (**ONLY** for topics where step-by-step building, assembly, or physical mechanics naturally fit — never forced onto every video)
+     - **Deep Space / Ocean** (orbital mechanics, abyssal dives, planetary/underwater environments)
+     - **Optional Public-Domain Archival Hybrid** (when authentic historical proof enhances the story)
+3. **Archival Media Is Strictly Optional:**
+   - Real/archival photos or footage are **OPTIONAL**.
+   - **ONLY** include archival media (`archival-clip` or `proofOverlay`) when the owner explicitly requests it or when the story genuinely requires historical visual proof.
+   - **NEVER** force archival footage or photos into pure 3D episodes.
+4. **Original, Fact-Dense Documentary Scripts (Zero AI Clichés):**
+   - **ZERO** generic AI script clichés — banned openings and filler include *"In a world where..."*, *"Have you ever wondered..."*, *"Little did they know..."*, *"What happens next will shock you..."*, and similar templated phrasing.
+   - Every script must deliver genuine educational value grounded in **verified dates**, **real names and institutions**, and **exact measurements/numbers**.
+5. **Clean Social Copy (Zero Hyphens or Dashes):**
+   - Use **ZERO hyphens or dashes** (`-`, `–`, `—`) in social titles, descriptions, hashtags, pinned comments, and publishing copy.
+6. **Thumbnail Layout & Title Variety:**
+   - Rotate across **4 distinct thumbnail layouts** so the channel grid never looks copy-pasted:
+     1. **Movie poster** (cinematic hero visual + bold theatrical title stack)
+     2. **Clean 3D cutaway + minimal label** (sleek technical cross-section with minimal typography)
+     3. **Editorial magazine** (typographic cover composition with clean hierarchy)
+     4. **Before / after comparison** (high-contrast split or state transformation)
+   - Vary title structures across consecutive uploads (never repeat the same title template back-to-back).
+7. **Project File Preservation (YPP Craft Proof):**
+   - **NEVER** delete published episode JSONs (`episodes/*.json`), 3D/2D scene components (`src/components/**`), thumbnail `<Still>` components, or Git history.
+   - Keep all production source files cleanly committed on `main` as verifiable proof of original human-directed engineering and creative craft for YouTube Partner Program (YPP) review or appeal.
+8. **Long-Form 16:9 Readiness:**
+   - Always preserve **16:9 landscape support** (`npm run render:landscape` / `StoryTold-Landscape`) across all shared scenes, overlays, captions, and 3D compositions to support future 4–8 minute mini-documentaries.
+
+---
+
+## 2. Audio, Voice & Music Rules
+
+1. **Banned Default Music Preset:**
+   - **NEVER** use `ticking-doomsday` unless explicitly requested by the owner.
+2. **Cinema-Grade Music Selection & Auditioning:**
+   - Always select from the v4.0 cinema-grade music presets in `scripts/music_library.py` (or use **ultra-minimal / zero music** for tactile 3D Engineering/Construction ASMR episodes so the mechanical SFX shine).
+   - Generate 15-second music previews (`--preview-music` / `npm run gen:music-previews`) when auditioning or selecting a new soundtrack mood.
+   - Use `--music-only` when swapping soundtracks on an existing episode to avoid spending extra TTS credits.
+3. **Narrator Voice & Vocal Projection Variety:**
+   - Vary narrator voice and provider across genres:
+     - `gemini` (`Charon`, `Fenrir`, `Orus`) with genre-tailored `voiceStylePrompt` pacing and emphasis
+     - `elevenlabs` documentary voices
+     - Human voiceover via `--provider external`
+   - Keep vocal projection **clear, grounded, and resonant**. Avoid unintended full-video whispering or monotonous flat delivery.
+4. **Procedural Copyright-Free SFX Library (`scripts/sfx_generator.py` & `src/types/episode.ts`):**
+   - All built-in SFX are 44.1 kHz stereo 16-bit copyright-free procedural WAVs generated into `public/audio/sfx/` via `npm run gen:sfx`.
+   - **Documentary / Broadcast SFX (9):** `impact-boom`, `whoosh`, `alarm-beep`, `heartbeat`, `riser`, `static-burst`, `camera-shutter`, `tick-tock`, `water-splash`.
+   - **3D Engineering / Construction ASMR SFX (8):** `crisp-click`, `metal-clank`, `concrete-pour`, `stone-thud`, `cable-snap`, `hydraulic-hiss`, `glass-tap`, `gear-ratchet`.
+   - Keep `scripts/sfx_generator.py` and `BuiltinSfxType` in `src/types/episode.ts` strictly in sync whenever adding new procedural SFX.
+
+---
+
+## 3. 3D Visuals & Dual-Thumbnail Rules
+
+1. **3D Engine Preference (`@remotion/three`):**
+   - Prefer **`@remotion/three`** (React Three Fiber + Three.js + custom GLSL shaders + instanced particles + clean geometric cutaway layers) for sleek, deterministic, frame-accurate 3D visuals.
+2. **Blender Guardrail:**
+   - **NEVER** hand-code crude primitive vehicles, aircraft, or structures in Blender Python (`bpy`).
+   - Only use Blender when importing and lighting real, high-detail **CC0 `.glb`** assets.
+3. **Mandatory Dual 9:16 Bespoke Remotion `<Still>` Thumbnails:**
+   - Every new Short must ship with **TWO** bespoke 9:16 (`1080x1920`) Remotion `<Still>` thumbnails registered in `src/Root.tsx`:
+     - **YouTube Shorts thumbnail:** rendered to `out/*-thumb-yt.png`
+     - **TikTok safe-zone thumbnail:** rendered to `out/*-thumb-tiktok.png` — must keep the **right 22%** (`x >= 78%`, interaction icons column) and **bottom 28%** (`y >= 72%`, caption/audio chrome) **completely clear of text and critical focal elements**.
+
+---
+
+## 4. Engineering & Repository Hygiene
+
+- **Verification Commands:**
+  - `npm run gen:sfx` — regenerate and verify all procedural 44.1 kHz stereo WAVs under `public/audio/sfx/`
+  - `npm run typecheck` — must pass with zero TypeScript errors (`tsc --noEmit`)
+  - `npm run gen:music-previews` — generate 15s music preset previews under `out/music-previews/`
+  - `npm run render:vertical` / `npm run render:landscape` — render 9:16 and 16:9 compositions
+  - `npm run backup -- <label>` — snapshot core engine files before major refactors
+- **Never Commit Secrets or Heavy Media Artifacts:**
+  - Never commit `.env`, API keys, `.mp4`/`.mov` renders, `out/`, or gitignored generated WAVs (`public/audio/*.wav`, `public/audio/sfx/*.wav`, `public/audio/music/*`).
+- **Clean Git History:**
+  - Keep commits clean, focused, and properly attributed without AI `Co-authored-by` trailers.
+  - Keep `AGENTS.md` synchronized with `CLAUDE.md` whenever permanent studio rules change.
+
+---
+
+## 5. Music Sign-off & TTS Provider
+
+- **ALWAYS propose 2–3 music options and ask the owner before locking the final music**, unless the owner already named the `musicStyle` in the brief. Export auditions first:
+  `.venv/bin/python scripts/build_episode.py episodes/<ep>.json --preview-music optA,optB,optC`
+  This writes 15s MP3s to `out/music-previews/`. Wait for the owner's pick before the final build or render.
+- Never pass `--allow-deprecated-music` on your own initiative.
+- **Gemini TTS is the primary free / low-cost cinematic narrator backup** when ElevenLabs credits are low. Use `"voiceProvider": "gemini"` (or `--provider gemini`) with voice `Charon`, `Fenrir` or `Orus` plus a `voiceStylePrompt`. `GEMINI_API_KEY` goes in `.env`.
+
+---
+
+# Engine Reference
+
+## Key Commands
+
+```bash
+npm run backup -- <label>     # ALWAYS snapshot core engine files before editing them
+npm run typecheck             # tsc --noEmit — must pass before committing
+npm run studio                # Remotion Studio preview
+npm run render:vertical       # 1080x1920 MP4
+npm run render:landscape      # 1920x1080 MP4
+npm run gen:music-previews    # 15s WAV previews of every active music preset
+
+.venv/bin/python scripts/build_episode.py episodes/<ep>.json                       # full TTS + music build
+.venv/bin/python scripts/build_episode.py episodes/<ep>.json --music-only --music-style <preset>
+.venv/bin/python scripts/build_episode.py episodes/<ep>.json --preview-music a,b,c # 15s MP3 auditions, no TTS
+.venv/bin/python scripts/music_library.py --list | --verify
+```
+
+Python setup: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`. The music library only needs `numpy`.
+
+Narration notes:
+- Raw Gemini TTS takes are cached in `.cache/tts/` (keyed by voice + style prompt + text), so music/tempo rebuilds cost 0 API calls. The free tier allows only a handful of TTS requests per day: avoid needless full rebuilds.
+- `"voiceTempo": 1.2` (episode JSON) applies a pitch-preserving ffmpeg `atempo` stretch to slow takes so a Short lands in its 50–60s window without rewriting the script.
+- Captions always display the exact script words: Whisper only supplies timings (`snap_to_script`).
+
+### 3D scenes (`@remotion/three`)
+
+- `animated-scene` IDs `brain3d-hook-ignition`, `brain3d-eeg-capture`, `brain3d-heart-stop`, `brain3d-gamma-surge`, `brain3d-memory-echo`, `brain3d-final-question` live in `src/components/animations/brain3d/` (seeded point-cloud geometry in `brainData.ts`, GLSL in `shaders.ts`, reusable `Brain3DStage` / `GlowPoints` / `Filaments` / `GlowRibbon` / `GlowOrb` in `Brain3DStage.tsx`). Drive everything from `useCurrentFrame()` — never `useFrame` or `Math.random` — so renders stay deterministic.
+- `sleep3d-hook-awakening`, `sleep3d-rem-dreams`, `sleep3d-paralysis-switch`, `sleep3d-glitch-awake`, `sleep3d-shadow-amygdala`, `sleep3d-release-ending` (Sleep Paralysis Short) live in `src/components/animations/sleep3d/`. They reuse the brain3d kit plus a spinal cord / lock-barrier / aurora / smoke / silhouette geometry module (`sleepData.ts`, cord built in a local frame so `waveZ` travels down it), time-driven GLSL (`sleepShaders.ts`) and a generic `FxPoints` renderer (`blend="normal"` + negative `renderOrder` for dark occluders). Thumbnails: `StoryTold-Thumb-SleepParalysis-YT` / `-TikTok` (`npm run thumbs:sleep`).
+- `cofferdam3d-hook-cutaway`, `cofferdam3d-sheet-piles`, `cofferdam3d-bracing-pump`, `cofferdam3d-excavate-rebar`, `cofferdam3d-concrete-pour`, `cofferdam3d-extraction-reveal` (Cofferdam Engineering ASMR Short) live in `src/components/animations/cofferdam3d/`. One parametric rig (`CofferdamModel.tsx`, 1 unit = 10 ft) is posed by a plain `CofferdamState`, so all scenes and both thumbnails share the same structure. Mechanical beats read their times from `cues.ts`: keep it in sync with the `sfx` times in the episode JSON. Thumbnails: `StoryTold-Thumb-Cofferdam-YT` / `-TikTok` (`npm run thumbs:cofferdam`).
+- `halfbrain3d-hook-split`, `halfbrain3d-seizure-calm`, `halfbrain3d-caltech-scan`, `halfbrain3d-golden-rewire`, `halfbrain3d-stronger-compare`, `halfbrain3d-wonder-ending` (Half a Brain Short) live in `src/components/animations/halfbrain3d/`. The cortex is a sculpted mesh (`cortex.ts`: SDF lobes plus reaction-diffusion folds, seeded, cached per tab), shaded by GLSL in `materials.ts` and drawn through an HDR bloom + grade pass in `HalfBrainStage.tsx`. That pass is a render-priority `useFrame`, which `ThreeCanvas` advances once per frame, so it is the one allowed exception to the no-`useFrame` rule: never animate in it. +x is the person's left; the right hemisphere is the one removed. Beats live in `cues.ts`: keep them in sync with the episode's `sfx` times. Thumbnails: `StoryTold-Thumb-HalfBrain-YT` / `-TikTok` (`npm run thumbs:halfbrain`).
+- `animated-scene` accepts `locationTag`. Under `editorial-vox` it renders a clean stage label (amber hairline + caps, no card, pill or paper grain) instead of the serif card.
+- `@remotion/three` must match the installed `remotion` version exactly (`npm ls remotion`). R3F stays on v8 while we are on React 18.
+- WebGL renderer is set in `remotion.config.ts`: `angle` on macOS, `swangle` (CPU SwiftShader) on Linux; override with `REMOTION_GL=angle|swangle|egl`. `REMOTION_BROWSER=/path/to/chrome-headless-shell` points Remotion at a preinstalled browser (cloud sessions use the Playwright headless shell under `/opt/pw-browsers/`).
+
+## v4.0 Style Matrix
+
+**`hudStyle`** is set at episode level and defined in `src/hud.tsx`. If omitted, the episode renders as `minimal-cinema`.
+
+| hudStyle | Identity | Default caption | Default archival `fitMode` |
+| --- | --- | --- | --- |
+| `minimal-cinema` | Zero pills; tiny low-opacity watermark | `netflix-clean` | `full-bleed-kenburns` |
+| `netflix-doc` | Thin lower-thirds + accent rule, quiet source credit | `netflix-clean` | `full-bleed-kenburns` |
+| `editorial-vox` | Serif headline cards, warm grain, framed plates | `cinema-serif` | `parallax-float` |
+| `noir-cinema` | Letterbox, high contrast, red/amber flash on `keyBeat` scenes | `noir-minimal` | `full-bleed-kenburns` |
+| `tactical-hud` | Legacy v3 badges, max ONE top tag | theme default | legacy `dossier-frame` |
+
+- **`captionStyle`**: v4 styles are `cinema-serif`, `bold-kinetic`, `netflix-clean`, `noir-minimal`, `editorial-highlight`. Legacy styles are `viral-pop`, `cinema-subtitle`, `glass-pill`, `bold-impact`, `archival-bar`.
+- **`musicStyle`**: prefer the tick-free v4 cinema-grade presets: `zimmer-sub-drone`, `melancholic-cello`, `cold-war-tension`, `deep-ocean-abyss`, `noir-piano-rain`, `tragic-requiem`, `midnight-mystery`, `industrial-dread`, `heroic-rise`, `minimal-heartbeat-pad`.
+
+## Architecture Notes
+
+- **Main composition.** `src/StoryToldVideo.tsx` lays out the timeline and renders `HudChrome` (`src/components/hud/`) over the scenes, with `KineticCaptions` on top.
+- **Scene text.** `archival-clip`, `omni-clip`, `animated-scene` and `illustrated-scene` render their scene text through `SceneHeadline`. Don't add new hard-coded pills to scenes; extend the HUD profile instead.
+- **Legacy episodes.** The pre-v4 episodes are pinned to `"hudStyle": "tactical-hud"`, so changes to that profile affect all of them.
+- **Music presets.** New presets go in `PRESET_SPECS` in `scripts/music_library.py`. Keep `tick_mode="none"` and make sure `--verify` passes. Legacy presets must stay byte-identical, so new `PresetSpec` fields need defaults that preserve existing output.
+- **Large files.** Archival videos, Omni clips and generated audio are gitignored. Never commit them.

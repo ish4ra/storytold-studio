@@ -10,7 +10,7 @@
   "autoSfx": true,
   "viralMotion": true,
   "hookBanner": "MAY 4, 1986 • REACTOR 4 BASEMENT",
-  "musicStyle": "ticking-doomsday",
+  "musicStyle": "tragic-requiem",
   "musicDucking": {
     "enabled": true,
     "normalVolume": 0.28,
@@ -19,6 +19,7 @@
   "themePreset": "noir-coldcase",
   "accentColor": "#F97316",
   "captionStyle": "viral-pop",
+  "hudStyle": "tactical-hud",
   "scenes": [
     {
       "id": "hook-flooded-basement",

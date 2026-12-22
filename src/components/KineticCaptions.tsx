@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { WordTimestamp } from '../types/episode';
+import { CaptionStyle, WordTimestamp } from '../types/episode';
 import { getSafeLayout, useStoryTheme } from '../theme';
 
 interface KineticCaptionsProps {
@@ -50,7 +50,98 @@ function groupIntoPhrases(words: WordTimestamp[], maxWords: number): CaptionPhra
   return phrases;
 }
 
+/**
+ * v4: never show a lone single-word caption. A 1-word phrase joins its previous
+ * neighbour (if that stays within maxWords + 1), otherwise the next one.
+ */
+function mergeOrphans(phrases: CaptionPhrase[], maxWords: number): CaptionPhrase[] {
+  const out: CaptionPhrase[] = phrases.map((p) => ({ ...p, words: [...p.words] }));
+  let i = 0;
+  while (i < out.length) {
+    if (out[i].words.length === 1 && out.length > 1) {
+      const prev = out[i - 1];
+      const next = out[i + 1];
+      const target =
+        prev && prev.words.length + 1 <= maxWords + 1 ? prev : next ?? prev;
+      if (target === prev) {
+        prev.words.push(...out[i].words);
+        prev.endSec = out[i].endSec;
+      } else {
+        next.words.unshift(...out[i].words);
+        next.startSec = out[i].startSec;
+      }
+      out.splice(i, 1);
+      continue;
+    }
+    i++;
+  }
+  return out;
+}
+
+/**
+ * Split a phrase into display lines so no line ever holds a single orphan word:
+ * one line if it fits, otherwise two balanced lines of >= 2 words each.
+ */
+function balanceLines<T extends { word: string }>(
+  words: T[],
+  fits: (chars: number) => boolean
+): T[][] {
+  const chars = (ws: T[]) => ws.reduce((n, w) => n + w.word.length, 0) + Math.max(0, ws.length - 1);
+  if (words.length < 4 || fits(chars(words))) return [words];
+  let best = 2;
+  let bestDiff = Infinity;
+  for (let k = 2; k <= words.length - 2; k++) {
+    const diff = Math.abs(chars(words.slice(0, k)) - chars(words.slice(k)));
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      best = k;
+    }
+  }
+  return [words.slice(0, best), words.slice(best)];
+}
+
+/** Spelled-out initialisms ("M R I", written that way for the narrator) are displayed as one word: "MRI" */
+function mergeInitialisms(words: WordTimestamp[]): WordTimestamp[] {
+  const out: WordTimestamp[] = [];
+  for (let i = 0; i < words.length; ) {
+    let j = i;
+    while (j < words.length && /^[A-Z]$/.test(words[j].word)) j++;
+    // The last letter may carry punctuation ("M R I.")
+    if (j > i && j < words.length && /^[A-Z][.,?!;:]$/.test(words[j].word)) j++;
+    if (j - i >= 3) {
+      const run = words.slice(i, j);
+      out.push({ ...run[0], word: run.map((w) => w.word).join(''), endSec: run[run.length - 1].endSec });
+      i = j;
+    } else {
+      out.push(words[i++]);
+    }
+  }
+  return out;
+}
+
+type V4CaptionStyle = 'cinema-serif' | 'bold-kinetic' | 'netflix-clean' | 'noir-minimal' | 'editorial-highlight';
+
+const V4_STYLES: ReadonlySet<CaptionStyle> = new Set<CaptionStyle>([
+  'cinema-serif',
+  'bold-kinetic',
+  'netflix-clean',
+  'noir-minimal',
+  'editorial-highlight',
+]);
+
+/**
+ * Word-by-word kinetic captions. Legacy v3 styles (glass-pill, cinema-subtitle, bold-impact,
+ * archival-bar, viral-pop) keep their original renderer; the 5 v4 styles use `V4Captions`.
+ */
 export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
+  const theme = useStoryTheme();
+  if (V4_STYLES.has(theme.captionStyle)) {
+    return <V4Captions words={words} styleMode={theme.captionStyle as V4CaptionStyle} />;
+  }
+  return <LegacyKineticCaptions words={words} />;
+};
+
+const LegacyKineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const layout = getSafeLayout(width, height);
@@ -216,6 +307,318 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
             >
               {w.word}
             </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------------------
+// v4.0 Caption Styles
+// ---------------------------------------------------------------------------
+interface V4CaptionSpec {
+  maxWords: number;
+  fontFamily: string;
+  fontWeight: number;
+  /** Added to layout.captionSize */
+  sizeDelta: number;
+  uppercase: boolean;
+  letterSpacing: string;
+  gap: string;
+  /** Extra offset added to layout.captionBottom */
+  bottomDelta: number;
+}
+
+const SERIF = '"Playfair Display", "Iowan Old Style", "Georgia", "Times New Roman", serif';
+const CLEAN_SANS = '"Inter", "SF Pro Display", "Helvetica Neue", "Segoe UI", system-ui, sans-serif';
+const CONDENSED =
+  '"Bebas Neue", "Oswald", "Anton", "League Gothic", Impact, "Arial Narrow", "Roboto Condensed", sans-serif';
+
+const V4_CAPTION_SPECS: Record<V4CaptionStyle, V4CaptionSpec> = {
+  'cinema-serif': {
+    maxWords: 5,
+    fontFamily: SERIF,
+    fontWeight: 600,
+    sizeDelta: -2,
+    uppercase: false,
+    letterSpacing: '0.005em',
+    gap: '6px 14px',
+    bottomDelta: 0,
+  },
+  'bold-kinetic': {
+    maxWords: 3,
+    fontFamily: CONDENSED,
+    fontWeight: 900,
+    sizeDelta: 14,
+    uppercase: true,
+    letterSpacing: '0.01em',
+    gap: '4px 18px',
+    bottomDelta: 10,
+  },
+  'netflix-clean': {
+    maxWords: 5,
+    fontFamily: CLEAN_SANS,
+    fontWeight: 500,
+    sizeDelta: -8,
+    uppercase: false,
+    letterSpacing: '0',
+    gap: '4px 11px',
+    bottomDelta: -20,
+  },
+  'noir-minimal': {
+    maxWords: 4,
+    fontFamily: CLEAN_SANS,
+    fontWeight: 600,
+    sizeDelta: -14,
+    uppercase: true,
+    letterSpacing: '0.22em',
+    gap: '10px 22px',
+    bottomDelta: 0,
+  },
+  'editorial-highlight': {
+    maxWords: 4,
+    fontFamily: CLEAN_SANS,
+    fontWeight: 700,
+    sizeDelta: -4,
+    uppercase: false,
+    letterSpacing: '-0.005em',
+    gap: '6px 2px',
+    bottomDelta: 0,
+  },
+};
+
+const clampOpts = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
+
+/** 0→1→0 smooth activation level of a word (no springs = no bounce) */
+function wordLevel(t: number, w: WordTimestamp, attack = 0.08, release = 0.1): number {
+  const s = w.startSec;
+  const e = Math.max(w.endSec, s + 0.02);
+  return interpolate(t, [s - 0.04, s - 0.04 + attack, e, e + release], [0, 1, 1, 0], clampOpts);
+}
+
+/** noir-minimal: one keyword per phrase — a number-bearing word, else the longest 5+ letter word */
+function pickKeywordIndex(phrase: CaptionPhrase): number {
+  const clean = phrase.words.map((w) => w.word.replace(/[^\p{L}\p{N}]/gu, ''));
+  const numeric = clean.findIndex((c) => /\d/.test(c));
+  if (numeric >= 0) return numeric;
+  let best = -1;
+  let bestLen = 4;
+  clean.forEach((c, i) => {
+    if (c.length > bestLen) {
+      best = i;
+      bestLen = c.length;
+    }
+  });
+  return best;
+}
+
+const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }> = ({ words, styleMode }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const layout = getSafeLayout(width, height);
+  const theme = useStoryTheme();
+  const spec = V4_CAPTION_SPECS[styleMode];
+  const t = frame / fps;
+
+  const phrases = useMemo(
+    () => mergeOrphans(groupIntoPhrases(mergeInitialisms(words), spec.maxWords), spec.maxWords),
+    [words, spec.maxWords]
+  );
+  const activePhrase = phrases.find((p) => t >= p.startSec - 0.06 && t <= p.endSec + 0.22);
+  if (!activePhrase) return null;
+
+  const enter = spring({
+    frame: Math.max(0, frame - Math.floor(activePhrase.startSec * fps)),
+    fps,
+    config: { damping: 26, stiffness: 210, mass: 0.6, overshootClamping: true },
+  });
+  const exit = interpolate(t, [activePhrase.endSec + 0.1, activePhrase.endSec + 0.22], [1, 0], clampOpts);
+  const opacity = Math.min(enter, exit);
+  const translateY = interpolate(enter, [0, 1], [styleMode === 'cinema-serif' ? 10 : 8, 0]);
+
+  const baseFontSize = layout.captionSize + spec.sizeDelta;
+  const keywordIdx = styleMode === 'noir-minimal' ? pickKeywordIndex(activePhrase) : -1;
+  const accent = theme.accentPrimary;
+  const keywordColor = theme.accentOverridden ? theme.accentPrimary : theme.accentAlert;
+
+  // All but editorial-highlight: explicit balanced lines that never wrap, so no line ever
+  // holds a lone word (short phrases shrink to fit one line instead of breaking 2+1)
+  const balanced = styleMode !== 'editorial-highlight';
+  const availWidth = (width - layout.padX * 2) * (layout.isVertical ? 0.92 : 0.74) - 32;
+  const trackingEm = parseFloat(spec.letterSpacing) || 0;
+  const charWidth = (size: number) => size * ((spec.uppercase ? 0.66 : 0.56) + trackingEm);
+  const fitsAt = (size: number) => (chars: number) => chars * charWidth(size) <= availWidth;
+  let fontSize = baseFontSize;
+  let lines: WordTimestamp[][] = [activePhrase.words];
+  if (balanced) {
+    lines = balanceLines(activePhrase.words, fitsAt(baseFontSize));
+    const longest = Math.max(
+      ...lines.map((ln) => ln.reduce((n, w) => n + w.word.length, 0) + ln.length - 1)
+    );
+    while (fontSize > baseFontSize * 0.7 && !fitsAt(fontSize)(longest)) fontSize -= 1;
+  }
+
+  const containerStyle: React.CSSProperties = {
+    display: 'inline-flex',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    alignItems: 'baseline',
+    gap: spec.gap,
+    maxWidth: layout.isVertical ? '92%' : '74%',
+    padding: styleMode === 'netflix-clean' ? '18px 44px' : '8px 16px',
+    background:
+      styleMode === 'netflix-clean'
+        ? 'radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.34) 55%, rgba(0,0,0,0) 80%)'
+        : undefined,
+  };
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: layout.padX,
+        right: layout.padX,
+        bottom: layout.captionBottom + spec.bottomDelta,
+        display: 'flex',
+        justifyContent: 'center',
+        pointerEvents: 'none',
+        opacity,
+        transform: `translateY(${translateY.toFixed(2)}px)`,
+      }}
+    >
+      <div
+        style={
+          balanced
+            ? { ...containerStyle, flexDirection: 'column', flexWrap: 'nowrap', alignItems: 'center' }
+            : containerStyle
+        }
+      >
+        {(balanced ? lines : [activePhrase.words]).map((lineWords, li, all) => {
+          const offset = all.slice(0, li).reduce((n, ln) => n + ln.length, 0);
+          const rendered = lineWords.map((w, j) => {
+          const i = offset + j;
+          const level = wordLevel(t, w);
+          const spoken = t > w.endSec + 0.1;
+          const reached = spoken || level > 0;
+          const base: React.CSSProperties = {
+            fontFamily: spec.fontFamily,
+            fontWeight: spec.fontWeight,
+            fontSize,
+            lineHeight: 1.18,
+            letterSpacing: spec.letterSpacing,
+            textTransform: spec.uppercase ? 'uppercase' : 'none',
+            display: 'inline-block',
+            position: 'relative',
+          };
+          const key = `${w.word}-${w.startSec}-${i}`;
+
+          switch (styleMode) {
+            case 'cinema-serif':
+              return (
+                <span
+                  key={key}
+                  style={{
+                    ...base,
+                    color: level > 0.5 ? '#E3C27A' : '#F3E9D8',
+                    opacity: reached ? 1 : 0.74,
+                    textShadow: `0 2px 14px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9)${level > 0.5 ? ', 0 0 22px rgba(227,194,122,0.35)' : ''}`,
+                  }}
+                >
+                  {w.word}
+                </span>
+              );
+            case 'bold-kinetic':
+              return (
+                <span
+                  key={key}
+                  style={{
+                    ...base,
+                    fontStretch: 'condensed',
+                    color: level > 0.5 ? accent : '#FFFFFF',
+                    WebkitTextStroke: '3px #000000',
+                    paintOrder: 'stroke fill',
+                    textShadow: `0 4px 12px rgba(0,0,0,0.75)${level > 0.3 ? `, 0 0 ${Math.round(18 * level)}px ${accent}66` : ''}`,
+                    transform: `scale(${(1 + 0.08 * level).toFixed(4)})`,
+                    transformOrigin: 'center bottom',
+                  }}
+                >
+                  {w.word}
+                </span>
+              );
+            case 'netflix-clean':
+              return (
+                <span
+                  key={key}
+                  style={{
+                    ...base,
+                    color: '#FFFFFF',
+                    opacity: reached ? 1 : 0.86,
+                    textShadow: '0 1px 4px rgba(0,0,0,0.65)',
+                  }}
+                >
+                  {w.word}
+                </span>
+              );
+            case 'noir-minimal':
+              return (
+                <span
+                  key={key}
+                  style={{
+                    ...base,
+                    color: i === keywordIdx ? keywordColor : '#F4F4F5',
+                    opacity: reached ? 1 : 0.55,
+                    textShadow: '0 2px 16px rgba(0,0,0,0.95)',
+                  }}
+                >
+                  {w.word}
+                </span>
+              );
+            case 'editorial-highlight':
+            default:
+              return (
+                <span key={key} style={{ ...base, padding: '2px 12px', color: '#FFFFFF' }}>
+                  <span
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      borderRadius: 12,
+                      background: 'linear-gradient(180deg, rgba(58, 64, 78, 0.78) 0%, rgba(22, 26, 34, 0.82) 100%)',
+                      backdropFilter: 'blur(12px)',
+                      border: '1.5px solid rgba(255,255,255,0.30)',
+                      boxShadow: '0 10px 26px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.18)',
+                      opacity: level,
+                      transform: `scale(${(0.9 + 0.1 * level).toFixed(4)})`,
+                    }}
+                  />
+                  <span
+                    style={{
+                      position: 'relative',
+                      textShadow: '0 2px 10px rgba(0,0,0,0.85)',
+                      opacity: reached ? 1 : 0.8,
+                    }}
+                  >
+                    {w.word}
+                  </span>
+                </span>
+              );
+          }
+          });
+          return balanced ? (
+            <div
+              key={`line-${li}`}
+              style={{
+                display: 'flex',
+                flexWrap: 'nowrap',
+                justifyContent: 'center',
+                // bold-kinetic pops the active word (scale), so keep a font-relative gap that it can't eat
+                gap: styleMode === 'bold-kinetic' ? `${Math.round(fontSize * 0.4)}px` : spec.gap.split(' ').pop(),
+              }}
+            >
+              {rendered}
+            </div>
+          ) : (
+            <React.Fragment key={`line-${li}`}>{rendered}</React.Fragment>
           );
         })}
       </div>

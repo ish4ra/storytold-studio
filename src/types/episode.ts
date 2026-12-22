@@ -14,7 +14,28 @@ export type CaptionStyle =
   | 'cinema-subtitle'
   | 'bold-impact'
   | 'archival-bar'
-  | 'viral-pop';
+  | 'viral-pop'
+  // v4.0 Creative Upgrade caption identities
+  | 'cinema-serif'
+  | 'bold-kinetic'
+  | 'netflix-clean'
+  | 'noir-minimal'
+  | 'editorial-highlight';
+
+/**
+ * v4.0 episode-level visual identity (HUD / chrome / scene typography).
+ * - 'minimal-cinema' (DEFAULT when omitted): zero pills, tiny low-opacity STORYTOLD watermark, full-bleed visuals
+ * - 'netflix-doc': HBO/Netflix documentary lower-thirds + subtle archival source credit
+ * - 'editorial-vox': editorial serif headline cards, warm film grain, framed archival plates
+ * - 'noir-cinema': letterboxed high-contrast moody framing + red/amber flash on key beats
+ * - 'tactical-hud': legacy badge/callout look, cleaned up to at most ONE top tag
+ */
+export type HudStyle =
+  | 'minimal-cinema'
+  | 'netflix-doc'
+  | 'editorial-vox'
+  | 'noir-cinema'
+  | 'tactical-hud';
 
 export type PacingMode = 'shorts' | 'cinematic';
 
@@ -27,7 +48,15 @@ export type BuiltinSfxType =
   | 'static-burst'
   | 'camera-shutter'
   | 'tick-tock'
-  | 'water-splash';
+  | 'water-splash'
+  | 'crisp-click'
+  | 'metal-clank'
+  | 'concrete-pour'
+  | 'stone-thud'
+  | 'cable-snap'
+  | 'hydraulic-hiss'
+  | 'glass-tap'
+  | 'gear-ratchet';
 
 export interface SfxCue {
   /** Built-in procedural SFX name (auto-generated into public/audio/sfx/) */
@@ -61,9 +90,21 @@ export type MusicStyle =
   | 'dawn-rescue'
   | 'apollo-orbit'
   | 'cosmic-horizon'
+  /** @deprecated Repetitive ticking/clicking percussion — NEVER use unless explicitly requested by the owner. */
   | 'ticking-doomsday'
   | 'shadow-stalker'
   | 'drone'
+  // v4.0 cinema-grade tick-free scores
+  | 'zimmer-sub-drone'
+  | 'melancholic-cello'
+  | 'cold-war-tension'
+  | 'deep-ocean-abyss'
+  | 'noir-piano-rain'
+  | 'tragic-requiem'
+  | 'midnight-mystery'
+  | 'industrial-dread'
+  | 'heroic-rise'
+  | 'minimal-heartbeat-pad'
   | 'custom';
 
 export interface WordTimestamp {
@@ -129,6 +170,8 @@ export type SceneType =
 
 export type ArchivalMediaType = 'photo' | 'video';
 
+export type ArchivalFitMode = 'cover' | 'dossier-frame' | 'full-bleed-kenburns' | 'parallax-float';
+
 export interface ArchivalCallout {
   /** Normalized 0..100 horizontal focus coordinate for pulsing red tactical target ring */
   x?: number;
@@ -181,6 +224,8 @@ export interface BaseScene {
   endSec?: number;
   /** Optional small top badge (e.g., "01:21 MYT • SOUTH CHINA SEA") */
   badge?: string;
+  /** v4: mark a dramatic key beat (noir-cinema red/amber accent flash on entry) */
+  keyBeat?: boolean;
 }
 
 export interface TitleCardScene extends BaseScene {
@@ -268,6 +313,8 @@ export interface AnimatedStoryScene extends BaseScene {
   type: 'animated-scene';
   /** Registered custom 2D vector animation ID */
   animationId: string;
+  /** Clean architectural stage label (e.g. "STAGE 01 • SHEET PILES"); editorial-vox draws it as a hairline label, no card */
+  locationTag?: string;
   /** Optional top eyebrow label */
   eyebrow?: string;
   /** Optional scene headline */
@@ -294,8 +341,14 @@ export interface ArchivalClipScene extends BaseScene {
   sourceCredit?: string;
   /** Color grade look: 'authentic' | 'vintage-bw' | 'film-warm' | 'tactical-dark' */
   filterMode?: 'authentic' | 'vintage-bw' | 'film-warm' | 'tactical-dark';
-  /** Framing mode: 'dossier-frame' (shows full wide archival photo without cropping on 9:16) or 'cover' */
-  fitMode?: 'cover' | 'dossier-frame';
+  /**
+   * Framing mode (default chosen by hudStyle when omitted):
+   * - 'full-bleed-kenburns': fills the entire frame with slow zoom/pan, 16mm grain & caption-safe vignette
+   * - 'parallax-float': large 88%-width editorial plate with gentle 3D tilt/float, soft shadow & light leak
+   * - 'dossier-frame': legacy boxed frame (tactical-hud default for vertical photos)
+   * - 'cover': plain full-frame cover
+   */
+  fitMode?: ArchivalFitMode;
   /** Video trim start in seconds (for mediaType: 'video') */
   trimStartSec?: number;
   /** Video playback speed (default 1.0) */
@@ -380,6 +433,8 @@ export interface EpisodeConfig {
   /** Acting direction prompt for Gemini 2.5 Flash TTS */
   voiceStylePrompt?: string;
   voiceRate?: string;
+  /** Pitch-preserving narration time-stretch applied after TTS (e.g. 1.2 = 20% faster). Default 1.0 */
+  voiceTempo?: number;
   voicePitch?: string;
   /** Optional external pre-recorded voiceover file (relative to public/) */
   externalVoiceoverSrc?: string;
@@ -395,8 +450,10 @@ export interface EpisodeConfig {
   musicDucking?: MusicDuckingConfig;
   /** Visual theme preset tailored to the story genre */
   themePreset?: ThemePresetId;
-  /** Caption visual style override */
+  /** Caption visual style override (defaults to the hudStyle's paired caption, or the theme's for tactical-hud) */
   captionStyle?: CaptionStyle;
+  /** v4 visual identity for HUD chrome & scene typography (default 'minimal-cinema') */
+  hudStyle?: HudStyle;
   /** Pacing preset: 'shorts' (zero dead air, 50-75s high-retention) or 'cinematic' (long-form) */
   pacing?: PacingMode;
   /** Disable end fade-out so last frame & narration loop seamlessly back to frame 0 */

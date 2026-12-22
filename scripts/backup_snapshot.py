@@ -25,7 +25,13 @@ TRACKED_PATHS = [
     "src/types/episode.ts",
     "src/components/KineticCaptions.tsx",
     "src/components/CinematicOverlay.tsx",
+    "src/components/scenes/ArchivalClipScene.tsx",
+    "src/components/scenes/OmniClipScene.tsx",
+    "src/components/scenes/IllustratedScene.tsx",
+    "src/components/scenes/AnimatedStoryScene.tsx",
     "scripts/build_episode.py",
+    "scripts/music_library.py",
+    "README.md",
     "package.json",
 ]
 

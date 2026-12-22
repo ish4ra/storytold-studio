@@ -5,6 +5,13 @@ import { ThumbnailStill, ThumbnailStillProps } from './components/ThumbnailStill
 import { FischerAuraEdit } from './components/edit/FischerAuraEdit';
 import { FischerPosterThumb, FischerPosterThumbProps } from './components/edit/FischerPosterThumb';
 import { TriestePosterThumb, TriestePosterThumbProps } from './components/animations/trieste/TriestePosterThumb';
+import { BrainPosterThumb, BrainPosterThumbProps } from './components/animations/brain3d/BrainPosterThumb';
+import {
+  SleepParalysisPosterThumb,
+  SleepParalysisPosterThumbProps,
+} from './components/animations/sleep3d/SleepParalysisPosterThumb';
+import { CofferdamThumb, CofferdamThumbProps } from './components/animations/cofferdam3d';
+import { HalfBrainThumb, HalfBrainThumbProps } from './components/animations/halfbrain3d';
 import { EpisodeConfig } from './types/episode';
 import activeEpisodeRaw from './data/active-episode.json';
 import fischerManifestRaw from './data/fischer-aura-manifest.json';
@@ -156,6 +163,62 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ branded: false } satisfies TriestePosterThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-Brain-Vertical"
+        component={BrainPosterThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ branded: true } satisfies BrainPosterThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-Brain-Landscape"
+        component={BrainPosterThumb}
+        width={1280}
+        height={720}
+        defaultProps={{ branded: true } satisfies BrainPosterThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-SleepParalysis-YT"
+        component={SleepParalysisPosterThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'yt', branded: true } satisfies SleepParalysisPosterThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-SleepParalysis-TikTok"
+        component={SleepParalysisPosterThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'tiktok', branded: false } satisfies SleepParalysisPosterThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-Cofferdam-YT"
+        component={CofferdamThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'yt' } satisfies CofferdamThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-Cofferdam-TikTok"
+        component={CofferdamThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'tiktok' } satisfies CofferdamThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-HalfBrain-YT"
+        component={HalfBrainThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'yt' } satisfies HalfBrainThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-HalfBrain-TikTok"
+        component={HalfBrainThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'tiktok' } satisfies HalfBrainThumbProps}
       />
     </>
   );

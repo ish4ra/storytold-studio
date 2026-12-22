@@ -1,0 +1,511 @@
+import React, { useMemo } from 'react';
+import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { CaptionStyle, WordTimestamp } from '../types/episode';
+import { getSafeLayout, useStoryTheme } from '../theme';
+
+interface KineticCaptionsProps {
+  words: WordTimestamp[];
+}
+
+interface CaptionPhrase {
+  words: WordTimestamp[];
+  startSec: number;
+  endSec: number;
+}
+
+const MAX_GAP_SEC = 0.55;
+
+function groupIntoPhrases(words: WordTimestamp[], maxWords: number): CaptionPhrase[] {
+  const phrases: CaptionPhrase[] = [];
+  let current: WordTimestamp[] = [];
+
+  for (const w of words) {
+    const prev = current[current.length - 1];
+    const gap = prev ? w.startSec - prev.endSec : 0;
+    const prevHardStop = prev ? /[.!?—]$/.test(prev.word) : false;
+    const prevSoftPause = prev ? /[,;:]$/.test(prev.word) && current.length >= 2 : false;
+
+    if (
+      current.length > 0 &&
+      (current.length >= maxWords || gap > MAX_GAP_SEC || prevHardStop || prevSoftPause)
+    ) {
+      phrases.push({
+        words: current,
+        startSec: current[0].startSec,
+        endSec: current[current.length - 1].endSec,
+      });
+      current = [];
+    }
+    current.push(w);
+  }
+
+  if (current.length > 0) {
+    phrases.push({
+      words: current,
+      startSec: current[0].startSec,
+      endSec: current[current.length - 1].endSec,
+    });
+  }
+
+  return phrases;
+}
+
+type V4CaptionStyle = 'cinema-serif' | 'bold-kinetic' | 'netflix-clean' | 'noir-minimal' | 'editorial-highlight';
+
+const V4_STYLES: ReadonlySet<CaptionStyle> = new Set<CaptionStyle>([
+  'cinema-serif',
+  'bold-kinetic',
+  'netflix-clean',
+  'noir-minimal',
+  'editorial-highlight',
+]);
+
+/**
+ * Word-by-word kinetic captions. Legacy v3 styles (glass-pill, cinema-subtitle, bold-impact,
+ * archival-bar, viral-pop) keep their original renderer; the 5 v4 styles use `V4Captions`.
+ */
+export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
+  const theme = useStoryTheme();
+  if (V4_STYLES.has(theme.captionStyle)) {
+    return <V4Captions words={words} styleMode={theme.captionStyle as V4CaptionStyle} />;
+  }
+  return <LegacyKineticCaptions words={words} />;
+};
+
+const LegacyKineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const layout = getSafeLayout(width, height);
+  const theme = useStoryTheme();
+  const accentHex = theme.accentPrimary;
+  const styleMode = theme.captionStyle;
+  const currentSec = frame / fps;
+
+  // Tighter 3-word chunks in viral-pop mode so captions change rapidly every ~0.8-1.2s
+  const maxWords = styleMode === 'viral-pop' ? 3 : 4;
+  const phrases = useMemo(() => groupIntoPhrases(words, maxWords), [words, maxWords]);
+  const activePhrase = phrases.find(
+    (p) => currentSec >= p.startSec - 0.06 && currentSec <= p.endSec + 0.18
+  );
+
+  if (!activePhrase) {
+    return null;
+  }
+
+  const phraseStartFrame = Math.floor(activePhrase.startSec * fps);
+  const enterProgress = spring({
+    frame: Math.max(0, frame - phraseStartFrame),
+    fps,
+    config:
+      styleMode === 'viral-pop'
+        ? { damping: 12, stiffness: 320, mass: 0.45 }
+        : { damping: 18, stiffness: 260, mass: 0.55 },
+  });
+
+  const translateY = interpolate(enterProgress, [0, 1], [styleMode === 'viral-pop' ? 20 : 14, 0]);
+  const enterScale =
+    styleMode === 'viral-pop' ? interpolate(enterProgress, [0, 1], [0.88, 1]) : 1;
+  const opacity = interpolate(enterProgress, [0, 1], [0, 1]);
+
+  const containerStyle: React.CSSProperties =
+    styleMode === 'cinema-subtitle' || styleMode === 'viral-pop'
+      ? {
+          display: 'inline-flex',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          alignItems: 'baseline',
+          gap: styleMode === 'viral-pop' ? '14px 28px' : '10px 18px',
+          padding: '10px 20px',
+          maxWidth: layout.isVertical ? '94%' : '76%',
+        }
+      : styleMode === 'archival-bar'
+        ? {
+            display: 'inline-flex',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            alignItems: 'baseline',
+            gap: '8px 13px',
+            padding: layout.isVertical ? '14px 26px' : '12px 26px',
+            borderRadius: 4,
+            background: 'rgba(10, 8, 6, 0.88)',
+            borderTop: `2px solid ${accentHex}`,
+            borderBottom: `1px solid ${theme.borderSubtle}`,
+            maxWidth: layout.isVertical ? '94%' : '76%',
+          }
+        : styleMode === 'bold-impact'
+          ? {
+              display: 'inline-flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              alignItems: 'baseline',
+              gap: '10px 16px',
+              padding: '12px 22px',
+              maxWidth: layout.isVertical ? '94%' : '78%',
+            }
+          : {
+              display: 'inline-flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              alignItems: 'baseline',
+              gap: '10px 16px',
+              padding: layout.isVertical ? '18px 28px' : '14px 28px',
+              borderRadius: 16,
+              background: theme.bgCard,
+              border: `1px solid ${theme.borderSubtle}`,
+              boxShadow: '0 14px 40px rgba(0, 0, 0, 0.55)',
+              maxWidth: layout.isVertical ? '94%' : '76%',
+            };
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: layout.padX,
+        right: layout.padX,
+        bottom: layout.captionBottom,
+        display: 'flex',
+        justifyContent: 'center',
+        pointerEvents: 'none',
+        transform: `translateY(${translateY}px) scale(${enterScale})`,
+        opacity,
+      }}
+    >
+      <div style={containerStyle}>
+        {activePhrase.words.map((w, i) => {
+          const isActive = currentSec >= w.startSec - 0.03 && currentSec <= w.endSec + 0.08;
+          const isSpoken = currentSec > w.endSec + 0.08;
+
+          let wordScale = 1.0;
+          if (isActive) {
+            if (styleMode === 'viral-pop') {
+              const wordPop = spring({
+                frame: Math.max(0, frame - Math.floor(w.startSec * fps)),
+                fps,
+                config: { damping: 16, stiffness: 320, mass: 0.45 },
+              });
+              wordScale = interpolate(wordPop, [0, 1], [1.0, 1.09]);
+            } else {
+              wordScale = styleMode === 'bold-impact' ? 1.1 : 1.04;
+            }
+          }
+
+          return (
+            <span
+              key={`${w.word}-${w.startSec}-${i}`}
+              style={{
+                fontFamily:
+                  styleMode === 'archival-bar'
+                    ? theme.fontMono
+                    : styleMode === 'cinema-subtitle'
+                      ? theme.fontDisplay
+                      : theme.fontDisplay,
+                fontSize:
+                  styleMode === 'viral-pop'
+                    ? layout.captionSize + 8
+                    : styleMode === 'bold-impact'
+                      ? layout.captionSize + 6
+                      : styleMode === 'archival-bar'
+                        ? layout.captionSize - 6
+                        : layout.captionSize,
+                fontWeight: styleMode === 'viral-pop' ? 900 : styleMode === 'cinema-subtitle' ? 700 : 800,
+                textTransform:
+                  styleMode === 'bold-impact' || styleMode === 'viral-pop' ? 'uppercase' : 'none',
+                lineHeight: 1.16,
+                letterSpacing:
+                  styleMode === 'viral-pop' || styleMode === 'bold-impact' ? '0.02em' : '-0.01em',
+                color: isActive
+                  ? accentHex
+                  : isSpoken
+                    ? theme.textPrimary
+                    : styleMode === 'cinema-subtitle' || styleMode === 'viral-pop'
+                      ? 'rgba(250, 248, 245, 0.85)'
+                      : 'rgba(248, 250, 252, 0.58)',
+                textShadow:
+                  styleMode === 'viral-pop'
+                    ? isActive
+                      ? `0 0 26px ${accentHex}AA, 0 4px 0 rgba(0,0,0,0.95), 0 8px 20px rgba(0,0,0,0.95)`
+                      : '0 4px 0 rgba(0,0,0,0.95), 0 8px 18px rgba(0,0,0,0.92)'
+                    : isActive
+                      ? `0 0 22px ${accentHex}66, 0 4px 16px rgba(0,0,0,0.95)`
+                      : '0 4px 16px rgba(0,0,0,0.96), 0 1px 4px rgba(0,0,0,0.95)',
+                transform:
+                  styleMode === 'viral-pop' && isActive
+                    ? `translateY(-4px) scale(${wordScale})`
+                    : `scale(${wordScale})`,
+                padding: styleMode === 'viral-pop' ? '0 3px' : undefined,
+                display: 'inline-block',
+              }}
+            >
+              {w.word}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------------------
+// v4.0 Caption Styles
+// ---------------------------------------------------------------------------
+interface V4CaptionSpec {
+  maxWords: number;
+  fontFamily: string;
+  fontWeight: number;
+  /** Added to layout.captionSize */
+  sizeDelta: number;
+  uppercase: boolean;
+  letterSpacing: string;
+  gap: string;
+  /** Extra offset added to layout.captionBottom */
+  bottomDelta: number;
+}
+
+const SERIF = '"Playfair Display", "Iowan Old Style", "Georgia", "Times New Roman", serif';
+const CLEAN_SANS = '"Inter", "SF Pro Display", "Helvetica Neue", "Segoe UI", system-ui, sans-serif';
+const CONDENSED =
+  '"Bebas Neue", "Oswald", "Anton", "League Gothic", Impact, "Arial Narrow", "Roboto Condensed", sans-serif';
+
+const V4_CAPTION_SPECS: Record<V4CaptionStyle, V4CaptionSpec> = {
+  'cinema-serif': {
+    maxWords: 5,
+    fontFamily: SERIF,
+    fontWeight: 600,
+    sizeDelta: -2,
+    uppercase: false,
+    letterSpacing: '0.005em',
+    gap: '6px 14px',
+    bottomDelta: 0,
+  },
+  'bold-kinetic': {
+    maxWords: 3,
+    fontFamily: CONDENSED,
+    fontWeight: 900,
+    sizeDelta: 14,
+    uppercase: true,
+    letterSpacing: '0.01em',
+    gap: '4px 18px',
+    bottomDelta: 10,
+  },
+  'netflix-clean': {
+    maxWords: 5,
+    fontFamily: CLEAN_SANS,
+    fontWeight: 500,
+    sizeDelta: -8,
+    uppercase: false,
+    letterSpacing: '0',
+    gap: '4px 11px',
+    bottomDelta: -20,
+  },
+  'noir-minimal': {
+    maxWords: 4,
+    fontFamily: CLEAN_SANS,
+    fontWeight: 600,
+    sizeDelta: -14,
+    uppercase: true,
+    letterSpacing: '0.22em',
+    gap: '10px 22px',
+    bottomDelta: 0,
+  },
+  'editorial-highlight': {
+    maxWords: 4,
+    fontFamily: CLEAN_SANS,
+    fontWeight: 700,
+    sizeDelta: -4,
+    uppercase: false,
+    letterSpacing: '-0.005em',
+    gap: '6px 2px',
+    bottomDelta: 0,
+  },
+};
+
+const clampOpts = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
+
+/** 0→1→0 smooth activation level of a word (no springs = no bounce) */
+function wordLevel(t: number, w: WordTimestamp, attack = 0.08, release = 0.1): number {
+  const s = w.startSec;
+  const e = Math.max(w.endSec, s + 0.02);
+  return interpolate(t, [s - 0.04, s - 0.04 + attack, e, e + release], [0, 1, 1, 0], clampOpts);
+}
+
+/** noir-minimal: one keyword per phrase — a number-bearing word, else the longest 5+ letter word */
+function pickKeywordIndex(phrase: CaptionPhrase): number {
+  const clean = phrase.words.map((w) => w.word.replace(/[^\p{L}\p{N}]/gu, ''));
+  const numeric = clean.findIndex((c) => /\d/.test(c));
+  if (numeric >= 0) return numeric;
+  let best = -1;
+  let bestLen = 4;
+  clean.forEach((c, i) => {
+    if (c.length > bestLen) {
+      best = i;
+      bestLen = c.length;
+    }
+  });
+  return best;
+}
+
+const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }> = ({ words, styleMode }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const layout = getSafeLayout(width, height);
+  const theme = useStoryTheme();
+  const spec = V4_CAPTION_SPECS[styleMode];
+  const t = frame / fps;
+
+  const phrases = useMemo(() => groupIntoPhrases(words, spec.maxWords), [words, spec.maxWords]);
+  const activePhrase = phrases.find((p) => t >= p.startSec - 0.06 && t <= p.endSec + 0.22);
+  if (!activePhrase) return null;
+
+  const enter = spring({
+    frame: Math.max(0, frame - Math.floor(activePhrase.startSec * fps)),
+    fps,
+    config: { damping: 26, stiffness: 210, mass: 0.6, overshootClamping: true },
+  });
+  const exit = interpolate(t, [activePhrase.endSec + 0.1, activePhrase.endSec + 0.22], [1, 0], clampOpts);
+  const opacity = Math.min(enter, exit);
+  const translateY = interpolate(enter, [0, 1], [styleMode === 'cinema-serif' ? 10 : 8, 0]);
+
+  const fontSize = layout.captionSize + spec.sizeDelta;
+  const keywordIdx = styleMode === 'noir-minimal' ? pickKeywordIndex(activePhrase) : -1;
+  const accent = theme.accentPrimary;
+
+  const containerStyle: React.CSSProperties = {
+    display: 'inline-flex',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    alignItems: 'baseline',
+    gap: spec.gap,
+    maxWidth: layout.isVertical ? '92%' : '74%',
+    padding: styleMode === 'netflix-clean' ? '18px 44px' : '8px 16px',
+    background:
+      styleMode === 'netflix-clean'
+        ? 'radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.34) 55%, rgba(0,0,0,0) 80%)'
+        : undefined,
+  };
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: layout.padX,
+        right: layout.padX,
+        bottom: layout.captionBottom + spec.bottomDelta,
+        display: 'flex',
+        justifyContent: 'center',
+        pointerEvents: 'none',
+        opacity,
+        transform: `translateY(${translateY.toFixed(2)}px)`,
+      }}
+    >
+      <div style={containerStyle}>
+        {activePhrase.words.map((w, i) => {
+          const level = wordLevel(t, w);
+          const spoken = t > w.endSec + 0.1;
+          const reached = spoken || level > 0;
+          const base: React.CSSProperties = {
+            fontFamily: spec.fontFamily,
+            fontWeight: spec.fontWeight,
+            fontSize,
+            lineHeight: 1.18,
+            letterSpacing: spec.letterSpacing,
+            textTransform: spec.uppercase ? 'uppercase' : 'none',
+            display: 'inline-block',
+            position: 'relative',
+          };
+          const key = `${w.word}-${w.startSec}-${i}`;
+
+          switch (styleMode) {
+            case 'cinema-serif':
+              return (
+                <span
+                  key={key}
+                  style={{
+                    ...base,
+                    color: level > 0.5 ? '#E3C27A' : '#F3E9D8',
+                    opacity: reached ? 1 : 0.74,
+                    textShadow: `0 2px 14px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9)${level > 0.5 ? ', 0 0 22px rgba(227,194,122,0.35)' : ''}`,
+                  }}
+                >
+                  {w.word}
+                </span>
+              );
+            case 'bold-kinetic':
+              return (
+                <span
+                  key={key}
+                  style={{
+                    ...base,
+                    fontStretch: 'condensed',
+                    color: level > 0.5 ? accent : '#FFFFFF',
+                    WebkitTextStroke: '3px #000000',
+                    paintOrder: 'stroke fill',
+                    textShadow: `0 4px 12px rgba(0,0,0,0.75)${level > 0.3 ? `, 0 0 ${Math.round(18 * level)}px ${accent}66` : ''}`,
+                    transform: `scale(${(1 + 0.12 * level).toFixed(4)})`,
+                    transformOrigin: 'center bottom',
+                  }}
+                >
+                  {w.word}
+                </span>
+              );
+            case 'netflix-clean':
+              return (
+                <span
+                  key={key}
+                  style={{
+                    ...base,
+                    color: '#FFFFFF',
+                    opacity: reached ? 1 : 0.86,
+                    textShadow: '0 1px 4px rgba(0,0,0,0.65)',
+                  }}
+                >
+                  {w.word}
+                </span>
+              );
+            case 'noir-minimal':
+              return (
+                <span
+                  key={key}
+                  style={{
+                    ...base,
+                    color: i === keywordIdx ? theme.accentAlert : '#F4F4F5',
+                    opacity: reached ? 1 : 0.55,
+                    textShadow: '0 2px 16px rgba(0,0,0,0.95)',
+                  }}
+                >
+                  {w.word}
+                </span>
+              );
+            case 'editorial-highlight':
+            default:
+              return (
+                <span key={key} style={{ ...base, padding: '2px 12px', color: '#FFFFFF' }}>
+                  <span
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      borderRadius: 12,
+                      background: 'linear-gradient(180deg, rgba(58, 64, 78, 0.78) 0%, rgba(22, 26, 34, 0.82) 100%)',
+                      backdropFilter: 'blur(12px)',
+                      border: '1.5px solid rgba(255,255,255,0.30)',
+                      boxShadow: '0 10px 26px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.18)',
+                      opacity: level,
+                      transform: `scale(${(0.9 + 0.1 * level).toFixed(4)})`,
+                    }}
+                  />
+                  <span
+                    style={{
+                      position: 'relative',
+                      textShadow: '0 2px 10px rgba(0,0,0,0.85)',
+                      opacity: reached ? 1 : 0.8,
+                    }}
+                  >
+                    {w.word}
+                  </span>
+                </span>
+              );
+          }
+        })}
+      </div>
+    </div>
+  );
+};

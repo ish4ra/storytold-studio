@@ -1,0 +1,93 @@
+{
+  "id": "cofferdam-bridge-asmr-3d",
+  "channelName": "STORYTOLD",
+  "title": "How Engineers Build Bridge Pillars Underwater",
+  "fps": 30,
+  "voiceProvider": "gemini",
+  "voice": "Orus",
+  "voiceStylePrompt": "Narrate like a crisp, captivating engineering documentary host. Clear, resonant, confident projection with natural satisfying pauses right before key mechanical moments. Never whispered, never monotonous.",
+  "voiceTempo": 1.14,
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": false,
+  "viralMotion": false,
+  "musicStyle": "minimal-heartbeat-pad",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.10,
+    "duckedVolume": 0.05
+  },
+  "themePreset": "modern-radar",
+  "accentColor": "#F59E0B",
+  "captionStyle": "netflix-clean",
+  "hudStyle": "editorial-vox",
+  "scenes": [
+    {
+      "id": "scene-01-hook",
+      "type": "animated-scene",
+      "animationId": "cofferdam3d-hook-cutaway",
+      "locationTag": "DEEP RIVER • 40 FT",
+      "sfx": [{ "type": "water-splash", "atSceneSec": 0.15, "volume": 0.32 }],
+      "narration": "How do engineers build massive concrete bridge pillars in the middle of a deep river? You cannot pour wet concrete into rushing water."
+    },
+    {
+      "id": "scene-02-sheet-piles",
+      "type": "animated-scene",
+      "animationId": "cofferdam3d-sheet-piles",
+      "locationTag": "STAGE 01 • SHEET PILES",
+      "sfx": [
+        { "type": "metal-clank", "atSceneSec": 0.4, "volume": 0.48 },
+        { "type": "metal-clank", "atSceneSec": 1.6, "volume": 0.48 },
+        { "type": "metal-clank", "atSceneSec": 2.8, "volume": 0.48 },
+        { "type": "stone-thud", "atSceneSec": 4.2, "volume": 0.42 }
+      ],
+      "narration": "First, cranes drive interlocking steel sheets deep into the riverbed, one by one, sealing a watertight steel box called a cofferdam."
+    },
+    {
+      "id": "scene-03-pump-dry",
+      "type": "animated-scene",
+      "animationId": "cofferdam3d-bracing-pump",
+      "locationTag": "STAGE 02 • DEWATERING",
+      "sfx": [
+        { "type": "crisp-click", "atSceneSec": 0.5, "volume": 0.45 },
+        { "type": "cable-snap", "atSceneSec": 1.5, "volume": 0.42 },
+        { "type": "hydraulic-hiss", "atSceneSec": 3.0, "volume": 0.44 }
+      ],
+      "narration": "Heavy steel braces lock inside to resist thousands of tons of water pressure. Then giant pumps drain the entire box dry."
+    },
+    {
+      "id": "scene-04-bedrock-rebar",
+      "type": "animated-scene",
+      "animationId": "cofferdam3d-excavate-rebar",
+      "locationTag": "STAGE 03 • BEDROCK & REBAR",
+      "sfx": [
+        { "type": "stone-thud", "atSceneSec": 0.6, "volume": 0.42 },
+        { "type": "crisp-click", "atSceneSec": 2.4, "volume": 0.44 },
+        { "type": "metal-clank", "atSceneSec": 3.8, "volume": 0.40 }
+      ],
+      "narration": "Now crews stand on dry ground forty feet below the river surface. They clear the mud to solid bedrock and assemble a dense steel rebar cage."
+    },
+    {
+      "id": "scene-05-concrete-pour",
+      "type": "animated-scene",
+      "animationId": "cofferdam3d-concrete-pour",
+      "locationTag": "STAGE 04 • CONCRETE PIER",
+      "sfx": [
+        { "type": "concrete-pour", "atSceneSec": 0.4, "volume": 0.46 },
+        { "type": "water-splash", "atSceneSec": 4.5, "volume": 0.34 }
+      ],
+      "narration": "Reinforced concrete pours in to form the pier. Once it cures hard as stone, water floods back in and the temporary steel walls pull straight out."
+    },
+    {
+      "id": "scene-06-finale",
+      "type": "animated-scene",
+      "animationId": "cofferdam3d-extraction-reveal",
+      "locationTag": "COFFERDAM COMPLETE",
+      "sfx": [
+        { "type": "metal-clank", "atSceneSec": 0.5, "volume": 0.38 },
+        { "type": "stone-thud", "atSceneSec": 2.8, "volume": 0.42 }
+      ],
+      "narration": "What remains is a pillar built to hold a bridge for a century. What engineering secret should we break down next?"
+    }
+  ]
+}

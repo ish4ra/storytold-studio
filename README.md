@@ -8,7 +8,8 @@
   <img src="https://img.shields.io/badge/Formats-9%3A16_%26_16%3A9-F97316?style=flat-square" alt="Dual Aspect Ratios" />
   <img src="https://img.shields.io/badge/Scenes-10_Templates-A855F7?style=flat-square" alt="10 Scene Templates" />
   <img src="https://img.shields.io/badge/Themes-7_Presets-D9A441?style=flat-square" alt="7 Theme Presets" />
-  <img src="https://img.shields.io/badge/Music-20_Original_Scores-EC4899?style=flat-square" alt="20 Original Copyright-Free Scores" />
+  <img src="https://img.shields.io/badge/Version-4.0_Creative_%26_Audio-F43F5E?style=flat-square" alt="v4.0" />
+  <img src="https://img.shields.io/badge/Music-29_Tick--Free_Scores-EC4899?style=flat-square" alt="29 Original Copyright-Free Scores" />
   <img src="https://img.shields.io/badge/Audio-ElevenLabs_%7C_Gemini_TTS_%7C_Kokoro-10B981?style=flat-square" alt="Multi-Provider TTS" />
   <img src="https://img.shields.io/badge/License-MIT-64748B?style=flat-square" alt="MIT License" />
 </p>
@@ -72,6 +73,52 @@ flowchart LR
 
 ---
 
+## StoryTold Permanent Creative Rules
+
+> These rules are permanent and apply to every episode (they are mirrored for AI agents in [`CLAUDE.md`](CLAUDE.md)).
+
+1. **Never repeat the look.** Never reuse the exact same `hudStyle` + `captionStyle` + `musicStyle` combination two episodes in a row. Check the previous episode before you pick.
+2. **No `ticking-doomsday`.** Never use `ticking-doomsday` (or any repetitive ticking/clicking percussion) unless the owner explicitly asks for it. The build swaps it for `cold-war-tension` unless you pass `--allow-deprecated-music`.
+3. **Music is the owner's call.** Always propose 2–3 music options, export previews (`--preview-music a,b,c`), and ask the owner before locking the final score.
+4. **No crude primitive 3D.** Never hand-code crude primitive 3D vehicles or objects from scratch in Blender Python. Use real CC0 `.glb` models, high-detail AI keyframes, or verified archival media.
+5. **Gemini TTS is the low-cost narrator backup.** When ElevenLabs credits are low, use `--provider gemini` with `Charon`, `Fenrir` or `Orus` plus a `voiceStylePrompt`.
+
+---
+
+## v4.0 Creative & Audio Upgrade
+
+### 5 Visual Identities (`hudStyle`)
+Set `"hudStyle"` at episode level. When you omit it, the episode renders as **`minimal-cinema`**. Older episodes are pinned to `"tactical-hud"`. If you leave `captionStyle` out, the identity's paired caption style is used.
+
+| `hudStyle` | Look | Paired `captionStyle` |
+| :--- | :--- | :--- |
+| `minimal-cinema` *(default)* | No top pills, highlighter bar or stacked badges. A tiny low-opacity `STORYTOLD` corner watermark, full-bleed visuals and soft grain. | `netflix-clean` |
+| `netflix-doc` | HBO/Netflix documentary look. Full-bleed visuals, a thin-sans lower-third (location/year) with an accent rule, a cold-open hook title, and a quiet source credit only on archival scenes. | `netflix-clean` |
+| `editorial-vox` | Magazine look. Bold serif headline cards on cream paper, warm film grain and paper tone, and archival shots framed as floating plates (`parallax-float`). | `cinema-serif` |
+| `noir-cinema` | Breathing letterbox (2.35:1 on 16:9, slim bars on 9:16), a high-contrast desaturated grade and a heavy vignette. A red/amber edge flash fires only on key beats (`keyBeat: true` or a `callout.highlightHeadline`). | `noir-minimal` |
+| `tactical-hud` *(legacy)* | The v3 badge/callout look, cleaned up so **at most ONE top tag** shows. Priority: hook, then scene `badge`, then era/location, then channel. | theme default |
+
+Mark any scene with `"keyBeat": true` to trigger the noir accent flash.
+
+### `archival-clip` Framing (`fitMode`)
+| `fitMode` | Behaviour |
+| :--- | :--- |
+| `full-bleed-kenburns` | Fills the whole 9:16/16:9 frame with a slow, wide zoom/pan, sub-pixel gate weave, 16mm film grain, and a dark gradient vignette so captions stay readable. Default for minimal, netflix and noir. |
+| `parallax-float` | An edge-to-edge editorial plate (88% width) with a gentle 3D tilt/float, soft deep shadow, an animated warm light leak and a blurred backdrop, so the photo never sits as a tiny box in empty space. Default for editorial. |
+| `dossier-frame` / `cover` | Legacy v3 framing (tactical-hud). |
+
+### 10 Caption Styles (`captionStyle`)
+**New in v4:**
+- `cinema-serif`: editorial serif in cream, with a gold active word and a soft shadow. Best for historical and dramatic stories.
+- `bold-kinetic`: heavy condensed uppercase with a crisp black outline and subtle glow. The active word scales up smoothly with no bounce.
+- `netflix-clean`: medium sans on a subtle dark gradient backing, in natural 4–5 word phrases.
+- `noir-minimal`: wide-tracked all-caps in stark white, with one crimson/amber keyword per phrase.
+- `editorial-highlight`: clean white text, with a dark-glass pill that glides behind the active word.
+
+**Legacy (still supported):** `viral-pop` · `cinema-subtitle` · `glass-pill` · `bold-impact` · `archival-bar`
+
+---
+
 ## Core Capabilities
 
 ### 10 Modular Scene Templates (`src/components/scenes/`)
@@ -110,7 +157,7 @@ Switch seamlessly between **pure 2D animation**, **full-frame real archival foot
 
 **5 Caption Styles:** `viral-pop` *(rapid 3-word spring bounce)* · `cinema-subtitle` *(clean Netflix-style text)* · `glass-pill` · `bold-impact` · `archival-bar`
 
-### 20 Original Copyright-Free Procedural Music Presets (`scripts/music_library.py`)
+### 29 Original Copyright-Free Procedural Music Presets (`scripts/music_library.py`)
 100% locally synthesized 44.1 kHz stereo documentary scores with **zero Content ID risk** across YouTube Shorts, Reels, and TikTok — plus external MP3/WAV support in [`public/audio/music/`](public/audio/music/README.md) and **zero-credit `--music-only` swapping**:
 
 | Category | Built-In Presets (`musicStyle`) |
@@ -119,7 +166,12 @@ Switch seamlessly between **pure 2D animation**, **full-frame real archival foot
 | **Mystery & Cold Case** | `mystery-pulse` · `cold-case-box` · `radar-midnight` · `unsolved-archive` |
 | **Survival & Disaster** | `survival-tension` · `storm-catastrophe` · `jungle-labyrinth` · `abyssal-dive` |
 | **Emotional & Heroic** | `snowfall` · `valor-elegy` · `aftermath-rain` · `dawn-rescue` |
-| **Space & Thriller** | `apollo-orbit` · `cosmic-horizon` · `ticking-doomsday` · `shadow-stalker` |
+| **Space & Thriller** | `apollo-orbit` · `cosmic-horizon` · ~~`ticking-doomsday`~~ *(DEPRECATED, do not use by default)* · `shadow-stalker` |
+| **v4 Cinema-Grade** *(zero ticking/clicking)* | `zimmer-sub-drone` · `melancholic-cello` · `cold-war-tension` · `deep-ocean-abyss` · `noir-piano-rain` · `tragic-requiem` · `midnight-mystery` · `industrial-dread` · `heroic-rise` · `minimal-heartbeat-pad` |
+
+The 10 **v4 Cinema-Grade** scores are slow, deep and atmospheric: warm sub-bass swells, bowed cello and string pads, deep brass drones, melancholic piano, choir-like pads and slow cinematic tension. Every one runs through a warm master low-pass. `python scripts/music_library.py --verify` checks every preset for NaN and peak problems, and runs a click/tick onset detector on the v4 scores.
+
+> ⚠️ **`ticking-doomsday` is DEPRECATED / DO-NOT-USE-BY-DEFAULT.** The owner strongly dislikes repetitive ticking/clicking percussion. Unless `--allow-deprecated-music` is passed, the build substitutes `cold-war-tension` (with a warning) and `--preview-music` refuses it. It is also left out of `npm run gen:music-previews`.
 
 ### v3 High-Retention Viral Shorts Engine (`"pacing": "shorts"`)
 - **Zero Dead Air Audio Trimming:** Strips leading/trailing silence from every TTS clip (`trim_silence_wav`) and tightens scene cuts to `0.12s` so momentum never drops.
@@ -131,7 +183,7 @@ Switch seamlessly between **pure 2D animation**, **full-frame real archival foot
 
 ### Multi-Provider Voiceover & Smart Audio Engine
 - **ElevenLabs (`--provider elevenlabs`)** — Real documentary voice actors (`brian`, `daniel`, `george`, `adam`, `callum`) with native `/with-timestamps` word sync.
-- **Gemini 2.5 Flash TTS (`--provider gemini`)** — Expressive human narration (`Charon`, `Fenrir`, `Orus`) with custom `voiceStylePrompt` acting direction.
+- **Gemini 2.5 Flash TTS (`--provider gemini`)**: the **primary free / low-cost cinematic narrator backup** when ElevenLabs credits are low. Use `Charon`, `Fenrir` or `Orus` with a `voiceStylePrompt` for acting direction. A deep cinematic default prompt applies automatically.
 - **Kokoro-82M Local (`--provider kokoro`)** — Free offline neural TTS (`bm_george`, `am_onyx`) + local `faster-whisper` word alignment.
 - **External Human Audio (`--provider external`)** — Drop any `.mp3`/`.wav` recording and auto-sync every caption via local `faster-whisper`.
 - **Archival Audio Clips & Smart Ducking** — Attach real radio/ATC clips (`audioClip`) to pause narration, drive live frequency waveforms, and duck background music smoothly.
@@ -171,8 +223,12 @@ GEMINI_API_KEY=your_google_ai_studio_key
 # Generate narration, exact word timestamps & copyright-free score
 .venv/bin/python scripts/build_episode.py episodes/juliane-koepcke-shorts.json
 
-# Audition all 20 built-in copyright-free music presets (15s stereo WAVs -> out/music-previews/)
+# Audition all 29 active copyright-free music presets (15s stereo WAVs -> out/music-previews/)
 npm run gen:music-previews
+
+# v4: export 15s MP3 previews of 2–3 options for the owner BEFORE the final render (0 TTS credits)
+.venv/bin/python scripts/build_episode.py episodes/trieste-1960-hybrid.json --preview-music zimmer-sub-drone,melancholic-cello,noir-piano-rain
+.venv/bin/python scripts/build_episode.py episodes/trieste-1960-hybrid.json --preview-music   # previews the episode's musicStyle
 
 # Swap soundtrack without spending TTS credits (procedural preset OR custom MP3 in public/audio/music/)
 .venv/bin/python scripts/build_episode.py episodes/juliane-koepcke-shorts.json --music-only --music-style aura-dark-synth
@@ -205,11 +261,13 @@ storytold-studio/
 ├── public/audio/music/          # Drop external copyright-free MP3/WAV tracks here (gitignored)
 ├── scripts/
 │   ├── build_episode.py         # Multi-provider TTS, Whisper sync, dead-air trim & --music-only swap
-│   ├── music_library.py         # 20 original copyright-free scores across 5 mood categories
+│   ├── music_library.py         # 29 tick-free original scores (+1 deprecated) across 6 categories, --verify
 │   ├── sfx_generator.py         # 9 procedural stereo SFX cues
 │   └── backup_snapshot.py       # Timestamped core-engine backup snapshots
 ├── src/
+│   ├── hud.tsx                  # v4 hudStyle profiles (minimal-cinema, netflix-doc, editorial-vox, noir-cinema, tactical-hud)
 │   ├── components/
+│   │   ├── hud/                 # HudChrome, SceneHeadline, FilmGrain, LightLeak, Letterbox
 │   │   ├── animations/          # Custom 2D SVG animation modules (apollo13/, juliane/)
 │   │   ├── scenes/              # 10 responsive scene templates (incl. archival-clip & animated-scene)
 │   │   ├── ArchivalProofOverlay.tsx  # Picture-in-Picture real archival evidence card overlay
