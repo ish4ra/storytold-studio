@@ -63,7 +63,7 @@ const NET_HERO: NetworkSpec = {
   key: 'hero', side: 1, starts: CUES.rewire.locks.map((l) => l - HERO_DUR), dur: HERO_DUR, radius: 0.02, branches: 5, seed: 4171,
 };
 const NET_CASCADE: NetworkSpec = {
-  key: 'cascade', side: 1, starts: spread(36, CUES.rewire.cascade, CUES.rewire.reveal, 0.8), dur: 1.0, radius: 0.0115, branches: 3, seed: 1861,
+  key: 'cascade', side: 1, starts: spread(20, CUES.rewire.cascade, CUES.rewire.reveal, 0.8), dur: 1.0, radius: 0.0115, branches: 2, seed: 1861,
 };
 const NET_SPARSE_L: NetworkSpec = { key: 'sparseL', side: 1, starts: spread(5, 0, 0.5), dur: 0.8, radius: 0.006, branches: 1, seed: 77 };
 const NET_SPARSE_R: NetworkSpec = { key: 'sparseR', side: -1, starts: spread(5, 0, 0.5), dur: 0.8, radius: 0.006, branches: 1, seed: 78 };
@@ -290,7 +290,7 @@ export const HalfBrainGoldenRewire: React.FC<SceneProps> = ({ sceneFrames }) => 
   const wave = t - c.links;
 
   return (
-    <HalfBrainStage camera={camera} bloom={0.55 + 0.25 * lockFlash} exposure={1 + 0.1 * lockFlash} haze={0.16 + 0.1 * lockFlash} hazePos={[0.5, 0.52]} vignette={0.75} floor={0.72}>
+    <HalfBrainStage camera={camera} bloom={0.55 + 0.25 * lockFlash} exposure={1 + 0.1 * lockFlash} haze={0.16 + 0.1 * lockFlash} hazePos={[0.5, 0.52]} vignette={0.75} floor={0.88}>
       <Hemisphere
         side={1}
         look={{
@@ -302,7 +302,8 @@ export const HalfBrainGoldenRewire: React.FC<SceneProps> = ({ sceneFrames }) => 
         }}
       />
       <Bridges spec={NET_HERO} clock={t} thick={1 - 0.25 * out} gain={0.9} nodeSize={0.07} />
-      <Bridges spec={NET_CASCADE} clock={t} gain={0.75} nodeSize={0.045} />
+      <Bridges spec={NET_CASCADE} clock={t} gain={0.55 + 0.3 * out} nodeSize={0.045} />
+      {out > 0 ? <Bridges spec={NET_FULL} clock={(t - c.reveal + 0.4) * 1.4} gain={0.9 * out} nodeSize={0.045} /> : null}
       <Motes count={380} size={0.007} gain={0.55} focus={1.2} dof={0.9} seed={88} />
     </HalfBrainStage>
   );

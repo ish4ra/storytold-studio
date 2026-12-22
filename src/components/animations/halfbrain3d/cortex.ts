@@ -412,7 +412,27 @@ export function getHemisphere(side: Side, levels = 7): CortexMesh {
       idx[i + 2] = index[i + 1];
     }
   }
-  const out: CortexMesh = { position: pos, normal: computeNormals(pos, idx), index: idx, crest, order, callosum, count };
+  // Two smoothing passes on the normals: hides triangle stitching along the tight creases
+  let normal = computeNormals(pos, idx);
+  const nnb = neighbours(count, idx);
+  for (let pass = 0; pass < 2; pass++) {
+    const sm = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      let x = normal[i * 3] * 2, y = normal[i * 3 + 1] * 2, z = normal[i * 3 + 2] * 2;
+      for (let k = 0; k < 6; k++) {
+        const j = nnb[i * 6 + k] * 3;
+        x += normal[j];
+        y += normal[j + 1];
+        z += normal[j + 2];
+      }
+      const l = Math.hypot(x, y, z) || 1;
+      sm[i * 3] = x / l;
+      sm[i * 3 + 1] = y / l;
+      sm[i * 3 + 2] = z / l;
+    }
+    normal = sm;
+  }
+  const out: CortexMesh = { position: pos, normal, index: idx, crest, order, callosum, count };
   meshCache.set(key, out);
   return out;
 }
@@ -626,13 +646,12 @@ const bez = (a: Vec3, b: Vec3, c: Vec3, d: Vec3, t: number): Vec3 => {
   return [0, 1, 2].map((k) => w[0] * a[k] + w[1] * b[k] + w[2] * c[k] + w[3] * d[k]) as Vec3;
 };
 
+/** Organic sway made of low harmonics only: liquid bends, never corners */
 function wander(p: Vec3, seed: number, t: number, amp: number): Vec3 {
-  const e = Math.sin(Math.PI * t) * amp;
-  return [
-    p[0] + (fbm3(t * 5 + seed * 17, seed * 31, 1.7, 3) - 0.5) * e,
-    p[1] + (fbm3(t * 5 + seed * 23, seed * 11, 5.1, 3) - 0.5) * e,
-    p[2] + (fbm3(t * 5 + seed * 29, seed * 7, 9.3, 3) - 0.5) * e,
-  ];
+  const e = Math.sin(Math.PI * t) * amp * 0.3;
+  const sway = (k: number) =>
+    Math.sin(t * (6.5 + 3 * k) + seed * (41 + 17 * k)) + 0.45 * Math.sin(t * (14 + 2.5 * k) + seed * (97 + 29 * k));
+  return [p[0] + sway(0) * e, p[1] + sway(1) * e, p[2] + sway(2) * e];
 }
 
 export interface NetworkSpec {
@@ -686,7 +705,7 @@ export function getNetwork(spec: NetworkSpec): TubeSet {
     const seed = rng();
     const c1 = mid(a, 0.12 + 0.45 * rng());
     const c2 = mid(b, 0.12 + 0.45 * rng());
-    const N = 46;
+    const N = 84;
     const pts: Vec3[] = [];
     for (let i = 0; i <= N; i++) pts.push(wander(bez(a, c1, c2, b, i / N), seed, i / N, 0.16));
     const radius = spec.radius * (0.75 + 0.6 * rng());
@@ -716,7 +735,7 @@ export function getNetwork(spec: NetworkSpec): TubeSet {
       const h: Vec3 = [o[0] + tan[0] * 0.14, o[1] + tan[1] * 0.14, o[2] + tan[2] * 0.14];
       const g = mid(best, 0.3);
       const bs = rng();
-      const M = 24;
+      const M = 44;
       const bp: Vec3[] = [];
       for (let i = 0; i <= M; i++) bp.push(wander(bez(o, h, g, best, i / M), bs, i / M, 0.12));
       const bStart = start + spec.dur * from;
@@ -725,7 +744,7 @@ export function getNetwork(spec: NetworkSpec): TubeSet {
       ends.push({ p: best, at: bStart + bDur, size: 0.8, seed: rng() });
     }
   }
-  const out = buildTubes(strands, ends);
+  const out = buildTubes(strands, ends, spec.radius > 0.01 ? 14 : 8);
   netCache.set(spec.key, out);
   return out;
 }

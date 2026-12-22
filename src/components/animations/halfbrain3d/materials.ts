@@ -197,7 +197,7 @@ void main() {
   float since = uClock - timing.x - timing.y;
   vLock = step(0.0, since) * exp(-max(since, 0.0) * 3.2);
   // Bridges thin out right in front of the lens instead of filling the frame
-  float near = smoothstep(0.12, 0.75, -(modelViewMatrix * vec4(center, 1.0)).z);
+  float near = smoothstep(0.22, 0.95, -(modelViewMatrix * vec4(center, 1.0)).z);
   float rad = info.y * uThick * head * beads * root * (1.0 + 0.45 * vLock) * near;
   vec4 mv = modelViewMatrix * vec4(center + normal * rad, 1.0);
   vN = normalMatrix * normal;
@@ -234,8 +234,8 @@ void main() {
   col += (uTint * 1.5 + 0.12) * exp(-pow((ph - 0.5) / 0.055, 2.0)) * uFlow;
   // White-hot growing tip, and a flash when it locks
   float growing = 1.0 - smoothstep(0.985, 1.0, vG);
-  col += vec3(1.0, 0.72, 0.32) * exp(-max(vG * 1.10 - vT, 0.0) * 16.0) * 2.8 * growing;
-  col += vec3(1.0, 0.66, 0.24) * vLock * 1.7;
+  col += vec3(1.0, 0.72, 0.32) * exp(-max(vG * 1.10 - vT, 0.0) * 22.0) * 1.8 * growing;
+  col += vec3(1.0, 0.66, 0.24) * vLock * 1.1;
   gl_FragColor = vec4(col * uGain, 1.0);
 }
 `;
