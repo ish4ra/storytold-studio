@@ -100,6 +100,25 @@ function balanceLines<T extends { word: string }>(
   return [words.slice(0, best), words.slice(best)];
 }
 
+/** Spelled-out initialisms ("M R I", written that way for the narrator) are displayed as one word: "MRI" */
+function mergeInitialisms(words: WordTimestamp[]): WordTimestamp[] {
+  const out: WordTimestamp[] = [];
+  for (let i = 0; i < words.length; ) {
+    let j = i;
+    while (j < words.length && /^[A-Z]$/.test(words[j].word)) j++;
+    // The last letter may carry punctuation ("M R I.")
+    if (j > i && j < words.length && /^[A-Z][.,?!;:]$/.test(words[j].word)) j++;
+    if (j - i >= 3) {
+      const run = words.slice(i, j);
+      out.push({ ...run[0], word: run.map((w) => w.word).join(''), endSec: run[run.length - 1].endSec });
+      i = j;
+    } else {
+      out.push(words[i++]);
+    }
+  }
+  return out;
+}
+
 type V4CaptionStyle = 'cinema-serif' | 'bold-kinetic' | 'netflix-clean' | 'noir-minimal' | 'editorial-highlight';
 
 const V4_STYLES: ReadonlySet<CaptionStyle> = new Set<CaptionStyle>([
@@ -403,7 +422,7 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
   const t = frame / fps;
 
   const phrases = useMemo(
-    () => mergeOrphans(groupIntoPhrases(words, spec.maxWords), spec.maxWords),
+    () => mergeOrphans(groupIntoPhrases(mergeInitialisms(words), spec.maxWords), spec.maxWords),
     [words, spec.maxWords]
   );
   const activePhrase = phrases.find((p) => t >= p.startSec - 0.06 && t <= p.endSec + 0.22);
@@ -423,10 +442,9 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
   const accent = theme.accentPrimary;
   const keywordColor = theme.accentOverridden ? theme.accentPrimary : theme.accentAlert;
 
-  // noir-minimal, bold-kinetic & netflix-clean: explicit balanced lines that never wrap, so no line ever
+  // All but editorial-highlight: explicit balanced lines that never wrap, so no line ever
   // holds a lone word (short phrases shrink to fit one line instead of breaking 2+1)
-  const balanced =
-    styleMode === 'noir-minimal' || styleMode === 'bold-kinetic' || styleMode === 'netflix-clean';
+  const balanced = styleMode !== 'editorial-highlight';
   const availWidth = (width - layout.padX * 2) * (layout.isVertical ? 0.92 : 0.74) - 32;
   const trackingEm = parseFloat(spec.letterSpacing) || 0;
   const charWidth = (size: number) => size * ((spec.uppercase ? 0.66 : 0.56) + trackingEm);

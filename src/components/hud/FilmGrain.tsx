@@ -5,7 +5,11 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
  * Deterministic 16mm-style film grain. Rendered at half resolution via SVG feTurbulence and
  * scaled up 2x (cheap + organic clumping). Seed steps every 2 frames like real film stock.
  */
-export const FilmGrain: React.FC<{ strength?: number; warm?: boolean }> = ({ strength = 0.4, warm = false }) => {
+export const FilmGrain: React.FC<{ strength?: number; warm?: boolean; scratches?: boolean }> = ({
+  strength = 0.4,
+  warm = false,
+  scratches = true,
+}) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   if (strength <= 0) return null;
@@ -44,7 +48,7 @@ export const FilmGrain: React.FC<{ strength?: number; warm?: boolean }> = ({ str
         <rect width="100%" height="100%" filter={`url(#${filterId})`} />
       </svg>
       {/* Occasional faint vertical film scratch */}
-      {seed % 23 === 0 ? (
+      {scratches && seed % 23 === 0 ? (
         <div
           style={{
             position: 'absolute',

@@ -57,6 +57,14 @@ import {
   Cofferdam3DHookCutaway,
   Cofferdam3DSheetPiles,
 } from '../animations/cofferdam3d';
+import {
+  HalfBrainCaltechScan,
+  HalfBrainGoldenRewire,
+  HalfBrainHookSplit,
+  HalfBrainSeizureCalm,
+  HalfBrainStrongerCompare,
+  HalfBrainWonderEnding,
+} from '../animations/halfbrain3d';
 import { useStoryTheme } from '../../theme';
 import { useHud } from '../../hud';
 import { SceneHeadline } from '../hud/SceneHeadline';
@@ -109,6 +117,13 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'cofferdam3d-excavate-rebar': Cofferdam3DExcavateRebar,
   'cofferdam3d-concrete-pour': Cofferdam3DConcretePour,
   'cofferdam3d-extraction-reveal': Cofferdam3DExtractionReveal,
+  // Half a Brain (Caltech 2019): pure @remotion/three liquid-gold & ivory medical-art scenes
+  'halfbrain3d-hook-split': HalfBrainHookSplit,
+  'halfbrain3d-seizure-calm': HalfBrainSeizureCalm,
+  'halfbrain3d-caltech-scan': HalfBrainCaltechScan,
+  'halfbrain3d-golden-rewire': HalfBrainGoldenRewire,
+  'halfbrain3d-stronger-compare': HalfBrainStrongerCompare,
+  'halfbrain3d-wonder-ending': HalfBrainWonderEnding,
 };
 
 export const AnimatedStoryScene: React.FC<{

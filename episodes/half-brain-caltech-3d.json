@@ -1,0 +1,81 @@
+{
+  "id": "half-brain-caltech-3d",
+  "channelName": "STORYTOLD",
+  "title": "They Removed Half His Brain and Something Impossible Happened",
+  "fps": 30,
+  "voiceProvider": "gemini",
+  "voice": "Charon",
+  "voiceStylePrompt": "Narrate like a warm, deeply engaging, awe-inspired Netflix science documentary storyteller. Clear, crisp, resonant projection with natural emotional lift and brief dramatic pauses before key revelations. Never whispered, never monotonous.",
+  "voiceTempo": 1.24,
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": false,
+  "viralMotion": false,
+  "musicStyle": "heroic-rise",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.22,
+    "duckedVolume": 0.09
+  },
+  "themePreset": "valor-memorial",
+  "accentColor": "#EAB308",
+  "captionStyle": "cinema-serif",
+  "hudStyle": "minimal-cinema",
+  "scenes": [
+    {
+      "id": "scene-01-hook",
+      "type": "animated-scene",
+      "animationId": "halfbrain3d-hook-split",
+      "sfx": [
+        { "type": "glass-tap", "atSceneSec": 0.2, "volume": 0.40 },
+        { "type": "cable-snap", "atSceneSec": 1.3, "volume": 0.36 }
+      ],
+      "narration": "Doctors removed half of a child's brain. Twenty years later, he walked into a California lab and chatted with scientists like anyone else."
+    },
+    {
+      "id": "scene-02-surgery",
+      "type": "animated-scene",
+      "animationId": "halfbrain3d-seizure-calm",
+      "sfx": [{ "type": "impact-boom", "atSceneSec": 0.3, "volume": 0.28 }],
+      "narration": "To stop lethal seizures, surgeons had to take out an entire hemisphere, leaving half of the skull holding nothing but fluid."
+    },
+    {
+      "id": "scene-03-caltech",
+      "type": "animated-scene",
+      "animationId": "halfbrain3d-caltech-scan",
+      "sfx": [
+        { "type": "hydraulic-hiss", "atSceneSec": 0.5, "volume": 0.26 },
+        { "type": "crisp-click", "atSceneSec": 2.4, "volume": 0.36 }
+      ],
+      "narration": "Common sense says you could never walk, read, or speak normally again. Then in twenty nineteen, neuroscientists at Caltech put six of these adults inside an M R I scanner."
+    },
+    {
+      "id": "scene-04-rewire",
+      "type": "animated-scene",
+      "animationId": "halfbrain3d-golden-rewire",
+      "sfx": [
+        { "type": "crisp-click", "atSceneSec": 0.6, "volume": 0.38 },
+        { "type": "glass-tap", "atSceneSec": 2.0, "volume": 0.38 },
+        { "type": "cable-snap", "atSceneSec": 3.5, "volume": 0.36 },
+        { "type": "crisp-click", "atSceneSec": 5.0, "volume": 0.38 }
+      ],
+      "narration": "What they found was astonishing. Every major brain network was still there, packed into the half that remained. The surviving side appears to have reorganized itself, building stronger links between them."
+    },
+    {
+      "id": "scene-05-stronger",
+      "type": "animated-scene",
+      "animationId": "halfbrain3d-stronger-compare",
+      "sfx": [
+        { "type": "riser", "atSceneSec": 0.2, "volume": 0.24 },
+        { "type": "glass-tap", "atSceneSec": 2.2, "volume": 0.36 }
+      ],
+      "narration": "Even crazier, the links between their brain networks were actually stronger than in people with a full brain."
+    },
+    {
+      "id": "scene-06-ending",
+      "type": "animated-scene",
+      "animationId": "halfbrain3d-wonder-ending",
+      "narration": "Your mind is far more resilient than you ever imagined. What is the craziest thing the human body can survive?"
+    }
+  ]
+}

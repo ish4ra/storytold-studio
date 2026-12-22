@@ -51,6 +51,8 @@ export const HudChrome: React.FC<{
   // ---------------- v4 cinematic identities ----------------
   // Crisp 3D stage-label scenes stay clean: no sepia paper tone, no grain
   const cleanStage = Boolean(getStageLabel(activeScene));
+  // A stray vertical film scratch reads as a render glitch over the clean halfbrain3d stage
+  const scratches = !(activeScene?.type === 'animated-scene' && activeScene.animationId.startsWith('halfbrain3d-'));
   const vignetteAlpha = hud.vignette;
   const flashOn = hud.id === 'noir-cinema' && isKeyBeat(activeScene);
   const flash = flashOn ? interpolate(sceneFrame, [0, 3, 12], [0, 1, 0], clamp) : 0;
@@ -81,7 +83,7 @@ export const HudChrome: React.FC<{
         <AbsoluteFill style={{ background: 'rgba(214, 180, 128, 0.10)', mixBlendMode: 'soft-light' }} />
       ) : null}
 
-      {cleanStage ? null : <FilmGrain strength={hud.grain} warm={hud.paperTone} />}
+      {cleanStage ? null : <FilmGrain strength={hud.grain} warm={hud.paperTone} scratches={scratches} />}
 
       {hud.letterbox ? <Letterbox sceneFrame={sceneFrame} /> : null}
 
