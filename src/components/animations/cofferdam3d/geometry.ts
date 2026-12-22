@@ -307,6 +307,12 @@ export function deckGeometry(len: number): { concrete: THREE.BufferGeometry; ste
     steel.push(cyl(0.022, 1.25, [x, 1.3, -1.17], 'y', 8), cyl(0.016, 0.42, [x, 1.92, -0.97], 'z', 6));
     lamps.push(box(0.09, 0.026, 0.2, [x, 1.905, -0.76]));
   });
+  // Bearings under the soffit: they fill the 0.09 gap down to the pier cap
+  [-0.62, 0, 0.62].forEach((x) =>
+    [-0.5, 0.5].forEach((z) => {
+      steel.push(box(0.3, 0.05, 0.22, [x, -0.025, z]), box(0.36, 0.045, 0.27, [x, -0.0675, z]));
+    }),
+  );
   const paint: THREE.BufferGeometry[] = [
     box(len, 0.004, 0.025, [0, 0.601, 0.98]),
     box(len, 0.004, 0.025, [0, 0.601, -0.98]),
