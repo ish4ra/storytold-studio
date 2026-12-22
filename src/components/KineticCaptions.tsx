@@ -423,9 +423,10 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
   const accent = theme.accentPrimary;
   const keywordColor = theme.accentOverridden ? theme.accentPrimary : theme.accentAlert;
 
-  // noir-minimal & bold-kinetic: explicit balanced lines that never wrap, so no line ever
+  // noir-minimal, bold-kinetic & netflix-clean: explicit balanced lines that never wrap, so no line ever
   // holds a lone word (short phrases shrink to fit one line instead of breaking 2+1)
-  const balanced = styleMode === 'noir-minimal' || styleMode === 'bold-kinetic';
+  const balanced =
+    styleMode === 'noir-minimal' || styleMode === 'bold-kinetic' || styleMode === 'netflix-clean';
   const availWidth = (width - layout.padX * 2) * (layout.isVertical ? 0.92 : 0.74) - 32;
   const trackingEm = parseFloat(spec.letterSpacing) || 0;
   const charWidth = (size: number) => size * ((spec.uppercase ? 0.66 : 0.56) + trackingEm);

@@ -1,889 +1,894 @@
 {
-  "id": "sleep-paralysis-brain-3d",
+  "id": "cofferdam-bridge-asmr-3d",
   "channelName": "STORYTOLD",
-  "title": "What Actually Happens to Your Brain During Sleep Paralysis",
+  "title": "How Engineers Build Bridge Pillars Underwater",
   "fps": 30,
   "voiceProvider": "gemini",
-  "voice": "Charon",
-  "voiceStylePrompt": "Narrate like a hushed, gripping late-night Netflix neuroscience documentary narrator. Deep resonant voice, eerie calm authority, natural breathing pauses, subtle tension.",
-  "voiceTempo": 1.24,
+  "voice": "Orus",
+  "voiceStylePrompt": "Narrate like a crisp, captivating engineering documentary host. Clear, resonant, confident projection with natural satisfying pauses right before key mechanical moments. Never whispered, never monotonous.",
+  "voiceTempo": 1.14,
   "pacing": "shorts",
   "seamlessLoop": false,
-  "autoSfx": true,
+  "autoSfx": false,
   "viralMotion": false,
-  "musicStyle": "industrial-dread",
+  "musicStyle": "minimal-heartbeat-pad",
   "musicDucking": {
     "enabled": true,
-    "normalVolume": 0.28,
-    "duckedVolume": 0.12
+    "normalVolume": 0.1,
+    "duckedVolume": 0.05
   },
-  "themePreset": "noir-coldcase",
-  "accentColor": "#EF4444",
-  "captionStyle": "bold-kinetic",
-  "hudStyle": "noir-cinema",
+  "themePreset": "modern-radar",
+  "accentColor": "#F59E0B",
+  "captionStyle": "netflix-clean",
+  "hudStyle": "editorial-vox",
   "scenes": [
     {
       "id": "scene-01-hook",
       "type": "animated-scene",
-      "animationId": "sleep3d-hook-awakening",
+      "animationId": "cofferdam3d-hook-cutaway",
+      "locationTag": "DEEP RIVER • 40 FT",
       "sfx": [
         {
-          "type": "impact-boom",
-          "atSceneSec": 0.05,
-          "volume": 0.36
+          "type": "water-splash",
+          "atSceneSec": 0.15,
+          "volume": 0.32
         }
       ],
-      "narration": "You wake up at three in the morning. Your eyes are wide open, your mind is completely awake, yet you cannot move a single muscle.",
+      "narration": "How do engineers build massive concrete bridge pillars in the middle of a deep river? You cannot pour wet concrete into rushing water.",
       "startSec": 0.0,
-      "endSec": 9.939,
-      "durationSec": 9.939
+      "endSec": 9.263,
+      "durationSec": 9.263
     },
     {
-      "id": "scene-02-intro",
+      "id": "scene-02-sheet-piles",
       "type": "animated-scene",
-      "animationId": "sleep3d-rem-dreams",
-      "narration": "This is sleep paralysis, and what is happening inside your brain during those seconds is terrifying.",
+      "animationId": "cofferdam3d-sheet-piles",
+      "locationTag": "STAGE 01 • SHEET PILES",
       "sfx": [
         {
-          "type": "whoosh",
-          "atSceneSec": 0.0,
-          "volume": 0.28
-        }
-      ],
-      "startSec": 9.939,
-      "endSec": 17.16,
-      "durationSec": 7.221
-    },
-    {
-      "id": "scene-03-rem-atonia",
-      "type": "animated-scene",
-      "animationId": "sleep3d-paralysis-switch",
-      "sfx": [
-        {
-          "type": "whoosh",
-          "atSceneSec": 0.0,
-          "volume": 0.28
+          "type": "metal-clank",
+          "atSceneSec": 0.4,
+          "volume": 0.48
         },
         {
-          "type": "heartbeat",
-          "atSceneSec": 0.3,
-          "volume": 0.28
+          "type": "metal-clank",
+          "atSceneSec": 1.6,
+          "volume": 0.48
+        },
+        {
+          "type": "metal-clank",
+          "atSceneSec": 2.8,
+          "volume": 0.48
+        },
+        {
+          "type": "stone-thud",
+          "atSceneSec": 4.2,
+          "volume": 0.42
         }
       ],
-      "narration": "Every night during vivid dreaming, your brainstem releases special chemicals that shut down your spinal cord, paralyzing your body so you do not act out your dreams.",
-      "startSec": 17.16,
-      "endSec": 26.733,
-      "durationSec": 9.573
+      "narration": "First, cranes drive interlocking steel sheets deep into the riverbed, one by one, sealing a watertight steel box called a cofferdam.",
+      "startSec": 9.263,
+      "endSec": 18.645,
+      "durationSec": 9.382
     },
     {
-      "id": "scene-04-glitch",
+      "id": "scene-03-pump-dry",
       "type": "animated-scene",
-      "animationId": "sleep3d-glitch-awake",
-      "keyBeat": true,
+      "animationId": "cofferdam3d-bracing-pump",
+      "locationTag": "STAGE 02 • DEWATERING",
       "sfx": [
         {
-          "type": "riser",
-          "atSceneSec": 0.1,
-          "volume": 0.28
+          "type": "crisp-click",
+          "atSceneSec": 0.5,
+          "volume": 0.45
+        },
+        {
+          "type": "cable-snap",
+          "atSceneSec": 1.5,
+          "volume": 0.42
+        },
+        {
+          "type": "hydraulic-hiss",
+          "atSceneSec": 3.0,
+          "volume": 0.44
         }
       ],
-      "narration": "Normally, that switch turns off before you wake up. Sometimes, your conscious brain glitches and wakes up seconds too early while the paralysis lock is still on.",
-      "startSec": 26.733,
-      "endSec": 40.054,
-      "durationSec": 13.322
+      "narration": "Heavy steel braces lock inside to resist thousands of tons of water pressure. Then giant pumps drain the entire box dry.",
+      "startSec": 18.645,
+      "endSec": 27.362,
+      "durationSec": 8.717
     },
     {
-      "id": "scene-05-hallucinations",
+      "id": "scene-04-bedrock-rebar",
       "type": "animated-scene",
-      "animationId": "sleep3d-shadow-amygdala",
-      "narration": "Trapped in a frozen body, your brain's fear center panics and starts blending leftover dreams into your dark room, creating shadows or a heavy weight on your chest.",
+      "animationId": "cofferdam3d-excavate-rebar",
+      "locationTag": "STAGE 03 • BEDROCK & REBAR",
       "sfx": [
         {
-          "type": "whoosh",
-          "atSceneSec": 0.0,
-          "volume": 0.28
+          "type": "stone-thud",
+          "atSceneSec": 0.6,
+          "volume": 0.42
+        },
+        {
+          "type": "crisp-click",
+          "atSceneSec": 2.4,
+          "volume": 0.44
+        },
+        {
+          "type": "metal-clank",
+          "atSceneSec": 3.8,
+          "volume": 0.4
         }
       ],
-      "startSec": 40.054,
-      "endSec": 50.274,
-      "durationSec": 10.219
+      "narration": "Now crews stand on dry ground forty feet below the river surface. They clear the mud to solid bedrock and assemble a dense steel rebar cage.",
+      "startSec": 27.362,
+      "endSec": 38.022,
+      "durationSec": 10.659
     },
     {
-      "id": "scene-06-ending",
+      "id": "scene-05-concrete-pour",
       "type": "animated-scene",
-      "animationId": "sleep3d-release-ending",
-      "narration": "It feels like a nightmare, but it is just your brain waking up in the wrong order. Has this ever happened to you?",
+      "animationId": "cofferdam3d-concrete-pour",
+      "locationTag": "STAGE 04 • CONCRETE PIER",
       "sfx": [
         {
-          "type": "whoosh",
-          "atSceneSec": 0.0,
-          "volume": 0.28
+          "type": "concrete-pour",
+          "atSceneSec": 0.4,
+          "volume": 0.46
+        },
+        {
+          "type": "water-splash",
+          "atSceneSec": 4.5,
+          "volume": 0.34
         }
       ],
-      "startSec": 50.274,
-      "endSec": 58.495,
-      "durationSec": 8.222
+      "narration": "Reinforced concrete pours in to form the pier. Once it cures hard as stone, water floods back in and the temporary steel walls pull straight out.",
+      "startSec": 38.022,
+      "endSec": 47.871,
+      "durationSec": 9.85
+    },
+    {
+      "id": "scene-06-finale",
+      "type": "animated-scene",
+      "animationId": "cofferdam3d-extraction-reveal",
+      "locationTag": "COFFERDAM COMPLETE",
+      "sfx": [
+        {
+          "type": "metal-clank",
+          "atSceneSec": 0.5,
+          "volume": 0.38
+        },
+        {
+          "type": "stone-thud",
+          "atSceneSec": 2.8,
+          "volume": 0.42
+        }
+      ],
+      "narration": "What remains is a pillar built to hold a bridge for a century. What engineering secret should we break down next?",
+      "startSec": 47.871,
+      "endSec": 56.13,
+      "durationSec": 8.259
     }
   ],
-  "totalDurationSec": 58.495,
+  "totalDurationSec": 56.13,
   "words": [
     {
-      "word": "You",
+      "word": "How",
       "startSec": 0.06,
-      "endSec": 0.34
-    },
-    {
-      "word": "wake",
-      "startSec": 0.34,
       "endSec": 0.54
     },
     {
-      "word": "up",
+      "word": "do",
       "startSec": 0.54,
-      "endSec": 1.08
+      "endSec": 0.88
     },
     {
-      "word": "at",
-      "startSec": 1.08,
-      "endSec": 1.36
+      "word": "engineers",
+      "startSec": 0.88,
+      "endSec": 1.24
     },
     {
-      "word": "three",
-      "startSec": 1.36,
-      "endSec": 1.7
-    },
-    {
-      "word": "in",
-      "startSec": 1.7,
+      "word": "build",
+      "startSec": 1.24,
       "endSec": 1.88
     },
     {
-      "word": "the",
+      "word": "massive",
       "startSec": 1.88,
-      "endSec": 2.0
+      "endSec": 2.46
     },
     {
-      "word": "morning.",
-      "startSec": 2.0,
-      "endSec": 2.38
+      "word": "concrete",
+      "startSec": 2.46,
+      "endSec": 3.04
     },
     {
-      "word": "Your",
-      "startSec": 3.12,
-      "endSec": 3.2
+      "word": "bridge",
+      "startSec": 3.04,
+      "endSec": 3.34
     },
     {
-      "word": "eyes",
-      "startSec": 3.18,
-      "endSec": 3.52
+      "word": "pillars",
+      "startSec": 3.34,
+      "endSec": 3.64
     },
     {
-      "word": "are",
-      "startSec": 3.52,
-      "endSec": 3.78
+      "word": "in",
+      "startSec": 3.64,
+      "endSec": 3.94
     },
     {
-      "word": "wide",
-      "startSec": 3.78,
-      "endSec": 4.06
+      "word": "the",
+      "startSec": 3.94,
+      "endSec": 4.04
     },
     {
-      "word": "open,",
-      "startSec": 4.06,
-      "endSec": 4.5
+      "word": "middle",
+      "startSec": 4.04,
+      "endSec": 4.32
     },
     {
-      "word": "your",
-      "startSec": 5.0,
-      "endSec": 5.12
+      "word": "of",
+      "startSec": 4.32,
+      "endSec": 4.56
     },
     {
-      "word": "mind",
-      "startSec": 5.12,
-      "endSec": 5.54
+      "word": "a",
+      "startSec": 4.56,
+      "endSec": 4.7
     },
     {
-      "word": "is",
-      "startSec": 5.54,
-      "endSec": 6.14
+      "word": "deep",
+      "startSec": 4.7,
+      "endSec": 4.92
     },
     {
-      "word": "completely",
-      "startSec": 6.14,
-      "endSec": 6.24
+      "word": "river?",
+      "startSec": 4.92,
+      "endSec": 5.34
     },
     {
-      "word": "awake,",
-      "startSec": 6.24,
-      "endSec": 6.72
-    },
-    {
-      "word": "yet",
-      "startSec": 7.34,
-      "endSec": 7.62
-    },
-    {
-      "word": "you",
-      "startSec": 7.62,
-      "endSec": 7.82
+      "word": "You",
+      "startSec": 6.1,
+      "endSec": 6.32
     },
     {
       "word": "cannot",
-      "startSec": 7.82,
-      "endSec": 8.14
+      "startSec": 6.32,
+      "endSec": 6.72
     },
     {
-      "word": "move",
-      "startSec": 8.14,
-      "endSec": 8.64
+      "word": "pour",
+      "startSec": 6.72,
+      "endSec": 7.16
     },
     {
-      "word": "a",
-      "startSec": 8.64,
-      "endSec": 9.06
+      "word": "wet",
+      "startSec": 7.16,
+      "endSec": 7.46
     },
     {
-      "word": "single",
-      "startSec": 9.06,
-      "endSec": 9.38
-    },
-    {
-      "word": "muscle.",
-      "startSec": 9.38,
-      "endSec": 9.66
-    },
-    {
-      "word": "This",
-      "startSec": 9.939,
-      "endSec": 10.579
-    },
-    {
-      "word": "is",
-      "startSec": 10.579,
-      "endSec": 10.939
-    },
-    {
-      "word": "sleep",
-      "startSec": 10.939,
-      "endSec": 11.239
-    },
-    {
-      "word": "paralysis,",
-      "startSec": 11.239,
-      "endSec": 11.739
-    },
-    {
-      "word": "and",
-      "startSec": 11.739,
-      "endSec": 12.559
-    },
-    {
-      "word": "what",
-      "startSec": 12.559,
-      "endSec": 12.739
-    },
-    {
-      "word": "is",
-      "startSec": 12.739,
-      "endSec": 12.939
-    },
-    {
-      "word": "happening",
-      "startSec": 12.939,
-      "endSec": 13.359
-    },
-    {
-      "word": "inside",
-      "startSec": 13.359,
-      "endSec": 13.939
-    },
-    {
-      "word": "your",
-      "startSec": 13.939,
-      "endSec": 14.279
-    },
-    {
-      "word": "brain",
-      "startSec": 14.279,
-      "endSec": 14.619
-    },
-    {
-      "word": "during",
-      "startSec": 14.619,
-      "endSec": 15.019
-    },
-    {
-      "word": "those",
-      "startSec": 15.019,
-      "endSec": 15.319
-    },
-    {
-      "word": "seconds",
-      "startSec": 15.319,
-      "endSec": 15.799
-    },
-    {
-      "word": "is",
-      "startSec": 15.799,
-      "endSec": 16.459
-    },
-    {
-      "word": "terrifying.",
-      "startSec": 16.459,
-      "endSec": 16.879
-    },
-    {
-      "word": "Every",
-      "startSec": 17.16,
-      "endSec": 17.52
-    },
-    {
-      "word": "night",
-      "startSec": 17.52,
-      "endSec": 17.92
-    },
-    {
-      "word": "during",
-      "startSec": 17.92,
-      "endSec": 18.28
-    },
-    {
-      "word": "vivid",
-      "startSec": 18.28,
-      "endSec": 18.54
-    },
-    {
-      "word": "dreaming,",
-      "startSec": 18.54,
-      "endSec": 19.02
-    },
-    {
-      "word": "your",
-      "startSec": 19.52,
-      "endSec": 19.6
-    },
-    {
-      "word": "brainstem",
-      "startSec": 19.56,
-      "endSec": 20.1
-    },
-    {
-      "word": "releases",
-      "startSec": 20.1,
-      "endSec": 20.42
-    },
-    {
-      "word": "special",
-      "startSec": 20.42,
-      "endSec": 20.9
-    },
-    {
-      "word": "chemicals",
-      "startSec": 20.9,
-      "endSec": 21.38
-    },
-    {
-      "word": "that",
-      "startSec": 21.38,
-      "endSec": 21.84
-    },
-    {
-      "word": "shut",
-      "startSec": 21.84,
-      "endSec": 22.06
-    },
-    {
-      "word": "down",
-      "startSec": 22.06,
-      "endSec": 22.38
-    },
-    {
-      "word": "your",
-      "startSec": 22.38,
-      "endSec": 22.62
-    },
-    {
-      "word": "spinal",
-      "startSec": 22.62,
-      "endSec": 22.92
-    },
-    {
-      "word": "cord,",
-      "startSec": 22.92,
-      "endSec": 23.42
-    },
-    {
-      "word": "paralyzing",
-      "startSec": 23.82,
-      "endSec": 24.12
-    },
-    {
-      "word": "your",
-      "startSec": 24.12,
-      "endSec": 24.38
-    },
-    {
-      "word": "body",
-      "startSec": 24.38,
-      "endSec": 24.66
-    },
-    {
-      "word": "so",
-      "startSec": 24.66,
-      "endSec": 25.02
-    },
-    {
-      "word": "you",
-      "startSec": 25.02,
-      "endSec": 25.18
-    },
-    {
-      "word": "do",
-      "startSec": 25.18,
-      "endSec": 25.26
-    },
-    {
-      "word": "not",
-      "startSec": 25.24,
-      "endSec": 25.46
-    },
-    {
-      "word": "act",
-      "startSec": 25.46,
-      "endSec": 25.62
-    },
-    {
-      "word": "out",
-      "startSec": 25.62,
-      "endSec": 25.96
-    },
-    {
-      "word": "your",
-      "startSec": 25.96,
-      "endSec": 26.16
-    },
-    {
-      "word": "dreams.",
-      "startSec": 26.16,
-      "endSec": 26.58
-    },
-    {
-      "word": "Normally,",
-      "startSec": 26.733,
-      "endSec": 27.433
-    },
-    {
-      "word": "that",
-      "startSec": 28.113,
-      "endSec": 28.473
-    },
-    {
-      "word": "switch",
-      "startSec": 28.473,
-      "endSec": 28.893
-    },
-    {
-      "word": "turns",
-      "startSec": 28.893,
-      "endSec": 29.413
-    },
-    {
-      "word": "off",
-      "startSec": 29.413,
-      "endSec": 29.873
-    },
-    {
-      "word": "before",
-      "startSec": 29.873,
-      "endSec": 30.493
-    },
-    {
-      "word": "you",
-      "startSec": 30.493,
-      "endSec": 30.813
-    },
-    {
-      "word": "wake",
-      "startSec": 30.813,
-      "endSec": 30.933
-    },
-    {
-      "word": "up.",
-      "startSec": 30.933,
-      "endSec": 31.873
-    },
-    {
-      "word": "Sometimes,",
-      "startSec": 32.693,
-      "endSec": 32.773
-    },
-    {
-      "word": "your",
-      "startSec": 32.693,
-      "endSec": 33.313
-    },
-    {
-      "word": "conscious",
-      "startSec": 33.313,
-      "endSec": 33.753
-    },
-    {
-      "word": "brain",
-      "startSec": 33.753,
-      "endSec": 34.353
-    },
-    {
-      "word": "glitches",
-      "startSec": 34.353,
-      "endSec": 34.833
-    },
-    {
-      "word": "and",
-      "startSec": 34.833,
-      "endSec": 35.493
-    },
-    {
-      "word": "wakes",
-      "startSec": 35.493,
-      "endSec": 35.693
-    },
-    {
-      "word": "up",
-      "startSec": 35.693,
-      "endSec": 36.073
-    },
-    {
-      "word": "seconds",
-      "startSec": 36.073,
-      "endSec": 36.533
-    },
-    {
-      "word": "too",
-      "startSec": 36.533,
-      "endSec": 36.873
-    },
-    {
-      "word": "early",
-      "startSec": 36.873,
-      "endSec": 37.293
-    },
-    {
-      "word": "while",
-      "startSec": 37.693,
-      "endSec": 37.873
-    },
-    {
-      "word": "the",
-      "startSec": 37.873,
-      "endSec": 38.053
-    },
-    {
-      "word": "paralysis",
-      "startSec": 38.053,
-      "endSec": 38.393
-    },
-    {
-      "word": "lock",
-      "startSec": 38.393,
-      "endSec": 38.873
-    },
-    {
-      "word": "is",
-      "startSec": 38.873,
-      "endSec": 39.253
-    },
-    {
-      "word": "still",
-      "startSec": 39.253,
-      "endSec": 39.613
-    },
-    {
-      "word": "on.",
-      "startSec": 39.613,
-      "endSec": 39.913
-    },
-    {
-      "word": "Trapped",
-      "startSec": 40.054,
-      "endSec": 40.634
-    },
-    {
-      "word": "in",
-      "startSec": 40.634,
-      "endSec": 40.834
-    },
-    {
-      "word": "a",
-      "startSec": 40.834,
-      "endSec": 40.974
-    },
-    {
-      "word": "frozen",
-      "startSec": 40.974,
-      "endSec": 41.214
-    },
-    {
-      "word": "body,",
-      "startSec": 41.214,
-      "endSec": 41.754
-    },
-    {
-      "word": "your",
-      "startSec": 42.154,
-      "endSec": 42.234
-    },
-    {
-      "word": "brain's",
-      "startSec": 42.214,
-      "endSec": 42.854
-    },
-    {
-      "word": "fear",
-      "startSec": 42.854,
-      "endSec": 43.099
-    },
-    {
-      "word": "center",
-      "startSec": 43.099,
-      "endSec": 43.467
-    },
-    {
-      "word": "panics",
-      "startSec": 43.467,
-      "endSec": 43.834
-    },
-    {
-      "word": "and",
-      "startSec": 43.834,
-      "endSec": 44.214
-    },
-    {
-      "word": "starts",
-      "startSec": 44.214,
-      "endSec": 44.434
-    },
-    {
-      "word": "blending",
-      "startSec": 44.434,
-      "endSec": 44.854
-    },
-    {
-      "word": "leftover",
-      "startSec": 44.854,
-      "endSec": 45.234
-    },
-    {
-      "word": "dreams",
-      "startSec": 45.234,
-      "endSec": 45.774
+      "word": "concrete",
+      "startSec": 7.46,
+      "endSec": 8.02
     },
     {
       "word": "into",
-      "startSec": 45.774,
-      "endSec": 46.134
+      "startSec": 8.02,
+      "endSec": 8.48
     },
     {
-      "word": "your",
-      "startSec": 46.134,
-      "endSec": 46.474
+      "word": "rushing",
+      "startSec": 8.48,
+      "endSec": 8.78
     },
     {
-      "word": "dark",
-      "startSec": 46.474,
-      "endSec": 46.614
+      "word": "water.",
+      "startSec": 8.78,
+      "endSec": 9.06
     },
     {
-      "word": "room,",
-      "startSec": 46.614,
-      "endSec": 47.154
+      "word": "First,",
+      "startSec": 9.263,
+      "endSec": 9.818
     },
     {
-      "word": "creating",
-      "startSec": 47.594,
-      "endSec": 47.774
+      "word": "cranes",
+      "startSec": 10.098,
+      "endSec": 10.538
     },
     {
-      "word": "shadows",
-      "startSec": 47.774,
-      "endSec": 48.314
+      "word": "drive",
+      "startSec": 10.538,
+      "endSec": 10.958
     },
     {
-      "word": "or",
-      "startSec": 48.314,
-      "endSec": 48.794
+      "word": "interlocking",
+      "startSec": 10.958,
+      "endSec": 11.758
     },
     {
-      "word": "a",
-      "startSec": 48.794,
-      "endSec": 48.914
+      "word": "steel",
+      "startSec": 11.758,
+      "endSec": 12.078
     },
     {
-      "word": "heavy",
-      "startSec": 48.914,
-      "endSec": 49.134
+      "word": "sheets",
+      "startSec": 12.078,
+      "endSec": 12.538
     },
     {
-      "word": "weight",
-      "startSec": 49.134,
-      "endSec": 49.434
+      "word": "deep",
+      "startSec": 12.538,
+      "endSec": 12.998
     },
     {
-      "word": "on",
-      "startSec": 49.434,
-      "endSec": 49.634
-    },
-    {
-      "word": "your",
-      "startSec": 49.634,
-      "endSec": 49.854
-    },
-    {
-      "word": "chest.",
-      "startSec": 49.854,
-      "endSec": 50.114
-    },
-    {
-      "word": "It",
-      "startSec": 50.274,
-      "endSec": 50.574
-    },
-    {
-      "word": "feels",
-      "startSec": 50.574,
-      "endSec": 51.014
-    },
-    {
-      "word": "like",
-      "startSec": 51.014,
-      "endSec": 51.314
-    },
-    {
-      "word": "a",
-      "startSec": 51.314,
-      "endSec": 51.574
-    },
-    {
-      "word": "nightmare,",
-      "startSec": 51.574,
-      "endSec": 51.834
-    },
-    {
-      "word": "but",
-      "startSec": 52.434,
-      "endSec": 52.674
-    },
-    {
-      "word": "it",
-      "startSec": 52.674,
-      "endSec": 52.854
-    },
-    {
-      "word": "is",
-      "startSec": 52.854,
-      "endSec": 53.094
-    },
-    {
-      "word": "just",
-      "startSec": 53.094,
-      "endSec": 53.294
-    },
-    {
-      "word": "your",
-      "startSec": 53.294,
-      "endSec": 53.534
-    },
-    {
-      "word": "brain",
-      "startSec": 53.534,
-      "endSec": 53.974
-    },
-    {
-      "word": "waking",
-      "startSec": 53.974,
-      "endSec": 54.234
-    },
-    {
-      "word": "up",
-      "startSec": 54.234,
-      "endSec": 54.694
-    },
-    {
-      "word": "in",
-      "startSec": 54.694,
-      "endSec": 54.894
+      "word": "into",
+      "startSec": 12.998,
+      "endSec": 13.318
     },
     {
       "word": "the",
-      "startSec": 54.894,
-      "endSec": 55.054
+      "startSec": 13.318,
+      "endSec": 13.638
     },
     {
-      "word": "wrong",
-      "startSec": 55.054,
-      "endSec": 55.314
+      "word": "riverbed,",
+      "startSec": 13.638,
+      "endSec": 13.998
     },
     {
-      "word": "order.",
-      "startSec": 55.314,
-      "endSec": 55.874
+      "word": "one",
+      "startSec": 14.298,
+      "endSec": 14.438
     },
     {
-      "word": "Has",
-      "startSec": 56.454,
-      "endSec": 56.654
+      "word": "by",
+      "startSec": 14.438,
+      "endSec": 14.658
     },
     {
-      "word": "this",
-      "startSec": 56.654,
-      "endSec": 56.874
+      "word": "one,",
+      "startSec": 14.658,
+      "endSec": 15.378
     },
     {
-      "word": "ever",
-      "startSec": 56.874,
-      "endSec": 57.074
+      "word": "sealing",
+      "startSec": 15.658,
+      "endSec": 15.738
     },
     {
-      "word": "happened",
-      "startSec": 57.074,
-      "endSec": 57.414
+      "word": "a",
+      "startSec": 15.738,
+      "endSec": 16.238
+    },
+    {
+      "word": "watertight",
+      "startSec": 16.238,
+      "endSec": 16.658
+    },
+    {
+      "word": "steel",
+      "startSec": 16.658,
+      "endSec": 16.978
+    },
+    {
+      "word": "box",
+      "startSec": 16.978,
+      "endSec": 17.418
+    },
+    {
+      "word": "called",
+      "startSec": 17.418,
+      "endSec": 17.858
+    },
+    {
+      "word": "a",
+      "startSec": 17.858,
+      "endSec": 18.158
+    },
+    {
+      "word": "cofferdam.",
+      "startSec": 18.158,
+      "endSec": 18.518
+    },
+    {
+      "word": "Heavy",
+      "startSec": 18.645,
+      "endSec": 19.133
+    },
+    {
+      "word": "steel",
+      "startSec": 19.133,
+      "endSec": 19.513
+    },
+    {
+      "word": "braces",
+      "startSec": 19.513,
+      "endSec": 19.933
+    },
+    {
+      "word": "lock",
+      "startSec": 19.933,
+      "endSec": 20.413
+    },
+    {
+      "word": "inside",
+      "startSec": 20.413,
+      "endSec": 20.953
     },
     {
       "word": "to",
-      "startSec": 57.414,
-      "endSec": 57.634
+      "startSec": 20.953,
+      "endSec": 21.393
     },
     {
-      "word": "you?",
-      "startSec": 57.634,
-      "endSec": 57.714
+      "word": "resist",
+      "startSec": 21.393,
+      "endSec": 21.713
+    },
+    {
+      "word": "thousands",
+      "startSec": 21.713,
+      "endSec": 22.333
+    },
+    {
+      "word": "of",
+      "startSec": 22.333,
+      "endSec": 22.613
+    },
+    {
+      "word": "tons",
+      "startSec": 22.613,
+      "endSec": 22.793
+    },
+    {
+      "word": "of",
+      "startSec": 22.793,
+      "endSec": 23.233
+    },
+    {
+      "word": "water",
+      "startSec": 23.233,
+      "endSec": 23.313
+    },
+    {
+      "word": "pressure.",
+      "startSec": 23.253,
+      "endSec": 23.653
+    },
+    {
+      "word": "Then",
+      "startSec": 24.593,
+      "endSec": 24.673
+    },
+    {
+      "word": "giant",
+      "startSec": 24.633,
+      "endSec": 25.033
+    },
+    {
+      "word": "pumps",
+      "startSec": 25.033,
+      "endSec": 25.373
+    },
+    {
+      "word": "drain",
+      "startSec": 25.373,
+      "endSec": 25.853
+    },
+    {
+      "word": "the",
+      "startSec": 25.853,
+      "endSec": 26.413
+    },
+    {
+      "word": "entire",
+      "startSec": 26.413,
+      "endSec": 26.513
+    },
+    {
+      "word": "box",
+      "startSec": 26.513,
+      "endSec": 26.873
+    },
+    {
+      "word": "dry.",
+      "startSec": 26.873,
+      "endSec": 27.173
+    },
+    {
+      "word": "Now",
+      "startSec": 27.362,
+      "endSec": 28.038
+    },
+    {
+      "word": "crews",
+      "startSec": 28.438,
+      "endSec": 28.518
+    },
+    {
+      "word": "stand",
+      "startSec": 28.438,
+      "endSec": 28.738
+    },
+    {
+      "word": "on",
+      "startSec": 28.738,
+      "endSec": 29.038
+    },
+    {
+      "word": "dry",
+      "startSec": 29.038,
+      "endSec": 29.378
+    },
+    {
+      "word": "ground",
+      "startSec": 29.378,
+      "endSec": 29.918
+    },
+    {
+      "word": "forty",
+      "startSec": 29.918,
+      "endSec": 30.278
+    },
+    {
+      "word": "feet",
+      "startSec": 30.278,
+      "endSec": 30.698
+    },
+    {
+      "word": "below",
+      "startSec": 30.698,
+      "endSec": 31.098
+    },
+    {
+      "word": "the",
+      "startSec": 31.098,
+      "endSec": 31.518
+    },
+    {
+      "word": "river",
+      "startSec": 31.518,
+      "endSec": 31.598
+    },
+    {
+      "word": "surface.",
+      "startSec": 31.578,
+      "endSec": 32.018
+    },
+    {
+      "word": "They",
+      "startSec": 32.598,
+      "endSec": 32.878
+    },
+    {
+      "word": "clear",
+      "startSec": 32.878,
+      "endSec": 33.158
+    },
+    {
+      "word": "the",
+      "startSec": 33.158,
+      "endSec": 33.438
+    },
+    {
+      "word": "mud",
+      "startSec": 33.438,
+      "endSec": 33.618
+    },
+    {
+      "word": "to",
+      "startSec": 33.618,
+      "endSec": 33.998
+    },
+    {
+      "word": "solid",
+      "startSec": 33.998,
+      "endSec": 34.338
+    },
+    {
+      "word": "bedrock",
+      "startSec": 34.338,
+      "endSec": 34.778
+    },
+    {
+      "word": "and",
+      "startSec": 34.778,
+      "endSec": 35.398
+    },
+    {
+      "word": "assemble",
+      "startSec": 35.398,
+      "endSec": 35.758
+    },
+    {
+      "word": "a",
+      "startSec": 35.758,
+      "endSec": 36.358
+    },
+    {
+      "word": "dense",
+      "startSec": 36.358,
+      "endSec": 36.578
+    },
+    {
+      "word": "steel",
+      "startSec": 36.578,
+      "endSec": 37.038
+    },
+    {
+      "word": "rebar",
+      "startSec": 37.038,
+      "endSec": 37.478
+    },
+    {
+      "word": "cage.",
+      "startSec": 37.478,
+      "endSec": 37.838
+    },
+    {
+      "word": "Reinforced",
+      "startSec": 38.022,
+      "endSec": 38.783
+    },
+    {
+      "word": "concrete",
+      "startSec": 38.783,
+      "endSec": 39.343
+    },
+    {
+      "word": "pours",
+      "startSec": 39.343,
+      "endSec": 39.783
+    },
+    {
+      "word": "in",
+      "startSec": 39.783,
+      "endSec": 40.063
+    },
+    {
+      "word": "to",
+      "startSec": 40.063,
+      "endSec": 40.263
+    },
+    {
+      "word": "form",
+      "startSec": 40.263,
+      "endSec": 40.483
+    },
+    {
+      "word": "the",
+      "startSec": 40.483,
+      "endSec": 40.723
+    },
+    {
+      "word": "pier.",
+      "startSec": 40.723,
+      "endSec": 41.083
+    },
+    {
+      "word": "Once",
+      "startSec": 41.583,
+      "endSec": 41.663
+    },
+    {
+      "word": "it",
+      "startSec": 41.663,
+      "endSec": 41.943
+    },
+    {
+      "word": "cures",
+      "startSec": 41.943,
+      "endSec": 42.263
+    },
+    {
+      "word": "hard",
+      "startSec": 42.263,
+      "endSec": 42.683
+    },
+    {
+      "word": "as",
+      "startSec": 42.683,
+      "endSec": 42.963
+    },
+    {
+      "word": "stone,",
+      "startSec": 42.963,
+      "endSec": 43.283
+    },
+    {
+      "word": "water",
+      "startSec": 43.763,
+      "endSec": 43.983
+    },
+    {
+      "word": "floods",
+      "startSec": 43.983,
+      "endSec": 44.383
+    },
+    {
+      "word": "back",
+      "startSec": 44.383,
+      "endSec": 44.783
+    },
+    {
+      "word": "in",
+      "startSec": 44.783,
+      "endSec": 45.203
+    },
+    {
+      "word": "and",
+      "startSec": 45.423,
+      "endSec": 45.503
+    },
+    {
+      "word": "the",
+      "startSec": 45.423,
+      "endSec": 45.683
+    },
+    {
+      "word": "temporary",
+      "startSec": 45.683,
+      "endSec": 45.963
+    },
+    {
+      "word": "steel",
+      "startSec": 45.963,
+      "endSec": 46.423
+    },
+    {
+      "word": "walls",
+      "startSec": 46.423,
+      "endSec": 46.803
+    },
+    {
+      "word": "pull",
+      "startSec": 46.803,
+      "endSec": 47.163
+    },
+    {
+      "word": "straight",
+      "startSec": 47.163,
+      "endSec": 47.503
+    },
+    {
+      "word": "out.",
+      "startSec": 47.503,
+      "endSec": 47.743
+    },
+    {
+      "word": "What",
+      "startSec": 47.871,
+      "endSec": 48.247
+    },
+    {
+      "word": "remains",
+      "startSec": 48.247,
+      "endSec": 48.707
+    },
+    {
+      "word": "is",
+      "startSec": 48.707,
+      "endSec": 49.187
+    },
+    {
+      "word": "a",
+      "startSec": 49.187,
+      "endSec": 49.387
+    },
+    {
+      "word": "pillar",
+      "startSec": 49.387,
+      "endSec": 49.627
+    },
+    {
+      "word": "built",
+      "startSec": 49.627,
+      "endSec": 50.147
+    },
+    {
+      "word": "to",
+      "startSec": 50.147,
+      "endSec": 50.387
+    },
+    {
+      "word": "hold",
+      "startSec": 50.387,
+      "endSec": 50.587
+    },
+    {
+      "word": "a",
+      "startSec": 50.587,
+      "endSec": 50.787
+    },
+    {
+      "word": "bridge",
+      "startSec": 50.787,
+      "endSec": 51.147
+    },
+    {
+      "word": "for",
+      "startSec": 51.147,
+      "endSec": 51.527
+    },
+    {
+      "word": "a",
+      "startSec": 51.527,
+      "endSec": 51.727
+    },
+    {
+      "word": "century.",
+      "startSec": 51.727,
+      "endSec": 52.167
+    },
+    {
+      "word": "What",
+      "startSec": 52.907,
+      "endSec": 53.047
+    },
+    {
+      "word": "engineering",
+      "startSec": 53.047,
+      "endSec": 53.467
+    },
+    {
+      "word": "secret",
+      "startSec": 53.467,
+      "endSec": 54.007
+    },
+    {
+      "word": "should",
+      "startSec": 54.007,
+      "endSec": 54.327
+    },
+    {
+      "word": "we",
+      "startSec": 54.327,
+      "endSec": 54.527
+    },
+    {
+      "word": "break",
+      "startSec": 54.527,
+      "endSec": 54.707
+    },
+    {
+      "word": "down",
+      "startSec": 54.707,
+      "endSec": 55.047
+    },
+    {
+      "word": "next?",
+      "startSec": 55.047,
+      "endSec": 55.347
     }
   ],
   "speechIntervals": [
     [
       0.06,
-      9.819
+      9.143
     ],
     [
-      9.939,
-      17.04
+      9.263,
+      18.525
     ],
     [
-      17.16,
-      26.613
+      18.645,
+      27.242
     ],
     [
-      26.733,
-      39.934
+      27.362,
+      37.902
     ],
     [
-      40.054,
-      50.154
+      38.022,
+      47.751
     ],
     [
-      50.274,
-      57.745
+      47.871,
+      55.38
     ]
   ],
-  "voiceoverSrc": "audio/sleep-paralysis-brain-3d-voiceover.wav",
-  "musicSrc": "audio/sleep-paralysis-brain-3d-industrial-dread.wav"
+  "voiceoverSrc": "audio/cofferdam-bridge-asmr-3d-voiceover.wav",
+  "musicSrc": "audio/cofferdam-bridge-asmr-3d-minimal-heartbeat-pad.wav"
 }

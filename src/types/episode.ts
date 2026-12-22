@@ -313,6 +313,8 @@ export interface AnimatedStoryScene extends BaseScene {
   type: 'animated-scene';
   /** Registered custom 2D vector animation ID */
   animationId: string;
+  /** Clean architectural stage label (e.g. "STAGE 01 • SHEET PILES"); editorial-vox draws it as a hairline label, no card */
+  locationTag?: string;
   /** Optional top eyebrow label */
   eyebrow?: string;
   /** Optional scene headline */

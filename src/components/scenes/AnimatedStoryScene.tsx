@@ -49,6 +49,14 @@ import {
   Sleep3DRemDreams,
   Sleep3DShadowAmygdala,
 } from '../animations/sleep3d';
+import {
+  Cofferdam3DBracingPump,
+  Cofferdam3DConcretePour,
+  Cofferdam3DExcavateRebar,
+  Cofferdam3DExtractionReveal,
+  Cofferdam3DHookCutaway,
+  Cofferdam3DSheetPiles,
+} from '../animations/cofferdam3d';
 import { useStoryTheme } from '../../theme';
 import { useHud } from '../../hud';
 import { SceneHeadline } from '../hud/SceneHeadline';
@@ -94,6 +102,13 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'sleep3d-glitch-awake': Sleep3DGlitchAwake,
   'sleep3d-shadow-amygdala': Sleep3DShadowAmygdala,
   'sleep3d-release-ending': Sleep3DReleaseEnding,
+  // Cofferdam construction — pure @remotion/three engineering ASMR cutaway scenes
+  'cofferdam3d-hook-cutaway': Cofferdam3DHookCutaway,
+  'cofferdam3d-sheet-piles': Cofferdam3DSheetPiles,
+  'cofferdam3d-bracing-pump': Cofferdam3DBracingPump,
+  'cofferdam3d-excavate-rebar': Cofferdam3DExcavateRebar,
+  'cofferdam3d-concrete-pour': Cofferdam3DConcretePour,
+  'cofferdam3d-extraction-reveal': Cofferdam3DExtractionReveal,
 };
 
 export const AnimatedStoryScene: React.FC<{
@@ -128,7 +143,12 @@ export const AnimatedStoryScene: React.FC<{
   return (
     <AbsoluteFill>
       <AnimComponent sceneFrames={sceneFrames} />
-      <SceneHeadline kicker={scene.eyebrow ?? scene.badge} title={scene.headline} subtitle={scene.captionNote} />
+      <SceneHeadline
+        kicker={scene.locationTag ?? scene.eyebrow ?? scene.badge}
+        stageLabel={scene.locationTag}
+        title={scene.headline}
+        subtitle={scene.captionNote}
+      />
     </AbsoluteFill>
   );
 };

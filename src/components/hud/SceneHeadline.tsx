@@ -1,5 +1,5 @@
 import React from 'react';
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { ArchivalCallout } from '../../types/episode';
 import { useHud } from '../../hud';
 import { getSafeLayout, useStoryTheme } from '../../theme';
@@ -7,6 +7,8 @@ import { getSafeLayout, useStoryTheme } from '../../theme';
 export interface SceneHeadlineProps {
   /** Era stamp / location tag / eyebrow / badge */
   kicker?: string;
+  /** Clean architectural stage label: replaces the editorial paper card with a hairline label */
+  stageLabel?: string;
   title?: string;
   subtitle?: string;
   /** Legacy yellow highlighter headline (tactical) — rendered as an accent line in editorial */
@@ -27,6 +29,7 @@ const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
  */
 export const SceneHeadline: React.FC<SceneHeadlineProps> = ({
   kicker,
+  stageLabel,
   title,
   subtitle,
   highlight,
@@ -143,6 +146,7 @@ export const SceneHeadline: React.FC<SceneHeadlineProps> = ({
     }
 
     case 'editorial-card': {
+      if (stageLabel) return <StageLabel text={stageLabel} />;
       if (!kicker && !title && !highlight) return quietCredit;
       const opacity = Math.min(enter, fadeAfter(4.2));
       return (
@@ -391,6 +395,84 @@ export const SceneHeadline: React.FC<SceneHeadlineProps> = ({
       );
     }
   }
+};
+
+/** "STAGE 01 • SHEET PILES": amber hairline + tracked caps. No pill, no card, no highlighter. */
+const StageLabel: React.FC<{ text: string }> = ({ text }) => {
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const layout = getSafeLayout(width, height);
+  const theme = useStoryTheme();
+  const parts = text.split('•').map((part) => part.trim());
+  const overline = parts.length > 1 ? parts[0] : undefined;
+  const headline = parts.length > 1 ? parts.slice(1).join(' • ') : parts[0];
+  const wipe = interpolate(frame, [4, 20], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const enter = interpolate(frame, [8, 22], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const shadow = '0 2px 14px rgba(4,9,16,0.9)';
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: layout.isVertical ? 172 : 76,
+        left: layout.padX,
+        display: 'flex',
+        gap: layout.isVertical ? 22 : 18,
+        pointerEvents: 'none',
+      }}
+    >
+      {/* Soft, edgeless falloff so the label stays legible when geometry passes behind it */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: layout.isVertical ? '-130px -220px -110px -200px' : '-80px -180px -70px -180px',
+          background:
+            'radial-gradient(ellipse at 42% 50%, rgba(5,11,19,0.80) 0%, rgba(5,11,19,0.56) 38%, rgba(5,11,19,0) 72%)',
+          opacity: enter,
+        }}
+      />
+      <div
+        style={{
+          position: 'relative',
+          width: 4,
+          background: theme.accentPrimary,
+          transformOrigin: 'center top',
+          transform: `scaleY(${wipe})`,
+        }}
+      />
+      <div style={{ position: 'relative', opacity: enter, transform: `translateX(${interpolate(enter, [0, 1], [-12, 0])}px)` }}>
+        {overline ? (
+          <div
+            style={{
+              marginBottom: 6,
+              fontFamily: THIN_SANS,
+              fontSize: layout.isVertical ? 25 : 20,
+              fontWeight: 600,
+              letterSpacing: '0.26em',
+              textTransform: 'uppercase',
+              color: theme.accentPrimary,
+              textShadow: shadow,
+            }}
+          >
+            {overline}
+          </div>
+        ) : null}
+        <div
+          style={{
+            fontFamily: THIN_SANS,
+            fontSize: layout.isVertical ? 42 : 34,
+            fontWeight: 600,
+            letterSpacing: '0.045em',
+            textTransform: 'uppercase',
+            color: '#FFFFFF',
+            textShadow: shadow,
+          }}
+        >
+          {headline}
+        </div>
+      </div>
+    </div>
+  );
 };
 
 /** Focus ring callout over a detail in an archival / omni frame, styled by the HUD profile. */

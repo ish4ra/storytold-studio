@@ -9,6 +9,7 @@
     "render:landscape": "remotion render src/index.ts StoryTold-Landscape out/episode-16x9.mp4",
     "render:both": "npm run render:vertical && npm run render:landscape",
     "thumbs:sleep": "remotion still src/index.ts StoryTold-Thumb-SleepParalysis-YT out/sleep-paralysis-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-SleepParalysis-TikTok out/sleep-paralysis-thumb-tiktok.png",
+    "thumbs:cofferdam": "remotion still src/index.ts StoryTold-Thumb-Cofferdam-YT out/cofferdam-asmr-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-Cofferdam-TikTok out/cofferdam-asmr-thumb-tiktok.png",
     "gen:sfx": ".venv/bin/python scripts/sfx_generator.py",
     "gen:music-previews": ".venv/bin/python scripts/music_library.py --preview",
     "backup": "python3 scripts/backup_snapshot.py",

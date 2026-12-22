@@ -10,6 +10,7 @@ import {
   SleepParalysisPosterThumb,
   SleepParalysisPosterThumbProps,
 } from './components/animations/sleep3d/SleepParalysisPosterThumb';
+import { CofferdamThumb, CofferdamThumbProps } from './components/animations/cofferdam3d';
 import { EpisodeConfig } from './types/episode';
 import activeEpisodeRaw from './data/active-episode.json';
 import fischerManifestRaw from './data/fischer-aura-manifest.json';
@@ -189,6 +190,20 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ variant: 'tiktok', branded: false } satisfies SleepParalysisPosterThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-Cofferdam-YT"
+        component={CofferdamThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'yt' } satisfies CofferdamThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-Cofferdam-TikTok"
+        component={CofferdamThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'tiktok' } satisfies CofferdamThumbProps}
       />
     </>
   );

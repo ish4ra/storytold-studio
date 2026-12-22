@@ -135,6 +135,11 @@ export function isKeyBeat(scene: EpisodeScene | undefined): boolean {
   return 'callout' in scene && Boolean(scene.callout?.highlightHeadline);
 }
 
+/** Clean stage-label scenes (3D cutaways) skip the editorial paper card, paper tone and film grain */
+export function getStageLabel(scene: EpisodeScene | undefined): string | undefined {
+  return scene?.type === 'animated-scene' ? scene.locationTag : undefined;
+}
+
 /** Scene-level kicker text (era stamp, location tag or eyebrow) for the single top tag / headers */
 export function getSceneKicker(scene: EpisodeScene | undefined): string | undefined {
   if (!scene) return undefined;
@@ -144,7 +149,7 @@ export function getSceneKicker(scene: EpisodeScene | undefined): string | undefi
     case 'omni-clip':
       return scene.locationTag;
     case 'animated-scene':
-      return scene.eyebrow;
+      return scene.locationTag ?? scene.eyebrow;
     case 'illustrated-scene':
       return scene.sublabel;
     default:
