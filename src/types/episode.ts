@@ -48,7 +48,15 @@ export type BuiltinSfxType =
   | 'static-burst'
   | 'camera-shutter'
   | 'tick-tock'
-  | 'water-splash';
+  | 'water-splash'
+  | 'crisp-click'
+  | 'metal-clank'
+  | 'concrete-pour'
+  | 'stone-thud'
+  | 'cable-snap'
+  | 'hydraulic-hiss'
+  | 'glass-tap'
+  | 'gear-ratchet';
 
 export interface SfxCue {
   /** Built-in procedural SFX name (auto-generated into public/audio/sfx/) */
