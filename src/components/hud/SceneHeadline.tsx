@@ -128,8 +128,9 @@ export const SceneHeadline: React.FC<SceneHeadlineProps> = ({
                 style={{
                   marginTop: title ? 8 : 0,
                   fontFamily: THIN_SANS,
-                  fontSize: layout.isVertical ? 20 : 17,
-                  fontWeight: 500,
+                  // A lone stage label has to stay legible on a phone
+                  fontSize: stageLabel && !title ? (layout.isVertical ? 30 : 22) : layout.isVertical ? 20 : 17,
+                  fontWeight: stageLabel && !title ? 600 : 500,
                   letterSpacing: '0.24em',
                   textTransform: 'uppercase',
                   color: 'rgba(255,255,255,0.78)',

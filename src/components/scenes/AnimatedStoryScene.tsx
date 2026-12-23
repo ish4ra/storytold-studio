@@ -65,6 +65,14 @@ import {
   HalfBrainStrongerCompare,
   HalfBrainWonderEnding,
 } from '../animations/halfbrain3d';
+import {
+  Cable3DAbyssRepeater,
+  Cable3DGlobalWeb,
+  Cable3DHookLight,
+  Cable3DLayersAsmr,
+  Cable3DSeaplowTrench,
+  Cable3DShipSpool,
+} from '../animations/cable3d';
 import { useStoryTheme } from '../../theme';
 import { useHud } from '../../hud';
 import { SceneHeadline } from '../hud/SceneHeadline';
@@ -124,6 +132,13 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'halfbrain3d-golden-rewire': HalfBrainGoldenRewire,
   'halfbrain3d-stronger-compare': HalfBrainStrongerCompare,
   'halfbrain3d-wonder-ending': HalfBrainWonderEnding,
+  // Subsea internet cables: pure @remotion/three deep-sea industrial cutaway scenes
+  'cable3d-hook-light': Cable3DHookLight,
+  'cable3d-layers-asmr': Cable3DLayersAsmr,
+  'cable3d-ship-spool': Cable3DShipSpool,
+  'cable3d-seaplow-trench': Cable3DSeaplowTrench,
+  'cable3d-abyss-repeater': Cable3DAbyssRepeater,
+  'cable3d-global-web': Cable3DGlobalWeb,
 };
 
 export const AnimatedStoryScene: React.FC<{

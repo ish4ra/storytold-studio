@@ -11,6 +11,7 @@
     "thumbs:sleep": "remotion still src/index.ts StoryTold-Thumb-SleepParalysis-YT out/sleep-paralysis-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-SleepParalysis-TikTok out/sleep-paralysis-thumb-tiktok.png",
     "thumbs:cofferdam": "remotion still src/index.ts StoryTold-Thumb-Cofferdam-YT out/cofferdam-asmr-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-Cofferdam-TikTok out/cofferdam-asmr-thumb-tiktok.png",
     "thumbs:halfbrain": "remotion still src/index.ts StoryTold-Thumb-HalfBrain-YT out/half-brain-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-HalfBrain-TikTok out/half-brain-thumb-tiktok.png",
+    "thumbs:cable": "remotion still src/index.ts StoryTold-Thumb-SubseaCables-YT out/subsea-cables-asmr-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-SubseaCables-TikTok out/subsea-cables-asmr-thumb-tiktok.png",
     "gen:sfx": ".venv/bin/python scripts/sfx_generator.py",
     "gen:music-previews": ".venv/bin/python scripts/music_library.py --preview",
     "backup": "python3 scripts/backup_snapshot.py",

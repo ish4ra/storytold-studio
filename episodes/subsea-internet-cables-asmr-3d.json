@@ -1,0 +1,95 @@
+{
+  "id": "subsea-internet-cables-asmr-3d",
+  "channelName": "STORYTOLD",
+  "title": "How Engineers Lay Internet Cables 15,000 Feet Under the Ocean",
+  "fps": 30,
+  "voiceProvider": "gemini",
+  "voice": "Fenrir",
+  "voiceStylePrompt": "Narrate like a crisp, captivating engineering documentary host. Clear, resonant, confident projection with satisfying rhythmic pauses right before key mechanical ASMR sounds. Never whispered, never monotonous.",
+  "voiceTempo": 1.24,
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": false,
+  "viralMotion": false,
+  "musicStyle": "deep-ocean-abyss",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.11,
+    "duckedVolume": 0.05
+  },
+  "themePreset": "abyssal-ocean",
+  "accentColor": "#06B6D4",
+  "captionStyle": "editorial-highlight",
+  "hudStyle": "netflix-doc",
+  "scenes": [
+    {
+      "id": "scene-01-hook",
+      "type": "animated-scene",
+      "animationId": "cable3d-hook-light",
+      "locationTag": "15,000 FT • OCEAN FLOOR",
+      "sfx": [
+        { "type": "glass-tap", "atSceneSec": 0.2, "volume": 0.42 },
+        { "type": "crisp-click", "atSceneSec": 1.6, "volume": 0.38 }
+      ],
+      "narration": "Ninety eight percent of the global internet does not travel through satellites. It shoots through hair thin glass cables lying on the pitch black ocean floor."
+    },
+    {
+      "id": "scene-02-armor-layers",
+      "type": "animated-scene",
+      "animationId": "cable3d-layers-asmr",
+      "locationTag": "MULTI LAYER ARMOR",
+      "sfx": [
+        { "type": "glass-tap", "atSceneSec": 0.5, "volume": 0.42 },
+        { "type": "hydraulic-hiss", "atSceneSec": 1.8, "volume": 0.36 },
+        { "type": "crisp-click", "atSceneSec": 3.1, "volume": 0.44 },
+        { "type": "cable-snap", "atSceneSec": 4.4, "volume": 0.46 },
+        { "type": "metal-clank", "atSceneSec": 5.8, "volume": 0.42 }
+      ],
+      "narration": "To survive fifteen thousand feet of pressure, engineers wrap those glowing glass fibers in armor: waterproof gel, a copper power tube, thick insulation, and twisted steel wires."
+    },
+    {
+      "id": "scene-03-cable-ship",
+      "type": "animated-scene",
+      "animationId": "cable3d-ship-spool",
+      "locationTag": "CABLE LAYING VESSEL",
+      "sfx": [
+        { "type": "gear-ratchet", "atSceneSec": 0.4, "volume": 0.40 },
+        { "type": "water-splash", "atSceneSec": 2.6, "volume": 0.30 }
+      ],
+      "narration": "Giant cable ships carry thousands of miles of line on spinning drums, feeding it straight into the deep ocean."
+    },
+    {
+      "id": "scene-04-sea-plow",
+      "type": "animated-scene",
+      "animationId": "cable3d-seaplow-trench",
+      "locationTag": "30 TON SEA PLOW",
+      "sfx": [
+        { "type": "metal-clank", "atSceneSec": 0.4, "volume": 0.44 },
+        { "type": "stone-thud", "atSceneSec": 2.0, "volume": 0.44 },
+        { "type": "hydraulic-hiss", "atSceneSec": 3.8, "volume": 0.40 }
+      ],
+      "narration": "Near shallow coasts, where ship anchors can snap a line, a thirty ton underwater plow carves a trench, drops the armored cable inside, and buries it."
+    },
+    {
+      "id": "scene-05-abyss-repeater",
+      "type": "animated-scene",
+      "animationId": "cable3d-abyss-repeater",
+      "locationTag": "EVERY 50 MILES • REPEATER",
+      "sfx": [
+        { "type": "crisp-click", "atSceneSec": 0.8, "volume": 0.42 },
+        { "type": "glass-tap", "atSceneSec": 3.2, "volume": 0.40 }
+      ],
+      "narration": "Out in the deep abyss, the cable is only garden hose thick, with titanium repeaters boosting the light signal every fifty miles."
+    },
+    {
+      "id": "scene-06-global-web",
+      "type": "animated-scene",
+      "animationId": "cable3d-global-web",
+      "locationTag": "GLOBAL SUBSEA NETWORK",
+      "sfx": [
+        { "type": "crisp-click", "atSceneSec": 0.6, "volume": 0.36 }
+      ],
+      "narration": "This video probably crossed an ocean floor to reach your screen. What hidden engineering marvel should we open up next?"
+    }
+  ]
+}
