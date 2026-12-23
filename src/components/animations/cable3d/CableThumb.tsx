@@ -41,7 +41,7 @@ const POSE: CutawayPose = {
 const peel = (x: number) => 0.62 * Math.pow(Math.max(0, 1 + x / 1.7), 2.2);
 
 const ThumbScene: React.FC<{ yt: boolean }> = ({ yt }) => {
-  const target: Vec3 = yt ? [1.75, 0.95, 0] : [2.02, -0.32, 0];
+  const target: Vec3 = yt ? [1.75, 0.95, 0] : [2.2, -0.38, 0];
   const camera: CameraState = { target, position: orbit(target, yt ? 12.4 : 13.6, 0.98, 0.3), fov: 34, roll: yt ? 1.02 : 0.96 };
   return (
     <CableStage
@@ -77,8 +77,8 @@ export const SubseaCablesThumb: React.FC<SubseaCablesThumbProps> = ({ variant = 
         </div>
       ) : (
         <div style={{ position: 'absolute', left: 64, top: 210 }}>
-          <Line size={104} color="#FFFFFF">HOW INTERNET</Line>
-          <Line size={87} color="#06B6D4" glow>CROSSES OCEANS</Line>
+          <Line size={99} color="#FFFFFF">HOW INTERNET</Line>
+          <Line size={83} color="#06B6D4" glow>CROSSES OCEANS</Line>
         </div>
       )}
     </AbsoluteFill>
