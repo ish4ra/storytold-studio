@@ -51,8 +51,10 @@ const SceneWrapper: React.FC<{
 
   // Snappier 5-frame crossfade for viral Shorts vs 12-frame cinematic dissolve for long-form
   const transFrames = isShortsPacing ? 5 : 12;
+  // voice3d scenes match cameras across their cuts, so a dip to black would only break the move
+  const matchCut = scene.type === 'animated-scene' && scene.animationId.startsWith('voice3d-');
 
-  const fadeIn = isFirst
+  const fadeIn = isFirst || matchCut
     ? 1
     : interpolate(frame, [0, transFrames], [0, 1], {
         extrapolateLeft: 'clamp',
@@ -60,7 +62,7 @@ const SceneWrapper: React.FC<{
       });
 
   const fadeOut =
-    isLast && seamlessLoop
+    (isLast && seamlessLoop) || (!isLast && matchCut)
       ? 1
       : isLast
         ? interpolate(frame, [Math.max(0, sceneFrames - 24), sceneFrames], [1, 0], {
@@ -210,10 +212,10 @@ const StoryToldVideoInner: React.FC<{
   const hud = useHud();
   const currentSec = frame / fps;
 
-  // Pure WebGL episodes (brain3d-* / sleep3d-*) carry exact art-directed light colors:
+  // Pure WebGL episodes (brain3d-* / sleep3d-* / voice3d-*) carry exact art-directed light colors:
   // keep the HUD's contrast grade but never desaturate them.
   const isWebGlEpisode = episode.scenes.every(
-    (s) => s.type === 'animated-scene' && /^(brain3d|sleep3d)-/.test(s.animationId)
+    (s) => s.type === 'animated-scene' && /^(brain3d|sleep3d|voice3d)-/.test(s.animationId)
   );
   const sceneFilter =
     isWebGlEpisode && hud.sceneFilter

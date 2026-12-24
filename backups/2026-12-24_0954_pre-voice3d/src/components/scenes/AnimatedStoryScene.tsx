@@ -1,0 +1,184 @@
+import React from 'react';
+import { AbsoluteFill } from 'remotion';
+import { AnimatedStoryScene as AnimatedStorySceneData } from '../../types/episode';
+import {
+  ApolloCruiseAnim,
+  ApolloExplosionAnim,
+  ApolloLifeboatAnim,
+  ApolloLiftoffAnim,
+} from '../animations/apollo13/ApolloActOne';
+import {
+  ApolloCo2FilterAnim,
+  ApolloMoonSlingshotAnim,
+  ApolloReentryAnim,
+  ApolloSplashdownAnim,
+} from '../animations/apollo13/ApolloActTwo';
+import {
+  JulianeFallAnim,
+  JulianeGasolineAnim,
+  JulianeJungleAnim,
+  JulianeLightningAnim,
+  JulianeRescueAnim,
+  JulianeRiverAnim,
+  JulianeWreckageAnim,
+} from '../animations/juliane/JulianeScenes';
+import {
+  AlohaBlowoutAnim,
+  AlohaFloorBeamsAnim,
+  AlohaLansingCockpitAnim,
+  AlohaRouteCyclesAnim,
+} from '../animations/aloha243/AlohaScenes';
+import {
+  TriesteSeabedGlowAnim,
+  TriesteTrenchScaleAnim,
+  TriesteWindowCrackAnim,
+} from '../animations/trieste/TriesteScenes';
+import {
+  Brain3DEegCapture,
+  Brain3DFinalQuestion,
+  Brain3DGammaSurge,
+  Brain3DHeartStop,
+  Brain3DHookIgnition,
+  Brain3DMemoryEcho,
+} from '../animations/brain3d';
+import {
+  Sleep3DGlitchAwake,
+  Sleep3DHookAwakening,
+  Sleep3DParalysisSwitch,
+  Sleep3DReleaseEnding,
+  Sleep3DRemDreams,
+  Sleep3DShadowAmygdala,
+} from '../animations/sleep3d';
+import {
+  Cofferdam3DBracingPump,
+  Cofferdam3DConcretePour,
+  Cofferdam3DExcavateRebar,
+  Cofferdam3DExtractionReveal,
+  Cofferdam3DHookCutaway,
+  Cofferdam3DSheetPiles,
+} from '../animations/cofferdam3d';
+import {
+  HalfBrainCaltechScan,
+  HalfBrainGoldenRewire,
+  HalfBrainHookSplit,
+  HalfBrainSeizureCalm,
+  HalfBrainStrongerCompare,
+  HalfBrainWonderEnding,
+} from '../animations/halfbrain3d';
+import {
+  Cable3DAbyssRepeater,
+  Cable3DGlobalWeb,
+  Cable3DHookLight,
+  Cable3DLayersAsmr,
+  Cable3DSeaplowTrench,
+  Cable3DShipSpool,
+} from '../animations/cable3d';
+import { useStoryTheme } from '../../theme';
+import { useHud } from '../../hud';
+import { SceneHeadline } from '../hud/SceneHeadline';
+
+export interface AnimatedSceneProps {
+  sceneFrames: number;
+}
+
+const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
+  'apollo13-liftoff': ApolloLiftoffAnim,
+  'apollo13-cruise': ApolloCruiseAnim,
+  'apollo13-explosion': ApolloExplosionAnim,
+  'apollo13-lifeboat': ApolloLifeboatAnim,
+  'apollo13-co2-filter': ApolloCo2FilterAnim,
+  'apollo13-moon-slingshot': ApolloMoonSlingshotAnim,
+  'apollo13-reentry': ApolloReentryAnim,
+  'apollo13-splashdown': ApolloSplashdownAnim,
+  'juliane-lightning': JulianeLightningAnim,
+  'juliane-fall': JulianeFallAnim,
+  'juliane-wreckage': JulianeWreckageAnim,
+  'juliane-jungle': JulianeJungleAnim,
+  'juliane-river': JulianeRiverAnim,
+  'juliane-gasoline': JulianeGasolineAnim,
+  'juliane-rescue': JulianeRescueAnim,
+  'aloha-route-cycles': AlohaRouteCyclesAnim,
+  'aloha-blowout': AlohaBlowoutAnim,
+  'aloha-lansing-cockpit': AlohaLansingCockpitAnim,
+  'aloha-floor-beams': AlohaFloorBeamsAnim,
+  'trieste-trench-scale': TriesteTrenchScaleAnim,
+  'trieste-window-crack': TriesteWindowCrackAnim,
+  'trieste-seabed-glow': TriesteSeabedGlowAnim,
+  // Pure @remotion/three cinematic scenes (WebGL — render with --gl=angle / swangle)
+  'brain3d-hook-ignition': Brain3DHookIgnition,
+  'brain3d-eeg-capture': Brain3DEegCapture,
+  'brain3d-heart-stop': Brain3DHeartStop,
+  'brain3d-gamma-surge': Brain3DGammaSurge,
+  'brain3d-memory-echo': Brain3DMemoryEcho,
+  'brain3d-final-question': Brain3DFinalQuestion,
+  // Sleep Paralysis — pure @remotion/three midnight neuroscience thriller scenes
+  'sleep3d-hook-awakening': Sleep3DHookAwakening,
+  'sleep3d-rem-dreams': Sleep3DRemDreams,
+  'sleep3d-paralysis-switch': Sleep3DParalysisSwitch,
+  'sleep3d-glitch-awake': Sleep3DGlitchAwake,
+  'sleep3d-shadow-amygdala': Sleep3DShadowAmygdala,
+  'sleep3d-release-ending': Sleep3DReleaseEnding,
+  // Cofferdam construction — pure @remotion/three engineering ASMR cutaway scenes
+  'cofferdam3d-hook-cutaway': Cofferdam3DHookCutaway,
+  'cofferdam3d-sheet-piles': Cofferdam3DSheetPiles,
+  'cofferdam3d-bracing-pump': Cofferdam3DBracingPump,
+  'cofferdam3d-excavate-rebar': Cofferdam3DExcavateRebar,
+  'cofferdam3d-concrete-pour': Cofferdam3DConcretePour,
+  'cofferdam3d-extraction-reveal': Cofferdam3DExtractionReveal,
+  // Half a Brain (Caltech 2019): pure @remotion/three liquid-gold & ivory medical-art scenes
+  'halfbrain3d-hook-split': HalfBrainHookSplit,
+  'halfbrain3d-seizure-calm': HalfBrainSeizureCalm,
+  'halfbrain3d-caltech-scan': HalfBrainCaltechScan,
+  'halfbrain3d-golden-rewire': HalfBrainGoldenRewire,
+  'halfbrain3d-stronger-compare': HalfBrainStrongerCompare,
+  'halfbrain3d-wonder-ending': HalfBrainWonderEnding,
+  // Subsea internet cables: pure @remotion/three deep-sea industrial cutaway scenes
+  'cable3d-hook-light': Cable3DHookLight,
+  'cable3d-layers-asmr': Cable3DLayersAsmr,
+  'cable3d-ship-spool': Cable3DShipSpool,
+  'cable3d-seaplow-trench': Cable3DSeaplowTrench,
+  'cable3d-abyss-repeater': Cable3DAbyssRepeater,
+  'cable3d-global-web': Cable3DGlobalWeb,
+};
+
+export const AnimatedStoryScene: React.FC<{
+  scene: AnimatedStorySceneData;
+  sceneFrames: number;
+}> = ({ scene, sceneFrames }) => {
+  const theme = useStoryTheme();
+  const hud = useHud();
+  const AnimComponent = ANIMATION_REGISTRY[scene.animationId];
+
+  if (!AnimComponent) {
+    return (
+      <AbsoluteFill
+        style={{
+          backgroundColor: theme.bg,
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: theme.textPrimary,
+          fontFamily: theme.fontMono,
+        }}
+      >
+        Unknown animationId: {scene.animationId}
+      </AbsoluteFill>
+    );
+  }
+
+  // Legacy tactical-hud keeps the v3 look (animations carry their own labels).
+  if (hud.id === 'tactical-hud') {
+    return <AnimComponent sceneFrames={sceneFrames} />;
+  }
+
+  return (
+    <AbsoluteFill>
+      <AnimComponent sceneFrames={sceneFrames} />
+      <SceneHeadline
+        kicker={scene.locationTag ?? scene.eyebrow ?? scene.badge}
+        stageLabel={scene.locationTag}
+        title={scene.headline}
+        subtitle={scene.captionNote}
+      />
+    </AbsoluteFill>
+  );
+};

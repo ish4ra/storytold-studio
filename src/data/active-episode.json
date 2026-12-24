@@ -1,904 +1,708 @@
 {
-  "id": "subsea-internet-cables-asmr-3d",
+  "id": "recorded-voice-asmr-3d",
   "channelName": "STORYTOLD",
-  "title": "How Engineers Lay Internet Cables 15,000 Feet Under the Ocean",
+  "title": "Why Your Own Recorded Voice Sounds So Weird to You",
   "fps": 30,
   "voiceProvider": "gemini",
-  "voice": "Fenrir",
-  "voiceStylePrompt": "Narrate like a crisp, captivating engineering documentary host. Clear, resonant, confident projection with satisfying rhythmic pauses right before key mechanical ASMR sounds. Never whispered, never monotonous.",
-  "voiceTempo": 1.24,
+  "voice": "Orus",
+  "voiceStylePrompt": "Narrate like a crisp, lively, relatable science documentary host. Clear, resonant, conversational authority with energetic pacing and brief satisfying beats for acoustic sound effects. Never whispered, never slow or monotonous.",
+  "voiceTempo": 0.95,
   "pacing": "shorts",
   "seamlessLoop": false,
   "autoSfx": false,
   "viralMotion": false,
-  "musicStyle": "deep-ocean-abyss",
+  "musicStyle": "minimal-heartbeat-pad",
   "musicDucking": {
     "enabled": true,
-    "normalVolume": 0.11,
-    "duckedVolume": 0.05
+    "normalVolume": 0.09,
+    "duckedVolume": 0.04
   },
-  "themePreset": "abyssal-ocean",
-  "accentColor": "#06B6D4",
-  "captionStyle": "editorial-highlight",
-  "hudStyle": "netflix-doc",
+  "themePreset": "misty-mountain",
+  "accentColor": "#34D399",
+  "captionStyle": "bold-kinetic",
+  "hudStyle": "noir-cinema",
   "scenes": [
     {
       "id": "scene-01-hook",
       "type": "animated-scene",
-      "animationId": "cable3d-hook-light",
-      "locationTag": "15,000 FT • OCEAN FLOOR",
+      "animationId": "voice3d-hook-waveform",
       "sfx": [
         {
-          "type": "glass-tap",
-          "atSceneSec": 0.2,
-          "volume": 0.42
+          "type": "crisp-click",
+          "atSceneSec": 0.15,
+          "volume": 0.44
         },
         {
-          "type": "crisp-click",
-          "atSceneSec": 1.6,
-          "volume": 0.38
+          "type": "glass-tap",
+          "atSceneSec": 2.2,
+          "volume": 0.36
         }
       ],
-      "narration": "Ninety eight percent of the global internet does not travel through satellites. It shoots through hair thin glass cables lying on the pitch black ocean floor.",
+      "narration": "Ever play back your own voice note and instantly cringe? There is a simple physical reason you hate how you sound.",
       "startSec": 0.0,
-      "endSec": 8.387,
-      "durationSec": 8.387
+      "endSec": 7.211,
+      "durationSec": 7.211
     },
     {
-      "id": "scene-02-armor-layers",
+      "id": "scene-02-air-path",
       "type": "animated-scene",
-      "animationId": "cable3d-layers-asmr",
-      "locationTag": "MULTI LAYER ARMOR",
+      "animationId": "voice3d-air-conduction",
       "sfx": [
         {
           "type": "glass-tap",
           "atSceneSec": 0.5,
-          "volume": 0.42
-        },
-        {
-          "type": "hydraulic-hiss",
-          "atSceneSec": 1.8,
-          "volume": 0.36
+          "volume": 0.38
         },
         {
           "type": "crisp-click",
-          "atSceneSec": 3.1,
-          "volume": 0.44
-        },
-        {
-          "type": "cable-snap",
-          "atSceneSec": 4.4,
-          "volume": 0.46
-        },
-        {
-          "type": "metal-clank",
-          "atSceneSec": 5.8,
-          "volume": 0.42
+          "atSceneSec": 2.8,
+          "volume": 0.34
         }
       ],
-      "narration": "To survive fifteen thousand feet of pressure, engineers wrap those glowing glass fibers in armor: waterproof gel, a copper power tube, thick insulation, and twisted steel wires.",
-      "startSec": 8.387,
-      "endSec": 19.912,
-      "durationSec": 11.525
+      "narration": "When other people hear you speak, sound waves travel only through the air into their ears.",
+      "startSec": 7.211,
+      "endSec": 13.051,
+      "durationSec": 5.84
     },
     {
-      "id": "scene-03-cable-ship",
+      "id": "scene-03-bone-path",
       "type": "animated-scene",
-      "animationId": "cable3d-ship-spool",
-      "locationTag": "CABLE LAYING VESSEL",
+      "animationId": "voice3d-bone-conduction",
       "sfx": [
-        {
-          "type": "gear-ratchet",
-          "atSceneSec": 0.4,
-          "volume": 0.4
-        },
-        {
-          "type": "water-splash",
-          "atSceneSec": 2.6,
-          "volume": 0.3
-        }
-      ],
-      "narration": "Giant cable ships carry thousands of miles of line on spinning drums, feeding it straight into the deep ocean.",
-      "startSec": 19.912,
-      "endSec": 27.794,
-      "durationSec": 7.883
-    },
-    {
-      "id": "scene-04-sea-plow",
-      "type": "animated-scene",
-      "animationId": "cable3d-seaplow-trench",
-      "locationTag": "30 TON SEA PLOW",
-      "sfx": [
-        {
-          "type": "metal-clank",
-          "atSceneSec": 0.4,
-          "volume": 0.44
-        },
         {
           "type": "stone-thud",
-          "atSceneSec": 2.0,
-          "volume": 0.44
-        },
-        {
-          "type": "hydraulic-hiss",
-          "atSceneSec": 3.8,
-          "volume": 0.4
-        }
-      ],
-      "narration": "Near shallow coasts, where ship anchors can snap a line, a thirty ton underwater plow carves a trench, drops the armored cable inside, and buries it.",
-      "startSec": 27.794,
-      "endSec": 38.575,
-      "durationSec": 10.781
-    },
-    {
-      "id": "scene-05-abyss-repeater",
-      "type": "animated-scene",
-      "animationId": "cable3d-abyss-repeater",
-      "locationTag": "EVERY 50 MILES • REPEATER",
-      "sfx": [
-        {
-          "type": "crisp-click",
           "atSceneSec": 0.8,
           "volume": 0.42
         },
         {
-          "type": "glass-tap",
-          "atSceneSec": 3.2,
+          "type": "stone-thud",
+          "atSceneSec": 3.4,
           "volume": 0.4
         }
       ],
-      "narration": "Out in the deep abyss, the cable is only garden hose thick, with titanium repeaters boosting the light signal every fifty miles.",
-      "startSec": 38.575,
-      "endSec": 46.997,
-      "durationSec": 8.422
+      "narration": "When you speak, you hear two paths at once: sound through the air, plus vibrations traveling straight through the bones of your skull into your inner ear.",
+      "startSec": 13.051,
+      "endSec": 23.029,
+      "durationSec": 9.978
     },
     {
-      "id": "scene-06-global-web",
+      "id": "scene-04-bass-boost",
       "type": "animated-scene",
-      "animationId": "cable3d-global-web",
-      "locationTag": "GLOBAL SUBSEA NETWORK",
+      "animationId": "voice3d-bass-boost",
       "sfx": [
         {
-          "type": "crisp-click",
-          "atSceneSec": 0.6,
+          "type": "stone-thud",
+          "atSceneSec": 0.5,
+          "volume": 0.38
+        },
+        {
+          "type": "glass-tap",
+          "atSceneSec": 2.6,
           "volume": 0.36
         }
       ],
-      "narration": "This video probably crossed an ocean floor to reach your screen. What hidden engineering marvel should we open up next?",
-      "startSec": 46.997,
-      "endSec": 54.311,
-      "durationSec": 7.313
+      "narration": "Your skull bones boost deeper bass frequencies, making your voice sound richer and warmer inside your own head.",
+      "startSec": 23.029,
+      "endSec": 29.946,
+      "durationSec": 6.917
+    },
+    {
+      "id": "scene-05-recording-truth",
+      "type": "animated-scene",
+      "animationId": "voice3d-recording-strip",
+      "sfx": [
+        {
+          "type": "cable-snap",
+          "atSceneSec": 0.4,
+          "volume": 0.44
+        },
+        {
+          "type": "crisp-click",
+          "atSceneSec": 3.2,
+          "volume": 0.36
+        }
+      ],
+      "narration": "A recording strips away that bone vibration completely, leaving the higher, thinner voice everyone else actually hears every day. Be honest: do you hate hearing your own voice?",
+      "startSec": 29.946,
+      "endSec": 41.108,
+      "durationSec": 11.162
     }
   ],
-  "totalDurationSec": 54.311,
+  "totalDurationSec": 41.108,
   "words": [
     {
-      "word": "Ninety",
+      "word": "Ever",
       "startSec": 0.06,
-      "endSec": 0.179
+      "endSec": 0.474
     },
     {
-      "word": "eight",
-      "startSec": 0.179,
-      "endSec": 0.64
+      "word": "play",
+      "startSec": 0.474,
+      "endSec": 0.714
     },
     {
-      "word": "percent",
-      "startSec": 0.64,
-      "endSec": 1.286
-    },
-    {
-      "word": "of",
-      "startSec": 1.286,
-      "endSec": 1.426
-    },
-    {
-      "word": "the",
-      "startSec": 1.426,
-      "endSec": 1.586
-    },
-    {
-      "word": "global",
-      "startSec": 1.586,
-      "endSec": 1.826
-    },
-    {
-      "word": "internet",
-      "startSec": 1.826,
-      "endSec": 2.186
-    },
-    {
-      "word": "does",
-      "startSec": 2.186,
-      "endSec": 2.466
-    },
-    {
-      "word": "not",
-      "startSec": 2.466,
-      "endSec": 2.706
-    },
-    {
-      "word": "travel",
-      "startSec": 2.706,
-      "endSec": 2.966
-    },
-    {
-      "word": "through",
-      "startSec": 2.966,
-      "endSec": 3.226
-    },
-    {
-      "word": "satellites.",
-      "startSec": 3.226,
-      "endSec": 3.546
-    },
-    {
-      "word": "It",
-      "startSec": 4.006,
-      "endSec": 4.206
-    },
-    {
-      "word": "shoots",
-      "startSec": 4.206,
-      "endSec": 4.406
-    },
-    {
-      "word": "through",
-      "startSec": 4.406,
-      "endSec": 4.786
-    },
-    {
-      "word": "hair",
-      "startSec": 4.786,
-      "endSec": 5.066
-    },
-    {
-      "word": "thin",
-      "startSec": 5.066,
-      "endSec": 5.426
-    },
-    {
-      "word": "glass",
-      "startSec": 5.426,
-      "endSec": 5.786
-    },
-    {
-      "word": "cables",
-      "startSec": 5.786,
-      "endSec": 6.166
-    },
-    {
-      "word": "lying",
-      "startSec": 6.506,
-      "endSec": 6.646
-    },
-    {
-      "word": "on",
-      "startSec": 6.646,
-      "endSec": 6.866
-    },
-    {
-      "word": "the",
-      "startSec": 6.866,
-      "endSec": 7.046
-    },
-    {
-      "word": "pitch",
-      "startSec": 7.046,
-      "endSec": 7.306
-    },
-    {
-      "word": "black",
-      "startSec": 7.306,
-      "endSec": 7.566
-    },
-    {
-      "word": "ocean",
-      "startSec": 7.566,
-      "endSec": 7.946
-    },
-    {
-      "word": "floor.",
-      "startSec": 7.946,
-      "endSec": 8.246
-    },
-    {
-      "word": "To",
-      "startSec": 8.387,
-      "endSec": 8.709
-    },
-    {
-      "word": "survive",
-      "startSec": 8.709,
-      "endSec": 9.169
-    },
-    {
-      "word": "fifteen",
-      "startSec": 9.169,
-      "endSec": 9.813
-    },
-    {
-      "word": "thousand",
-      "startSec": 9.813,
-      "endSec": 10.549
-    },
-    {
-      "word": "feet",
-      "startSec": 10.549,
-      "endSec": 10.809
-    },
-    {
-      "word": "of",
-      "startSec": 10.809,
-      "endSec": 11.009
-    },
-    {
-      "word": "pressure,",
-      "startSec": 11.009,
-      "endSec": 11.429
-    },
-    {
-      "word": "engineers",
-      "startSec": 11.849,
-      "endSec": 12.129
-    },
-    {
-      "word": "wrap",
-      "startSec": 12.129,
-      "endSec": 12.569
-    },
-    {
-      "word": "those",
-      "startSec": 12.569,
-      "endSec": 12.869
-    },
-    {
-      "word": "glowing",
-      "startSec": 12.869,
-      "endSec": 13.149
-    },
-    {
-      "word": "glass",
-      "startSec": 13.149,
-      "endSec": 13.429
-    },
-    {
-      "word": "fibers",
-      "startSec": 13.429,
-      "endSec": 13.749
-    },
-    {
-      "word": "in",
-      "startSec": 13.749,
-      "endSec": 14.229
-    },
-    {
-      "word": "armor:",
-      "startSec": 14.229,
-      "endSec": 14.629
-    },
-    {
-      "word": "waterproof",
-      "startSec": 15.149,
-      "endSec": 15.229
-    },
-    {
-      "word": "gel,",
-      "startSec": 15.209,
-      "endSec": 15.769
-    },
-    {
-      "word": "a",
-      "startSec": 16.049,
-      "endSec": 16.209
-    },
-    {
-      "word": "copper",
-      "startSec": 16.209,
-      "endSec": 16.329
-    },
-    {
-      "word": "power",
-      "startSec": 16.329,
-      "endSec": 16.689
-    },
-    {
-      "word": "tube,",
-      "startSec": 16.689,
-      "endSec": 16.969
-    },
-    {
-      "word": "thick",
-      "startSec": 17.509,
-      "endSec": 17.589
-    },
-    {
-      "word": "insulation,",
-      "startSec": 17.529,
-      "endSec": 18.029
-    },
-    {
-      "word": "and",
-      "startSec": 18.569,
-      "endSec": 18.809
-    },
-    {
-      "word": "twisted",
-      "startSec": 18.809,
-      "endSec": 19.009
-    },
-    {
-      "word": "steel",
-      "startSec": 19.009,
-      "endSec": 19.369
-    },
-    {
-      "word": "wires.",
-      "startSec": 19.369,
-      "endSec": 19.669
-    },
-    {
-      "word": "Giant",
-      "startSec": 19.912,
-      "endSec": 20.582
-    },
-    {
-      "word": "cable",
-      "startSec": 20.582,
-      "endSec": 21.002
-    },
-    {
-      "word": "ships",
-      "startSec": 21.002,
-      "endSec": 21.322
-    },
-    {
-      "word": "carry",
-      "startSec": 21.322,
-      "endSec": 21.922
-    },
-    {
-      "word": "thousands",
-      "startSec": 21.922,
-      "endSec": 22.382
-    },
-    {
-      "word": "of",
-      "startSec": 22.382,
-      "endSec": 22.702
-    },
-    {
-      "word": "miles",
-      "startSec": 22.702,
-      "endSec": 22.902
-    },
-    {
-      "word": "of",
-      "startSec": 22.902,
-      "endSec": 23.202
-    },
-    {
-      "word": "line",
-      "startSec": 23.202,
-      "endSec": 23.522
-    },
-    {
-      "word": "on",
-      "startSec": 23.522,
-      "endSec": 23.982
-    },
-    {
-      "word": "spinning",
-      "startSec": 23.982,
-      "endSec": 24.282
-    },
-    {
-      "word": "drums,",
-      "startSec": 24.282,
-      "endSec": 24.882
-    },
-    {
-      "word": "feeding",
-      "startSec": 25.502,
-      "endSec": 25.582
-    },
-    {
-      "word": "it",
-      "startSec": 25.542,
-      "endSec": 25.962
-    },
-    {
-      "word": "straight",
-      "startSec": 25.962,
-      "endSec": 26.402
-    },
-    {
-      "word": "into",
-      "startSec": 26.402,
-      "endSec": 26.762
-    },
-    {
-      "word": "the",
-      "startSec": 26.762,
-      "endSec": 27.042
-    },
-    {
-      "word": "deep",
-      "startSec": 27.042,
-      "endSec": 27.262
-    },
-    {
-      "word": "ocean.",
-      "startSec": 27.262,
-      "endSec": 27.562
-    },
-    {
-      "word": "Near",
-      "startSec": 27.794,
-      "endSec": 28.29
-    },
-    {
-      "word": "shallow",
-      "startSec": 28.29,
-      "endSec": 28.69
-    },
-    {
-      "word": "coasts,",
-      "startSec": 28.69,
-      "endSec": 29.13
-    },
-    {
-      "word": "where",
-      "startSec": 29.13,
-      "endSec": 29.57
-    },
-    {
-      "word": "ship",
-      "startSec": 29.57,
-      "endSec": 29.79
-    },
-    {
-      "word": "anchors",
-      "startSec": 29.79,
-      "endSec": 30.13
-    },
-    {
-      "word": "can",
-      "startSec": 30.13,
-      "endSec": 30.55
-    },
-    {
-      "word": "snap",
-      "startSec": 30.55,
-      "endSec": 30.79
-    },
-    {
-      "word": "a",
-      "startSec": 30.79,
-      "endSec": 30.99
-    },
-    {
-      "word": "line,",
-      "startSec": 30.99,
-      "endSec": 31.19
-    },
-    {
-      "word": "a",
-      "startSec": 31.77,
-      "endSec": 31.87
-    },
-    {
-      "word": "thirty",
-      "startSec": 31.87,
-      "endSec": 32.283
-    },
-    {
-      "word": "ton",
-      "startSec": 32.283,
-      "endSec": 32.49
-    },
-    {
-      "word": "underwater",
-      "startSec": 32.49,
-      "endSec": 33.17
-    },
-    {
-      "word": "plow",
-      "startSec": 33.17,
-      "endSec": 33.93
-    },
-    {
-      "word": "carves",
-      "startSec": 33.93,
-      "endSec": 34.41
-    },
-    {
-      "word": "a",
-      "startSec": 34.41,
-      "endSec": 34.69
-    },
-    {
-      "word": "trench,",
-      "startSec": 34.69,
-      "endSec": 35.09
-    },
-    {
-      "word": "drops",
-      "startSec": 35.55,
-      "endSec": 35.85
-    },
-    {
-      "word": "the",
-      "startSec": 35.85,
-      "endSec": 36.19
-    },
-    {
-      "word": "armored",
-      "startSec": 36.19,
-      "endSec": 36.41
-    },
-    {
-      "word": "cable",
-      "startSec": 36.41,
-      "endSec": 36.81
-    },
-    {
-      "word": "inside,",
-      "startSec": 36.81,
-      "endSec": 37.39
-    },
-    {
-      "word": "and",
-      "startSec": 37.93,
-      "endSec": 38.01
-    },
-    {
-      "word": "buries",
-      "startSec": 38.01,
-      "endSec": 38.23
-    },
-    {
-      "word": "it.",
-      "startSec": 38.23,
-      "endSec": 38.455
-    },
-    {
-      "word": "Out",
-      "startSec": 38.575,
-      "endSec": 38.968
-    },
-    {
-      "word": "in",
-      "startSec": 38.968,
-      "endSec": 39.188
-    },
-    {
-      "word": "the",
-      "startSec": 39.188,
-      "endSec": 39.348
-    },
-    {
-      "word": "deep",
-      "startSec": 39.348,
-      "endSec": 39.608
-    },
-    {
-      "word": "abyss,",
-      "startSec": 39.608,
-      "endSec": 40.068
-    },
-    {
-      "word": "the",
-      "startSec": 40.548,
-      "endSec": 40.648
-    },
-    {
-      "word": "cable",
-      "startSec": 40.648,
-      "endSec": 40.848
-    },
-    {
-      "word": "is",
-      "startSec": 40.848,
-      "endSec": 41.228
-    },
-    {
-      "word": "only",
-      "startSec": 41.228,
-      "endSec": 41.588
-    },
-    {
-      "word": "garden",
-      "startSec": 41.588,
-      "endSec": 41.928
-    },
-    {
-      "word": "hose",
-      "startSec": 41.928,
-      "endSec": 42.248
-    },
-    {
-      "word": "thick,",
-      "startSec": 42.248,
-      "endSec": 42.668
-    },
-    {
-      "word": "with",
-      "startSec": 43.088,
-      "endSec": 43.168
-    },
-    {
-      "word": "titanium",
-      "startSec": 43.168,
-      "endSec": 43.668
-    },
-    {
-      "word": "repeaters",
-      "startSec": 43.668,
-      "endSec": 44.408
-    },
-    {
-      "word": "boosting",
-      "startSec": 44.408,
-      "endSec": 44.768
-    },
-    {
-      "word": "the",
-      "startSec": 44.768,
-      "endSec": 45.008
-    },
-    {
-      "word": "light",
-      "startSec": 45.008,
-      "endSec": 45.228
-    },
-    {
-      "word": "signal",
-      "startSec": 45.228,
-      "endSec": 45.588
-    },
-    {
-      "word": "every",
-      "startSec": 45.588,
-      "endSec": 46.028
-    },
-    {
-      "word": "fifty",
-      "startSec": 46.028,
-      "endSec": 46.388
-    },
-    {
-      "word": "miles.",
-      "startSec": 46.388,
-      "endSec": 46.708
-    },
-    {
-      "word": "This",
-      "startSec": 46.997,
-      "endSec": 47.355
-    },
-    {
-      "word": "video",
-      "startSec": 47.355,
-      "endSec": 47.795
-    },
-    {
-      "word": "probably",
-      "startSec": 47.795,
-      "endSec": 48.255
-    },
-    {
-      "word": "crossed",
-      "startSec": 48.255,
-      "endSec": 48.515
-    },
-    {
-      "word": "an",
-      "startSec": 48.515,
-      "endSec": 48.815
-    },
-    {
-      "word": "ocean",
-      "startSec": 48.815,
-      "endSec": 49.075
-    },
-    {
-      "word": "floor",
-      "startSec": 49.075,
-      "endSec": 49.455
-    },
-    {
-      "word": "to",
-      "startSec": 49.455,
-      "endSec": 49.675
-    },
-    {
-      "word": "reach",
-      "startSec": 49.675,
-      "endSec": 49.855
+      "word": "back",
+      "startSec": 0.714,
+      "endSec": 0.994
     },
     {
       "word": "your",
-      "startSec": 49.855,
-      "endSec": 50.075
+      "startSec": 0.994,
+      "endSec": 1.294
     },
     {
-      "word": "screen.",
-      "startSec": 50.075,
-      "endSec": 50.395
+      "word": "own",
+      "startSec": 1.294,
+      "endSec": 1.374
     },
     {
-      "word": "What",
-      "startSec": 50.915,
-      "endSec": 51.195
+      "word": "voice",
+      "startSec": 1.374,
+      "endSec": 1.694
     },
     {
-      "word": "hidden",
-      "startSec": 51.195,
-      "endSec": 51.475
+      "word": "note",
+      "startSec": 1.694,
+      "endSec": 2.034
     },
     {
-      "word": "engineering",
-      "startSec": 51.475,
-      "endSec": 52.015
+      "word": "and",
+      "startSec": 2.034,
+      "endSec": 2.514
     },
     {
-      "word": "marvel",
-      "startSec": 52.015,
-      "endSec": 52.415
+      "word": "instantly",
+      "startSec": 2.514,
+      "endSec": 2.914
     },
     {
-      "word": "should",
-      "startSec": 52.415,
-      "endSec": 52.715
+      "word": "cringe?",
+      "startSec": 2.914,
+      "endSec": 3.314
     },
     {
-      "word": "we",
-      "startSec": 52.715,
-      "endSec": 52.935
+      "word": "There",
+      "startSec": 3.914,
+      "endSec": 4.034
     },
     {
-      "word": "open",
-      "startSec": 52.935,
-      "endSec": 53.015
+      "word": "is",
+      "startSec": 4.034,
+      "endSec": 4.234
     },
     {
-      "word": "up",
-      "startSec": 53.015,
-      "endSec": 53.215
+      "word": "a",
+      "startSec": 4.234,
+      "endSec": 4.514
     },
     {
-      "word": "next?",
-      "startSec": 53.215,
-      "endSec": 53.515
+      "word": "simple",
+      "startSec": 4.514,
+      "endSec": 4.854
+    },
+    {
+      "word": "physical",
+      "startSec": 4.874,
+      "endSec": 5.374
+    },
+    {
+      "word": "reason",
+      "startSec": 5.374,
+      "endSec": 5.834
+    },
+    {
+      "word": "you",
+      "startSec": 5.834,
+      "endSec": 6.114
+    },
+    {
+      "word": "hate",
+      "startSec": 6.114,
+      "endSec": 6.334
+    },
+    {
+      "word": "how",
+      "startSec": 6.334,
+      "endSec": 6.534
+    },
+    {
+      "word": "you",
+      "startSec": 6.534,
+      "endSec": 6.814
+    },
+    {
+      "word": "sound.",
+      "startSec": 6.814,
+      "endSec": 7.034
+    },
+    {
+      "word": "When",
+      "startSec": 7.211,
+      "endSec": 7.577
+    },
+    {
+      "word": "other",
+      "startSec": 7.577,
+      "endSec": 7.917
+    },
+    {
+      "word": "people",
+      "startSec": 7.917,
+      "endSec": 8.197
+    },
+    {
+      "word": "hear",
+      "startSec": 8.197,
+      "endSec": 8.517
+    },
+    {
+      "word": "you",
+      "startSec": 8.517,
+      "endSec": 8.757
+    },
+    {
+      "word": "speak,",
+      "startSec": 8.757,
+      "endSec": 9.417
+    },
+    {
+      "word": "sound",
+      "startSec": 9.837,
+      "endSec": 9.917
+    },
+    {
+      "word": "waves",
+      "startSec": 9.877,
+      "endSec": 10.217
+    },
+    {
+      "word": "travel",
+      "startSec": 10.217,
+      "endSec": 10.657
+    },
+    {
+      "word": "only",
+      "startSec": 10.657,
+      "endSec": 11.097
+    },
+    {
+      "word": "through",
+      "startSec": 11.097,
+      "endSec": 11.437
+    },
+    {
+      "word": "the",
+      "startSec": 11.437,
+      "endSec": 11.637
+    },
+    {
+      "word": "air",
+      "startSec": 11.637,
+      "endSec": 11.937
+    },
+    {
+      "word": "into",
+      "startSec": 11.937,
+      "endSec": 12.257
+    },
+    {
+      "word": "their",
+      "startSec": 12.257,
+      "endSec": 12.537
+    },
+    {
+      "word": "ears.",
+      "startSec": 12.537,
+      "endSec": 12.857
+    },
+    {
+      "word": "When",
+      "startSec": 13.051,
+      "endSec": 13.356
+    },
+    {
+      "word": "you",
+      "startSec": 13.356,
+      "endSec": 13.636
+    },
+    {
+      "word": "speak,",
+      "startSec": 13.636,
+      "endSec": 14.016
+    },
+    {
+      "word": "you",
+      "startSec": 14.316,
+      "endSec": 14.476
+    },
+    {
+      "word": "hear",
+      "startSec": 14.476,
+      "endSec": 14.776
+    },
+    {
+      "word": "two",
+      "startSec": 14.776,
+      "endSec": 15.196
+    },
+    {
+      "word": "paths",
+      "startSec": 15.196,
+      "endSec": 15.516
+    },
+    {
+      "word": "at",
+      "startSec": 15.516,
+      "endSec": 15.796
+    },
+    {
+      "word": "once:",
+      "startSec": 15.796,
+      "endSec": 16.316
+    },
+    {
+      "word": "sound",
+      "startSec": 16.936,
+      "endSec": 17.016
+    },
+    {
+      "word": "through",
+      "startSec": 16.976,
+      "endSec": 17.216
+    },
+    {
+      "word": "the",
+      "startSec": 17.216,
+      "endSec": 17.416
+    },
+    {
+      "word": "air,",
+      "startSec": 17.416,
+      "endSec": 17.716
+    },
+    {
+      "word": "plus",
+      "startSec": 17.936,
+      "endSec": 18.316
+    },
+    {
+      "word": "vibrations",
+      "startSec": 18.316,
+      "endSec": 19.056
+    },
+    {
+      "word": "traveling",
+      "startSec": 19.056,
+      "endSec": 19.556
+    },
+    {
+      "word": "straight",
+      "startSec": 19.556,
+      "endSec": 20.076
+    },
+    {
+      "word": "through",
+      "startSec": 20.076,
+      "endSec": 20.316
+    },
+    {
+      "word": "the",
+      "startSec": 20.316,
+      "endSec": 20.476
+    },
+    {
+      "word": "bones",
+      "startSec": 20.476,
+      "endSec": 20.736
+    },
+    {
+      "word": "of",
+      "startSec": 20.736,
+      "endSec": 20.896
+    },
+    {
+      "word": "your",
+      "startSec": 20.896,
+      "endSec": 21.156
+    },
+    {
+      "word": "skull",
+      "startSec": 21.156,
+      "endSec": 21.616
+    },
+    {
+      "word": "into",
+      "startSec": 21.616,
+      "endSec": 22.076
+    },
+    {
+      "word": "your",
+      "startSec": 22.076,
+      "endSec": 22.356
+    },
+    {
+      "word": "inner",
+      "startSec": 22.356,
+      "endSec": 22.596
+    },
+    {
+      "word": "ear.",
+      "startSec": 22.596,
+      "endSec": 22.856
+    },
+    {
+      "word": "Your",
+      "startSec": 23.029,
+      "endSec": 23.462
+    },
+    {
+      "word": "skull",
+      "startSec": 23.462,
+      "endSec": 23.742
+    },
+    {
+      "word": "bones",
+      "startSec": 23.742,
+      "endSec": 24.062
+    },
+    {
+      "word": "boost",
+      "startSec": 24.062,
+      "endSec": 24.602
+    },
+    {
+      "word": "deeper",
+      "startSec": 24.602,
+      "endSec": 25.102
+    },
+    {
+      "word": "bass",
+      "startSec": 25.102,
+      "endSec": 25.422
+    },
+    {
+      "word": "frequencies,",
+      "startSec": 25.422,
+      "endSec": 26.002
+    },
+    {
+      "word": "making",
+      "startSec": 26.562,
+      "endSec": 26.642
+    },
+    {
+      "word": "your",
+      "startSec": 26.642,
+      "endSec": 26.942
+    },
+    {
+      "word": "voice",
+      "startSec": 26.942,
+      "endSec": 27.182
+    },
+    {
+      "word": "sound",
+      "startSec": 27.182,
+      "endSec": 27.502
+    },
+    {
+      "word": "richer",
+      "startSec": 27.502,
+      "endSec": 27.802
+    },
+    {
+      "word": "and",
+      "startSec": 27.802,
+      "endSec": 28.362
+    },
+    {
+      "word": "warmer",
+      "startSec": 28.362,
+      "endSec": 28.602
+    },
+    {
+      "word": "inside",
+      "startSec": 28.602,
+      "endSec": 29.142
+    },
+    {
+      "word": "your",
+      "startSec": 29.142,
+      "endSec": 29.382
+    },
+    {
+      "word": "own",
+      "startSec": 29.382,
+      "endSec": 29.602
+    },
+    {
+      "word": "head.",
+      "startSec": 29.602,
+      "endSec": 29.822
+    },
+    {
+      "word": "A",
+      "startSec": 29.946,
+      "endSec": 30.292
+    },
+    {
+      "word": "recording",
+      "startSec": 30.292,
+      "endSec": 30.672
+    },
+    {
+      "word": "strips",
+      "startSec": 30.672,
+      "endSec": 31.152
+    },
+    {
+      "word": "away",
+      "startSec": 31.152,
+      "endSec": 31.432
+    },
+    {
+      "word": "that",
+      "startSec": 31.432,
+      "endSec": 31.732
+    },
+    {
+      "word": "bone",
+      "startSec": 31.732,
+      "endSec": 32.012
+    },
+    {
+      "word": "vibration",
+      "startSec": 32.012,
+      "endSec": 32.492
+    },
+    {
+      "word": "completely,",
+      "startSec": 32.492,
+      "endSec": 33.252
+    },
+    {
+      "word": "leaving",
+      "startSec": 33.712,
+      "endSec": 33.812
+    },
+    {
+      "word": "the",
+      "startSec": 33.812,
+      "endSec": 34.212
+    },
+    {
+      "word": "higher,",
+      "startSec": 34.212,
+      "endSec": 34.552
+    },
+    {
+      "word": "thinner",
+      "startSec": 34.632,
+      "endSec": 34.812
+    },
+    {
+      "word": "voice",
+      "startSec": 34.812,
+      "endSec": 35.332
+    },
+    {
+      "word": "everyone",
+      "startSec": 35.332,
+      "endSec": 35.652
+    },
+    {
+      "word": "else",
+      "startSec": 35.652,
+      "endSec": 36.032
+    },
+    {
+      "word": "actually",
+      "startSec": 36.032,
+      "endSec": 36.472
+    },
+    {
+      "word": "hears",
+      "startSec": 36.472,
+      "endSec": 36.832
+    },
+    {
+      "word": "every",
+      "startSec": 36.832,
+      "endSec": 37.152
+    },
+    {
+      "word": "day.",
+      "startSec": 37.152,
+      "endSec": 37.652
+    },
+    {
+      "word": "Be",
+      "startSec": 37.972,
+      "endSec": 38.152
+    },
+    {
+      "word": "honest:",
+      "startSec": 38.152,
+      "endSec": 38.452
+    },
+    {
+      "word": "do",
+      "startSec": 38.912,
+      "endSec": 38.992
+    },
+    {
+      "word": "you",
+      "startSec": 38.952,
+      "endSec": 39.192
+    },
+    {
+      "word": "hate",
+      "startSec": 39.192,
+      "endSec": 39.452
+    },
+    {
+      "word": "hearing",
+      "startSec": 39.452,
+      "endSec": 39.712
+    },
+    {
+      "word": "your",
+      "startSec": 39.712,
+      "endSec": 39.992
+    },
+    {
+      "word": "own",
+      "startSec": 39.992,
+      "endSec": 40.092
+    },
+    {
+      "word": "voice?",
+      "startSec": 40.092,
+      "endSec": 40.332
     }
   ],
   "speechIntervals": [
     [
       0.06,
-      8.267
+      7.091
     ],
     [
-      8.387,
-      19.792
+      7.211,
+      12.931
     ],
     [
-      19.912,
-      27.674
+      13.051,
+      22.909
     ],
     [
-      27.794,
-      38.455
+      23.029,
+      29.826
     ],
     [
-      38.575,
-      46.877
-    ],
-    [
-      46.997,
-      53.561
+      29.946,
+      40.358
     ]
   ],
-  "voiceoverSrc": "audio/subsea-internet-cables-asmr-3d-voiceover.wav",
-  "musicSrc": "audio/subsea-internet-cables-asmr-3d-deep-ocean-abyss.wav"
+  "voiceoverSrc": "audio/recorded-voice-asmr-3d-voiceover.wav",
+  "musicSrc": "audio/recorded-voice-asmr-3d-minimal-heartbeat-pad.wav"
 }

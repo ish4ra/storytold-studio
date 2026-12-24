@@ -1,0 +1,76 @@
+{
+  "id": "recorded-voice-asmr-3d",
+  "channelName": "STORYTOLD",
+  "title": "Why Your Own Recorded Voice Sounds So Weird to You",
+  "fps": 30,
+  "voiceProvider": "gemini",
+  "voice": "Orus",
+  "voiceStylePrompt": "Narrate like a crisp, lively, relatable science documentary host. Clear, resonant, conversational authority with energetic pacing and brief satisfying beats for acoustic sound effects. Never whispered, never slow or monotonous.",
+  "voiceTempo": 0.95,
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": false,
+  "viralMotion": false,
+  "musicStyle": "minimal-heartbeat-pad",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.09,
+    "duckedVolume": 0.04
+  },
+  "themePreset": "misty-mountain",
+  "accentColor": "#34D399",
+  "captionStyle": "bold-kinetic",
+  "hudStyle": "noir-cinema",
+  "scenes": [
+    {
+      "id": "scene-01-hook",
+      "type": "animated-scene",
+      "animationId": "voice3d-hook-waveform",
+      "sfx": [
+        { "type": "crisp-click", "atSceneSec": 0.15, "volume": 0.44 },
+        { "type": "glass-tap", "atSceneSec": 2.2, "volume": 0.36 }
+      ],
+      "narration": "Ever play back your own voice note and instantly cringe? There is a simple physical reason you hate how you sound."
+    },
+    {
+      "id": "scene-02-air-path",
+      "type": "animated-scene",
+      "animationId": "voice3d-air-conduction",
+      "sfx": [
+        { "type": "glass-tap", "atSceneSec": 0.5, "volume": 0.38 },
+        { "type": "crisp-click", "atSceneSec": 2.8, "volume": 0.34 }
+      ],
+      "narration": "When other people hear you speak, sound waves travel only through the air into their ears."
+    },
+    {
+      "id": "scene-03-bone-path",
+      "type": "animated-scene",
+      "animationId": "voice3d-bone-conduction",
+      "sfx": [
+        { "type": "stone-thud", "atSceneSec": 0.8, "volume": 0.42 },
+        { "type": "stone-thud", "atSceneSec": 3.4, "volume": 0.40 }
+      ],
+      "narration": "When you speak, you hear two paths at once: sound through the air, plus vibrations traveling straight through the bones of your skull into your inner ear."
+    },
+    {
+      "id": "scene-04-bass-boost",
+      "type": "animated-scene",
+      "animationId": "voice3d-bass-boost",
+      "sfx": [
+        { "type": "stone-thud", "atSceneSec": 0.5, "volume": 0.38 },
+        { "type": "glass-tap", "atSceneSec": 2.6, "volume": 0.36 }
+      ],
+      "narration": "Your skull bones boost deeper bass frequencies, making your voice sound richer and warmer inside your own head."
+    },
+    {
+      "id": "scene-05-recording-truth",
+      "type": "animated-scene",
+      "animationId": "voice3d-recording-strip",
+      "sfx": [
+        { "type": "cable-snap", "atSceneSec": 0.4, "volume": 0.44 },
+        { "type": "crisp-click", "atSceneSec": 3.2, "volume": 0.36 }
+      ],
+      "narration": "A recording strips away that bone vibration completely, leaving the higher, thinner voice everyone else actually hears every day. Be honest: do you hate hearing your own voice?"
+    }
+  ]
+}

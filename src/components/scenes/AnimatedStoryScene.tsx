@@ -73,6 +73,13 @@ import {
   Cable3DSeaplowTrench,
   Cable3DShipSpool,
 } from '../animations/cable3d';
+import {
+  Voice3DAirConduction,
+  Voice3DBassBoost,
+  Voice3DBoneConduction,
+  Voice3DHookWaveform,
+  Voice3DRecordingStrip,
+} from '../animations/voice3d';
 import { useStoryTheme } from '../../theme';
 import { useHud } from '../../hud';
 import { SceneHeadline } from '../hud/SceneHeadline';
@@ -139,6 +146,12 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'cable3d-seaplow-trench': Cable3DSeaplowTrench,
   'cable3d-abyss-repeater': Cable3DAbyssRepeater,
   'cable3d-global-web': Cable3DGlobalWeb,
+  // Recorded voice: pure @remotion/three dark acoustic studio & translucent anatomy scenes
+  'voice3d-hook-waveform': Voice3DHookWaveform,
+  'voice3d-air-conduction': Voice3DAirConduction,
+  'voice3d-bone-conduction': Voice3DBoneConduction,
+  'voice3d-bass-boost': Voice3DBassBoost,
+  'voice3d-recording-strip': Voice3DRecordingStrip,
 };
 
 export const AnimatedStoryScene: React.FC<{
