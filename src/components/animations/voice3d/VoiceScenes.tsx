@@ -264,15 +264,24 @@ export const Voice3DRecordingStrip: React.FC<SceneProps> = ({ sceneFrames }) => 
   const back = easeInOutCubic(range(t, C.snap + 0.2, C.phone + 0.5));
   const play = easeOutCubic(range(t, C.phone, C.phone + 0.35));
   const kick = ring(t, C.phone, 3);
-  const out = easeInOutSine(range(t, C.phone + 0.5, dur));
+  // Close on the phone, into the ringing ear, then round to a front portrait for the question
+  const close = easeInOutCubic(range(t, C.close - 0.35, C.close + 0.55));
+  const inside = easeInOutCubic(range(t, C.everyone - 0.35, C.everyone + 0.6));
+  const front = easeInOutCubic(range(t, C.ask - 0.45, C.ask + 0.65));
+  const drift = range(t, C.ask - 0.45, dur);
   const ask = range(t, C.ask, C.ask + 0.5);
+  const hate = ring(t, C.hate, 3);
   const beat = 0.55 + 0.45 * Math.pow(0.5 + 0.5 * Math.sin(t * 9.5), 2);
 
   const start = cam(mix3(COCHLEA, [0.16, 0.0, 0.1], easeOutCubic(range(t, 0, C.snap))), lerp(0.95, 3.0, easeOutCubic(range(t, 0, C.snap + 0.1))), lerp(1.0, 1.2, range(t, 0, C.snap)), 0.08, 34);
   const pulled = cam([0.42, -0.36, 0.74], 7.9, 1.0, 0.05, 34);
-  const end = cam([0.42, -0.34, 0.76], 8.5, 0.86, 0.06, 34);
+  const onPhone = cam([0.98, -0.8, 1.98], lerp(3.3, 2.9, range(t, C.close, C.everyone)), lerp(1.0, 0.8, range(t, C.close - 0.35, C.everyone + 0.4)), 0.12, 34);
+  const inEar = cam([0.55, -0.02, 0.08], lerp(2.9, 2.35, range(t, C.everyone, C.ask)), lerp(1.3, 1.05, range(t, C.everyone, C.ask)), 0.06, 34);
+  const portrait = cam([0, -0.14, 0.1], lerp(6.9, 6.2, drift), lerp(0.24, -0.14, easeInOutSine(drift)), 0.03, 34);
   const shake: Vec3 = [0, 0.03 * flash * Math.sin(t * 90), 0.02 * flash * Math.cos(t * 77)];
-  const c0 = mixCam(mixCam(start, pulled, back), end, out);
+  const c0 = mixCam(mixCam(mixCam(mixCam(start, pulled, back), onPhone, close), inEar, inside), portrait, front);
+  const focus = lerp(lerp(lerp(lerp(2.6, 6.6, back), 3.0, close), 2.2, inside), 5.4, front);
+  const sent = 1 - range(t, C.ask - 0.5, C.ask - 0.05); // the travelling wave fades as the camera leaves the ear
 
   // The thin wave leaves the speaker, bends past the cheek and reaches the ear
   const speaker: Vec3 = useMemo(() => {
@@ -304,13 +313,25 @@ export const Voice3DRecordingStrip: React.FC<SceneProps> = ({ sceneFrames }) => 
       gain: t >= C.snap ? 1.5 * Math.exp(-age * 5.5) : 0, arc: [s.p + age * 3, 0.55], phase: i,
     };
   });
+  // The hook's voice note returns, thin, across the lips
+  const N = 23;
+  const grow = easeOutCubic(range(t, C.ask + 0.05, C.ask + 0.6));
+  const note: Bar[] = voiceLevels(N, t).map((l, i) => {
+    const c = i - (N - 1) / 2;
+    const on = easeOutCubic(range(grow * 1.6 - Math.abs(c) / N, 0, 0.6));
+    return { x: c * 0.062, h: (0.02 + (0.26 + 0.14 * hate) * l) * on, w: 0.0085, played: 1, gain: (1.05 + 0.7 * hate) * on, dy: -0.46, z: 1.75 - 0.35 * Math.pow(c / 11, 2) };
+  });
+  const echo: Ring[] = [0, 0.14, 0.3].map((d, i) => {
+    const age = t - C.hate - d;
+    return { c: [0, -0.1, -0.9], u: [1, 0, 0], v: [0, 1, 0], r: age > 0 ? 0.75 + age * 1.15 : 0, th: 0.011, color: M, gain: age > 0 ? 0.8 * Math.exp(-age * 1.7) * (1 - 0.25 * i) : 0, phase: i };
+  });
   return (
     <VoiceStage
       camera={{ ...c0, target: add(c0.target, shake) }}
-      lens={{ focus: lerp(2.6, lerp(6.6, 7.2, out), back), aperture: 3 }}
+      lens={{ focus, aperture: lerp(3, 6, close * (1 - front)) }}
       bloom={0.62}
       split={0.02 * flash}
-      room={{ mint: 0.014 + 0.02 * kick, coral: 0.07 * before + 0.04 * ember, mintPos: [0.42, 0.46] }}
+      room={{ mint: 0.014 + 0.02 * kick + 0.012 * front + 0.016 * hate, coral: 0.07 * before + 0.04 * ember, mintPos: [0.42, 0.46] }}
     >
       <Head
         pose={{
@@ -323,14 +344,16 @@ export const Voice3DRecordingStrip: React.FC<SceneProps> = ({ sceneFrames }) => 
       />
       <Glow pos={COCHLEA} size={1} color={CORAL} gain={0.12 * before + 0.6 * flash} />
       <Rings items={[...throatRings(t + 3, [1.4, 2.6], 0.25 * before), ...debris]} order={6} />
-      <Rings items={[...pulses]} />
-      {back > 0.02 ? (
-        <Phone position={add(PHONE_POS, [0, -1.6 * (1 - easeOutCubic(range(t, C.snap + 0.5, C.phone - 0.35))), 0])} rotation={PHONE_ROT} scale={0.72} play={play} level={play * beat} progress={range(t, C.phone, dur - 0.4)} />
+      <Rings items={pulses.map((p) => ({ ...p, gain: p.gain * sent }))} />
+      <Rings items={echo} order={0} />
+      {grow > 0 ? <Bars bars={note} /> : null}
+      {back > 0.02 && front < 0.5 ? (
+        <Phone position={add(PHONE_POS, [0, -1.6 * (1 - easeOutCubic(range(t, C.snap + 0.5, C.phone - 0.35))) - 2.4 * range(t, C.everyone + 0.7, C.ask - 0.6), 0])} rotation={PHONE_ROT} scale={0.72} play={play} level={play * beat} progress={range(t, C.phone, dur - 0.4)} />
       ) : null}
-      <Glow pos={speaker} size={0.7} color={MINT} gain={0.3 * play * beat + 0.7 * kick} order={21} />
+      <Glow pos={speaker} size={0.7} color={MINT} gain={(0.3 * play * beat + 0.7 * kick) * (1 - 0.6 * close) * (1 - range(t, C.everyone + 0.4, C.everyone + 0.9))} order={21} />
       <Strand
         geometry={wave}
-        look={{ color: M, core: lin(PEARL), gain: 1.25 * play, amp: 0.052, freq: 22, speed: 4.5, radius: 0.0078, harmonic: [0.35, 1.7], twist: Math.PI / 2, taper: [0.06, 0.12], reveal: [-0.1, 1.1 * reach] }}
+        look={{ color: M, core: lin(PEARL), gain: 1.25 * play * sent, amp: 0.052, freq: 22, speed: 4.5, radius: 0.0078, harmonic: [0.35, 1.7], twist: Math.PI / 2, taper: [0.06, 0.12], reveal: [-0.1, 1.1 * reach] }}
       />
       <Dust center={[0.5, 0, 1]} box={[7, 7, 7]} count={420} gain={clamp01(0.5)} />
     </VoiceStage>
