@@ -11,7 +11,7 @@
   "seamlessLoop": false,
   "autoSfx": false,
   "viralMotion": false,
-  "musicStyle": "tragic-requiem",
+  "musicStyle": "snowfall",
   "musicDucking": {
     "enabled": true,
     "normalVolume": 0.24,
@@ -744,5 +744,5 @@
     ]
   ],
   "voiceoverSrc": "audio/christmas-truce-1914-3d-voiceover.wav",
-  "musicSrc": "audio/christmas-truce-1914-3d-tragic-requiem.wav"
+  "musicSrc": "audio/christmas-truce-1914-3d-snowfall.wav"
 }

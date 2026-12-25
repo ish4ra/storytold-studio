@@ -18,6 +18,7 @@
 ## 2. Audio, Voice & Music
 
 - **No `ticking-doomsday`:** NEVER use `ticking-doomsday` unless explicitly requested by the owner.
+- **No `tragic-requiem`:** NEVER use, propose or preview `tragic-requiem`: the owner dislikes this track. The preset stays in the library only for older episodes.
 - **Music selection:** Choose from v4.0 cinema-grade music presets (or ultra-minimal/zero music for ASMR episodes) and generate 15s previews (`--preview-music` / `npm run gen:music-previews`) when needed.
 - **Voice variety & projection:** Vary narrator voice (`gemini` `Charon`/`Fenrir`/`Orus`, `elevenlabs`, or human `--provider external`) and `voiceStylePrompt` pacing/emphasis per genre. Keep vocal projection clear and resonant; avoid unintended full-video whispering.
 - **Procedural SFX (`scripts/sfx_generator.py` & `src/types/episode.ts`):** Maintain all 9 broadcast cues + 8 tactile 3D Engineering/Construction ASMR cues (`crisp-click`, `metal-clank`, `concrete-pour`, `stone-thud`, `cable-snap`, `hydraulic-hiss`, `glass-tap`, `gear-ratchet`).

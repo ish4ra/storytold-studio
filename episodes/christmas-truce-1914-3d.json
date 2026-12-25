@@ -11,7 +11,7 @@
   "seamlessLoop": false,
   "autoSfx": false,
   "viralMotion": false,
-  "musicStyle": "tragic-requiem",
+  "musicStyle": "snowfall",
   "musicDucking": { "enabled": true, "normalVolume": 0.24, "duckedVolume": 0.10 },
   "themePreset": "vintage-archive",
   "accentColor": "#F59E0B",
