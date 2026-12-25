@@ -13,6 +13,7 @@
     "thumbs:halfbrain": "remotion still src/index.ts StoryTold-Thumb-HalfBrain-YT out/half-brain-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-HalfBrain-TikTok out/half-brain-thumb-tiktok.png",
     "thumbs:cable": "remotion still src/index.ts StoryTold-Thumb-SubseaCables-YT out/subsea-cables-asmr-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-SubseaCables-TikTok out/subsea-cables-asmr-thumb-tiktok.png",
     "thumbs:voice": "remotion still src/index.ts StoryTold-Thumb-RecordedVoice-YT out/recorded-voice-asmr-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-RecordedVoice-TikTok out/recorded-voice-asmr-thumb-tiktok.png",
+    "thumbs:truce": "remotion still src/index.ts StoryTold-Thumb-ChristmasTruce-YT out/christmas-truce-1914-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-ChristmasTruce-TikTok out/christmas-truce-1914-thumb-tiktok.png",
     "gen:sfx": ".venv/bin/python scripts/sfx_generator.py",
     "gen:music-previews": ".venv/bin/python scripts/music_library.py --preview",
     "backup": "python3 scripts/backup_snapshot.py",

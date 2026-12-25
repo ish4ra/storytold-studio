@@ -51,8 +51,8 @@ export const HudChrome: React.FC<{
   // ---------------- v4 cinematic identities ----------------
   // Crisp 3D stage-label scenes stay clean: no sepia paper tone, no grain
   const cleanStage = Boolean(getStageLabel(activeScene));
-  // A stray vertical film scratch reads as a render glitch over the clean halfbrain3d / voice3d stages
-  const scratches = !(activeScene?.type === 'animated-scene' && /^(halfbrain3d|voice3d)-/.test(activeScene.animationId));
+  // A stray vertical film scratch reads as a render glitch over the clean halfbrain3d / voice3d / truce3d stages
+  const scratches = !(activeScene?.type === 'animated-scene' && /^(halfbrain3d|voice3d|truce3d)-/.test(activeScene.animationId));
   // voice3d scenes cut on matched cameras: the bars ease in once, then hold steady across cuts
   const matchCut = activeScene?.type === 'animated-scene' && activeScene.animationId.startsWith('voice3d-');
   const vignetteAlpha = hud.vignette;

@@ -446,6 +446,36 @@ def apply_voice_tempo(
         return wf.getnframes() / float(wf.getframerate())
 
 
+def squeeze_dead_air(samples: np.ndarray, sr: int, longest: float = 1.1, keep: float = 0.55) -> np.ndarray:
+    """
+    Gemini TTS sometimes pads a good take with seconds (or minutes) of dead air. Shorten every
+    silence over `longest` seconds to `keep`, and drop stray clicks that follow the last sentence.
+    Takes without such gaps are returned untouched.
+    """
+    win = max(1, int(sr * 0.02))
+    n = len(samples) // win
+    if n < 2:
+        return samples
+    rms = np.sqrt((samples[: n * win].reshape(n, win) ** 2).mean(axis=1))
+    loud = np.flatnonzero(rms > max(0.004, float(rms.max()) * 0.02))
+    if len(loud) == 0:
+        return samples
+    limit = int(longest * sr / win)
+    runs = [r for r in np.split(loud, np.flatnonzero(np.diff(loud) > limit) + 1)]
+    while len(runs) > 1 and (runs[-1][-1] - runs[-1][0]) * win < 0.35 * sr:
+        runs.pop()
+    while len(runs) > 1 and (runs[0][-1] - runs[0][0]) * win < 0.35 * sr:
+        runs.pop(0)
+    tail = n - 1 - runs[-1][-1]
+    if len(runs) == 1 and tail <= limit and runs[0][0] <= limit:
+        return samples
+    pad = int(keep * sr / 2)
+    pieces = [samples[max(0, r[0] * win - pad) : min(len(samples), (r[-1] + 1) * win + pad)] for r in runs]
+    out = np.concatenate(pieces)
+    print(f"  [Gemini TTS] Removed dead air: {len(samples) / sr:.1f}s -> {len(out) / sr:.1f}s")
+    return out
+
+
 def synth_scene_gemini(
     text: str,
     voice: str,
@@ -465,6 +495,7 @@ def synth_scene_gemini(
     if cache_pcm.exists():
         print(f"  [Gemini TTS] Reusing cached take {cache_pcm.name}")
         samples = np.frombuffer(cache_pcm.read_bytes(), dtype="<i2").astype(np.float32) / 32768.0
+        samples = squeeze_dead_air(samples, 24000)
         write_float_mono_wav(samples, 24000, wav_path)
         dur = apply_voice_tempo(wav_path, tempo, ffmpeg_bin, ffmpeg_env)
         return dur, align_words_whisper(wav_path, text, dur)
@@ -547,6 +578,7 @@ def synth_scene_gemini(
     cache_pcm.write_bytes(pcm_raw)
     # Gemini 2.5 Flash TTS returns 24kHz 16-bit mono signed PCM
     samples = np.frombuffer(pcm_raw, dtype="<i2").astype(np.float32) / 32768.0
+    samples = squeeze_dead_air(samples, 24000)
     write_float_mono_wav(samples, 24000, wav_path)
     dur = apply_voice_tempo(wav_path, tempo, ffmpeg_bin, ffmpeg_env)
     words = align_words_whisper(wav_path, text, dur)

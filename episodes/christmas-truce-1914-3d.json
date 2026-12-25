@@ -1,0 +1,63 @@
+{
+  "id": "christmas-truce-1914-3d",
+  "channelName": "STORYTOLD",
+  "title": "The Night World War One Suddenly Stopped (Christmas 1914)",
+  "fps": 30,
+  "voiceProvider": "gemini",
+  "voice": "Charon",
+  "voiceStylePrompt": "Narrate like a deeply moving, warm, resonant Netflix historical documentary storyteller. Clear, crisp, heartfelt projection with gentle gravity and brief emotional pauses before the final question. Never whispered or breathy, never monotonous.",
+  "voiceTempo": 1.30,
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": false,
+  "viralMotion": false,
+  "musicStyle": "tragic-requiem",
+  "musicDucking": { "enabled": true, "normalVolume": 0.24, "duckedVolume": 0.10 },
+  "themePreset": "vintage-archive",
+  "accentColor": "#F59E0B",
+  "captionStyle": "cinema-serif",
+  "hudStyle": "minimal-cinema",
+  "scenes": [
+    {
+      "id": "scene-01-silence",
+      "type": "animated-scene",
+      "animationId": "truce3d-hook-candles",
+      "narration": "On Christmas Eve nineteen fourteen, one of the deadliest wars in history suddenly went silent, trench by trench.",
+      "sfx": [
+        { "type": "impact-boom", "atSceneSec": 0.05, "volume": 0.24 },
+        { "type": "crisp-click", "atSceneSec": 2.4, "volume": 0.28 }
+      ]
+    },
+    {
+      "id": "scene-02-silent-night",
+      "type": "animated-scene",
+      "animationId": "truce3d-carols-snow",
+      "narration": "Along the frozen trenches of Belgium, German soldiers placed tiny candlelit Christmas trees on the muddy walls and began singing Silent Night into the snow.",
+      "sfx": [{ "type": "glass-tap", "atSceneSec": 1.2, "volume": 0.22 }]
+    },
+    {
+      "id": "scene-03-unarmed",
+      "type": "animated-scene",
+      "animationId": "truce3d-no-mans-land",
+      "narration": "Across the barbed wire, British soldiers heard them and started singing back. By Christmas morning, roughly one hundred thousand enemies climbed out unarmed into the frost.",
+      "sfx": [
+        { "type": "stone-thud", "atSceneSec": 1.8, "volume": 0.26 },
+        { "type": "stone-thud", "atSceneSec": 3.2, "volume": 0.24 }
+      ]
+    },
+    {
+      "id": "scene-04-no-mans-land",
+      "type": "animated-scene",
+      "animationId": "truce3d-football-gifts",
+      "narration": "Men who were shooting at each other hours earlier shook hands, traded chocolate, and kicked a soccer ball across No Man's Land.",
+      "sfx": [{ "type": "stone-thud", "atSceneSec": 2.8, "volume": 0.30 }]
+    },
+    {
+      "id": "scene-05-next-morning",
+      "type": "animated-scene",
+      "animationId": "truce3d-candles-fade",
+      "narration": "High command quickly ordered the fighting to resume, and it never happened on that scale again. If you were in that trench, could you pull the trigger the next morning?",
+      "sfx": [{ "type": "riser", "atSceneSec": 0.2, "volume": 0.18 }]
+    }
+  ]
+}

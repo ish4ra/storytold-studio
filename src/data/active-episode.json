@@ -1,708 +1,748 @@
 {
-  "id": "recorded-voice-asmr-3d",
+  "id": "christmas-truce-1914-3d",
   "channelName": "STORYTOLD",
-  "title": "Why Your Own Recorded Voice Sounds So Weird to You",
+  "title": "The Night World War One Suddenly Stopped (Christmas 1914)",
   "fps": 30,
   "voiceProvider": "gemini",
-  "voice": "Orus",
-  "voiceStylePrompt": "Narrate like a crisp, lively, relatable science documentary host. Clear, resonant, conversational authority with energetic pacing and brief satisfying beats for acoustic sound effects. Never whispered, never slow or monotonous.",
-  "voiceTempo": 0.95,
+  "voice": "Charon",
+  "voiceStylePrompt": "Narrate like a deeply moving, warm, resonant Netflix historical documentary storyteller. Clear, crisp, heartfelt projection with gentle gravity and brief emotional pauses before the final question. Never whispered or breathy, never monotonous.",
+  "voiceTempo": 1.3,
   "pacing": "shorts",
   "seamlessLoop": false,
   "autoSfx": false,
   "viralMotion": false,
-  "musicStyle": "minimal-heartbeat-pad",
+  "musicStyle": "tragic-requiem",
   "musicDucking": {
     "enabled": true,
-    "normalVolume": 0.09,
-    "duckedVolume": 0.04
+    "normalVolume": 0.24,
+    "duckedVolume": 0.1
   },
-  "themePreset": "misty-mountain",
-  "accentColor": "#34D399",
-  "captionStyle": "bold-kinetic",
-  "hudStyle": "noir-cinema",
+  "themePreset": "vintage-archive",
+  "accentColor": "#F59E0B",
+  "captionStyle": "cinema-serif",
+  "hudStyle": "minimal-cinema",
   "scenes": [
     {
-      "id": "scene-01-hook",
+      "id": "scene-01-silence",
       "type": "animated-scene",
-      "animationId": "voice3d-hook-waveform",
+      "animationId": "truce3d-hook-candles",
+      "narration": "On Christmas Eve nineteen fourteen, one of the deadliest wars in history suddenly went silent, trench by trench.",
       "sfx": [
         {
-          "type": "crisp-click",
-          "atSceneSec": 0.15,
-          "volume": 0.44
+          "type": "impact-boom",
+          "atSceneSec": 0.05,
+          "volume": 0.24
         },
         {
-          "type": "glass-tap",
-          "atSceneSec": 2.2,
-          "volume": 0.36
+          "type": "crisp-click",
+          "atSceneSec": 2.4,
+          "volume": 0.28
         }
       ],
-      "narration": "Ever play back your own voice note and instantly cringe? There is a simple physical reason you hate how you sound.",
       "startSec": 0.0,
-      "endSec": 7.211,
-      "durationSec": 7.211
+      "endSec": 7.937,
+      "durationSec": 7.937
     },
     {
-      "id": "scene-02-air-path",
+      "id": "scene-02-silent-night",
       "type": "animated-scene",
-      "animationId": "voice3d-air-conduction",
+      "animationId": "truce3d-carols-snow",
+      "narration": "Along the frozen trenches of Belgium, German soldiers placed tiny candlelit Christmas trees on the muddy walls and began singing Silent Night into the snow.",
       "sfx": [
         {
           "type": "glass-tap",
-          "atSceneSec": 0.5,
-          "volume": 0.38
-        },
-        {
-          "type": "crisp-click",
-          "atSceneSec": 2.8,
-          "volume": 0.34
+          "atSceneSec": 1.2,
+          "volume": 0.22
         }
       ],
-      "narration": "When other people hear you speak, sound waves travel only through the air into their ears.",
-      "startSec": 7.211,
-      "endSec": 13.051,
-      "durationSec": 5.84
+      "startSec": 7.937,
+      "endSec": 18.658,
+      "durationSec": 10.721
     },
     {
-      "id": "scene-03-bone-path",
+      "id": "scene-03-unarmed",
       "type": "animated-scene",
-      "animationId": "voice3d-bone-conduction",
+      "animationId": "truce3d-no-mans-land",
+      "narration": "Across the barbed wire, British soldiers heard them and started singing back. By Christmas morning, roughly one hundred thousand enemies climbed out unarmed into the frost.",
       "sfx": [
         {
           "type": "stone-thud",
-          "atSceneSec": 0.8,
-          "volume": 0.42
+          "atSceneSec": 1.8,
+          "volume": 0.26
         },
         {
           "type": "stone-thud",
-          "atSceneSec": 3.4,
-          "volume": 0.4
-        }
-      ],
-      "narration": "When you speak, you hear two paths at once: sound through the air, plus vibrations traveling straight through the bones of your skull into your inner ear.",
-      "startSec": 13.051,
-      "endSec": 23.029,
-      "durationSec": 9.978
-    },
-    {
-      "id": "scene-04-bass-boost",
-      "type": "animated-scene",
-      "animationId": "voice3d-bass-boost",
-      "sfx": [
-        {
-          "type": "stone-thud",
-          "atSceneSec": 0.5,
-          "volume": 0.38
-        },
-        {
-          "type": "glass-tap",
-          "atSceneSec": 2.6,
-          "volume": 0.36
-        }
-      ],
-      "narration": "Your skull bones boost deeper bass frequencies, making your voice sound richer and warmer inside your own head.",
-      "startSec": 23.029,
-      "endSec": 29.946,
-      "durationSec": 6.917
-    },
-    {
-      "id": "scene-05-recording-truth",
-      "type": "animated-scene",
-      "animationId": "voice3d-recording-strip",
-      "sfx": [
-        {
-          "type": "cable-snap",
-          "atSceneSec": 0.4,
-          "volume": 0.44
-        },
-        {
-          "type": "crisp-click",
           "atSceneSec": 3.2,
-          "volume": 0.36
+          "volume": 0.24
         }
       ],
-      "narration": "A recording strips away that bone vibration completely, leaving the higher, thinner voice everyone else actually hears every day. Be honest: do you hate hearing your own voice?",
-      "startSec": 29.946,
-      "endSec": 41.108,
-      "durationSec": 11.162
+      "startSec": 18.658,
+      "endSec": 30.865,
+      "durationSec": 12.208
+    },
+    {
+      "id": "scene-04-no-mans-land",
+      "type": "animated-scene",
+      "animationId": "truce3d-football-gifts",
+      "narration": "Men who were shooting at each other hours earlier shook hands, traded chocolate, and kicked a soccer ball across No Man's Land.",
+      "sfx": [
+        {
+          "type": "stone-thud",
+          "atSceneSec": 2.8,
+          "volume": 0.3
+        }
+      ],
+      "startSec": 30.865,
+      "endSec": 38.877,
+      "durationSec": 8.012
+    },
+    {
+      "id": "scene-05-next-morning",
+      "type": "animated-scene",
+      "animationId": "truce3d-candles-fade",
+      "narration": "High command quickly ordered the fighting to resume, and it never happened on that scale again. If you were in that trench, could you pull the trigger the next morning?",
+      "sfx": [
+        {
+          "type": "riser",
+          "atSceneSec": 0.2,
+          "volume": 0.18
+        }
+      ],
+      "startSec": 38.877,
+      "endSec": 48.18,
+      "durationSec": 9.303
     }
   ],
-  "totalDurationSec": 41.108,
+  "totalDurationSec": 48.18,
   "words": [
     {
-      "word": "Ever",
+      "word": "On",
       "startSec": 0.06,
-      "endSec": 0.474
+      "endSec": 0.368
     },
     {
-      "word": "play",
-      "startSec": 0.474,
-      "endSec": 0.714
+      "word": "Christmas",
+      "startSec": 0.368,
+      "endSec": 0.688
     },
     {
-      "word": "back",
-      "startSec": 0.714,
-      "endSec": 0.994
+      "word": "Eve",
+      "startSec": 0.688,
+      "endSec": 1.148
     },
     {
-      "word": "your",
-      "startSec": 0.994,
-      "endSec": 1.294
+      "word": "nineteen",
+      "startSec": 1.688,
+      "endSec": 1.839
     },
     {
-      "word": "own",
-      "startSec": 1.294,
-      "endSec": 1.374
+      "word": "fourteen,",
+      "startSec": 1.839,
+      "endSec": 2.008
     },
     {
-      "word": "voice",
-      "startSec": 1.374,
-      "endSec": 1.694
-    },
-    {
-      "word": "note",
-      "startSec": 1.694,
-      "endSec": 2.034
-    },
-    {
-      "word": "and",
-      "startSec": 2.034,
-      "endSec": 2.514
-    },
-    {
-      "word": "instantly",
-      "startSec": 2.514,
-      "endSec": 2.914
-    },
-    {
-      "word": "cringe?",
-      "startSec": 2.914,
-      "endSec": 3.314
-    },
-    {
-      "word": "There",
-      "startSec": 3.914,
-      "endSec": 4.034
-    },
-    {
-      "word": "is",
-      "startSec": 4.034,
-      "endSec": 4.234
-    },
-    {
-      "word": "a",
-      "startSec": 4.234,
-      "endSec": 4.514
-    },
-    {
-      "word": "simple",
-      "startSec": 4.514,
-      "endSec": 4.854
-    },
-    {
-      "word": "physical",
-      "startSec": 4.874,
-      "endSec": 5.374
-    },
-    {
-      "word": "reason",
-      "startSec": 5.374,
-      "endSec": 5.834
-    },
-    {
-      "word": "you",
-      "startSec": 5.834,
-      "endSec": 6.114
-    },
-    {
-      "word": "hate",
-      "startSec": 6.114,
-      "endSec": 6.334
-    },
-    {
-      "word": "how",
-      "startSec": 6.334,
-      "endSec": 6.534
-    },
-    {
-      "word": "you",
-      "startSec": 6.534,
-      "endSec": 6.814
-    },
-    {
-      "word": "sound.",
-      "startSec": 6.814,
-      "endSec": 7.034
-    },
-    {
-      "word": "When",
-      "startSec": 7.211,
-      "endSec": 7.577
-    },
-    {
-      "word": "other",
-      "startSec": 7.577,
-      "endSec": 7.917
-    },
-    {
-      "word": "people",
-      "startSec": 7.917,
-      "endSec": 8.197
-    },
-    {
-      "word": "hear",
-      "startSec": 8.197,
-      "endSec": 8.517
-    },
-    {
-      "word": "you",
-      "startSec": 8.517,
-      "endSec": 8.757
-    },
-    {
-      "word": "speak,",
-      "startSec": 8.757,
-      "endSec": 9.417
-    },
-    {
-      "word": "sound",
-      "startSec": 9.837,
-      "endSec": 9.917
-    },
-    {
-      "word": "waves",
-      "startSec": 9.877,
-      "endSec": 10.217
-    },
-    {
-      "word": "travel",
-      "startSec": 10.217,
-      "endSec": 10.657
-    },
-    {
-      "word": "only",
-      "startSec": 10.657,
-      "endSec": 11.097
-    },
-    {
-      "word": "through",
-      "startSec": 11.097,
-      "endSec": 11.437
-    },
-    {
-      "word": "the",
-      "startSec": 11.437,
-      "endSec": 11.637
-    },
-    {
-      "word": "air",
-      "startSec": 11.637,
-      "endSec": 11.937
-    },
-    {
-      "word": "into",
-      "startSec": 11.937,
-      "endSec": 12.257
-    },
-    {
-      "word": "their",
-      "startSec": 12.257,
-      "endSec": 12.537
-    },
-    {
-      "word": "ears.",
-      "startSec": 12.537,
-      "endSec": 12.857
-    },
-    {
-      "word": "When",
-      "startSec": 13.051,
-      "endSec": 13.356
-    },
-    {
-      "word": "you",
-      "startSec": 13.356,
-      "endSec": 13.636
-    },
-    {
-      "word": "speak,",
-      "startSec": 13.636,
-      "endSec": 14.016
-    },
-    {
-      "word": "you",
-      "startSec": 14.316,
-      "endSec": 14.476
-    },
-    {
-      "word": "hear",
-      "startSec": 14.476,
-      "endSec": 14.776
-    },
-    {
-      "word": "two",
-      "startSec": 14.776,
-      "endSec": 15.196
-    },
-    {
-      "word": "paths",
-      "startSec": 15.196,
-      "endSec": 15.516
-    },
-    {
-      "word": "at",
-      "startSec": 15.516,
-      "endSec": 15.796
-    },
-    {
-      "word": "once:",
-      "startSec": 15.796,
-      "endSec": 16.316
-    },
-    {
-      "word": "sound",
-      "startSec": 16.936,
-      "endSec": 17.016
-    },
-    {
-      "word": "through",
-      "startSec": 16.976,
-      "endSec": 17.216
-    },
-    {
-      "word": "the",
-      "startSec": 17.216,
-      "endSec": 17.416
-    },
-    {
-      "word": "air,",
-      "startSec": 17.416,
-      "endSec": 17.716
-    },
-    {
-      "word": "plus",
-      "startSec": 17.936,
-      "endSec": 18.316
-    },
-    {
-      "word": "vibrations",
-      "startSec": 18.316,
-      "endSec": 19.056
-    },
-    {
-      "word": "traveling",
-      "startSec": 19.056,
-      "endSec": 19.556
-    },
-    {
-      "word": "straight",
-      "startSec": 19.556,
-      "endSec": 20.076
-    },
-    {
-      "word": "through",
-      "startSec": 20.076,
-      "endSec": 20.316
-    },
-    {
-      "word": "the",
-      "startSec": 20.316,
-      "endSec": 20.476
-    },
-    {
-      "word": "bones",
-      "startSec": 20.476,
-      "endSec": 20.736
+      "word": "one",
+      "startSec": 2.648,
+      "endSec": 2.728
     },
     {
       "word": "of",
-      "startSec": 20.736,
-      "endSec": 20.896
-    },
-    {
-      "word": "your",
-      "startSec": 20.896,
-      "endSec": 21.156
-    },
-    {
-      "word": "skull",
-      "startSec": 21.156,
-      "endSec": 21.616
-    },
-    {
-      "word": "into",
-      "startSec": 21.616,
-      "endSec": 22.076
-    },
-    {
-      "word": "your",
-      "startSec": 22.076,
-      "endSec": 22.356
-    },
-    {
-      "word": "inner",
-      "startSec": 22.356,
-      "endSec": 22.596
-    },
-    {
-      "word": "ear.",
-      "startSec": 22.596,
-      "endSec": 22.856
-    },
-    {
-      "word": "Your",
-      "startSec": 23.029,
-      "endSec": 23.462
-    },
-    {
-      "word": "skull",
-      "startSec": 23.462,
-      "endSec": 23.742
-    },
-    {
-      "word": "bones",
-      "startSec": 23.742,
-      "endSec": 24.062
-    },
-    {
-      "word": "boost",
-      "startSec": 24.062,
-      "endSec": 24.602
-    },
-    {
-      "word": "deeper",
-      "startSec": 24.602,
-      "endSec": 25.102
-    },
-    {
-      "word": "bass",
-      "startSec": 25.102,
-      "endSec": 25.422
-    },
-    {
-      "word": "frequencies,",
-      "startSec": 25.422,
-      "endSec": 26.002
-    },
-    {
-      "word": "making",
-      "startSec": 26.562,
-      "endSec": 26.642
-    },
-    {
-      "word": "your",
-      "startSec": 26.642,
-      "endSec": 26.942
-    },
-    {
-      "word": "voice",
-      "startSec": 26.942,
-      "endSec": 27.182
-    },
-    {
-      "word": "sound",
-      "startSec": 27.182,
-      "endSec": 27.502
-    },
-    {
-      "word": "richer",
-      "startSec": 27.502,
-      "endSec": 27.802
-    },
-    {
-      "word": "and",
-      "startSec": 27.802,
-      "endSec": 28.362
-    },
-    {
-      "word": "warmer",
-      "startSec": 28.362,
-      "endSec": 28.602
-    },
-    {
-      "word": "inside",
-      "startSec": 28.602,
-      "endSec": 29.142
-    },
-    {
-      "word": "your",
-      "startSec": 29.142,
-      "endSec": 29.382
-    },
-    {
-      "word": "own",
-      "startSec": 29.382,
-      "endSec": 29.602
-    },
-    {
-      "word": "head.",
-      "startSec": 29.602,
-      "endSec": 29.822
-    },
-    {
-      "word": "A",
-      "startSec": 29.946,
-      "endSec": 30.292
-    },
-    {
-      "word": "recording",
-      "startSec": 30.292,
-      "endSec": 30.672
-    },
-    {
-      "word": "strips",
-      "startSec": 30.672,
-      "endSec": 31.152
-    },
-    {
-      "word": "away",
-      "startSec": 31.152,
-      "endSec": 31.432
-    },
-    {
-      "word": "that",
-      "startSec": 31.432,
-      "endSec": 31.732
-    },
-    {
-      "word": "bone",
-      "startSec": 31.732,
-      "endSec": 32.012
-    },
-    {
-      "word": "vibration",
-      "startSec": 32.012,
-      "endSec": 32.492
-    },
-    {
-      "word": "completely,",
-      "startSec": 32.492,
-      "endSec": 33.252
-    },
-    {
-      "word": "leaving",
-      "startSec": 33.712,
-      "endSec": 33.812
+      "startSec": 2.728,
+      "endSec": 2.848
     },
     {
       "word": "the",
-      "startSec": 33.812,
-      "endSec": 34.212
+      "startSec": 2.848,
+      "endSec": 3.068
     },
     {
-      "word": "higher,",
-      "startSec": 34.212,
-      "endSec": 34.552
+      "word": "deadliest",
+      "startSec": 3.068,
+      "endSec": 3.348
     },
     {
-      "word": "thinner",
-      "startSec": 34.632,
-      "endSec": 34.812
+      "word": "wars",
+      "startSec": 3.348,
+      "endSec": 3.768
     },
     {
-      "word": "voice",
-      "startSec": 34.812,
-      "endSec": 35.332
+      "word": "in",
+      "startSec": 3.768,
+      "endSec": 4.008
     },
     {
-      "word": "everyone",
-      "startSec": 35.332,
-      "endSec": 35.652
+      "word": "history",
+      "startSec": 4.008,
+      "endSec": 4.548
     },
     {
-      "word": "else",
-      "startSec": 35.652,
-      "endSec": 36.032
+      "word": "suddenly",
+      "startSec": 4.548,
+      "endSec": 5.068
     },
     {
-      "word": "actually",
-      "startSec": 36.032,
-      "endSec": 36.472
+      "word": "went",
+      "startSec": 5.068,
+      "endSec": 5.368
     },
     {
-      "word": "hears",
-      "startSec": 36.472,
-      "endSec": 36.832
+      "word": "silent,",
+      "startSec": 5.368,
+      "endSec": 5.828
     },
     {
-      "word": "every",
-      "startSec": 36.832,
-      "endSec": 37.152
+      "word": "trench",
+      "startSec": 6.228,
+      "endSec": 6.488
     },
     {
-      "word": "day.",
-      "startSec": 37.152,
-      "endSec": 37.652
+      "word": "by",
+      "startSec": 6.488,
+      "endSec": 6.848
     },
     {
-      "word": "Be",
-      "startSec": 37.972,
-      "endSec": 38.152
+      "word": "trench.",
+      "startSec": 6.848,
+      "endSec": 7.108
     },
     {
-      "word": "honest:",
-      "startSec": 38.152,
-      "endSec": 38.452
+      "word": "Along",
+      "startSec": 7.937,
+      "endSec": 8.403
     },
     {
-      "word": "do",
-      "startSec": 38.912,
-      "endSec": 38.992
+      "word": "the",
+      "startSec": 8.403,
+      "endSec": 8.743
+    },
+    {
+      "word": "frozen",
+      "startSec": 8.743,
+      "endSec": 9.103
+    },
+    {
+      "word": "trenches",
+      "startSec": 9.103,
+      "endSec": 9.543
+    },
+    {
+      "word": "of",
+      "startSec": 9.543,
+      "endSec": 10.463
+    },
+    {
+      "word": "Belgium,",
+      "startSec": 10.463,
+      "endSec": 10.543
+    },
+    {
+      "word": "German",
+      "startSec": 10.863,
+      "endSec": 11.063
+    },
+    {
+      "word": "soldiers",
+      "startSec": 11.063,
+      "endSec": 11.563
+    },
+    {
+      "word": "placed",
+      "startSec": 11.563,
+      "endSec": 12.063
+    },
+    {
+      "word": "tiny",
+      "startSec": 12.063,
+      "endSec": 12.623
+    },
+    {
+      "word": "candlelit",
+      "startSec": 12.623,
+      "endSec": 13.263
+    },
+    {
+      "word": "Christmas",
+      "startSec": 13.263,
+      "endSec": 13.603
+    },
+    {
+      "word": "trees",
+      "startSec": 13.603,
+      "endSec": 14.023
+    },
+    {
+      "word": "on",
+      "startSec": 14.023,
+      "endSec": 14.323
+    },
+    {
+      "word": "the",
+      "startSec": 14.323,
+      "endSec": 14.503
+    },
+    {
+      "word": "muddy",
+      "startSec": 14.503,
+      "endSec": 14.603
+    },
+    {
+      "word": "walls",
+      "startSec": 14.603,
+      "endSec": 15.063
+    },
+    {
+      "word": "and",
+      "startSec": 15.063,
+      "endSec": 15.663
+    },
+    {
+      "word": "began",
+      "startSec": 15.663,
+      "endSec": 16.103
+    },
+    {
+      "word": "singing",
+      "startSec": 16.103,
+      "endSec": 16.663
+    },
+    {
+      "word": "Silent",
+      "startSec": 16.663,
+      "endSec": 17.143
+    },
+    {
+      "word": "Night",
+      "startSec": 17.143,
+      "endSec": 17.783
+    },
+    {
+      "word": "into",
+      "startSec": 17.783,
+      "endSec": 18.123
+    },
+    {
+      "word": "the",
+      "startSec": 18.123,
+      "endSec": 18.343
+    },
+    {
+      "word": "snow.",
+      "startSec": 18.343,
+      "endSec": 18.538
+    },
+    {
+      "word": "Across",
+      "startSec": 18.658,
+      "endSec": 19.162
+    },
+    {
+      "word": "the",
+      "startSec": 19.162,
+      "endSec": 19.422
+    },
+    {
+      "word": "barbed",
+      "startSec": 19.422,
+      "endSec": 19.722
+    },
+    {
+      "word": "wire,",
+      "startSec": 19.722,
+      "endSec": 20.202
+    },
+    {
+      "word": "British",
+      "startSec": 20.542,
+      "endSec": 20.702
+    },
+    {
+      "word": "soldiers",
+      "startSec": 20.702,
+      "endSec": 21.062
+    },
+    {
+      "word": "heard",
+      "startSec": 21.062,
+      "endSec": 21.402
+    },
+    {
+      "word": "them",
+      "startSec": 21.402,
+      "endSec": 22.042
+    },
+    {
+      "word": "and",
+      "startSec": 22.042,
+      "endSec": 22.282
+    },
+    {
+      "word": "started",
+      "startSec": 22.282,
+      "endSec": 22.522
+    },
+    {
+      "word": "singing",
+      "startSec": 22.522,
+      "endSec": 22.902
+    },
+    {
+      "word": "back.",
+      "startSec": 22.902,
+      "endSec": 23.422
+    },
+    {
+      "word": "By",
+      "startSec": 23.682,
+      "endSec": 23.862
+    },
+    {
+      "word": "Christmas",
+      "startSec": 23.862,
+      "endSec": 24.122
+    },
+    {
+      "word": "morning,",
+      "startSec": 24.122,
+      "endSec": 24.602
+    },
+    {
+      "word": "roughly",
+      "startSec": 25.142,
+      "endSec": 25.222
+    },
+    {
+      "word": "one",
+      "startSec": 25.182,
+      "endSec": 25.362
+    },
+    {
+      "word": "hundred",
+      "startSec": 25.362,
+      "endSec": 25.782
+    },
+    {
+      "word": "thousand",
+      "startSec": 25.782,
+      "endSec": 26.262
+    },
+    {
+      "word": "enemies",
+      "startSec": 26.262,
+      "endSec": 26.662
+    },
+    {
+      "word": "climbed",
+      "startSec": 26.662,
+      "endSec": 27.102
+    },
+    {
+      "word": "out",
+      "startSec": 27.102,
+      "endSec": 27.802
+    },
+    {
+      "word": "unarmed",
+      "startSec": 27.882,
+      "endSec": 28.242
+    },
+    {
+      "word": "into",
+      "startSec": 28.762,
+      "endSec": 28.842
+    },
+    {
+      "word": "the",
+      "startSec": 28.842,
+      "endSec": 29.042
+    },
+    {
+      "word": "frost.",
+      "startSec": 29.042,
+      "endSec": 29.382
+    },
+    {
+      "word": "Men",
+      "startSec": 30.865,
+      "endSec": 31.346
+    },
+    {
+      "word": "who",
+      "startSec": 31.346,
+      "endSec": 31.506
+    },
+    {
+      "word": "were",
+      "startSec": 31.506,
+      "endSec": 31.766
+    },
+    {
+      "word": "shooting",
+      "startSec": 31.766,
+      "endSec": 32.026
+    },
+    {
+      "word": "at",
+      "startSec": 32.026,
+      "endSec": 32.206
+    },
+    {
+      "word": "each",
+      "startSec": 32.206,
+      "endSec": 32.386
+    },
+    {
+      "word": "other",
+      "startSec": 32.386,
+      "endSec": 32.686
+    },
+    {
+      "word": "hours",
+      "startSec": 32.686,
+      "endSec": 33.106
+    },
+    {
+      "word": "earlier",
+      "startSec": 33.106,
+      "endSec": 33.646
+    },
+    {
+      "word": "shook",
+      "startSec": 33.646,
+      "endSec": 34.266
+    },
+    {
+      "word": "hands,",
+      "startSec": 34.266,
+      "endSec": 34.846
+    },
+    {
+      "word": "traded",
+      "startSec": 35.206,
+      "endSec": 35.386
+    },
+    {
+      "word": "chocolate,",
+      "startSec": 35.386,
+      "endSec": 35.766
+    },
+    {
+      "word": "and",
+      "startSec": 36.366,
+      "endSec": 36.586
+    },
+    {
+      "word": "kicked",
+      "startSec": 36.586,
+      "endSec": 36.666
+    },
+    {
+      "word": "a",
+      "startSec": 36.666,
+      "endSec": 36.966
+    },
+    {
+      "word": "soccer",
+      "startSec": 36.966,
+      "endSec": 37.086
+    },
+    {
+      "word": "ball",
+      "startSec": 37.086,
+      "endSec": 37.486
+    },
+    {
+      "word": "across",
+      "startSec": 37.486,
+      "endSec": 37.966
+    },
+    {
+      "word": "No",
+      "startSec": 37.966,
+      "endSec": 38.226
+    },
+    {
+      "word": "Man's",
+      "startSec": 38.226,
+      "endSec": 38.506
+    },
+    {
+      "word": "Land.",
+      "startSec": 38.506,
+      "endSec": 38.757
+    },
+    {
+      "word": "High",
+      "startSec": 38.877,
+      "endSec": 39.198
+    },
+    {
+      "word": "command",
+      "startSec": 39.198,
+      "endSec": 39.558
+    },
+    {
+      "word": "quickly",
+      "startSec": 39.558,
+      "endSec": 40.058
+    },
+    {
+      "word": "ordered",
+      "startSec": 40.058,
+      "endSec": 40.258
+    },
+    {
+      "word": "the",
+      "startSec": 40.258,
+      "endSec": 40.698
+    },
+    {
+      "word": "fighting",
+      "startSec": 40.698,
+      "endSec": 40.778
+    },
+    {
+      "word": "to",
+      "startSec": 40.698,
+      "endSec": 40.938
+    },
+    {
+      "word": "resume,",
+      "startSec": 40.938,
+      "endSec": 41.218
+    },
+    {
+      "word": "and",
+      "startSec": 41.698,
+      "endSec": 41.778
+    },
+    {
+      "word": "it",
+      "startSec": 41.778,
+      "endSec": 41.938
+    },
+    {
+      "word": "never",
+      "startSec": 41.938,
+      "endSec": 42.178
+    },
+    {
+      "word": "happened",
+      "startSec": 42.178,
+      "endSec": 42.518
+    },
+    {
+      "word": "on",
+      "startSec": 42.518,
+      "endSec": 42.758
+    },
+    {
+      "word": "that",
+      "startSec": 42.758,
+      "endSec": 42.998
+    },
+    {
+      "word": "scale",
+      "startSec": 42.998,
+      "endSec": 43.198
+    },
+    {
+      "word": "again.",
+      "startSec": 43.198,
+      "endSec": 43.898
+    },
+    {
+      "word": "If",
+      "startSec": 44.338,
+      "endSec": 44.498
     },
     {
       "word": "you",
-      "startSec": 38.952,
-      "endSec": 39.192
+      "startSec": 44.498,
+      "endSec": 44.658
     },
     {
-      "word": "hate",
-      "startSec": 39.192,
-      "endSec": 39.452
+      "word": "were",
+      "startSec": 44.658,
+      "endSec": 44.818
     },
     {
-      "word": "hearing",
-      "startSec": 39.452,
-      "endSec": 39.712
+      "word": "in",
+      "startSec": 44.818,
+      "endSec": 44.918
     },
     {
-      "word": "your",
-      "startSec": 39.712,
-      "endSec": 39.992
+      "word": "that",
+      "startSec": 44.918,
+      "endSec": 45.098
     },
     {
-      "word": "own",
-      "startSec": 39.992,
-      "endSec": 40.092
+      "word": "trench,",
+      "startSec": 45.098,
+      "endSec": 45.418
     },
     {
-      "word": "voice?",
-      "startSec": 40.092,
-      "endSec": 40.332
+      "word": "could",
+      "startSec": 45.898,
+      "endSec": 46.078
+    },
+    {
+      "word": "you",
+      "startSec": 46.078,
+      "endSec": 46.278
+    },
+    {
+      "word": "pull",
+      "startSec": 46.278,
+      "endSec": 46.398
+    },
+    {
+      "word": "the",
+      "startSec": 46.398,
+      "endSec": 46.598
+    },
+    {
+      "word": "trigger",
+      "startSec": 46.598,
+      "endSec": 46.738
+    },
+    {
+      "word": "the",
+      "startSec": 46.738,
+      "endSec": 47.038
+    },
+    {
+      "word": "next",
+      "startSec": 47.038,
+      "endSec": 47.218
+    },
+    {
+      "word": "morning?",
+      "startSec": 47.218,
+      "endSec": 47.378
     }
   ],
   "speechIntervals": [
     [
       0.06,
-      7.091
+      7.817
     ],
     [
-      7.211,
-      12.931
+      7.937,
+      18.538
     ],
     [
-      13.051,
-      22.909
+      18.658,
+      30.745
     ],
     [
-      23.029,
-      29.826
+      30.865,
+      38.757
     ],
     [
-      29.946,
-      40.358
+      38.877,
+      47.43
     ]
   ],
-  "voiceoverSrc": "audio/recorded-voice-asmr-3d-voiceover.wav",
-  "musicSrc": "audio/recorded-voice-asmr-3d-minimal-heartbeat-pad.wav"
+  "voiceoverSrc": "audio/christmas-truce-1914-3d-voiceover.wav",
+  "musicSrc": "audio/christmas-truce-1914-3d-tragic-requiem.wav"
 }

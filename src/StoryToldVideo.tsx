@@ -235,8 +235,11 @@ const StoryToldVideoInner: React.FC<{
 
   const musicStartFrame = Math.round((episode.musicStartSec ?? 0) * fps);
 
+  // truce3d fades dip to its own frozen midnight, not the theme's warm brown
+  const isTruce = episode.scenes.every((s) => s.type === 'animated-scene' && s.animationId.startsWith('truce3d-'));
+
   return (
-    <AbsoluteFill style={{ backgroundColor: theme.bg }}>
+    <AbsoluteFill style={{ backgroundColor: isTruce ? '#060B14' : theme.bg }}>
       {/* Narration Track */}
       {episode.voiceoverSrc ? (
         <Audio src={staticFile(episode.voiceoverSrc)} volume={1.0} />

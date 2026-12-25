@@ -14,6 +14,7 @@ import { CofferdamThumb, CofferdamThumbProps } from './components/animations/cof
 import { SubseaCablesThumb, SubseaCablesThumbProps } from './components/animations/cable3d';
 import { RecordedVoiceThumb, RecordedVoiceThumbProps } from './components/animations/voice3d';
 import { HalfBrainThumb, HalfBrainThumbProps } from './components/animations/halfbrain3d';
+import { ChristmasTruceThumb, ChristmasTruceThumbProps } from './components/animations/truce3d';
 import { EpisodeConfig } from './types/episode';
 import activeEpisodeRaw from './data/active-episode.json';
 import fischerManifestRaw from './data/fischer-aura-manifest.json';
@@ -249,6 +250,20 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ variant: 'tiktok' } satisfies RecordedVoiceThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-ChristmasTruce-YT"
+        component={ChristmasTruceThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'yt' } satisfies ChristmasTruceThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-ChristmasTruce-TikTok"
+        component={ChristmasTruceThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'tiktok' } satisfies ChristmasTruceThumbProps}
       />
     </>
   );

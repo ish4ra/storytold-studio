@@ -80,6 +80,13 @@ import {
   Voice3DHookWaveform,
   Voice3DRecordingStrip,
 } from '../animations/voice3d';
+import {
+  Truce3DCandlesFade,
+  Truce3DCarolsSnow,
+  Truce3DFootballGifts,
+  Truce3DHookCandles,
+  Truce3DNoMansLand,
+} from '../animations/truce3d';
 import { useStoryTheme } from '../../theme';
 import { useHud } from '../../hud';
 import { SceneHeadline } from '../hud/SceneHeadline';
@@ -152,6 +159,12 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'voice3d-bone-conduction': Voice3DBoneConduction,
   'voice3d-bass-boost': Voice3DBassBoost,
   'voice3d-recording-strip': Voice3DRecordingStrip,
+  // Christmas Truce 1914: pure @remotion/three midnight snow & candlelight scenes
+  'truce3d-hook-candles': Truce3DHookCandles,
+  'truce3d-carols-snow': Truce3DCarolsSnow,
+  'truce3d-no-mans-land': Truce3DNoMansLand,
+  'truce3d-football-gifts': Truce3DFootballGifts,
+  'truce3d-candles-fade': Truce3DCandlesFade,
 };
 
 export const AnimatedStoryScene: React.FC<{
