@@ -51,8 +51,8 @@ const SceneWrapper: React.FC<{
 
   // Snappier 5-frame crossfade for viral Shorts vs 12-frame cinematic dissolve for long-form
   const transFrames = isShortsPacing ? 5 : 12;
-  // voice3d scenes match cameras across their cuts, so a dip to black would only break the move
-  const matchCut = scene.type === 'animated-scene' && scene.animationId.startsWith('voice3d-');
+  // voice3d scenes match cameras across their cuts and vault3d scenes hard cut on the beat: no dip to black
+  const matchCut = scene.type === 'animated-scene' && /^(voice3d|vault3d)-/.test(scene.animationId);
 
   const fadeIn = isFirst || matchCut
     ? 1
@@ -360,6 +360,7 @@ export const StoryToldVideo: React.FC<{
       preset={episode.themePreset || 'modern-radar'}
       accentOverride={episode.accentColor}
       captionStyleOverride={episode.captionStyle}
+      captionPillAccent={episode.captionPillAccent}
       hudStyle={resolveHudStyle(episode)}
     >
       <StoryToldVideoInner

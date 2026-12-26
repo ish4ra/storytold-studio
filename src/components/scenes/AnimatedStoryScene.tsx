@@ -87,6 +87,13 @@ import {
   Truce3DHookCandles,
   Truce3DNoMansLand,
 } from '../animations/truce3d';
+import {
+  Vault3DGlassRelocker,
+  Vault3DHookShatter,
+  Vault3DLockingBolts,
+  Vault3DSealedForever,
+  Vault3DTripleTimelock,
+} from '../animations/vault3d';
 import { useStoryTheme } from '../../theme';
 import { useHud } from '../../hud';
 import { SceneHeadline } from '../hud/SceneHeadline';
@@ -165,6 +172,12 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'truce3d-no-mans-land': Truce3DNoMansLand,
   'truce3d-football-gifts': Truce3DFootballGifts,
   'truce3d-candles-fade': Truce3DCandlesFade,
+  // Bank vault glass relocker: pure @remotion/three brushed titanium & emerald glass scenes
+  'vault3d-hook-shatter': Vault3DHookShatter,
+  'vault3d-locking-bolts': Vault3DLockingBolts,
+  'vault3d-triple-timelock': Vault3DTripleTimelock,
+  'vault3d-glass-relocker': Vault3DGlassRelocker,
+  'vault3d-sealed-forever': Vault3DSealedForever,
 };
 
 export const AnimatedStoryScene: React.FC<{

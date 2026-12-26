@@ -1,748 +1,774 @@
 {
-  "id": "christmas-truce-1914-3d",
+  "id": "bank-vault-glass-trap-asmr-3d",
   "channelName": "STORYTOLD",
-  "title": "The Night World War One Suddenly Stopped (Christmas 1914)",
+  "title": "The Secret Glass Trap Inside a Bank Vault Door",
   "fps": 30,
   "voiceProvider": "gemini",
-  "voice": "Charon",
-  "voiceStylePrompt": "Narrate like a deeply moving, warm, resonant Netflix historical documentary storyteller. Clear, crisp, heartfelt projection with gentle gravity and brief emotional pauses before the final question. Never whispered or breathy, never monotonous.",
-  "voiceTempo": 1.3,
+  "voice": "Fenrir",
+  "voiceStylePrompt": "Narrate like a crisp, authoritative, high-energy engineering documentary host. Clear, punchy, resonant projection with satisfying rhythmic pauses right before key mechanical sound effects. Never whispered, never slow or monotonous.",
+  "voiceTempo": 1.04,
   "pacing": "shorts",
   "seamlessLoop": false,
   "autoSfx": false,
   "viralMotion": false,
-  "musicStyle": "snowfall",
+  "musicStyle": "cold-war-tension",
   "musicDucking": {
     "enabled": true,
-    "normalVolume": 0.24,
-    "duckedVolume": 0.1
+    "normalVolume": 0.1,
+    "duckedVolume": 0.04
   },
-  "themePreset": "vintage-archive",
-  "accentColor": "#F59E0B",
-  "captionStyle": "cinema-serif",
-  "hudStyle": "minimal-cinema",
+  "themePreset": "modern-radar",
+  "accentColor": "#10B981",
+  "captionStyle": "editorial-highlight",
+  "captionPillAccent": true,
+  "hudStyle": "netflix-doc",
   "scenes": [
     {
-      "id": "scene-01-silence",
+      "id": "scene-01-hook",
       "type": "animated-scene",
-      "animationId": "truce3d-hook-candles",
-      "narration": "On Christmas Eve nineteen fourteen, one of the deadliest wars in history suddenly went silent, trench by trench.",
-      "sfx": [
-        {
-          "type": "impact-boom",
-          "atSceneSec": 0.05,
-          "volume": 0.24
-        },
-        {
-          "type": "crisp-click",
-          "atSceneSec": 2.4,
-          "volume": 0.28
-        }
-      ],
-      "startSec": 0.0,
-      "endSec": 7.937,
-      "durationSec": 7.937
-    },
-    {
-      "id": "scene-02-silent-night",
-      "type": "animated-scene",
-      "animationId": "truce3d-carols-snow",
-      "narration": "Along the frozen trenches of Belgium, German soldiers placed tiny candlelit Christmas trees on the muddy walls and began singing Silent Night into the snow.",
+      "animationId": "vault3d-hook-shatter",
+      "locationTag": "SECRET GLASS RELOCKER",
       "sfx": [
         {
           "type": "glass-tap",
-          "atSceneSec": 1.2,
-          "volume": 0.22
+          "atSceneSec": 0.25,
+          "volume": 0.46
+        },
+        {
+          "type": "cable-snap",
+          "atSceneSec": 1.1,
+          "volume": 0.44
+        },
+        {
+          "type": "metal-clank",
+          "atSceneSec": 1.7,
+          "volume": 0.48
         }
       ],
-      "startSec": 7.937,
-      "endSec": 18.658,
-      "durationSec": 10.721
+      "narration": "Inside some bank vault doors hides a secret pane of glass. If a thief cracks it, the vault jams itself shut.",
+      "startSec": 0.0,
+      "endSec": 7.764,
+      "durationSec": 7.764
     },
     {
-      "id": "scene-03-unarmed",
+      "id": "scene-02-bolts",
       "type": "animated-scene",
-      "animationId": "truce3d-no-mans-land",
-      "narration": "Across the barbed wire, British soldiers heard them and started singing back. By Christmas morning, roughly one hundred thousand enemies climbed out unarmed into the frost.",
+      "animationId": "vault3d-locking-bolts",
+      "locationTag": "ARMORED LOCKING BOLTS",
       "sfx": [
         {
-          "type": "stone-thud",
-          "atSceneSec": 1.8,
-          "volume": 0.26
+          "type": "gear-ratchet",
+          "atSceneSec": 0.4,
+          "volume": 0.44
+        },
+        {
+          "type": "metal-clank",
+          "atSceneSec": 2.2,
+          "volume": 0.5
         },
         {
           "type": "stone-thud",
-          "atSceneSec": 3.2,
-          "volume": 0.24
+          "atSceneSec": 3.4,
+          "volume": 0.42
         }
       ],
-      "startSec": 18.658,
-      "endSec": 30.865,
-      "durationSec": 12.208
+      "narration": "First, turning the steel wheel drives heavy solid steel bolts deep into the armored frame on every side.",
+      "startSec": 7.764,
+      "endSec": 15.282,
+      "durationSec": 7.518
     },
     {
-      "id": "scene-04-no-mans-land",
+      "id": "scene-03-timelock",
       "type": "animated-scene",
-      "animationId": "truce3d-football-gifts",
-      "narration": "Men who were shooting at each other hours earlier shook hands, traded chocolate, and kicked a soccer ball across No Man's Land.",
+      "animationId": "vault3d-triple-timelock",
+      "locationTag": "TRIPLE MECHANICAL TIME LOCK",
       "sfx": [
         {
-          "type": "stone-thud",
-          "atSceneSec": 2.8,
-          "volume": 0.3
+          "type": "crisp-click",
+          "atSceneSec": 0.5,
+          "volume": 0.42
+        },
+        {
+          "type": "gear-ratchet",
+          "atSceneSec": 2.0,
+          "volume": 0.4
+        },
+        {
+          "type": "crisp-click",
+          "atSceneSec": 3.8,
+          "volume": 0.42
         }
       ],
-      "startSec": 30.865,
-      "endSec": 38.877,
-      "durationSec": 8.012
+      "narration": "Behind the dials sits a triple mechanical time lock using three watch movements. Until the timer expires, not even the bank manager with the code can open it.",
+      "startSec": 15.282,
+      "endSec": 25.552,
+      "durationSec": 10.271
     },
     {
-      "id": "scene-05-next-morning",
+      "id": "scene-04-glass-trap",
       "type": "animated-scene",
-      "animationId": "truce3d-candles-fade",
-      "narration": "High command quickly ordered the fighting to resume, and it never happened on that scale again. If you were in that trench, could you pull the trigger the next morning?",
+      "animationId": "vault3d-glass-relocker",
+      "locationTag": "TEMPERED GLASS TRAP",
       "sfx": [
         {
-          "type": "riser",
-          "atSceneSec": 0.2,
-          "volume": 0.18
+          "type": "glass-tap",
+          "atSceneSec": 0.5,
+          "volume": 0.44
+        },
+        {
+          "type": "glass-tap",
+          "atSceneSec": 7.0,
+          "volume": 0.48
+        },
+        {
+          "type": "cable-snap",
+          "atSceneSec": 8.12,
+          "volume": 0.48
+        },
+        {
+          "type": "metal-clank",
+          "atSceneSec": 9.7,
+          "volume": 0.52
         }
       ],
-      "startSec": 38.877,
-      "endSec": 48.18,
-      "durationSec": 9.303
+      "narration": "Then comes the trap. A tempered glass plate holds spring loaded cables under tension. One drill bit shatters the glass, releasing hidden steel deadbolts straight into the frame.",
+      "startSec": 25.552,
+      "endSec": 37.064,
+      "durationSec": 11.512
+    },
+    {
+      "id": "scene-05-sealed",
+      "type": "animated-scene",
+      "animationId": "vault3d-sealed-forever",
+      "locationTag": "PERMANENTLY JAMMED",
+      "sfx": [
+        {
+          "type": "crisp-click",
+          "atSceneSec": 0.6,
+          "volume": 0.36
+        },
+        {
+          "type": "metal-clank",
+          "atSceneSec": 2.4,
+          "volume": 0.4
+        }
+      ],
+      "narration": "From that second on, even the real combination will not open it. Would you trust a bank vault with everything you own?",
+      "startSec": 37.064,
+      "endSec": 45.795,
+      "durationSec": 8.731
     }
   ],
-  "totalDurationSec": 48.18,
+  "totalDurationSec": 45.795,
   "words": [
     {
-      "word": "On",
+      "word": "Inside",
       "startSec": 0.06,
-      "endSec": 0.368
+      "endSec": 0.691
     },
     {
-      "word": "Christmas",
-      "startSec": 0.368,
-      "endSec": 0.688
+      "word": "some",
+      "startSec": 0.951,
+      "endSec": 1.191
     },
     {
-      "word": "Eve",
-      "startSec": 0.688,
-      "endSec": 1.148
+      "word": "bank",
+      "startSec": 1.191,
+      "endSec": 1.451
     },
     {
-      "word": "nineteen",
-      "startSec": 1.688,
-      "endSec": 1.839
+      "word": "vault",
+      "startSec": 1.451,
+      "endSec": 1.751
     },
     {
-      "word": "fourteen,",
-      "startSec": 1.839,
-      "endSec": 2.008
+      "word": "doors",
+      "startSec": 1.751,
+      "endSec": 2.031
     },
     {
-      "word": "one",
-      "startSec": 2.648,
-      "endSec": 2.728
-    },
-    {
-      "word": "of",
-      "startSec": 2.728,
-      "endSec": 2.848
-    },
-    {
-      "word": "the",
-      "startSec": 2.848,
-      "endSec": 3.068
-    },
-    {
-      "word": "deadliest",
-      "startSec": 3.068,
-      "endSec": 3.348
-    },
-    {
-      "word": "wars",
-      "startSec": 3.348,
-      "endSec": 3.768
-    },
-    {
-      "word": "in",
-      "startSec": 3.768,
-      "endSec": 4.008
-    },
-    {
-      "word": "history",
-      "startSec": 4.008,
-      "endSec": 4.548
-    },
-    {
-      "word": "suddenly",
-      "startSec": 4.548,
-      "endSec": 5.068
-    },
-    {
-      "word": "went",
-      "startSec": 5.068,
-      "endSec": 5.368
-    },
-    {
-      "word": "silent,",
-      "startSec": 5.368,
-      "endSec": 5.828
-    },
-    {
-      "word": "trench",
-      "startSec": 6.228,
-      "endSec": 6.488
-    },
-    {
-      "word": "by",
-      "startSec": 6.488,
-      "endSec": 6.848
-    },
-    {
-      "word": "trench.",
-      "startSec": 6.848,
-      "endSec": 7.108
-    },
-    {
-      "word": "Along",
-      "startSec": 7.937,
-      "endSec": 8.403
-    },
-    {
-      "word": "the",
-      "startSec": 8.403,
-      "endSec": 8.743
-    },
-    {
-      "word": "frozen",
-      "startSec": 8.743,
-      "endSec": 9.103
-    },
-    {
-      "word": "trenches",
-      "startSec": 9.103,
-      "endSec": 9.543
-    },
-    {
-      "word": "of",
-      "startSec": 9.543,
-      "endSec": 10.463
-    },
-    {
-      "word": "Belgium,",
-      "startSec": 10.463,
-      "endSec": 10.543
-    },
-    {
-      "word": "German",
-      "startSec": 10.863,
-      "endSec": 11.063
-    },
-    {
-      "word": "soldiers",
-      "startSec": 11.063,
-      "endSec": 11.563
-    },
-    {
-      "word": "placed",
-      "startSec": 11.563,
-      "endSec": 12.063
-    },
-    {
-      "word": "tiny",
-      "startSec": 12.063,
-      "endSec": 12.623
-    },
-    {
-      "word": "candlelit",
-      "startSec": 12.623,
-      "endSec": 13.263
-    },
-    {
-      "word": "Christmas",
-      "startSec": 13.263,
-      "endSec": 13.603
-    },
-    {
-      "word": "trees",
-      "startSec": 13.603,
-      "endSec": 14.023
-    },
-    {
-      "word": "on",
-      "startSec": 14.023,
-      "endSec": 14.323
-    },
-    {
-      "word": "the",
-      "startSec": 14.323,
-      "endSec": 14.503
-    },
-    {
-      "word": "muddy",
-      "startSec": 14.503,
-      "endSec": 14.603
-    },
-    {
-      "word": "walls",
-      "startSec": 14.603,
-      "endSec": 15.063
-    },
-    {
-      "word": "and",
-      "startSec": 15.063,
-      "endSec": 15.663
-    },
-    {
-      "word": "began",
-      "startSec": 15.663,
-      "endSec": 16.103
-    },
-    {
-      "word": "singing",
-      "startSec": 16.103,
-      "endSec": 16.663
-    },
-    {
-      "word": "Silent",
-      "startSec": 16.663,
-      "endSec": 17.143
-    },
-    {
-      "word": "Night",
-      "startSec": 17.143,
-      "endSec": 17.783
-    },
-    {
-      "word": "into",
-      "startSec": 17.783,
-      "endSec": 18.123
-    },
-    {
-      "word": "the",
-      "startSec": 18.123,
-      "endSec": 18.343
-    },
-    {
-      "word": "snow.",
-      "startSec": 18.343,
-      "endSec": 18.538
-    },
-    {
-      "word": "Across",
-      "startSec": 18.658,
-      "endSec": 19.162
-    },
-    {
-      "word": "the",
-      "startSec": 19.162,
-      "endSec": 19.422
-    },
-    {
-      "word": "barbed",
-      "startSec": 19.422,
-      "endSec": 19.722
-    },
-    {
-      "word": "wire,",
-      "startSec": 19.722,
-      "endSec": 20.202
-    },
-    {
-      "word": "British",
-      "startSec": 20.542,
-      "endSec": 20.702
-    },
-    {
-      "word": "soldiers",
-      "startSec": 20.702,
-      "endSec": 21.062
-    },
-    {
-      "word": "heard",
-      "startSec": 21.062,
-      "endSec": 21.402
-    },
-    {
-      "word": "them",
-      "startSec": 21.402,
-      "endSec": 22.042
-    },
-    {
-      "word": "and",
-      "startSec": 22.042,
-      "endSec": 22.282
-    },
-    {
-      "word": "started",
-      "startSec": 22.282,
-      "endSec": 22.522
-    },
-    {
-      "word": "singing",
-      "startSec": 22.522,
-      "endSec": 22.902
-    },
-    {
-      "word": "back.",
-      "startSec": 22.902,
-      "endSec": 23.422
-    },
-    {
-      "word": "By",
-      "startSec": 23.682,
-      "endSec": 23.862
-    },
-    {
-      "word": "Christmas",
-      "startSec": 23.862,
-      "endSec": 24.122
-    },
-    {
-      "word": "morning,",
-      "startSec": 24.122,
-      "endSec": 24.602
-    },
-    {
-      "word": "roughly",
-      "startSec": 25.142,
-      "endSec": 25.222
-    },
-    {
-      "word": "one",
-      "startSec": 25.182,
-      "endSec": 25.362
-    },
-    {
-      "word": "hundred",
-      "startSec": 25.362,
-      "endSec": 25.782
-    },
-    {
-      "word": "thousand",
-      "startSec": 25.782,
-      "endSec": 26.262
-    },
-    {
-      "word": "enemies",
-      "startSec": 26.262,
-      "endSec": 26.662
-    },
-    {
-      "word": "climbed",
-      "startSec": 26.662,
-      "endSec": 27.102
-    },
-    {
-      "word": "out",
-      "startSec": 27.102,
-      "endSec": 27.802
-    },
-    {
-      "word": "unarmed",
-      "startSec": 27.882,
-      "endSec": 28.242
-    },
-    {
-      "word": "into",
-      "startSec": 28.762,
-      "endSec": 28.842
-    },
-    {
-      "word": "the",
-      "startSec": 28.842,
-      "endSec": 29.042
-    },
-    {
-      "word": "frost.",
-      "startSec": 29.042,
-      "endSec": 29.382
-    },
-    {
-      "word": "Men",
-      "startSec": 30.865,
-      "endSec": 31.346
-    },
-    {
-      "word": "who",
-      "startSec": 31.346,
-      "endSec": 31.506
-    },
-    {
-      "word": "were",
-      "startSec": 31.506,
-      "endSec": 31.766
-    },
-    {
-      "word": "shooting",
-      "startSec": 31.766,
-      "endSec": 32.026
-    },
-    {
-      "word": "at",
-      "startSec": 32.026,
-      "endSec": 32.206
-    },
-    {
-      "word": "each",
-      "startSec": 32.206,
-      "endSec": 32.386
-    },
-    {
-      "word": "other",
-      "startSec": 32.386,
-      "endSec": 32.686
-    },
-    {
-      "word": "hours",
-      "startSec": 32.686,
-      "endSec": 33.106
-    },
-    {
-      "word": "earlier",
-      "startSec": 33.106,
-      "endSec": 33.646
-    },
-    {
-      "word": "shook",
-      "startSec": 33.646,
-      "endSec": 34.266
-    },
-    {
-      "word": "hands,",
-      "startSec": 34.266,
-      "endSec": 34.846
-    },
-    {
-      "word": "traded",
-      "startSec": 35.206,
-      "endSec": 35.386
-    },
-    {
-      "word": "chocolate,",
-      "startSec": 35.386,
-      "endSec": 35.766
-    },
-    {
-      "word": "and",
-      "startSec": 36.366,
-      "endSec": 36.586
-    },
-    {
-      "word": "kicked",
-      "startSec": 36.586,
-      "endSec": 36.666
+      "word": "hides",
+      "startSec": 2.031,
+      "endSec": 2.511
     },
     {
       "word": "a",
-      "startSec": 36.666,
-      "endSec": 36.966
+      "startSec": 2.511,
+      "endSec": 2.951
     },
     {
-      "word": "soccer",
-      "startSec": 36.966,
-      "endSec": 37.086
+      "word": "secret",
+      "startSec": 2.951,
+      "endSec": 3.151
     },
     {
-      "word": "ball",
-      "startSec": 37.086,
-      "endSec": 37.486
+      "word": "pane",
+      "startSec": 3.151,
+      "endSec": 3.471
     },
     {
-      "word": "across",
-      "startSec": 37.486,
-      "endSec": 37.966
+      "word": "of",
+      "startSec": 3.471,
+      "endSec": 3.711
     },
     {
-      "word": "No",
-      "startSec": 37.966,
-      "endSec": 38.226
-    },
-    {
-      "word": "Man's",
-      "startSec": 38.226,
-      "endSec": 38.506
-    },
-    {
-      "word": "Land.",
-      "startSec": 38.506,
-      "endSec": 38.757
-    },
-    {
-      "word": "High",
-      "startSec": 38.877,
-      "endSec": 39.198
-    },
-    {
-      "word": "command",
-      "startSec": 39.198,
-      "endSec": 39.558
-    },
-    {
-      "word": "quickly",
-      "startSec": 39.558,
-      "endSec": 40.058
-    },
-    {
-      "word": "ordered",
-      "startSec": 40.058,
-      "endSec": 40.258
-    },
-    {
-      "word": "the",
-      "startSec": 40.258,
-      "endSec": 40.698
-    },
-    {
-      "word": "fighting",
-      "startSec": 40.698,
-      "endSec": 40.778
-    },
-    {
-      "word": "to",
-      "startSec": 40.698,
-      "endSec": 40.938
-    },
-    {
-      "word": "resume,",
-      "startSec": 40.938,
-      "endSec": 41.218
-    },
-    {
-      "word": "and",
-      "startSec": 41.698,
-      "endSec": 41.778
-    },
-    {
-      "word": "it",
-      "startSec": 41.778,
-      "endSec": 41.938
-    },
-    {
-      "word": "never",
-      "startSec": 41.938,
-      "endSec": 42.178
-    },
-    {
-      "word": "happened",
-      "startSec": 42.178,
-      "endSec": 42.518
-    },
-    {
-      "word": "on",
-      "startSec": 42.518,
-      "endSec": 42.758
-    },
-    {
-      "word": "that",
-      "startSec": 42.758,
-      "endSec": 42.998
-    },
-    {
-      "word": "scale",
-      "startSec": 42.998,
-      "endSec": 43.198
-    },
-    {
-      "word": "again.",
-      "startSec": 43.198,
-      "endSec": 43.898
+      "word": "glass.",
+      "startSec": 3.711,
+      "endSec": 4.091
     },
     {
       "word": "If",
-      "startSec": 44.338,
-      "endSec": 44.498
+      "startSec": 4.531,
+      "endSec": 4.731
     },
     {
-      "word": "you",
-      "startSec": 44.498,
-      "endSec": 44.658
+      "word": "a",
+      "startSec": 4.731,
+      "endSec": 4.851
     },
     {
-      "word": "were",
-      "startSec": 44.658,
-      "endSec": 44.818
+      "word": "thief",
+      "startSec": 4.851,
+      "endSec": 5.071
     },
     {
-      "word": "in",
-      "startSec": 44.818,
-      "endSec": 44.918
+      "word": "cracks",
+      "startSec": 5.071,
+      "endSec": 5.371
+    },
+    {
+      "word": "it,",
+      "startSec": 5.371,
+      "endSec": 5.771
+    },
+    {
+      "word": "the",
+      "startSec": 5.951,
+      "endSec": 6.031
+    },
+    {
+      "word": "vault",
+      "startSec": 5.991,
+      "endSec": 6.431
+    },
+    {
+      "word": "jams",
+      "startSec": 6.431,
+      "endSec": 6.831
+    },
+    {
+      "word": "itself",
+      "startSec": 6.831,
+      "endSec": 7.351
+    },
+    {
+      "word": "shut.",
+      "startSec": 7.351,
+      "endSec": 7.551
+    },
+    {
+      "word": "First,",
+      "startSec": 7.764,
+      "endSec": 8.236
+    },
+    {
+      "word": "turning",
+      "startSec": 8.676,
+      "endSec": 8.836
+    },
+    {
+      "word": "the",
+      "startSec": 8.836,
+      "endSec": 9.176
+    },
+    {
+      "word": "steel",
+      "startSec": 9.176,
+      "endSec": 9.516
+    },
+    {
+      "word": "wheel",
+      "startSec": 9.516,
+      "endSec": 9.936
+    },
+    {
+      "word": "drives",
+      "startSec": 9.936,
+      "endSec": 10.516
+    },
+    {
+      "word": "heavy",
+      "startSec": 10.516,
+      "endSec": 10.996
+    },
+    {
+      "word": "solid",
+      "startSec": 10.996,
+      "endSec": 11.456
+    },
+    {
+      "word": "steel",
+      "startSec": 11.456,
+      "endSec": 11.876
+    },
+    {
+      "word": "bolts",
+      "startSec": 11.876,
+      "endSec": 12.276
+    },
+    {
+      "word": "deep",
+      "startSec": 12.276,
+      "endSec": 12.816
+    },
+    {
+      "word": "into",
+      "startSec": 12.816,
+      "endSec": 13.116
+    },
+    {
+      "word": "the",
+      "startSec": 13.116,
+      "endSec": 13.696
+    },
+    {
+      "word": "armored",
+      "startSec": 13.696,
+      "endSec": 13.776
+    },
+    {
+      "word": "frame",
+      "startSec": 13.696,
+      "endSec": 14.056
+    },
+    {
+      "word": "on",
+      "startSec": 14.056,
+      "endSec": 14.496
+    },
+    {
+      "word": "every",
+      "startSec": 14.496,
+      "endSec": 14.796
+    },
+    {
+      "word": "side.",
+      "startSec": 14.796,
+      "endSec": 15.116
+    },
+    {
+      "word": "Behind",
+      "startSec": 15.282,
+      "endSec": 15.762
+    },
+    {
+      "word": "the",
+      "startSec": 15.762,
+      "endSec": 16.122
+    },
+    {
+      "word": "dials",
+      "startSec": 16.122,
+      "endSec": 16.642
+    },
+    {
+      "word": "sits",
+      "startSec": 16.642,
+      "endSec": 16.822
+    },
+    {
+      "word": "a",
+      "startSec": 16.822,
+      "endSec": 17.262
+    },
+    {
+      "word": "triple",
+      "startSec": 17.262,
+      "endSec": 17.502
+    },
+    {
+      "word": "mechanical",
+      "startSec": 17.502,
+      "endSec": 18.122
+    },
+    {
+      "word": "time",
+      "startSec": 18.122,
+      "endSec": 18.482
+    },
+    {
+      "word": "lock",
+      "startSec": 18.482,
+      "endSec": 18.782
+    },
+    {
+      "word": "using",
+      "startSec": 18.782,
+      "endSec": 19.202
+    },
+    {
+      "word": "three",
+      "startSec": 19.202,
+      "endSec": 19.742
+    },
+    {
+      "word": "watch",
+      "startSec": 19.742,
+      "endSec": 20.002
+    },
+    {
+      "word": "movements.",
+      "startSec": 20.002,
+      "endSec": 20.522
+    },
+    {
+      "word": "Until",
+      "startSec": 21.122,
+      "endSec": 21.342
+    },
+    {
+      "word": "the",
+      "startSec": 21.342,
+      "endSec": 21.622
+    },
+    {
+      "word": "timer",
+      "startSec": 21.622,
+      "endSec": 21.822
+    },
+    {
+      "word": "expires,",
+      "startSec": 21.822,
+      "endSec": 22.342
+    },
+    {
+      "word": "not",
+      "startSec": 22.942,
+      "endSec": 23.022
+    },
+    {
+      "word": "even",
+      "startSec": 23.002,
+      "endSec": 23.222
+    },
+    {
+      "word": "the",
+      "startSec": 23.222,
+      "endSec": 23.422
+    },
+    {
+      "word": "bank",
+      "startSec": 23.422,
+      "endSec": 23.642
+    },
+    {
+      "word": "manager",
+      "startSec": 23.642,
+      "endSec": 23.942
+    },
+    {
+      "word": "with",
+      "startSec": 23.942,
+      "endSec": 24.222
+    },
+    {
+      "word": "the",
+      "startSec": 24.222,
+      "endSec": 24.442
+    },
+    {
+      "word": "code",
+      "startSec": 24.442,
+      "endSec": 24.662
+    },
+    {
+      "word": "can",
+      "startSec": 24.662,
+      "endSec": 25.042
+    },
+    {
+      "word": "open",
+      "startSec": 25.042,
+      "endSec": 25.202
+    },
+    {
+      "word": "it.",
+      "startSec": 25.202,
+      "endSec": 25.433
+    },
+    {
+      "word": "Then",
+      "startSec": 25.552,
+      "endSec": 26.113
+    },
+    {
+      "word": "comes",
+      "startSec": 26.113,
+      "endSec": 26.573
+    },
+    {
+      "word": "the",
+      "startSec": 26.573,
+      "endSec": 26.893
+    },
+    {
+      "word": "trap.",
+      "startSec": 26.893,
+      "endSec": 27.273
+    },
+    {
+      "word": "A",
+      "startSec": 27.853,
+      "endSec": 28.093
+    },
+    {
+      "word": "tempered",
+      "startSec": 28.093,
+      "endSec": 28.313
+    },
+    {
+      "word": "glass",
+      "startSec": 28.313,
+      "endSec": 28.693
+    },
+    {
+      "word": "plate",
+      "startSec": 28.693,
+      "endSec": 29.013
+    },
+    {
+      "word": "holds",
+      "startSec": 29.013,
+      "endSec": 29.433
+    },
+    {
+      "word": "spring",
+      "startSec": 29.433,
+      "endSec": 29.723
+    },
+    {
+      "word": "loaded",
+      "startSec": 29.723,
+      "endSec": 30.013
+    },
+    {
+      "word": "cables",
+      "startSec": 30.013,
+      "endSec": 30.473
+    },
+    {
+      "word": "under",
+      "startSec": 30.473,
+      "endSec": 30.733
+    },
+    {
+      "word": "tension.",
+      "startSec": 30.733,
+      "endSec": 31.193
+    },
+    {
+      "word": "One",
+      "startSec": 31.813,
+      "endSec": 32.013
+    },
+    {
+      "word": "drill",
+      "startSec": 32.013,
+      "endSec": 32.233
+    },
+    {
+      "word": "bit",
+      "startSec": 32.233,
+      "endSec": 32.513
+    },
+    {
+      "word": "shatters",
+      "startSec": 32.513,
+      "endSec": 32.953
+    },
+    {
+      "word": "the",
+      "startSec": 32.953,
+      "endSec": 33.213
+    },
+    {
+      "word": "glass,",
+      "startSec": 33.213,
+      "endSec": 33.653
+    },
+    {
+      "word": "releasing",
+      "startSec": 34.333,
+      "endSec": 34.413
+    },
+    {
+      "word": "hidden",
+      "startSec": 34.333,
+      "endSec": 34.893
+    },
+    {
+      "word": "steel",
+      "startSec": 34.893,
+      "endSec": 35.213
+    },
+    {
+      "word": "deadbolts",
+      "startSec": 35.213,
+      "endSec": 35.853
+    },
+    {
+      "word": "straight",
+      "startSec": 35.853,
+      "endSec": 36.293
+    },
+    {
+      "word": "into",
+      "startSec": 36.293,
+      "endSec": 36.533
+    },
+    {
+      "word": "the",
+      "startSec": 36.533,
+      "endSec": 36.713
+    },
+    {
+      "word": "frame.",
+      "startSec": 36.713,
+      "endSec": 36.944
+    },
+    {
+      "word": "From",
+      "startSec": 37.064,
+      "endSec": 37.426
     },
     {
       "word": "that",
-      "startSec": 44.918,
-      "endSec": 45.098
+      "startSec": 37.426,
+      "endSec": 37.806
     },
     {
-      "word": "trench,",
-      "startSec": 45.098,
-      "endSec": 45.418
+      "word": "second",
+      "startSec": 37.806,
+      "endSec": 38.126
     },
     {
-      "word": "could",
-      "startSec": 45.898,
-      "endSec": 46.078
+      "word": "on,",
+      "startSec": 38.126,
+      "endSec": 38.546
+    },
+    {
+      "word": "even",
+      "startSec": 38.826,
+      "endSec": 39.006
+    },
+    {
+      "word": "the",
+      "startSec": 39.006,
+      "endSec": 39.306
+    },
+    {
+      "word": "real",
+      "startSec": 39.306,
+      "endSec": 39.626
+    },
+    {
+      "word": "combination",
+      "startSec": 39.626,
+      "endSec": 40.166
+    },
+    {
+      "word": "will",
+      "startSec": 40.166,
+      "endSec": 40.726
+    },
+    {
+      "word": "not",
+      "startSec": 40.726,
+      "endSec": 41.066
+    },
+    {
+      "word": "open",
+      "startSec": 41.066,
+      "endSec": 41.246
+    },
+    {
+      "word": "it.",
+      "startSec": 41.246,
+      "endSec": 41.726
+    },
+    {
+      "word": "Would",
+      "startSec": 42.106,
+      "endSec": 42.306
     },
     {
       "word": "you",
-      "startSec": 46.078,
-      "endSec": 46.278
+      "startSec": 42.306,
+      "endSec": 42.606
     },
     {
-      "word": "pull",
-      "startSec": 46.278,
-      "endSec": 46.398
+      "word": "trust",
+      "startSec": 42.606,
+      "endSec": 42.866
     },
     {
-      "word": "the",
-      "startSec": 46.398,
-      "endSec": 46.598
+      "word": "a",
+      "startSec": 42.866,
+      "endSec": 43.186
     },
     {
-      "word": "trigger",
-      "startSec": 46.598,
-      "endSec": 46.738
+      "word": "bank",
+      "startSec": 43.186,
+      "endSec": 43.306
     },
     {
-      "word": "the",
-      "startSec": 46.738,
-      "endSec": 47.038
+      "word": "vault",
+      "startSec": 43.306,
+      "endSec": 43.626
     },
     {
-      "word": "next",
-      "startSec": 47.038,
-      "endSec": 47.218
+      "word": "with",
+      "startSec": 43.626,
+      "endSec": 44.126
     },
     {
-      "word": "morning?",
-      "startSec": 47.218,
-      "endSec": 47.378
+      "word": "everything",
+      "startSec": 44.126,
+      "endSec": 44.506
+    },
+    {
+      "word": "you",
+      "startSec": 44.506,
+      "endSec": 44.766
+    },
+    {
+      "word": "own?",
+      "startSec": 44.766,
+      "endSec": 44.986
     }
   ],
   "speechIntervals": [
     [
       0.06,
-      7.817
+      7.644
     ],
     [
-      7.937,
-      18.538
+      7.764,
+      15.162
     ],
     [
-      18.658,
-      30.745
+      15.282,
+      25.432
     ],
     [
-      30.865,
-      38.757
+      25.552,
+      36.944
     ],
     [
-      38.877,
-      47.43
+      37.064,
+      45.045
     ]
   ],
-  "voiceoverSrc": "audio/christmas-truce-1914-3d-voiceover.wav",
-  "musicSrc": "audio/christmas-truce-1914-3d-snowfall.wav"
+  "voiceoverSrc": "audio/bank-vault-glass-trap-asmr-3d-voiceover.wav",
+  "musicSrc": "audio/bank-vault-glass-trap-asmr-3d-cold-war-tension.wav"
 }

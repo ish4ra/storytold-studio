@@ -585,10 +585,14 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
                       position: 'absolute',
                       inset: 0,
                       borderRadius: 12,
-                      background: 'linear-gradient(180deg, rgba(58, 64, 78, 0.78) 0%, rgba(22, 26, 34, 0.82) 100%)',
+                      background: theme.captionPillAccent
+                        ? `linear-gradient(180deg, ${accent}66 0%, ${accent}2E 100%), rgba(9, 16, 18, 0.80)`
+                        : 'linear-gradient(180deg, rgba(58, 64, 78, 0.78) 0%, rgba(22, 26, 34, 0.82) 100%)',
                       backdropFilter: 'blur(12px)',
-                      border: '1.5px solid rgba(255,255,255,0.30)',
-                      boxShadow: '0 10px 26px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.18)',
+                      border: theme.captionPillAccent ? `2px solid ${accent}E6` : '1.5px solid rgba(255,255,255,0.30)',
+                      boxShadow: theme.captionPillAccent
+                        ? `0 10px 26px rgba(0,0,0,0.55), 0 0 22px ${accent}59, inset 0 1px 0 rgba(255,255,255,0.22)`
+                        : '0 10px 26px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.18)',
                       opacity: level,
                       transform: `scale(${(0.9 + 0.1 * level).toFixed(4)})`,
                     }}

@@ -1,0 +1,87 @@
+{
+  "id": "bank-vault-glass-trap-asmr-3d",
+  "channelName": "STORYTOLD",
+  "title": "The Secret Glass Trap Inside a Bank Vault Door",
+  "fps": 30,
+  "voiceProvider": "gemini",
+  "voice": "Fenrir",
+  "voiceStylePrompt": "Narrate like a crisp, authoritative, high-energy engineering documentary host. Clear, punchy, resonant projection with satisfying rhythmic pauses right before key mechanical sound effects. Never whispered, never slow or monotonous.",
+  "voiceTempo": 1.04,
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": false,
+  "viralMotion": false,
+  "musicStyle": "cold-war-tension",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.10,
+    "duckedVolume": 0.04
+  },
+  "themePreset": "modern-radar",
+  "accentColor": "#10B981",
+  "captionStyle": "editorial-highlight",
+  "captionPillAccent": true,
+  "hudStyle": "netflix-doc",
+  "scenes": [
+    {
+      "id": "scene-01-hook",
+      "type": "animated-scene",
+      "animationId": "vault3d-hook-shatter",
+      "locationTag": "SECRET GLASS RELOCKER",
+      "sfx": [
+        { "type": "glass-tap", "atSceneSec": 0.25, "volume": 0.46 },
+        { "type": "cable-snap", "atSceneSec": 1.1, "volume": 0.44 },
+        { "type": "metal-clank", "atSceneSec": 1.7, "volume": 0.48 }
+      ],
+      "narration": "Inside some bank vault doors hides a secret pane of glass. If a thief cracks it, the vault jams itself shut."
+    },
+    {
+      "id": "scene-02-bolts",
+      "type": "animated-scene",
+      "animationId": "vault3d-locking-bolts",
+      "locationTag": "ARMORED LOCKING BOLTS",
+      "sfx": [
+        { "type": "gear-ratchet", "atSceneSec": 0.4, "volume": 0.44 },
+        { "type": "metal-clank", "atSceneSec": 2.2, "volume": 0.50 },
+        { "type": "stone-thud", "atSceneSec": 3.4, "volume": 0.42 }
+      ],
+      "narration": "First, turning the steel wheel drives heavy solid steel bolts deep into the armored frame on every side."
+    },
+    {
+      "id": "scene-03-timelock",
+      "type": "animated-scene",
+      "animationId": "vault3d-triple-timelock",
+      "locationTag": "TRIPLE MECHANICAL TIME LOCK",
+      "sfx": [
+        { "type": "crisp-click", "atSceneSec": 0.5, "volume": 0.42 },
+        { "type": "gear-ratchet", "atSceneSec": 2.0, "volume": 0.40 },
+        { "type": "crisp-click", "atSceneSec": 3.8, "volume": 0.42 }
+      ],
+      "narration": "Behind the dials sits a triple mechanical time lock using three watch movements. Until the timer expires, not even the bank manager with the code can open it."
+    },
+    {
+      "id": "scene-04-glass-trap",
+      "type": "animated-scene",
+      "animationId": "vault3d-glass-relocker",
+      "locationTag": "TEMPERED GLASS TRAP",
+      "sfx": [
+        { "type": "glass-tap", "atSceneSec": 0.5, "volume": 0.44 },
+        { "type": "glass-tap", "atSceneSec": 7.0, "volume": 0.48 },
+        { "type": "cable-snap", "atSceneSec": 8.12, "volume": 0.48 },
+        { "type": "metal-clank", "atSceneSec": 9.7, "volume": 0.52 }
+      ],
+      "narration": "Then comes the trap. A tempered glass plate holds spring loaded cables under tension. One drill bit shatters the glass, releasing hidden steel deadbolts straight into the frame."
+    },
+    {
+      "id": "scene-05-sealed",
+      "type": "animated-scene",
+      "animationId": "vault3d-sealed-forever",
+      "locationTag": "PERMANENTLY JAMMED",
+      "sfx": [
+        { "type": "crisp-click", "atSceneSec": 0.6, "volume": 0.36 },
+        { "type": "metal-clank", "atSceneSec": 2.4, "volume": 0.40 }
+      ],
+      "narration": "From that second on, even the real combination will not open it. Would you trust a bank vault with everything you own?"
+    }
+  ]
+}

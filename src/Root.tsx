@@ -15,6 +15,7 @@ import { SubseaCablesThumb, SubseaCablesThumbProps } from './components/animatio
 import { RecordedVoiceThumb, RecordedVoiceThumbProps } from './components/animations/voice3d';
 import { HalfBrainThumb, HalfBrainThumbProps } from './components/animations/halfbrain3d';
 import { ChristmasTruceThumb, ChristmasTruceThumbProps } from './components/animations/truce3d';
+import { BankVaultThumb, BankVaultThumbProps } from './components/animations/vault3d';
 import { EpisodeConfig } from './types/episode';
 import activeEpisodeRaw from './data/active-episode.json';
 import fischerManifestRaw from './data/fischer-aura-manifest.json';
@@ -264,6 +265,20 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ variant: 'tiktok' } satisfies ChristmasTruceThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-BankVault-YT"
+        component={BankVaultThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'yt' } satisfies BankVaultThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-BankVault-TikTok"
+        component={BankVaultThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'tiktok' } satisfies BankVaultThumbProps}
       />
     </>
   );

@@ -452,6 +452,8 @@ export interface EpisodeConfig {
   themePreset?: ThemePresetId;
   /** Caption visual style override (defaults to the hudStyle's paired caption, or the theme's for tactical-hud) */
   captionStyle?: CaptionStyle;
+  /** editorial-highlight only: tint the active word pill with `accentColor` (default: neutral dark glass) */
+  captionPillAccent?: boolean;
   /** v4 visual identity for HUD chrome & scene typography (default 'minimal-cinema') */
   hudStyle?: HudStyle;
   /** Pacing preset: 'shorts' (zero dead air, 50-75s high-retention) or 'cinematic' (long-form) */
