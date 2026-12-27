@@ -425,7 +425,7 @@ export const DocTrigger: React.FC<NyosSceneProps> = ({ sceneFrames }) => {
   const slide = at('landslide', 2.4), rain = at('rain', 4.1), nobody = at('nobody', 6.6), lift = at('lift', 8.4), bub = at('bubbles', 11.5), whole = at('whole', 16.6);
   const a = ease(slide + 0.6, rain, t), b = ease(nobody, lift + 0.5, t), c = ease(whole - 1.2, dur + 1, t);
   const target = mix3(mix3(mix3([-3.2, 1.2, -0.6], [3.0, 1.4, -0.4], a), [0, -2.6, 0], b), [0, -0.6, 0], c);
-  const camera: CameraState = { target, position: orbit(target, mix(mix(15, 14.5, b), 21, c), mix(mix(0.32, -0.30, a), 0.02, b), mix(0.20, 0.07, b)), fov: 35 };
+  const camera: CameraState = { target, position: orbit(target, mix(mix(15 + 1.1 * (1 - ease(-1.2, rain, t)), 14.5, b), 21, c), mix(mix(0.32, -0.30, a), 0.02, b), mix(0.20, 0.07, b)), fov: 35 };
   const rainOn = smooth(rain - 0.8, rain, t) * (1 - smooth(nobody - 0.3, nobody + 1.2, t));
   const drops: Dot[] = [];
   if (rainOn > 0) loop(900, 0.9, t, -10, 1e9, (id, u) => {
@@ -440,7 +440,7 @@ export const DocTrigger: React.FC<NyosSceneProps> = ({ sceneFrames }) => {
   return (
     <Shot camera={camera} look={SECTION} cut exposure={1.10} vignette={0.42} bloom={0.42}>
       <NyosModel cut state={{ low: '#2C2824', high: '#9A9084', line: 1.1, linePx: 1.25, gas: 0.92, heat: 0.7, burst: 0.62 * ease(whole - 0.6, dur + 0.6, t), churn: 0.15 + 0.7 * smooth(whole - 0.5, dur, t) }} />
-      <Rockslide t={t - slide + 0.35 > 0 && t < nobody + 1 ? t - slide + 0.35 : 0} />
+      <Rockslide emerge t={t - slide + 0.35 > 0 && t < nobody + 1 ? t - slide + 0.35 : 0} />
       <Dots dots={[...drops, ...risers(t, lift + 0.2, 0.10 + 0.9 * chain, 0, -3.2, mix(-1.2, 1.6, smooth(bub, whole, t)), mix(0.35, 1.7, chain), 1100)]} minPx={1.4} />
     </Shot>
   );

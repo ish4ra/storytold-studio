@@ -197,8 +197,11 @@ export const NyosModel: React.FC<{ state: NyosState; cut?: boolean }> = ({ state
   );
 };
 
-/** A slab of the crater wall lets go: thin terrace cards sliding into the lake. `t` = seconds since release */
-export const Rockslide: React.FC<{ t: number; count?: number }> = ({ t, count = 70 }) => {
+/**
+ * A slab of the crater wall lets go: thin terrace cards sliding into the lake. `t` = seconds since release.
+ * `emerge`: each card lifts out of the wall as it breaks away, instead of the whole slab showing at once.
+ */
+export const Rockslide: React.FC<{ t: number; count?: number; emerge?: boolean }> = ({ t, count = 70, emerge }) => {
   const { world } = useStage();
   const mesh = useMemo(() => {
     const s = new THREE.Shape();
@@ -231,7 +234,9 @@ export const Rockslide: React.FC<{ t: number; count?: number }> = ({ t, count = 
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
   for (let i = 0; i < count; i++) {
     const p = slabAt(i, t);
-    const size = 0.10 + 0.22 * Math.pow(rnd(i, 5), 2);
+    const out = emerge ? smooth(0, 0.14, p.tip) : 1;
+    const size = (0.10 + 0.22 * Math.pow(rnd(i, 5), 2)) * Math.max(out, 1e-4);
+    p.p[1] -= 0.3 * (1 - out);
     e.set(p.tip * (rnd(i, 6) - 0.5) * 3, rnd(i, 7) * 6.28 + p.tip * 2 * (rnd(i, 8) - 0.5), -0.75 * Math.min(1, p.tip * 2) + p.tip * (rnd(i, 9) - 0.5) * 2);
     m4.compose(new THREE.Vector3(...p.p), q.setFromEuler(e), new THREE.Vector3(size, size, size).multiplyScalar(p.show));
     mesh.setMatrixAt(i, m4);

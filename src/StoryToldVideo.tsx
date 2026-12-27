@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   AbsoluteFill,
   Audio,
@@ -217,6 +217,8 @@ const StoryToldVideoInner: React.FC<{
   const hud = useHud();
   const currentSec = frame / fps;
 
+  const sceneCuts = useMemo(() => episode.scenes.map((s) => s.startSec ?? 0), [episode.scenes]);
+
   // Pure WebGL episodes (brain3d-* / sleep3d-* / voice3d-*) carry exact art-directed light colors:
   // keep the HUD's contrast grade but never desaturate them.
   const isWebGlEpisode = episode.scenes.every(
@@ -369,7 +371,7 @@ const StoryToldVideoInner: React.FC<{
 
       {/* Auto-Synced Word-by-Word Kinetic Captions */}
       {episode.words && episode.words.length > 0 ? (
-        <KineticCaptions words={episode.words} />
+        <KineticCaptions words={episode.words} cuts={sceneCuts} />
       ) : null}
       </>
       )}

@@ -42,7 +42,7 @@ export const DocThirdLake: React.FC<NyosSceneProps> = ({ sceneFrames }) => {
           {paths.hosts.map((d, i) => <path key={i} d={d} fill="#6A5B4B" stroke="rgba(241,234,221,0.75)" strokeWidth={1.8 / k} strokeLinejoin="round" opacity={i === 0 ? on[0] : on[2]} />)}
         </g>
         {LAKES.map((l, i) => {
-          const [x, y] = xy(l.at[0], l.at[1]), big = i === 2, hot = big ? ease(kivu - 0.4, kivu + 0.5, t) : 0, pulse = ((t - i * 0.4) / 2.2) % 1;
+          const [x, y] = xy(l.at[0], l.at[1]), big = i === 2, hot = big ? ease(kivu - 0.4, kivu + 0.5, t) : 0, pulse = ((t - i * 0.4) / 2.2 + 1) % 1;
           return (
             <g key={l.name} opacity={on[i]}>
               <circle cx={x} cy={y} r={14 + pulse * (big ? mix(44, 130, hot) : 44)} fill="none" stroke={DOC_CRIMSON} strokeWidth={2.5} opacity={(1 - pulse) * (big ? 0.5 + 0.5 * hot : 0.6 * (1 - ease(pipes, pipes + 2, t)))} />
