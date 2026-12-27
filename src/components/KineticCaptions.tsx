@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { CaptionStyle, WordTimestamp } from '../types/episode';
 import { getSafeLayout, useStoryTheme } from '../theme';
+import { useDocumentary } from '../documentary';
 
 interface KineticCaptionsProps {
   words: WordTimestamp[];
@@ -135,10 +136,117 @@ const V4_STYLES: ReadonlySet<CaptionStyle> = new Set<CaptionStyle>([
  */
 export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {
   const theme = useStoryTheme();
+  const isDoc = useDocumentary();
+  if (isDoc && theme.captionStyle === 'cinema-subtitle') {
+    return <DocSubtitles words={words} />;
+  }
   if (V4_STYLES.has(theme.captionStyle)) {
     return <V4Captions words={words} styleMode={theme.captionStyle as V4CaptionStyle} />;
   }
   return <LegacyKineticCaptions words={words} />;
+};
+
+/** Characters per subtitle line, the usual broadcast limit */
+const SUB_LINE = 42;
+const textLen = (ws: WordTimestamp[]) => ws.reduce((n, w) => n + w.word.length + 1, -1);
+
+/**
+ * Broadcast subtitles: whole sentences on one or two lines. Long sentences break at a comma where they can; very short
+ * ones ("Nyos. Cha.") share a card, so no card ever holds a single word.
+ */
+export function subtitleCards(words: WordTimestamp[]): CaptionPhrase[] {
+  const max = SUB_LINE * 2 - 4;
+  const cards: WordTimestamp[][] = [];
+  let cur: WordTimestamp[] = [];
+  const flush = () => {
+    if (!cur.length) return;
+    const parts = Math.ceil(textLen(cur) / max);
+    let rest = cur;
+    for (let p = parts; p > 1; p--) {
+      const want = textLen(rest) / p;
+      let best = 2, cost = Infinity;
+      for (let k = 2; k <= rest.length - 2; k++) {
+        const head = textLen(rest.slice(0, k)), tail = textLen(rest.slice(k));
+        if (head > max || (p === 2 && tail > max)) continue;
+        const end = rest[k - 1].word;
+        const c = Math.abs(head - want) - (/[,;:]$/.test(end) ? 22 : 0) + (/^(a|an|the|of|to|in|on|and|his|its|was|by)$/i.test(end) ? 14 : 0);
+        if (c < cost) [best, cost] = [k, c];
+      }
+      cards.push(rest.slice(0, best));
+      rest = rest.slice(best);
+    }
+    cards.push(rest);
+    cur = [];
+  };
+  words.forEach((w, i) => {
+    cur.push(w);
+    const next = words[i + 1];
+    if (!next || /[.!?]["'”’]?$/.test(w.word) && !/^(U\.S|Mr|Dr)\.$/.test(w.word) || next.startSec - w.endSec > 1.2) flush();
+  });
+  const out: WordTimestamp[][] = [];
+  cards.forEach((c) => {
+    const prev = out[out.length - 1];
+    const near = prev && c[0].startSec - prev[prev.length - 1].endSec < 1.0;
+    if (near && (c.length <= 2 || prev.length <= 1) && textLen(prev) + textLen(c) < max) prev.push(...c);
+    else out.push([...c]);
+  });
+  return out.map((c, i) => {
+    const next = out[i + 1], end = c[c.length - 1].endSec;
+    // Hold through short gaps so the subtitle never flickers
+    const hold = next ? Math.min(end + 0.7, next[0].startSec - 0.07) : end + 0.9;
+    return { words: c, startSec: c[0].startSec - 0.08, endSec: Math.max(end, hold) };
+  });
+}
+
+/** Two even lines, broken at a comma where possible and never inside a name or a date */
+function subtitleLines(ws: WordTimestamp[], max: number): WordTimestamp[][] {
+  if (textLen(ws) <= max) return [ws];
+  let best: WordTimestamp[][] = balanceLines(ws, (n) => n <= max), cost = Infinity;
+  for (let k = 1; k < ws.length; k++) {
+    const a = ws.slice(0, k), b = ws.slice(k), la = textLen(a), lb = textLen(b);
+    if (Math.max(la, lb) > max + 3) continue;
+    const end = ws[k - 1].word, next = ws[k].word;
+    let c = Math.abs(la - lb) + (la > lb ? 2 : 0);
+    if (/[,;:.?]$/.test(end)) c -= 12;
+    else if (/^[A-Z0-9]/.test(end) && /^[A-Z0-9]/.test(next)) c += 26;
+    else if (/^[\d,]+$/.test(end)) c += 14;
+    if (/^(a|an|the|of|to|in|on|at|and|his|its|was|by|for|from|is)$/i.test(end)) c += 9;
+    if (c < cost) [best, cost] = [[a, b], c];
+  }
+  return best;
+}
+
+/** Clean 16:9 documentary subtitles: white, still, no word highlight */
+const DocSubtitles: React.FC<KineticCaptionsProps> = ({ words }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const layout = getSafeLayout(width, height);
+  const cards = useMemo(() => subtitleCards(words), [words]);
+  const t = frame / fps;
+  const card = cards.find((c) => t >= c.startSec && t < c.endSec);
+  const scrim = <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: layout.isVertical ? layout.captionBottom + 200 : 250, background: 'linear-gradient(180deg, rgba(12,10,9,0) 0%, rgba(12,10,9,0.42) 45%, rgba(12,10,9,0.72) 100%)' }} />;
+  if (!card) return scrim;
+  const lines = subtitleLines(card.words, layout.isVertical ? 30 : SUB_LINE);
+  const opacity = interpolate(t, [card.startSec, card.startSec + 0.1, card.endSec - 0.07, card.endSec], [0, 1, 1, 0], clampOpts);
+  return (
+    <>
+    {/* Steady shade so white type reads over any picture */}
+    {scrim}
+    <div style={{ position: 'absolute', left: 0, right: 0, bottom: layout.isVertical ? layout.captionBottom : 62, textAlign: 'center', opacity, pointerEvents: 'none' }}>
+      {lines.map((l, i) => (
+        <div
+          key={i}
+          style={{
+            fontFamily: CLEAN_SANS, fontSize: 42, fontWeight: 500, lineHeight: 1.28, letterSpacing: '0.002em', color: '#F7F5F1', whiteSpace: 'nowrap',
+            textShadow: '0 0 3px rgba(0,0,0,0.95), 0 2px 5px rgba(0,0,0,0.9), 0 0 22px rgba(0,0,0,0.65)',
+          }}
+        >
+          {l.map((w) => w.word).join(' ')}
+        </div>
+      ))}
+    </div>
+    </>
+  );
 };
 
 const LegacyKineticCaptions: React.FC<KineticCaptionsProps> = ({ words }) => {

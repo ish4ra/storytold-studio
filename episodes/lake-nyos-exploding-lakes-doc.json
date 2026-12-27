@@ -1,0 +1,657 @@
+{
+  "id": "lake-nyos-exploding-lakes-doc",
+  "title": "The Exploding Lakes of Africa",
+  "subtitle": "Inside the 1986 Lake Nyos disaster",
+  "channelName": "STORYTOLD",
+  "fps": 30,
+  "pacing": "documentary",
+  "hudStyle": "netflix-doc",
+  "captionStyle": "cinema-subtitle",
+  "themePreset": "noir-coldcase",
+  "accentColor": "#DC2626",
+  "voiceProvider": "gemini",
+  "voice": "Charon",
+  "voiceStylePrompt": "Narrate like a prestige Netflix/LEMMiNO long-form investigative documentary host. Clear, rich, measured authority with natural breathing room, thoughtful pauses between chapters, and quiet emotional weight during survivor testimony. Never rushed, never whispered, never robotic.",
+  "musicStyle": "zimmer-sub-drone",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.2,
+    "duckedVolume": 0.08
+  },
+  "autoSfx": false,
+  "viralMotion": false,
+  "seamlessLoop": false,
+  "scenes": [
+    {
+      "id": "cold-open-knock",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-subum-dawn",
+      "locationTag": "Subum, Cameroon  •  Friday, 9:00 a.m.",
+      "voiceTake": "open",
+      "narration": "On the morning of Friday, August 22nd, 1986, in a village called Subum, in the highlands of Cameroon, somebody knocked on Joseph Nkwain's door. It was nine o'clock. He was lying on the floor.",
+      "sfx": [
+        {
+          "type": "stone-thud",
+          "atWord": "knocked",
+          "volume": 0.12
+        }
+      ],
+      "ambience": {
+        "type": "bed-low-wind",
+        "volume": 0.07
+      }
+    },
+    {
+      "id": "cold-open-night",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-hut-night",
+      "locationTag": "The night before",
+      "voiceTake": "open",
+      "narration": "In the night he had woken to a smell he could only call terrible. He tried to speak, and nothing came. Across the room he heard his daughter. Snoring, he said, in a terrible way. Very abnormal. He got up to go to her. He never reached the bed.",
+      "ambience": {
+        "type": "bed-highland-night",
+        "volume": 0.05,
+        "stopAtSec": 9.0
+      }
+    },
+    {
+      "id": "cold-open-village",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-village-morning",
+      "voiceTake": "open",
+      "narration": "Now his daughter was dead. There were wounds on his arms he could not explain. He went to his neighbours' houses, one after another. They were all dead.",
+      "ambience": {
+        "type": "bed-low-wind",
+        "volume": 0.08
+      }
+    },
+    {
+      "id": "cold-open-silence",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-silent-valley",
+      "voiceTake": "open",
+      "narration": "There had been no fire. No sign of a fight. The houses were still standing. A reporter for Time magazine put it in three words. No insects buzz. More than 1,700 people had died in a single night. And what killed them was a lake.",
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "atWord": "lake",
+          "offsetSec": -2.6,
+          "volume": 0.16
+        }
+      ],
+      "ambience": {
+        "type": "bed-low-wind",
+        "volume": 0.09
+      },
+      "pauseAfterSec": 1.4
+    },
+    {
+      "id": "main-title",
+      "type": "chapter-beat",
+      "chapterNumber": "",
+      "title": "The Exploding Lakes of Africa",
+      "statement": "The 1986 Lake Nyos disaster, and the giant still sleeping",
+      "accent": "crimson",
+      "narration": "",
+      "durationSec": 5.6,
+      "sfx": [
+        {
+          "type": "impact-boom",
+          "atSceneSec": 0.4,
+          "volume": 0.22
+        }
+      ]
+    },
+    {
+      "id": "chapter-1",
+      "type": "chapter-beat",
+      "chapterNumber": "1",
+      "title": "The Ignored Warning",
+      "statement": "Lake Monoun, August 1984",
+      "accent": "crimson",
+      "narration": "",
+      "durationSec": 4.6,
+      "sfx": [
+        {
+          "type": "impact-boom",
+          "atSceneSec": 0.35,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "monoun-fog",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-monoun-fog",
+      "locationTag": "Lake Monoun  •  August 15, 1984",
+      "voiceTake": "monoun",
+      "narration": "It had happened before. Two years earlier, sixty miles to the south, at a lake called Monoun. Late one evening in August 1984, people heard a loud noise. Before dawn, a pale cloud had settled along the shore. It looked like ordinary mist.",
+      "ambience": {
+        "type": "bed-highland-night",
+        "volume": 0.05
+      }
+    },
+    {
+      "id": "monoun-truck",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-monoun-truck",
+      "voiceTake": "monoun",
+      "narration": "A truck carrying twelve people drove into it, and the engine died. The people inside climbed out onto the road, and were killed. Two had been riding on top of the truck. Up there, they could still breathe. They lived.",
+      "sfx": [
+        {
+          "type": "gear-ratchet",
+          "atWord": "engine",
+          "volume": 0.1
+        }
+      ],
+      "ambience": {
+        "type": "bed-low-wind",
+        "volume": 0.06
+      }
+    },
+    {
+      "id": "monoun-suspects",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-monoun-rings",
+      "locationTag": "37 dead  •  No known cause",
+      "voiceTake": "monoun",
+      "narration": "By morning, 37 people were dead, and nobody could say why. The first suspicions were human ones. Terrorism. A massacre. A chemical attack.",
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "atWord": "37",
+          "offsetSec": -0.3,
+          "volume": 0.14
+        }
+      ],
+      "ambience": {
+        "type": "bed-low-wind",
+        "volume": 0.06
+      }
+    },
+    {
+      "id": "monoun-bottle",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-bottle",
+      "locationTag": "Water sample  •  Lake floor",
+      "voiceTake": "monoun",
+      "narration": "Then a volcanologist, Haraldur Sigurdsson, hauled up a bottle of water from the bottom of the lake. At the surface, the lid popped off. The water was loaded with carbon dioxide.",
+      "sfx": [
+        {
+          "type": "glass-tap",
+          "atWord": "popped",
+          "volume": 0.22
+        },
+        {
+          "type": "hydraulic-hiss",
+          "atWord": "popped",
+          "offsetSec": 0.1,
+          "volume": 0.12
+        }
+      ]
+    },
+    {
+      "id": "monoun-paper",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-two-lakes",
+      "voiceTake": "monoun",
+      "narration": "He called it a hitherto unknown natural hazard, one that could wipe out entire towns. In 1986 he sent his study to the journal Science. Science rejected it as far fetched. And sixty miles to the north lay another lake, more than twice as deep.",
+      "ambience": {
+        "type": "bed-low-wind",
+        "volume": 0.06
+      },
+      "pauseAfterSec": 1.3
+    },
+    {
+      "id": "chapter-2",
+      "type": "chapter-beat",
+      "chapterNumber": "2",
+      "title": "The Night the Lake Exploded",
+      "statement": "Lake Nyos, August 21, 1986",
+      "accent": "crimson",
+      "narration": "",
+      "durationSec": 4.6,
+      "sfx": [
+        {
+          "type": "impact-boom",
+          "atSceneSec": 0.35,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "nyos-calm",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-nyos-calm",
+      "locationTag": "Lake Nyos  •  August 21, 1986",
+      "voiceTake": "night",
+      "narration": "Lake Nyos fills a volcanic crater, high above the valleys. It is just over a mile long, and almost 700 feet deep. On the evening of August 21st, a farmer named Ephriam Che was at home on a cliff above the water, when he heard a rumbling. It sounded, he said, like a rockslide.",
+      "sfx": [
+        {
+          "type": "stone-thud",
+          "atWord": "rumbling",
+          "volume": 0.18
+        }
+      ],
+      "ambience": {
+        "type": "bed-highland-night",
+        "volume": 0.07,
+        "stopAtSec": 18.6
+      }
+    },
+    {
+      "id": "nyos-eruption",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-eruption",
+      "voiceTake": "night",
+      "narration": "It lasted fifteen or twenty seconds. Then the gas locked in the deep water tore loose, all at once. A column of foam climbed more than 300 feet into the dark. A wave 80 feet high broke over one shore, and scoured it to the rock. The lake itself dropped by about three feet.",
+      "sfx": [
+        {
+          "type": "stone-thud",
+          "atSceneSec": 0.5,
+          "volume": 0.24
+        },
+        {
+          "type": "riser",
+          "atWord": "locked",
+          "offsetSec": -1.2,
+          "volume": 0.12
+        },
+        {
+          "type": "impact-boom",
+          "atWord": "tore",
+          "volume": 0.42
+        },
+        {
+          "type": "water-splash",
+          "atWord": "broke",
+          "volume": 0.24
+        }
+      ]
+    },
+    {
+      "id": "nyos-gas",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-gas-river",
+      "voiceTake": "night",
+      "narration": "What came out was at least 100,000 tons of carbon dioxide. Perhaps three times that. It has no colour. And it is heavier than air. So it did not drift away. It poured over the rim of the crater, and ran downhill in the dark, like water.",
+      "ambience": {
+        "type": "bed-low-wind",
+        "volume": 0.08
+      }
+    },
+    {
+      "id": "nyos-villages",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-villages",
+      "voiceTake": "night",
+      "narration": "Nyos. Cha. Subum. Fang. It followed the valley floors, pushing the air aside, for as far as sixteen miles. Where it settled, there was nothing left to breathe.",
+      "ambience": {
+        "type": "bed-low-wind",
+        "volume": 0.1
+      },
+      "pauseAfterSec": 1.6
+    },
+    {
+      "id": "nyos-photo",
+      "type": "archival-clip",
+      "src": "archival/nyos/lake-nyos-1986-usgs-lockwood.jpg",
+      "mediaType": "photo",
+      "motion": "zoom-in",
+      "fitMode": "parallax-float",
+      "filterMode": "authentic",
+      "eraLabel": "Lake Nyos, 1986, after the gas burst",
+      "sourceCredit": "U.S. Geological Survey / Public Domain",
+      "voiceTake": "photo",
+      "narration": "This is the lake, photographed after that night by the U.S. Geological Survey. The bare headland on the right stands more than 250 feet high. The water went over the top of it.",
+      "sfx": [
+        {
+          "type": "camera-shutter",
+          "atSceneSec": 0.05,
+          "volume": 0.1
+        }
+      ],
+      "ambience": {
+        "type": "bed-low-wind",
+        "volume": 0.05
+      }
+    },
+    {
+      "id": "nyos-toll",
+      "type": "timeline-stat",
+      "headline": "One night",
+      "subtitle": "Lake Nyos, August 21, 1986",
+      "metrics": [
+        {
+          "label": "People killed",
+          "value": 1746,
+          "accent": "crimson"
+        },
+        {
+          "label": "Livestock killed",
+          "value": 3500,
+          "prefix": "About ",
+          "accent": "amber"
+        }
+      ],
+      "voiceTake": "toll",
+      "narration": "1,746 people. Around 3,500 livestock. In the village closest to the lake, almost no one survived."
+    },
+    {
+      "id": "nyos-neutron",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-untouched",
+      "voiceTake": "toll",
+      "narration": "And the houses had not been touched. A Dutch priest who worked nearby, Fred Tern Horn, said it was as though a neutron bomb had exploded. But there was no bomb. Only a quiet lake. And overnight, it had changed colour.",
+      "ambience": {
+        "type": "bed-low-wind",
+        "volume": 0.07
+      },
+      "pauseAfterSec": 1.4
+    },
+    {
+      "id": "chapter-3",
+      "type": "chapter-beat",
+      "chapterNumber": "3",
+      "title": "The Blood Red Clue",
+      "statement": "What the deep water was hiding",
+      "accent": "crimson",
+      "narration": "",
+      "durationSec": 4.6,
+      "sfx": [
+        {
+          "type": "impact-boom",
+          "atSceneSec": 0.35,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "red-arrival",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-red-arrival",
+      "locationTag": "Lake Nyos  •  Days later",
+      "voiceTake": "clue",
+      "narration": "Within days, scientists were arriving from around the world. For one of them, George Kling, it was a second visit. He had sampled this lake the year before, from the shore, and found no hint of danger. Nyos was normally a clear, crystal blue. Now it was red.",
+      "ambience": {
+        "type": "bed-low-wind",
+        "volume": 0.06
+      }
+    },
+    {
+      "id": "red-iron",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-red-iron",
+      "voiceTake": "clue",
+      "narration": "The colour was iron. In the airless deep, iron stays dissolved, and invisible. Bring that water up into the air, and it rusts. The red was a message. The bottom of the lake had come to the top."
+    },
+    {
+      "id": "soda-seep",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-seep",
+      "locationTag": "Cross section  •  Lake Nyos",
+      "voiceTake": "clue",
+      "narration": "Far below the crater, magma gives off carbon dioxide. It rises through the rock, and dissolves into the lake from underneath. In most lakes, that would hardly matter. Cold seasons turn the water over, and the gas slips away.",
+      "sfx": [
+        {
+          "type": "hydraulic-hiss",
+          "atWord": "rises",
+          "volume": 0.07
+        }
+      ]
+    },
+    {
+      "id": "soda-pressure",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-pressure",
+      "locationTag": "680 feet of water",
+      "voiceTake": "clue",
+      "narration": "But this is the tropics. The layers almost never mix. So the gas collects at the bottom, year after year, held down only by the weight of the water above it. A bottle of soda, almost 700 feet tall, with the cap still on."
+    },
+    {
+      "id": "soda-trigger",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-trigger",
+      "voiceTake": "clue",
+      "narration": "What took the cap off? Perhaps a landslide. Perhaps cool rain, sinking down one side. Nobody knows for certain. But lift a little deep water, and the pressure drops. Bubbles form. They drag up more water, which makes more bubbles. And then the whole lake follows.",
+      "sfx": [
+        {
+          "type": "stone-thud",
+          "atWord": "landslide",
+          "volume": 0.16
+        },
+        {
+          "type": "riser",
+          "atWord": "bubbles",
+          "offsetSec": -0.6,
+          "volume": 0.12
+        }
+      ]
+    },
+    {
+      "id": "soda-refill",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-refill",
+      "voiceTake": "clue",
+      "narration": "And the explosion had not emptied it. When scientists measured the deep water, the gas was still there. And it was building up again.",
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "atWord": "still",
+          "volume": 0.18
+        }
+      ],
+      "pauseAfterSec": 1.4
+    },
+    {
+      "id": "chapter-4",
+      "type": "chapter-beat",
+      "chapterNumber": "4",
+      "title": "Disarming the Bomb",
+      "statement": "Lake Nyos, 2001 to today",
+      "accent": "crimson",
+      "narration": "",
+      "durationSec": 4.6,
+      "sfx": [
+        {
+          "type": "impact-boom",
+          "atSceneSec": 0.35,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "pipe-lower",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-pipe",
+      "locationTag": "Lake Nyos  •  2001",
+      "voiceTake": "pipe",
+      "narration": "The answer was almost absurdly simple. A pipe. Lower it to the bottom of the lake. Use a pump, just once, to start the deep water moving. As it climbs, the gas comes out, and drags the rest up behind it. Then you can switch the pump off.",
+      "sfx": [
+        {
+          "type": "metal-clank",
+          "atWord": "lower",
+          "volume": 0.12
+        },
+        {
+          "type": "hydraulic-hiss",
+          "atWord": "climbs",
+          "volume": 0.1
+        }
+      ]
+    },
+    {
+      "id": "pipe-photo",
+      "type": "archival-clip",
+      "src": "archival/nyos/nyos-degassing-fountain-usgs-evans.jpg",
+      "mediaType": "photo",
+      "motion": "zoom-out",
+      "fitMode": "parallax-float",
+      "filterMode": "authentic",
+      "eraLabel": "The degassing fountain at Lake Nyos",
+      "sourceCredit": "U.S. Geological Survey / Public Domain",
+      "voiceTake": "pipe",
+      "narration": "In 2001, the French engineer Michel Halbwachs pressed a button on a remote control, and the lake answered. The first jet reached 148 feet, driven by nothing but the gas itself.",
+      "sfx": [
+        {
+          "type": "crisp-click",
+          "atWord": "button",
+          "volume": 0.14
+        }
+      ],
+      "ambience": {
+        "type": "bed-fountain",
+        "volume": 0.07
+      }
+    },
+    {
+      "id": "pipe-three",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-fountains",
+      "locationTag": "Three pipes  •  2011",
+      "voiceTake": "pipe",
+      "narration": "Two more pipes followed in 2011. And then, slowly, the fountains began to shrink. From around 150 feet, to less than ten. That was not failure. That was the pressure, leaving the lake.",
+      "ambience": {
+        "type": "bed-fountain",
+        "volume": 0.07
+      }
+    },
+    {
+      "id": "pipe-third-lake",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-third-lake",
+      "voiceTake": "pipe",
+      "narration": "Only three lakes on Earth are known to hold gas like this. Monoun and Nyos now have their pipes. The third is Lake Kivu.",
+      "ambience": {
+        "type": "bed-low-wind",
+        "volume": 0.05
+      },
+      "pauseAfterSec": 1.4
+    },
+    {
+      "id": "chapter-5",
+      "type": "chapter-beat",
+      "chapterNumber": "5",
+      "title": "The Giant",
+      "statement": "Lake Kivu, today",
+      "accent": "crimson",
+      "narration": "",
+      "durationSec": 4.6,
+      "sfx": [
+        {
+          "type": "impact-boom",
+          "atSceneSec": 0.35,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "kivu-scale",
+      "type": "animated-scene",
+      "animationId": "nyos3d-kivu-scale",
+      "voiceTake": "kivu",
+      "narration": "This is Lake Nyos. And this, at the same scale, is Lake Kivu, on the border of Rwanda and Congo. Fifty times as long. More than twice as deep.",
+      "sfx": [
+        {
+          "type": "impact-boom",
+          "atWord": "lake#2",
+          "offsetSec": -0.2,
+          "volume": 0.16
+        }
+      ]
+    },
+    {
+      "id": "kivu-gas",
+      "type": "animated-scene",
+      "animationId": "nyos3d-kivu-gas",
+      "locationTag": "Lake Kivu  •  Dissolved gas",
+      "voiceTake": "kivu",
+      "narration": "In its deep water are some 300 cubic kilometres of carbon dioxide. And something Nyos never had. About 60 cubic kilometres of methane, which burns."
+    },
+    {
+      "id": "kivu-people",
+      "type": "timeline-stat",
+      "headline": "Three lakes",
+      "subtitle": "The only ones known to store gas this way",
+      "metrics": [
+        {
+          "label": "Killed at Monoun, 1984",
+          "value": 37,
+          "accent": "amber"
+        },
+        {
+          "label": "Killed at Nyos, 1986",
+          "value": 1746,
+          "accent": "crimson"
+        },
+        {
+          "label": "Living around Kivu today",
+          "value": 2000000,
+          "prefix": "About ",
+          "accent": "amber"
+        }
+      ],
+      "voiceTake": "kivu",
+      "narration": "37 people died at Monoun. 1,746 at Nyos. Around Lake Kivu live about two million."
+    },
+    {
+      "id": "kivu-risk",
+      "type": "split-reveal",
+      "headline": "Is Kivu about to explode?",
+      "leftTag": "What the measurements say",
+      "leftTitle": "The gas is stable",
+      "leftPoints": [
+        "No measurable rise in 45 years of data",
+        "Gas pressure peaks at about half of saturation"
+      ],
+      "leftAccent": "amber",
+      "rightTag": "What scientists still watch",
+      "rightTitle": "A violent push",
+      "rightPoints": [
+        "Active volcanoes and earthquakes nearby",
+        "Magma stopped beneath the lake in May 2021"
+      ],
+      "rightAccent": "crimson",
+      "voiceTake": "risk",
+      "narration": "So, is it about to explode? The evidence says no. In 2020, researchers found no measurable rise in the gas. Even at its worst depth, the lake is only about halfway to erupting by itself. What worries them is a violent push from outside. In May 2021, magma from the volcano Nyiragongo ran beneath the city of Goma, and stopped under the lake. That time, the lake held."
+    },
+    {
+      "id": "kivu-watt",
+      "type": "animated-scene",
+      "animationId": "nyos3d-kivu-watt",
+      "locationTag": "KivuWatt  •  Lake Kivu, Rwanda",
+      "voiceTake": "risk",
+      "narration": "And the gas can be used. Since 2016, a floating plant called KivuWatt has drawn up deep water, taken out the methane, and burned it for electricity. A monitoring programme keeps measuring what lies below.",
+      "ambience": {
+        "type": "bed-fountain",
+        "volume": 0.03
+      },
+      "pauseAfterSec": 1.6
+    },
+    {
+      "id": "closing-road",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-closing-road",
+      "voiceTake": "close",
+      "narration": "On that Friday in 1986, Joseph Nkwain got on his motorcycle, and rode out through Nyos. He said he didn't see any sign of any living thing.",
+      "ambience": {
+        "type": "bed-low-wind",
+        "volume": 0.08
+      },
+      "pauseAfterSec": 1.2
+    },
+    {
+      "id": "closing-lake",
+      "type": "animated-scene",
+      "animationId": "nyos3d-doc-closing-lake",
+      "voiceTake": "close",
+      "narration": "It would be easy to say the lake gave no warning. But there had been one. It came two years early, from another lake, on another road. Somebody understood it. Somebody wrote it down. It just did not reach this valley in time. At Lake Kivu, somebody is listening.",
+      "ambience": {
+        "type": "bed-fountain",
+        "volume": 0.05
+      },
+      "pauseAfterSec": 5.0
+    }
+  ],
+  "voiceTempo": 1.05
+}

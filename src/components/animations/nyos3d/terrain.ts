@@ -43,7 +43,7 @@ export const rnd = (i: number, k = 0): number => {
 };
 
 /** Smooth 2D gradient noise, about -1..1 */
-function gnoise(x: number, y: number, seed: number): number {
+export function gnoise(x: number, y: number, seed: number): number {
   const ix = Math.floor(x), iy = Math.floor(y);
   const fx = x - ix, fy = y - iy;
   const g = (cx: number, cy: number) => {
@@ -148,7 +148,17 @@ export function heightAt(x: number, z: number): number {
   return mix(inner, outer, smooth(6.35, 7.05, r));
 }
 
-interface Field {
+/** Sample lattice of one landscape: `nx` x `nz` cells of size `dx` from the corner (`x0`, `z0`) */
+export interface Grid {
+  x0: number;
+  z0: number;
+  nx: number;
+  nz: number;
+  dx: number;
+}
+const NYOS_GRID: Grid = { x0: X0, z0: Z0, nx: NX, nz: NZ, dx: DX };
+
+export interface Field {
   /** Height in terraces (h / STEP) */
   q: Float32Array;
   gx: Float32Array;
@@ -207,24 +217,24 @@ function fillPits(q: Float32Array, W: number, H: number): void {
     }
   }
 }
+function blur(src: Float32Array, W: number, H: number, sigma: number): Float32Array {
+  const R = Math.ceil(sigma * 2.6), k = Array.from({ length: R * 2 + 1 }, (_, i) => Math.exp(-((i - R) ** 2) / (2 * sigma * sigma)));
+  const sum = k.reduce((a, b) => a + b, 0), a = new Float32Array(W * H), b = new Float32Array(W * H);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    let v = 0;
+    for (let d = -R; d <= R; d++) v += k[d + R] * src[j * W + Math.min(W - 1, Math.max(0, i + d))];
+    a[j * W + i] = v / sum;
+  }
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    let v = 0;
+    for (let d = -R; d <= R; d++) v += k[d + R] * a[Math.min(H - 1, Math.max(0, j + d)) * W + i];
+    b[j * W + i] = v / sum;
+  }
+  return b;
+}
 /** Gaussian smoothing so every contour is one clean curve: light in the crater, stronger where valley walls meet in a crease */
 function soften(q: Float32Array, W: number, H: number): void {
-  const blur = (src: Float32Array, sigma: number): Float32Array => {
-    const R = Math.ceil(sigma * 2.6), k = Array.from({ length: R * 2 + 1 }, (_, i) => Math.exp(-((i - R) ** 2) / (2 * sigma * sigma)));
-    const sum = k.reduce((a, b) => a + b, 0), a = new Float32Array(W * H), b = new Float32Array(W * H);
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-      let v = 0;
-      for (let d = -R; d <= R; d++) v += k[d + R] * src[j * W + Math.min(W - 1, Math.max(0, i + d))];
-      a[j * W + i] = v / sum;
-    }
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-      let v = 0;
-      for (let d = -R; d <= R; d++) v += k[d + R] * a[Math.min(H - 1, Math.max(0, j + d)) * W + i];
-      b[j * W + i] = v / sum;
-    }
-    return b;
-  };
-  const fine = blur(q, 1.3), wide = blur(q, 5);
+  const fine = blur(q, W, H, 1.3), wide = blur(q, W, H, 5);
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     const r = Math.hypot(X0 + i * DX, Z0 + j * DX);
     q[j * W + i] = mix(fine[j * W + i], wide[j * W + i], smooth(5.9, 8.2, r));
@@ -237,20 +247,33 @@ const field = (): Field =>
     for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) q[j * W + i] = heightAt(X0 + i * DX, Z0 + j * DX) / STEP;
     fillPits(q, W, H);
     soften(q, W, H);
-    for (let j = 0; j < H; j++)
-      for (let i = 0; i < W; i++) {
-        const c = j * W + i;
-        gx[c] = (q[j * W + Math.min(NX, i + 1)] - q[j * W + Math.max(0, i - 1)]) / (2 * DX);
-        gz[c] = (q[Math.min(NZ, j + 1) * W + i] - q[Math.max(0, j - 1) * W + i]) / (2 * DX);
-      }
+    slopes(q, gx, gz, NYOS_GRID);
     return { q, gx, gz };
   });
+function slopes(q: Float32Array, gx: Float32Array, gz: Float32Array, { nx, nz, dx }: Grid): void {
+  const W = nx + 1;
+  for (let j = 0; j <= nz; j++)
+    for (let i = 0; i < W; i++) {
+      const c = j * W + i;
+      gx[c] = (q[j * W + Math.min(nx, i + 1)] - q[j * W + Math.max(0, i - 1)]) / (2 * dx);
+      gz[c] = (q[Math.min(nz, j + 1) * W + i] - q[Math.max(0, j - 1) * W + i]) / (2 * dx);
+    }
+}
+/** Samples any height function into terraces, smoothed by `sigma` cells so every contour is one clean curve */
+export function sampleField(height: (x: number, z: number) => number, g: Grid, sigma: number): Field {
+  const W = g.nx + 1, H = g.nz + 1;
+  const raw = new Float32Array(W * H), gx = new Float32Array(W * H), gz = new Float32Array(W * H);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) raw[j * W + i] = height(g.x0 + i * g.dx, g.z0 + j * g.dx) / STEP;
+  const q = blur(raw, W, H, sigma);
+  slopes(q, gx, gz, g);
+  return { q, gx, gz };
+}
 
 /** Height of the terrace tread under a point */
-export function treadAt(x: number, z: number): number {
-  const { q } = field();
-  const fi = Math.min(NX - 1e-3, Math.max(0, (x - X0) / DX)), fj = Math.min(NZ - 1e-3, Math.max(0, (z - Z0) / DX));
-  const i = Math.floor(fi), j = Math.floor(fj), u = fi - i, v = fj - j, W = NX + 1;
+export const treadAt = (x: number, z: number): number => treadOf(field(), NYOS_GRID, x, z);
+export function treadOf({ q }: Field, g: Grid, x: number, z: number): number {
+  const fi = Math.min(g.nx - 1e-3, Math.max(0, (x - g.x0) / g.dx)), fj = Math.min(g.nz - 1e-3, Math.max(0, (z - g.z0) / g.dx));
+  const i = Math.floor(fi), j = Math.floor(fj), u = fi - i, v = fj - j, W = g.nx + 1;
   const h = mix(mix(q[j * W + i], q[j * W + i + 1], u), mix(q[(j + 1) * W + i], q[(j + 1) * W + i + 1], u), v);
   return Math.floor(h) * STEP;
 }
@@ -305,13 +328,12 @@ const HOUSE = -100;
  * Attributes: `position`; `aN` = (gradient x, 1, gradient z) on treads and the outward normal on risers;
  * `aH` = continuous height in terraces on treads, 0..1 up the face on risers.
  */
-export const terraceGeometry = (): THREE.BufferGeometry[] =>
-  once('terraces', () => {
-    const { q, gx, gz } = field();
+type Put = (x: number, y: number, z: number, nx: number, ny: number, nz: number, h: number) => void;
+export function sliceTerraces({ q, gx, gz }: Field, { x0: X0, z0: Z0, nx: NX, nz: NZ, dx: DX }: Grid, extra?: (put: Put) => void, corner = -26): THREE.BufferGeometry[] {
     const W = NX + 1;
     let cap = 1 << 22, n = 0;
     let pos = new Float32Array(cap * 3), nor = new Float32Array(cap * 3), hh = new Float32Array(cap);
-    const put = (x: number, y: number, z: number, nx: number, ny: number, nz: number, h: number) => {
+    const put: Put = (x, y, z, nx, ny, nz, h) => {
       if (n === cap) {
         cap *= 2;
         const g = (a: Float32Array, m: number) => {
@@ -372,33 +394,15 @@ export const terraceGeometry = (): THREE.BufferGeometry[] =>
         const a = v(0, 0), b = v(1, 0), c = v(1, 1), d = v(0, 1);
         if ((i + j) & 1) { tri(a, d, b); tri(b, d, c); } else { tri(a, d, c); tri(a, c, b); }
       }
-    // Card-model houses: box with a pitched roof
-    for (const o of houses()) {
-      const c = Math.cos(o.turn), s = Math.sin(o.turn);
-      const w = o.size, l = o.size * 1.45, h = o.size * 0.8, r = o.size * 1.5;
-      const p = (x: number, y: number, z: number): [number, number, number] => [o.x + x * c - z * s, o.y + y, o.z + x * s + z * c];
-      const face = (...f: [number, number, number][]) => {
-        const [A, B, C] = f.map((v) => p(...v));
-        const nv = new THREE.Vector3(B[0] - A[0], B[1] - A[1], B[2] - A[2]).cross(new THREE.Vector3(C[0] - A[0], C[1] - A[1], C[2] - A[2])).normalize();
-        const mid = f.reduce((m, v) => [m[0] + v[0], m[1] + v[1] - h * 0.5, m[2] + v[2]], [0, 0, 0]);
-        const wm = [mid[0] * c - mid[2] * s, mid[1], mid[0] * s + mid[2] * c];
-        if (nv.x * wm[0] + nv.y * wm[1] + nv.z * wm[2] < 0) nv.negate();
-        for (let i = 1; i < f.length - 1; i++) for (const v of [f[0], f[i], f[i + 1]]) put(...p(...v), nv.x, nv.y, nv.z, HOUSE);
-      };
-      for (const e of [-1, 1]) {
-        face([-w, 0, e * l], [w, 0, e * l], [w, h, e * l], [0, r, e * l], [-w, h, e * l]);
-        face([e * w, 0, -l], [e * w, 0, l], [e * w, h, l], [e * w, h, -l]);
-        face([e * w * 1.18, h * 0.9, -l * 1.1], [e * w * 1.18, h * 0.9, l * 1.1], [0, r, l * 1.1], [0, r, -l * 1.1]);
-      }
-    }
+    extra?.(put);
     // Tiles let the renderer skip what is off screen and draw near to far, which is most of the cost of a frame
-    const S = 5.2, cols = 11;
+    const S = 5.2, cols = Math.max(11, Math.ceil((X0 + NX * DX - corner) / S) + 1);
     const tile = new Uint16Array(n / 3), size: number[] = [];
     for (let i = 0; i < n / 3; i++) {
       const o = i * 9;
       const cx = (pos[o] + pos[o + 3] + pos[o + 6]) / 3, cz = (pos[o + 2] + pos[o + 5] + pos[o + 8]) / 3;
       // Tile borders fall on z = 0, the section plane
-      const k = Math.floor((cz + 26) / S) * cols + Math.max(0, Math.floor((cx + 26) / S));
+      const k = Math.floor((cz - corner) / S) * cols + Math.max(0, Math.floor((cx - corner) / S));
       tile[i] = k;
       size[k] = (size[k] ?? 0) + 1;
     }
@@ -420,11 +424,33 @@ export const terraceGeometry = (): THREE.BufferGeometry[] =>
       g.computeBoundingSphere();
       return g;
     });
-  });
+}
+export const terraceGeometry = (): THREE.BufferGeometry[] =>
+  once('terraces', () => sliceTerraces(field(), NYOS_GRID, (put) => {
+    // Card-model houses: box with a pitched roof
+    for (const o of houses()) {
+      const c = Math.cos(o.turn), s = Math.sin(o.turn);
+      const w = o.size, l = o.size * 1.45, h = o.size * 0.8, r = o.size * 1.5;
+      const p = (x: number, y: number, z: number): [number, number, number] => [o.x + x * c - z * s, o.y + y, o.z + x * s + z * c];
+      const face = (...f: [number, number, number][]) => {
+        const [A, B, C] = f.map((v) => p(...v));
+        const nv = new THREE.Vector3(B[0] - A[0], B[1] - A[1], B[2] - A[2]).cross(new THREE.Vector3(C[0] - A[0], C[1] - A[1], C[2] - A[2])).normalize();
+        const mid = f.reduce((m, v) => [m[0] + v[0], m[1] + v[1] - h * 0.5, m[2] + v[2]], [0, 0, 0]);
+        const wm = [mid[0] * c - mid[2] * s, mid[1], mid[0] * s + mid[2] * c];
+        if (nv.x * wm[0] + nv.y * wm[1] + nv.z * wm[2] < 0) nv.negate();
+        for (let i = 1; i < f.length - 1; i++) for (const v of [f[0], f[i], f[i + 1]]) put(...p(...v), nv.x, nv.y, nv.z, HOUSE);
+      };
+      for (const e of [-1, 1]) {
+        face([-w, 0, e * l], [w, 0, e * l], [w, h, e * l], [0, r, e * l], [-w, h, e * l]);
+        face([e * w, 0, -l], [e * w, 0, l], [e * w, h, l], [e * w, h, -l]);
+        face([e * w * 1.18, h * 0.9, -l * 1.1], [e * w * 1.18, h * 0.9, l * 1.1], [0, r, l * 1.1], [0, r, -l * 1.1]);
+      }
+    }
+  }));
 /** One mesh per tile. The meshes sit at the origin, so each carries its centre for depth sorting. */
-export function terraceMeshes(material: THREE.Material): THREE.Group {
+export function terraceMeshes(material: THREE.Material, tiles = terraceGeometry()): THREE.Group {
   const group = new THREE.Group();
-  terraceGeometry().forEach((g) => {
+  tiles.forEach((g) => {
     const m = new THREE.Mesh(g, material);
     m.userData.front = (g.boundingBox as THREE.Box3).min.z > -0.01;
     m.userData.centre = (g.boundingSphere as THREE.Sphere).center;
@@ -435,10 +461,9 @@ export function terraceMeshes(material: THREE.Material): THREE.Group {
 
 // ---------------------------------------------------------------- section plane (z = 0)
 /** Stepped ground profile along the cut: [x, y] corners */
-const profile = (): [number, number][] =>
-  once('profile', () => {
-    const { q } = field();
-    const row = 170 * (NX + 1);
+const profile = (): [number, number][] => once('profile', () => profileOf(field(), NYOS_GRID));
+function profileOf({ q }: Field, { x0: X0, z0, nx: NX, dx: DX }: Grid): [number, number][] {
+    const row = Math.round(-z0 / DX) * (NX + 1);
     const out: [number, number][] = [[X0, Math.floor(q[row]) * STEP]];
     for (let i = 0; i < NX; i++) {
       const a = q[row + i], b = q[row + i + 1];
@@ -452,15 +477,19 @@ const profile = (): [number, number][] =>
       out.push([X0 + (i + 1) * DX, to * STEP]);
     }
     return out;
-  });
+}
+/** Rock and water faces of any landscape along z = 0, for a half section. The grid needs a row on z = 0. */
+export function sectionFaces(f: Field, g: Grid, bottom: number): { rock: THREE.BufferGeometry; water: THREE.BufferGeometry } {
+  const pr = profileOf(f, g);
+  return { rock: strips((y) => [bottom, y], pr), water: strips((y) => (y < WATER_Y ? [y, WATER_Y] : null), pr) };
+}
 export const FACE_BOTTOM = -30;
 /** Vertical strips under the profile; `aTop` = ground height above the point */
 export const faceGeometry = (): THREE.BufferGeometry => once('face', () => strips((y) => [FACE_BOTTOM, y]));
 /** Water between the bed and the surface; `aTop` = bed height */
 export const waterFaceGeometry = (): THREE.BufferGeometry =>
   once('waterFace', () => strips((y, x) => (y < WATER_Y && Math.abs(x) < 6 ? [y, WATER_Y] : null)));
-function strips(span: (y: number, x: number) => [number, number] | null): THREE.BufferGeometry {
-  const pr = profile();
+function strips(span: (y: number, x: number) => [number, number] | null, pr = profile()): THREE.BufferGeometry {
   const pos: number[] = [], top: number[] = [];
   for (let i = 1; i < pr.length; i++) {
     const [x0, y0] = pr[i - 1], [x1, y1] = pr[i];

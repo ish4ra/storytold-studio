@@ -2,8 +2,13 @@ import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { SplitRevealScene as SplitRevealSceneData } from '../../types/episode';
 import { getAccentHex, getSafeLayout, useStoryTheme } from '../../theme';
+import { useDocumentary } from '../../documentary';
+import { DocSplit } from './DocPlates';
 
-export const SplitRevealScene: React.FC<{ scene: SplitRevealSceneData }> = ({ scene }) => {
+export const SplitRevealScene: React.FC<{ scene: SplitRevealSceneData }> = ({ scene }) =>
+  useDocumentary() ? <DocSplit scene={scene} /> : <SplitPlate scene={scene} />;
+
+const SplitPlate: React.FC<{ scene: SplitRevealSceneData }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const layout = getSafeLayout(width, height);

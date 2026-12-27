@@ -307,6 +307,40 @@ export function leak(t: number, from: number, gain: number, layerTop: number, co
   return out;
 }
 
+export interface Lamp {
+  p: [number, number, number];
+  /** Radius of the light on the ground */
+  pool: number;
+  size: number;
+  power: number;
+  c?: RGB;
+}
+/** Single lamps with a pool of light under them */
+export const Lamps: React.FC<{ lamps: Lamp[]; cap?: number }> = ({ lamps, cap = 24 }) => {
+  const { world } = useStage();
+  const pool = useSprites(
+    cap, { aPos: 4, aPow: 1 },
+    () => new THREE.ShaderMaterial({ vertexShader: POOL_VERT, fragmentShader: POOL_FRAG, uniforms: { ...world }, ...premultiplied }),
+    5
+  );
+  const pos = buf(pool, 'aPos'), pow = buf(pool, 'aPow');
+  const dots: Dot[] = [];
+  lamps.forEach((l, i) => {
+    pos.set([l.p[0], l.p[1] + 0.012, l.p[2], Math.max(0.001, l.pool)], i * 4);
+    pow[i] = l.pool > 0 ? l.power : 0;
+    const [r, g, b] = l.c ?? [6.5, 3.1, 0.85], y = l.p[1] + l.size * 1.4;
+    if (l.power > 0.003 && l.size > 0) dots.push({ p: [l.p[0], y, l.p[2]], r: l.size, c: [r, g, b], a: l.power }, { p: [l.p[0], y, l.p[2]], r: l.size * 5, c: [r * 0.11, g * 0.085, b * 0.06], a: l.power * 0.55 });
+  });
+  (pool.geometry as THREE.InstancedBufferGeometry).instanceCount = lamps.length;
+  pool.visible = lamps.length > 0;
+  return (
+    <>
+      <primitive object={pool} />
+      <Dots dots={dots} cap={cap * 2} add={1} minPx={1.5} order={12} />
+    </>
+  );
+};
+
 /** Warm lantern beside every house. `lit(house, index)` returns 0..1 */
 export const Lanterns: React.FC<{ lit: (s: number, i: number, village: number) => number; gain?: number }> = ({ lit, gain = 1 }) => {
   const { world, time } = useStage();

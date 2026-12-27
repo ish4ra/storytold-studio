@@ -13,7 +13,7 @@
 - **Zero hyphens or dashes in social copy:** Never use `-`, `–`, or `—` in social titles, descriptions, or copy.
 - **Rotate 4 thumbnail layouts & title structures:** Alternate between (1) movie poster, (2) clean 3D cutaway + minimal label, (3) editorial magazine, and (4) before/after comparison, and vary title structures so the channel grid never looks copy-pasted.
 - **Preserve project files:** Never delete published episode JSONs, 3D/2D scene components, or Git history — keep them committed cleanly on `main` as proof of original craft for YPP review/appeal.
-- **Preserve 16:9 landscape support:** Keep `npm run render:landscape` (`StoryTold-Landscape`) working for future 4–8 min mini-documentaries.
+- **Preserve 16:9 landscape support:** Keep `npm run render:landscape` (`StoryTold-Landscape`) working for 4–10 min mini-documentaries. Long-form episodes use `"pacing": "documentary"` and `npm run render:chunks` (see `CLAUDE.md`).
 
 ## 2. Audio, Voice & Music
 
@@ -21,7 +21,7 @@
 - **No `tragic-requiem`:** NEVER use, propose or preview `tragic-requiem`: the owner dislikes this track. The preset stays in the library only for older episodes.
 - **Music selection:** Choose from v4.0 cinema-grade music presets (or ultra-minimal/zero music for ASMR episodes) and generate 15s previews (`--preview-music` / `npm run gen:music-previews`) when needed.
 - **Voice variety & projection:** Vary narrator voice (`gemini` `Charon`/`Fenrir`/`Orus`, `elevenlabs`, or human `--provider external`) and `voiceStylePrompt` pacing/emphasis per genre. Keep vocal projection clear and resonant; avoid unintended full-video whispering.
-- **Procedural SFX (`scripts/sfx_generator.py` & `src/types/episode.ts`):** Maintain all 9 broadcast cues + 8 tactile 3D Engineering/Construction ASMR cues (`crisp-click`, `metal-clank`, `concrete-pour`, `stone-thud`, `cable-snap`, `hydraulic-hiss`, `glass-tap`, `gear-ratchet`).
+- **Procedural SFX (`scripts/sfx_generator.py` & `src/types/episode.ts`):** Maintain all 9 broadcast cues + 8 tactile 3D Engineering/Construction ASMR cues (`crisp-click`, `metal-clank`, `concrete-pour`, `stone-thud`, `cable-snap`, `hydraulic-hiss`, `glass-tap`, `gear-ratchet`) + 3 loopable ambience beds (`bed-highland-night`, `bed-low-wind`, `bed-fountain`).
 
 ## 3. 3D Visuals & Dual-Thumbnail Rules
 

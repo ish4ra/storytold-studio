@@ -94,6 +94,7 @@ import {
   Vault3DSealedForever,
   Vault3DTripleTimelock,
 } from '../animations/vault3d';
+import * as NyosDoc from '../animations/nyos3d/doc';
 import {
   Nyos3DBloodRedLake,
   Nyos3DDegassingFountains,
@@ -195,6 +196,35 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'nyos3d-limnic-eruption': Nyos3DLimnicEruption,
   'nyos3d-invisible-river': Nyos3DInvisibleRiver,
   'nyos3d-degassing-fountains': Nyos3DDegassingFountains,
+  // Lake Nyos long-form documentary
+  'nyos3d-doc-subum-dawn': NyosDoc.DocSubumDawn,
+  'nyos3d-doc-hut-night': NyosDoc.DocHutNight,
+  'nyos3d-doc-village-morning': NyosDoc.DocVillageMorning,
+  'nyos3d-doc-silent-valley': NyosDoc.DocSilentValley,
+  'nyos3d-doc-monoun-fog': NyosDoc.DocMonounFog,
+  'nyos3d-doc-monoun-truck': NyosDoc.DocMonounTruck,
+  'nyos3d-doc-monoun-rings': NyosDoc.DocMonounRings,
+  'nyos3d-doc-bottle': NyosDoc.DocBottle,
+  'nyos3d-doc-two-lakes': NyosDoc.DocTwoLakes,
+  'nyos3d-doc-nyos-calm': NyosDoc.DocNyosCalm,
+  'nyos3d-doc-eruption': NyosDoc.DocEruption,
+  'nyos3d-doc-gas-river': NyosDoc.DocGasRiver,
+  'nyos3d-doc-villages': NyosDoc.DocVillages,
+  'nyos3d-doc-untouched': NyosDoc.DocUntouched,
+  'nyos3d-doc-red-arrival': NyosDoc.DocRedArrival,
+  'nyos3d-doc-red-iron': NyosDoc.DocRedIron,
+  'nyos3d-doc-seep': NyosDoc.DocSeep,
+  'nyos3d-doc-pressure': NyosDoc.DocPressure,
+  'nyos3d-doc-trigger': NyosDoc.DocTrigger,
+  'nyos3d-doc-refill': NyosDoc.DocRefill,
+  'nyos3d-doc-pipe': NyosDoc.DocPipe,
+  'nyos3d-doc-fountains': NyosDoc.DocFountains,
+  'nyos3d-doc-third-lake': NyosDoc.DocThirdLake,
+  'nyos3d-kivu-scale': NyosDoc.NyosKivuScale,
+  'nyos3d-kivu-gas': NyosDoc.NyosKivuGas,
+  'nyos3d-kivu-watt': NyosDoc.NyosKivuWatt,
+  'nyos3d-doc-closing-road': NyosDoc.DocClosingRoad,
+  'nyos3d-doc-closing-lake': NyosDoc.DocClosingLake,
 };
 
 export const AnimatedStoryScene: React.FC<{

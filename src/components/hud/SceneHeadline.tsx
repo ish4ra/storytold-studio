@@ -3,6 +3,7 @@ import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 're
 import { ArchivalCallout } from '../../types/episode';
 import { useHud } from '../../hud';
 import { getSafeLayout, useStoryTheme } from '../../theme';
+import { useDocumentary } from '../../documentary';
 
 export interface SceneHeadlineProps {
   /** Era stamp / location tag / eyebrow / badge */
@@ -44,6 +45,7 @@ export const SceneHeadline: React.FC<SceneHeadlineProps> = ({
   const layout = getSafeLayout(width, height);
   const theme = useStoryTheme();
   const hud = useHud();
+  const isDoc = useDocumentary();
 
   const enter = spring({
     frame: Math.max(0, frame - 6),
@@ -54,7 +56,7 @@ export const SceneHeadline: React.FC<SceneHeadlineProps> = ({
   const fadeAfter = (sec: number) =>
     interpolate(frame, [Math.round(fps * sec), Math.round(fps * (sec + 0.6))], [1, 0], clamp);
 
-  const creditBottom = layout.isVertical ? layout.captionBottom + 196 : 26;
+  const creditBottom = layout.isVertical ? layout.captionBottom + 196 : isDoc ? 226 : 26;
 
   // Small, quiet source credit used by every non-tactical style (archival only for netflix-doc)
   const quietCredit =
@@ -86,7 +88,8 @@ export const SceneHeadline: React.FC<SceneHeadlineProps> = ({
     case 'lower-third': {
       if (!kicker && !title) return quietCredit;
       const ruleWipe = interpolate(frame, [8, 26], [0, 1], clamp);
-      const opacity = Math.min(enter, fadeAfter(3.4));
+      // Two-line documentary subtitles need the space under the lower third
+      const opacity = Math.min(enter, fadeAfter(isDoc ? 5 : 3.4));
       return (
         <>
           <div
@@ -94,7 +97,7 @@ export const SceneHeadline: React.FC<SceneHeadlineProps> = ({
               position: 'absolute',
               left: layout.padX,
               right: layout.padX,
-              bottom: layout.isVertical ? layout.captionBottom + 250 : 150,
+              bottom: layout.isVertical ? layout.captionBottom + 250 : isDoc ? 226 : 150,
               opacity,
               transform: `translateX(${interpolate(enter, [0, 1], [-14, 0])}px)`,
               pointerEvents: 'none',
@@ -132,12 +135,12 @@ export const SceneHeadline: React.FC<SceneHeadlineProps> = ({
                   marginTop: title ? 8 : 0,
                   fontFamily: THIN_SANS,
                   // A lone stage label has to stay legible on a phone
-                  fontSize: stageLabel && !title ? (layout.isVertical ? 30 : 22) : layout.isVertical ? 20 : 17,
+                  fontSize: stageLabel && !title ? (layout.isVertical ? 30 : isDoc ? 24 : 22) : layout.isVertical ? 20 : 17,
                   fontWeight: stageLabel && !title ? 600 : 500,
-                  letterSpacing: '0.24em',
+                  letterSpacing: isDoc ? '0.16em' : '0.24em',
                   textTransform: 'uppercase',
-                  color: 'rgba(255,255,255,0.78)',
-                  textShadow: '0 2px 12px rgba(0,0,0,0.9)',
+                  color: isDoc ? 'rgba(255,255,255,0.94)' : 'rgba(255,255,255,0.78)',
+                  textShadow: isDoc ? '0 1px 3px rgba(0,0,0,0.95), 0 2px 16px rgba(0,0,0,0.9)' : '0 2px 12px rgba(0,0,0,0.9)',
                 }}
               >
                 {kicker}

@@ -161,7 +161,7 @@ export const NyosModel: React.FC<{ state: NyosState; cut?: boolean }> = ({ state
       g.translate(0, WATER_Y, 0);
       return g;
     }),
-    () => new THREE.ShaderMaterial({ vertexShader: PLAIN_VERT, fragmentShader: LAKE_FRAG, uniforms: { ...world, uRed: { value: 0 }, uChurn: { value: 0 }, uSwirl: { value: 0 }, uBoil: { value: 0 } } })
+    () => new THREE.ShaderMaterial({ vertexShader: PLAIN_VERT, fragmentShader: LAKE_FRAG, uniforms: { ...world, uRed: { value: 0 }, uChurn: { value: 0 }, uSwirl: { value: 0 }, uBoil: { value: 0 }, uOpen: { value: 0 } } })
   );
   l.uRed.value = state.red ?? 0;
   l.uChurn.value = state.churn ?? 0;

@@ -20,7 +20,7 @@ export const PALETTE = {
 export const MAX_RINGS = 12;
 
 /** Sun shadow, distance haze and shared helpers. Every lit material uses it. */
-const WORLD = /* glsl */ `
+export const WORLD = /* glsl */ `
 uniform vec3 uSunDir;
 uniform vec3 uSun;
 uniform vec3 uSky;
@@ -191,13 +191,15 @@ uniform float uRed;
 uniform float uChurn;
 uniform float uSwirl;
 uniform float uBoil;
+uniform float uOpen;
 varying vec3 vP;
 varying float vDist;
 vec2 twist(vec2 p, float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c) * p; }
 void main() {
   if (uCut > 0.5 && vP.z > 0.0) discard;
   vec2 p = vP.xz / 5.2;
-  float r = length(p);
+  // uOpen: open water without the crater's dark centre
+  float r = mix(length(p), 1.0, uOpen);
   // Differential rotation winds the plumes into spirals
   vec2 q = twist(p, uSwirl * (2.6 * exp(-r * 1.7)) + uSwirl * 0.35);
   vec2 w = vec2(fbm(q * 2.3 + 3.1), fbm(q * 2.3 + vec2(8.2, 1.7))) - 0.5;
@@ -402,7 +404,7 @@ void main() {
 }`;
 
 // ---------------------------------------------------------------- overlay layer (premultiplied, soft against depth)
-const SOFT = /* glsl */ `
+export const SOFT = /* glsl */ `
 uniform sampler2D tDepth;
 uniform vec2 uRes;
 uniform float uNear;

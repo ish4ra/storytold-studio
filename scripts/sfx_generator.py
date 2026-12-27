@@ -469,6 +469,68 @@ def generate_all_sfx(force: bool = False) -> Dict[str, str]:
         sig_r = _fade_edges(sig_r, fade_in_ms=0.5, fade_out_ms=25.0)
         _write_stereo_wav(p, sig_l, sig_r, gain=0.78)
 
+    # ---------------------------------------------------------------- ambience beds (loopable, for `scene.ambience`)
+    bed_n = int(SR * 12.0)
+    bt = np.arange(bed_n, dtype=np.float32) / SR
+
+    def _loop(sig: np.ndarray, extra: np.ndarray) -> np.ndarray:
+        """Crossfade the overrun back into the start so the bed loops without a seam."""
+        k = np.linspace(0.0, 1.0, len(extra), dtype=np.float32)
+        out = sig.copy()
+        out[: len(extra)] = sig[: len(extra)] * np.sqrt(k) + extra * np.sqrt(1.0 - k)
+        return out
+
+    def _noise_bed(r: np.random.Generator, low_taps: int, high_taps: int) -> np.ndarray:
+        over = int(SR * 1.5)
+        raw = _bandpass(r.normal(0, 1, bed_n + over).astype(np.float32), low_taps, high_taps)
+        raw = raw / (float(np.std(raw)) + 1e-9)
+        return _loop(raw[:bed_n], raw[bed_n:])
+
+    def _swell(phase: float, a: int, b: int) -> np.ndarray:
+        # Whole cycles per loop keep the swell seamless
+        w = 2.0 * np.pi / 12.0
+        return 0.62 + 0.24 * np.sin(w * a * bt + phase) + 0.14 * np.sin(w * b * bt + phase * 2.3)
+
+    # 18. bed-highland-night (crickets over a light breeze)
+    p = SFX_DIR / "bed-highland-night.wav"
+    sfx_map["bed-highland-night"] = "audio/sfx/bed-highland-night.wav"
+    if force or not p.exists():
+        r = np.random.default_rng(1986)
+        chans = []
+        for ch in range(2):
+            air = _noise_bed(r, 60, 700) * _swell(0.4 + ch, 1, 3) * 0.16
+            bugs = np.zeros(bed_n, dtype=np.float32)
+            for f0, rate, amp, ph in ((4180.0, 3, 0.050, 0.0), (4630.0, 4, 0.034, 0.31), (3720.0, 2, 0.030, 0.57), (5210.0, 5, 0.016, 0.13)):
+                f0 = round(f0 * 12.0) / 12.0
+                # Three quick pulses per chirp, whole chirps per loop
+                c = (bt * rate / 2.0 + ph + 0.11 * ch) % 1.0
+                pulse = sum(np.exp(-(((c - 0.10 - 0.075 * k) / 0.020) ** 2)) for k in range(3))
+                bugs += (np.sin(2.0 * np.pi * f0 * bt) * pulse * amp * (0.8 + 0.4 * ((ch + int(ph * 10)) % 2))).astype(np.float32)
+            chans.append(air + bugs)
+        _write_stereo_wav(p, chans[0], chans[1], gain=0.6)
+
+    # 19. bed-low-wind (empty valley: slow, hollow air)
+    p = SFX_DIR / "bed-low-wind.wav"
+    sfx_map["bed-low-wind"] = "audio/sfx/bed-low-wind.wav"
+    if force or not p.exists():
+        r = np.random.default_rng(1987)
+        chans = [
+            _noise_bed(r, 110, 1500) * _swell(ch * 0.9, 1, 2) + 0.30 * _noise_bed(r, 34, 150) * _swell(1.7 + ch, 2, 3) ** 2
+            for ch in range(2)
+        ]
+        _write_stereo_wav(p, chans[0], chans[1], gain=0.6)
+
+    # 20. bed-fountain (a tall jet falling back on open water)
+    p = SFX_DIR / "bed-fountain.wav"
+    sfx_map["bed-fountain"] = "audio/sfx/bed-fountain.wav"
+    if force or not p.exists():
+        r = np.random.default_rng(2001)
+        chans = [
+            _noise_bed(r, 6, 60) * _swell(ch * 0.7, 2, 5) + 0.7 * _noise_bed(r, 45, 420) * _swell(1.1 + ch, 1, 3)
+            for ch in range(2)
+        ]
+        _write_stereo_wav(p, chans[0], chans[1], gain=0.6)
+
     return sfx_map
 
 

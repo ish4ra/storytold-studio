@@ -2,8 +2,13 @@ import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { TimelineStatScene as TimelineStatSceneData } from '../../types/episode';
 import { getAccentHex, getSafeLayout, useStoryTheme } from '../../theme';
+import { useDocumentary } from '../../documentary';
+import { DocStats } from './DocPlates';
 
-export const TimelineStatScene: React.FC<{ scene: TimelineStatSceneData }> = ({ scene }) => {
+export const TimelineStatScene: React.FC<{ scene: TimelineStatSceneData }> = ({ scene }) =>
+  useDocumentary() ? <DocStats scene={scene} /> : <StatPlate scene={scene} />;
+
+const StatPlate: React.FC<{ scene: TimelineStatSceneData }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps, width, height, durationInFrames } = useVideoConfig();
   const layout = getSafeLayout(width, height);

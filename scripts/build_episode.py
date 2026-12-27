@@ -484,8 +484,19 @@ def synth_scene_gemini(
     tempo: float = 1.0,
     ffmpeg_bin: str | None = None,
     ffmpeg_env: Dict[str, str] | None = None,
+    pause_limit: Tuple[float, float] = (1.1, 0.55),
 ) -> Tuple[float, List[Dict[str, Any]]]:
     import hashlib
+
+    def tidy(raw: np.ndarray) -> np.ndarray:
+        out = squeeze_dead_air(raw, 24000, *pause_limit)
+        # Gemini sometimes stops reading halfway and pads with silence: nobody speaks 4 words a second
+        if len(text.split()) >= 12 and len(text.split()) / (len(out) / 24000.0) > 4.0:
+            cache_pcm.unlink(missing_ok=True)
+            raise RuntimeError(
+                f"Gemini TTS returned a truncated take ({len(out) / 24000.0:.1f}s for {len(text.split())} words). Run the build again."
+            )
+        return out
 
     voice_name = voice if voice and voice[0].isupper() else "Charon"
     # Raw Gemini takes are cached per (voice, style, text) so tempo/music rebuilds cost 0 API calls.
@@ -495,7 +506,7 @@ def synth_scene_gemini(
     if cache_pcm.exists():
         print(f"  [Gemini TTS] Reusing cached take {cache_pcm.name}")
         samples = np.frombuffer(cache_pcm.read_bytes(), dtype="<i2").astype(np.float32) / 32768.0
-        samples = squeeze_dead_air(samples, 24000)
+        samples = tidy(samples)
         write_float_mono_wav(samples, 24000, wav_path)
         dur = apply_voice_tempo(wav_path, tempo, ffmpeg_bin, ffmpeg_env)
         return dur, align_words_whisper(wav_path, text, dur)
@@ -578,7 +589,7 @@ def synth_scene_gemini(
     cache_pcm.write_bytes(pcm_raw)
     # Gemini 2.5 Flash TTS returns 24kHz 16-bit mono signed PCM
     samples = np.frombuffer(pcm_raw, dtype="<i2").astype(np.float32) / 32768.0
-    samples = squeeze_dead_air(samples, 24000)
+    samples = tidy(samples)
     write_float_mono_wav(samples, 24000, wav_path)
     dur = apply_voice_tempo(wav_path, tempo, ffmpeg_bin, ffmpeg_env)
     words = align_words_whisper(wav_path, text, dur)
@@ -852,6 +863,76 @@ def trim_silence_wav(
     return new_dur, shifted_words
 
 
+def split_take(
+    wav_path: Path, words: List[Dict[str, Any]], texts: List[str], out_paths: List[Path]
+) -> List[Tuple[float, List[Dict[str, Any]]]]:
+    """
+    Cut one long narration take into its scenes. Each cut lands in the middle of the longest silence between the
+    last word of one scene and the first word of the next, so no breath or consonant is ever clipped.
+    """
+    with wave.open(str(wav_path), "rb") as wf:
+        sr = wf.getframerate()
+        pcm = np.frombuffer(wf.readframes(wf.getnframes()), dtype="<i2")
+    counts = [len(t.split()) for t in texts]
+    if sum(counts) != len(words):
+        raise RuntimeError(f"Narration take has {len(words)} aligned words, script has {sum(counts)}.")
+    win = max(1, int(sr * 0.01))
+    n = len(pcm) // win
+    rms = np.sqrt((pcm[: n * win].astype(np.float32).reshape(n, win) ** 2).mean(axis=1)) / 32768.0
+    quiet = rms < max(0.004, float(np.percentile(rms, 95)) * 0.045)
+
+    def silence(t0: float, t1: float) -> Tuple[int, int]:
+        lo, hi = max(0, int(t0 * 100)), min(n, int(t1 * 100) + 1)
+        best, start = (lo, lo), None
+        for i in range(lo, hi + 1):
+            q = i < hi and bool(quiet[i])
+            if q and start is None:
+                start = i
+            elif not q and start is not None:
+                if i - start > best[1] - best[0]:
+                    best = (start, i)
+                start = None
+        return best
+
+    # (end of speech, start of next speech) around every boundary, in 10 ms windows
+    edges: List[Tuple[int, int]] = []
+    at = 0
+    for c in counts[:-1]:
+        at += c
+        a, b = words[at - 1], words[at]
+        gap = silence((a["startSec"] + a["endSec"]) / 2, (b["startSec"] + b["endSec"]) / 2)
+        if gap[1] - gap[0] < 12:
+            print(f"  [!] Take split between '{a['word']}' and '{b['word']}' found only {(gap[1] - gap[0]) * 10} ms of silence")
+        edges.append(gap)
+    keep = 9  # leave 90 ms of room tone around the speech; the scene pause is added by the timeline
+    starts = [0] + [max(g[0] + (g[1] - g[0]) // 2, g[1] - keep) for g in edges]
+    ends = [min(g[0] + (g[1] - g[0]) // 2, g[0] + keep) for g in edges] + [n]
+    out: List[Tuple[float, List[Dict[str, Any]]]] = []
+    at = 0
+    for i, c in enumerate(counts):
+        piece = pcm[starts[i] * win : ends[i] * win].astype(np.float32)
+        ramp = min(len(piece) // 2, int(sr * 0.008))
+        piece[:ramp] *= np.linspace(0, 1, ramp)
+        piece[-ramp:] *= np.linspace(1, 0, ramp)
+        with wave.open(str(out_paths[i]), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(sr)
+            wf.writeframes(piece.astype("<i2").tobytes())
+        t0, dur = starts[i] / 100.0, len(piece) / sr
+        ws = [
+            {
+                "word": w["word"],
+                "startSec": round(min(dur - 0.08, max(0.0, w["startSec"] - t0)), 3),
+                "endSec": round(min(dur, max(0.08, w["endSec"] - t0)), 3),
+            }
+            for w in words[at : at + c]
+        ]
+        at += c
+        out.append((dur, ws))
+    return out
+
+
 def build_episode(
     episode_path: Path,
     provider_override: str | None = None,
@@ -884,6 +965,8 @@ def build_episode(
         ep_id = episode["id"]
         pacing = episode.get("pacing", "cinematic")
         is_shorts = pacing == "shorts"
+        # Long-form: natural pauses, every scene may set its own `pauseAfterSec`
+        is_doc = pacing == "documentary"
         seamless_loop = bool(episode.get("seamlessLoop", is_shorts))
         auto_sfx = bool(episode.get("autoSfx", is_shorts))
         ffmpeg_bin, ffmpeg_env = find_ffmpeg()
@@ -953,29 +1036,45 @@ def build_episode(
 
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp = Path(tmpdir)
+
+            def synth(text: str, wav_path: Path) -> Tuple[float, List[Dict[str, Any]]]:
+                if provider == "elevenlabs":
+                    return synth_scene_elevenlabs(text, voice, wav_path, tmp, ffmpeg_bin, ffmpeg_env)
+                if provider == "gemini":
+                    return synth_scene_gemini(
+                        text, voice, style_prompt, wav_path,
+                        tempo=voice_tempo, ffmpeg_bin=ffmpeg_bin, ffmpeg_env=ffmpeg_env,
+                        # Long-form keeps the narrator's longer breaths
+                        pause_limit=(1.25, 0.85) if is_doc else (1.1, 0.55),
+                    )
+                if provider == "kokoro":
+                    return synth_scene_kokoro(text, voice, kokoro_speed, wav_path)
+                return synth_scene_edge(text, voice, rate, pitch, wav_path, tmp, ffmpeg_bin, ffmpeg_env)
+
+            # Scenes that share a `voiceTake` are read in one breath: one TTS request, then cut at the silences
+            groups: Dict[str, List[int]] = {}
+            for idx, scene in enumerate(episode["scenes"]):
+                if scene.get("voiceTake") and scene.get("narration", "").strip():
+                    groups.setdefault(str(scene["voiceTake"]), []).append(idx)
+            takes: Dict[int, Tuple[float, List[Dict[str, Any]]]] = {}
+            for name, members in groups.items():
+                texts = [episode["scenes"][i]["narration"].strip() for i in members]
+                take_wav = tmp / f"take_{name}.wav"
+                dur, ws = synth("\n\n".join(texts), take_wav)
+                print(f"  Take '{name}': {len(members)} scenes, {len(ws)} words, {dur:.1f}s ({len(ws) / dur * 60:.0f} wpm)")
+                for i, piece in zip(members, split_take(take_wav, ws, texts, [tmp / f"scene_{i}.wav" for i in members])):
+                    takes[i] = piece
+
             for idx, scene in enumerate(episode["scenes"]):
                 narration = scene.get("narration", "").strip()
                 scene_start = cursor_sec
 
                 if narration:
                     wav_path = tmp / f"scene_{idx}.wav"
-                    if provider == "elevenlabs":
-                        audio_dur, word_events = synth_scene_elevenlabs(
-                            narration, voice, wav_path, tmp, ffmpeg_bin, ffmpeg_env
-                        )
-                    elif provider == "gemini":
-                        audio_dur, word_events = synth_scene_gemini(
-                            narration, voice, style_prompt, wav_path,
-                            tempo=voice_tempo, ffmpeg_bin=ffmpeg_bin, ffmpeg_env=ffmpeg_env,
-                        )
-                    elif provider == "kokoro":
-                        audio_dur, word_events = synth_scene_kokoro(
-                            narration, voice, kokoro_speed, wav_path
-                        )
+                    if idx in takes:
+                        audio_dur, word_events = takes[idx]
                     else:
-                        audio_dur, word_events = synth_scene_edge(
-                            narration, voice, rate, pitch, wav_path, tmp, ffmpeg_bin, ffmpeg_env
-                        )
+                        audio_dur, word_events = synth(narration, wav_path)
 
                     # In Shorts pacing mode, strip dead air from every clip for maximum APV!
                     if is_shorts:
@@ -994,6 +1093,15 @@ def build_episode(
                     with wave.open(str(wav_path), "rb") as wf:
                         combined_pcm.extend(wf.readframes(wf.getnframes()))
                     cursor_sec += audio_dur
+
+                    # `atWord` pins a sound to the narrator: "popped", or "gas#2" for the second time it is said
+                    for cue in scene.get("sfx") or []:
+                        if cue.get("atWord"):
+                            name, _, nth = str(cue["atWord"]).partition("#")
+                            hits = [w for w in word_events if _norm_token(w["word"]) == _norm_token(name)]
+                            if len(hits) < int(nth or 1):
+                                raise ValueError(f"Scene '{scene['id']}': sfx atWord '{cue['atWord']}' is never spoken.")
+                            cue["atSceneSec"] = round(max(0.0, hits[int(nth or 1) - 1]["startSec"] + float(cue.get("offsetSec", 0.0))), 3)
 
                 # Optional authentic archival audio clip played right after scene intro narration
                 clip = scene.get("audioClip")
@@ -1038,13 +1146,23 @@ def build_episode(
                 # Tight 0.12s cuts & 0.16s seamless loop tail for Shorts vs cinematic breathing
                 if is_shorts:
                     pause_sec = 0.12 if idx < len(episode["scenes"]) - 1 else (0.16 if seamless_loop else 0.75)
+                elif is_doc:
+                    pause_sec = float(scene.get("pauseAfterSec", 0.65 if idx < len(episode["scenes"]) - 1 else 4.0))
                 else:
                     pause_sec = 0.85 if idx < len(episode["scenes"]) - 1 else 2.2
                 min_dur = float(scene.get("durationSec") or 0.0)
                 elapsed = cursor_sec - scene_start
                 extra = pause_sec if is_shorts else max(pause_sec, min_dur - elapsed)
-                combined_pcm.extend(b"\x00\x00" * int(SR * extra))
-                cursor_sec += extra
+                if is_doc:
+                    # Cut on whole frames, sample exact: a new take then never moves the timing inside other scenes
+                    frame = SR // int(episode.get("fps") or 30)
+                    have = len(combined_pcm) // 2
+                    end = -(-(have + int(SR * extra)) // frame) * frame
+                    combined_pcm.extend(b"\x00\x00" * (end - have))
+                    cursor_sec = end / SR
+                else:
+                    combined_pcm.extend(b"\x00\x00" * int(SR * extra))
+                    cursor_sec += extra
 
                 scene["startSec"] = round(scene_start, 3)
                 scene["endSec"] = round(cursor_sec, 3)

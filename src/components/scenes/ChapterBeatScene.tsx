@@ -2,8 +2,13 @@ import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { ChapterBeatScene as ChapterBeatSceneData } from '../../types/episode';
 import { getAccentHex, getSafeLayout, useStoryTheme } from '../../theme';
+import { useDocumentary } from '../../documentary';
+import { DocChapter } from './DocPlates';
 
-export const ChapterBeatScene: React.FC<{ scene: ChapterBeatSceneData }> = ({ scene }) => {
+export const ChapterBeatScene: React.FC<{ scene: ChapterBeatSceneData }> = ({ scene }) =>
+  useDocumentary() ? <DocChapter scene={scene} /> : <ChapterPlate scene={scene} />;
+
+const ChapterPlate: React.FC<{ scene: ChapterBeatSceneData }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const layout = getSafeLayout(width, height);

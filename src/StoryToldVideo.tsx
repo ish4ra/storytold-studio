@@ -25,6 +25,7 @@ import { ArchivalClipScene } from './components/scenes/ArchivalClipScene';
 import { OmniClipScene } from './components/scenes/OmniClipScene';
 import { ArchivalProofOverlay } from './components/ArchivalProofOverlay';
 import { KineticCaptions } from './components/KineticCaptions';
+import { AmbienceBeds, chapterBreath, DOC_BG, DocumentaryProvider, SceneWordsProvider } from './documentary';
 import { HudChrome } from './components/hud/HudChrome';
 
 const SceneWrapper: React.FC<{
@@ -35,6 +36,8 @@ const SceneWrapper: React.FC<{
   isShortsPacing: boolean;
   seamlessLoop: boolean;
   viralMotion: boolean;
+  /** documentary pacing: dissolve only where a chapter card meets the story, hard cut everywhere else */
+  docCut?: { in: boolean; out: boolean };
   useOmniPosterFallback?: boolean;
 }> = ({
   scene,
@@ -44,17 +47,18 @@ const SceneWrapper: React.FC<{
   isShortsPacing,
   seamlessLoop,
   viralMotion,
+  docCut,
   useOmniPosterFallback = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
   // Snappier 5-frame crossfade for viral Shorts vs 12-frame cinematic dissolve for long-form
-  const transFrames = isShortsPacing ? 5 : 12;
+  const transFrames = isShortsPacing ? 5 : docCut ? 16 : 12;
   // voice3d scenes match cameras across their cuts and vault3d scenes hard cut on the beat: no dip to black
   const matchCut = scene.type === 'animated-scene' && /^(voice3d|vault3d)-/.test(scene.animationId);
 
-  const fadeIn = isFirst || matchCut
+  const fadeIn = isFirst || matchCut || docCut?.in
     ? 1
     : interpolate(frame, [0, transFrames], [0, 1], {
         extrapolateLeft: 'clamp',
@@ -62,7 +66,7 @@ const SceneWrapper: React.FC<{
       });
 
   const fadeOut =
-    (isLast && seamlessLoop) || (!isLast && matchCut)
+    (isLast && seamlessLoop) || (!isLast && (matchCut || docCut?.out))
       ? 1
       : isLast
         ? interpolate(frame, [Math.max(0, sceneFrames - 24), sceneFrames], [1, 0], {
@@ -176,7 +180,7 @@ function computeMusicVolumeAtFrame(
         extrapolateLeft: 'clamp',
         extrapolateRight: 'clamp',
       });
-  const edgeFade = fadeIn * fadeOut;
+  const edgeFade = fadeIn * fadeOut * (episode.pacing === 'documentary' ? chapterBreath(t, episode.scenes) : 1);
 
   if (!episode.musicDucking?.enabled || !episode.speechIntervals?.length) {
     return baseVol * edgeFade;
@@ -205,7 +209,8 @@ function computeMusicVolumeAtFrame(
 const StoryToldVideoInner: React.FC<{
   episode: EpisodeConfig;
   useOmniPosterFallback?: boolean;
-}> = ({ episode, useOmniPosterFallback = false }) => {
+  audioOnly?: boolean;
+}> = ({ episode, useOmniPosterFallback = false, audioOnly = false }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const theme = useStoryTheme();
@@ -223,6 +228,7 @@ const StoryToldVideoInner: React.FC<{
       : hud.sceneFilter;
 
   const isShortsPacing = episode.pacing === 'shorts';
+  const isDoc = episode.pacing === 'documentary';
   const seamlessLoop = Boolean(episode.seamlessLoop);
   const viralMotion = Boolean(episode.viralMotion ?? isShortsPacing);
 
@@ -242,7 +248,7 @@ const StoryToldVideoInner: React.FC<{
   const isNyos = episode.scenes.every((s) => s.type === 'animated-scene' && s.animationId.startsWith('nyos3d-'));
 
   return (
-    <AbsoluteFill style={{ backgroundColor: isTruce ? '#060B14' : isNyos ? '#0C0A09' : theme.bg }}>
+    <AbsoluteFill style={{ backgroundColor: isTruce ? '#060B14' : isNyos || isDoc ? DOC_BG : theme.bg }}>
       {/* Narration Track */}
       {episode.voiceoverSrc ? (
         <Audio src={staticFile(episode.voiceoverSrc)} volume={1.0} />
@@ -308,6 +314,11 @@ const StoryToldVideoInner: React.FC<{
         });
       })}
 
+      {/* Quiet looping beds (scene.ambience) */}
+      <AmbienceBeds episode={episode} />
+
+      {audioOnly ? null : (
+      <>
       {/* Visual Scene Timeline (noir-cinema grades the whole scene layer) */}
       <AbsoluteFill style={{ filter: sceneFilter }}>
         {episode.scenes.map((scene, idx) => {
@@ -324,16 +335,26 @@ const StoryToldVideoInner: React.FC<{
               durationInFrames={sceneDurFrames}
               name={`${idx + 1}. ${scene.type} (${scene.id})`}
             >
-              <SceneWrapper
-                scene={scene}
-                sceneFrames={sceneDurFrames}
-                isFirst={idx === 0}
-                isLast={idx === episode.scenes.length - 1}
-                isShortsPacing={isShortsPacing}
-                seamlessLoop={seamlessLoop}
-                viralMotion={viralMotion}
-                useOmniPosterFallback={useOmniPosterFallback}
-              />
+              <SceneWordsProvider words={episode.words} scene={scene}>
+                <SceneWrapper
+                  scene={scene}
+                  sceneFrames={sceneDurFrames}
+                  isFirst={idx === 0}
+                  isLast={idx === episode.scenes.length - 1}
+                  isShortsPacing={isShortsPacing}
+                  seamlessLoop={seamlessLoop}
+                  viralMotion={viralMotion}
+                  docCut={
+                    isDoc
+                      ? {
+                          in: scene.type !== 'chapter-beat' && episode.scenes[idx - 1]?.type !== 'chapter-beat',
+                          out: scene.type !== 'chapter-beat' && episode.scenes[idx + 1]?.type !== 'chapter-beat',
+                        }
+                      : undefined
+                  }
+                  useOmniPosterFallback={useOmniPosterFallback}
+                />
+              </SceneWordsProvider>
             </Sequence>
           );
         })}
@@ -350,6 +371,8 @@ const StoryToldVideoInner: React.FC<{
       {episode.words && episode.words.length > 0 ? (
         <KineticCaptions words={episode.words} />
       ) : null}
+      </>
+      )}
     </AbsoluteFill>
   );
 };
@@ -357,7 +380,9 @@ const StoryToldVideoInner: React.FC<{
 export const StoryToldVideo: React.FC<{
   episode: EpisodeConfig;
   useOmniPosterFallback?: boolean;
-}> = ({ episode, useOmniPosterFallback = false }) => {
+  /** Mix the soundtrack without mounting a single scene (scripts/render_chunks.mjs) */
+  audioOnly?: boolean;
+}> = ({ episode, useOmniPosterFallback = false, audioOnly = false }) => {
   return (
     <StoryThemeProvider
       preset={episode.themePreset || 'modern-radar'}
@@ -366,10 +391,13 @@ export const StoryToldVideo: React.FC<{
       captionPillAccent={episode.captionPillAccent}
       hudStyle={resolveHudStyle(episode)}
     >
-      <StoryToldVideoInner
-        episode={episode}
-        useOmniPosterFallback={useOmniPosterFallback}
-      />
+      <DocumentaryProvider active={episode.pacing === 'documentary'}>
+        <StoryToldVideoInner
+          episode={episode}
+          useOmniPosterFallback={useOmniPosterFallback}
+          audioOnly={audioOnly}
+        />
+      </DocumentaryProvider>
     </StoryThemeProvider>
   );
 };

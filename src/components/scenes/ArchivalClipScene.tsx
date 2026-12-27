@@ -10,6 +10,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { ArchivalClipScene as ArchivalClipSceneData, ArchivalFitMode } from '../../types/episode';
+import { useDocumentary } from '../../documentary';
 import { getSafeLayout } from '../../theme';
 import { useHud } from '../../hud';
 import { FocusRing, SceneHeadline } from '../hud/SceneHeadline';
@@ -101,6 +102,7 @@ export const ArchivalClipScene: React.FC<{
   const { fps, width, height } = useVideoConfig();
   const layout = getSafeLayout(width, height);
   const hud = useHud();
+  const isDoc = useDocumentary();
 
   const isPhoto = scene.mediaType === 'photo';
   const progress = interpolate(frame, [0, Math.max(sceneFrames, 1)], [0, 1], clamp);
@@ -174,9 +176,11 @@ export const ArchivalClipScene: React.FC<{
       fps,
       config: { damping: 24, stiffness: 110, mass: 0.9, overshootClamping: true },
     });
-    const rotY = Math.sin(t * 0.35) * 2.6;
-    const rotX = Math.cos(t * 0.27) * 1.8;
-    const floatY = Math.sin(t * 0.5) * 10;
+    // Documentary plates hang almost still
+    const calm = isDoc ? 0.3 : 1;
+    const rotY = Math.sin(t * 0.35) * 2.6 * calm;
+    const rotX = Math.cos(t * 0.27) * 1.8 * calm;
+    const floatY = Math.sin(t * 0.5) * 10 * calm;
     const innerScale = isPhoto
       ? interpolate(progress, [0, 1], motion === 'zoom-out' ? [1.14, 1.04] : [1.04, 1.14])
       : interpolate(progress, [0, 1], [1.0, 1.05]);
@@ -187,9 +191,11 @@ export const ArchivalClipScene: React.FC<{
           ? interpolate(progress, [0, 1], [24, -24])
           : 0;
 
-    const plateW = layout.isVertical ? width * 0.88 : width * 0.8;
-    const plateH = layout.isVertical ? height * 0.58 : height * 0.76;
-    const plateTop = layout.isVertical ? height * 0.15 : height * 0.1;
+    // Documentary: close to the photo's own shape and size, above the caption line and the subtitles
+    const docWide = isDoc && !layout.isVertical;
+    const plateW = layout.isVertical ? width * 0.88 : docWide ? height * 1.05 : width * 0.8;
+    const plateH = layout.isVertical ? height * 0.58 : docWide ? height * 0.69 : height * 0.76;
+    const plateTop = layout.isVertical ? height * 0.15 : docWide ? height * 0.055 : height * 0.1;
 
     body = (
       <>
@@ -224,7 +230,7 @@ export const ArchivalClipScene: React.FC<{
               filterCss={filterCss}
               style={{ transform: `translateX(${innerTx.toFixed(1)}px) scale(${innerScale.toFixed(4)})` }}
             />
-            <LightLeak intensity={0.24} seed={scene.id.length} />
+            {isDoc ? null : <LightLeak intensity={0.24} seed={scene.id.length} />}
             <AbsoluteFill style={{ boxShadow: 'inset 0 0 80px rgba(0,0,0,0.45)' }} />
           </div>
         </div>

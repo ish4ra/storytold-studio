@@ -37,7 +37,8 @@ export type HudStyle =
   | 'noir-cinema'
   | 'tactical-hud';
 
-export type PacingMode = 'shorts' | 'cinematic';
+/** 'documentary' = 16:9 long-form: natural pauses, hard cuts inside a chapter, two-line subtitles, serif chapter plates */
+export type PacingMode = 'shorts' | 'cinematic' | 'documentary';
 
 export type BuiltinSfxType =
   | 'impact-boom'
@@ -56,7 +57,11 @@ export type BuiltinSfxType =
   | 'cable-snap'
   | 'hydraulic-hiss'
   | 'glass-tap'
-  | 'gear-ratchet';
+  | 'gear-ratchet'
+  // Loopable 12s ambience beds, meant for `scene.ambience`
+  | 'bed-highland-night'
+  | 'bed-low-wind'
+  | 'bed-fountain';
 
 export interface SfxCue {
   /** Built-in procedural SFX name (auto-generated into public/audio/sfx/) */
@@ -65,8 +70,21 @@ export interface SfxCue {
   src?: string;
   /** Offset in seconds from scene start */
   atSceneSec?: number;
+  /** Pin the sound to a spoken word instead ("popped", or "gas#2" for the second time); the build fills in atSceneSec */
+  atWord?: string;
+  /** Shift from `atWord` in seconds (negative = earlier) */
+  offsetSec?: number;
   /** Playback volume (0.0 - 1.0, default 0.48) */
   volume?: number;
+}
+
+/** Quiet looping bed under one scene; neighbours that share a `type` play as one uninterrupted bed */
+export interface AmbienceBed {
+  type: BuiltinSfxType;
+  /** Playback volume (0.0 - 1.0, default 0.06) */
+  volume?: number;
+  /** Cut the bed dead at this many seconds into the scene */
+  stopAtSec?: number;
 }
 
 export type VoiceProvider = 'elevenlabs' | 'gemini' | 'kokoro' | 'edge-tts' | 'external';
@@ -217,6 +235,12 @@ export interface BaseScene {
   proofOverlay?: ProofOverlay;
   /** Optional sound effect cues synced to moments inside this scene */
   sfx?: SfxCue[];
+  /** Quiet looping ambience under this scene */
+  ambience?: AmbienceBed;
+  /** Consecutive scenes sharing a take name are narrated in ONE TTS request, then cut at the silences */
+  voiceTake?: string;
+  /** documentary pacing: silence after the narration (default 0.65s) */
+  pauseAfterSec?: number;
   /** Optional explicit minimum duration in seconds */
   durationSec?: number;
   /** Actual computed start/end times filled by build_episode.py */
@@ -281,6 +305,7 @@ export interface TimelineStatScene extends BaseScene {
 
 export interface ChapterBeatScene extends BaseScene {
   type: 'chapter-beat';
+  /** documentary pacing: an empty string turns the plate into the film's main title */
   chapterNumber: string;
   title: string;
   statement: string;
@@ -456,7 +481,7 @@ export interface EpisodeConfig {
   captionPillAccent?: boolean;
   /** v4 visual identity for HUD chrome & scene typography (default 'minimal-cinema') */
   hudStyle?: HudStyle;
-  /** Pacing preset: 'shorts' (zero dead air, 50-75s high-retention) or 'cinematic' (long-form) */
+  /** Pacing preset: 'shorts' (zero dead air, 50-75s high-retention), 'cinematic' or 'documentary' (16:9 long-form) */
   pacing?: PacingMode;
   /** Disable end fade-out so last frame & narration loop seamlessly back to frame 0 */
   seamlessLoop?: boolean;

@@ -3,6 +3,7 @@ import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } fr
 import { EpisodeConfig, EpisodeScene } from '../../types/episode';
 import { getSceneKicker, getStageLabel, isKeyBeat, useHud } from '../../hud';
 import { getSafeLayout, useStoryTheme } from '../../theme';
+import { useDocumentary } from '../../documentary';
 import { CinematicOverlay } from '../CinematicOverlay';
 import { FilmGrain } from './FilmGrain';
 import { Letterbox } from './Letterbox';
@@ -33,6 +34,7 @@ export const HudChrome: React.FC<{
   const layout = getSafeLayout(width, height);
   const theme = useStoryTheme();
   const hud = useHud();
+  const isDoc = useDocumentary();
   const sceneFrame = Math.max(0, frame - sceneStartFrame);
 
   const hookFrames = Math.round(fps * 2.4);
@@ -50,12 +52,14 @@ export const HudChrome: React.FC<{
 
   // ---------------- v4 cinematic identities ----------------
   // Crisp 3D stage-label scenes stay clean: no sepia paper tone, no grain
-  const cleanStage = Boolean(getStageLabel(activeScene));
+  const cleanStage = Boolean(getStageLabel(activeScene)) || (isDoc && activeScene?.type === 'animated-scene');
   // A stray vertical film scratch reads as a render glitch over the clean halfbrain3d / voice3d / truce3d stages
-  const scratches = !(activeScene?.type === 'animated-scene' && /^(halfbrain3d|voice3d|truce3d)-/.test(activeScene.animationId));
+  const scratches = !isDoc && !(activeScene?.type === 'animated-scene' && /^(halfbrain3d|voice3d|truce3d)-/.test(activeScene.animationId));
   // voice3d scenes cut on matched cameras: the bars ease in once, then hold steady across cuts
   const matchCut = activeScene?.type === 'animated-scene' && activeScene.animationId.startsWith('voice3d-');
-  const vignetteAlpha = hud.vignette;
+  // Documentary plates are pure type on charcoal: a vignette would only grey their left edge
+  const plate = isDoc && !!activeScene && ['chapter-beat', 'timeline-stat', 'split-reveal'].includes(activeScene.type);
+  const vignetteAlpha = plate ? 0 : hud.vignette;
   const flashOn = hud.id === 'noir-cinema' && isKeyBeat(activeScene);
   const flash = flashOn ? interpolate(sceneFrame, [0, 3, 12], [0, 1, 0], clamp) : 0;
 

@@ -7,6 +7,8 @@ import type { CameraState, Vec3 } from '../brain3d/Brain3DStage';
 import { BLUR_FRAG, BRIGHT_FRAG, lin, QUAD_VERT } from '../cable3d/shaders';
 import { BACK_FRAG, CHARCOAL, COMP_FRAG, NYOS_GRADE, PALETTE, RELIEF_VERT, SUN_FRAG } from './shaders';
 import { terraceMeshes } from './terrain';
+import { castersOf } from './sets';
+import type { SetDef } from './sets';
 
 type Uniforms = Record<string, THREE.IUniform>;
 
@@ -105,7 +107,7 @@ interface PostProps {
  * Sun depth (once per light setup) -> HDR relief -> soft overlay -> bloom -> grade. A render-priority `useFrame`, which
  * ThreeCanvas advances exactly once per Remotion frame. Never animate in here.
  */
-const Post: React.FC<PostProps & { world: Uniforms }> = ({ bloom, exposure, vignette, floor, world }) => {
+const Post: React.FC<PostProps & { world: Uniforms; set?: SetDef }> = ({ bloom, exposure, vignette, floor, world, set }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const gl = useThree((s) => s.gl);
@@ -136,11 +138,19 @@ const Post: React.FC<PostProps & { world: Uniforms }> = ({ bloom, exposure, vign
     const scene = new THREE.Scene();
     scene.add(quad);
     const sunScene = new THREE.Scene();
-    const shade = new THREE.ShaderMaterial({ vertexShader: RELIEF_VERT, fragmentShader: SUN_FRAG, uniforms: { uCut: world.uCut }, side: THREE.DoubleSide });
-    sunScene.add(terraceMeshes(shade));
-    const sunCam = new THREE.OrthographicCamera(-37, 37, 37, -37, 1, 130);
-    return { main, sun, over, comp, chain, bright, blur, compose, grade, texel, quad, scene, sunScene, sunCam, shade, key: '', cam: new THREE.Camera() };
-  }, [gl, width, height, world]);
+    let shade: THREE.ShaderMaterial;
+    if (set) {
+      const c = castersOf(set, world.uCut);
+      shade = c.material;
+      sunScene.add(c.group);
+    } else {
+      shade = new THREE.ShaderMaterial({ vertexShader: RELIEF_VERT, fragmentShader: SUN_FRAG, uniforms: { uCut: world.uCut }, side: THREE.DoubleSide });
+      sunScene.add(terraceMeshes(shade));
+    }
+    const half = set?.sun.half ?? 37, aim = set?.sun.centre ?? [0, 0, 12];
+    const sunCam = new THREE.OrthographicCamera(-half, half, half, -half, 1, 130);
+    return { main, sun, over, comp, chain, bright, blur, compose, grade, texel, quad, scene, sunScene, sunCam, aim, shade, key: '', cam: new THREE.Camera() };
+  }, [gl, width, height, world, set]);
 
   useEffect(
     () => () => {
@@ -164,8 +174,9 @@ const Post: React.FC<PostProps & { world: Uniforms }> = ({ bloom, exposure, vign
     const key = `${dir.toArray().map((v) => v.toFixed(4))}|${world.uCut.value}`;
     if (key !== rig.key) {
       rig.key = key;
-      rig.sunCam.position.copy(dir).multiplyScalar(62).add(new THREE.Vector3(0, 0, 12));
-      rig.sunCam.lookAt(0, 0, 12);
+      const [ax, ay, az] = rig.aim;
+      rig.sunCam.position.copy(dir).multiplyScalar(62).add(new THREE.Vector3(ax, ay, az));
+      rig.sunCam.lookAt(ax, ay, az);
       rig.sunCam.updateMatrixWorld();
       r.setRenderTarget(rig.sun);
       r.clear();
@@ -244,13 +255,15 @@ export interface NyosStageProps extends Partial<PostProps> {
   look: Look;
   /** Half section: everything in front of z = 0 is cut away */
   cut?: boolean;
+  /** Another landscape from `sets.ts` instead of the Lake Nyos relief */
+  set?: SetDef;
   time?: number;
   children: React.ReactNode;
 }
 
 /** Museum relief stage. `camera.fov` is authored for 9:16; landscape keeps the same vertical framing. */
 export const NyosStage: React.FC<NyosStageProps> = ({
-  camera, look, cut = false, time, children, bloom = 0.35, exposure = 1, vignette = 0.42, floor = 0.42,
+  camera, look, cut = false, set, time, children, bloom = 0.35, exposure = 1, vignette = 0.42, floor = 0.42,
 }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
@@ -288,7 +301,7 @@ export const NyosStage: React.FC<NyosStageProps> = ({
           <Backdrop look={look} />
           {children}
         </Ctx.Provider>
-        <Post bloom={bloom} exposure={exposure} vignette={vignette} floor={floor} world={world} />
+        <Post bloom={bloom} exposure={exposure} vignette={vignette} floor={floor} world={world} set={set} />
       </ThreeCanvas>
     </AbsoluteFill>
   );

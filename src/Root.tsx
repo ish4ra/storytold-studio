@@ -17,6 +17,7 @@ import { HalfBrainThumb, HalfBrainThumbProps } from './components/animations/hal
 import { ChristmasTruceThumb, ChristmasTruceThumbProps } from './components/animations/truce3d';
 import { BankVaultThumb, BankVaultThumbProps } from './components/animations/vault3d';
 import { LakeNyosThumb, LakeNyosThumbProps } from './components/animations/nyos3d/NyosThumb';
+import { LakeNyosDocThumb } from './components/animations/nyos3d/NyosDocThumb';
 import { EpisodeConfig } from './types/episode';
 import activeEpisodeRaw from './data/active-episode.json';
 import fischerManifestRaw from './data/fischer-aura-manifest.json';
@@ -295,6 +296,7 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={{ variant: 'tiktok' } satisfies LakeNyosThumbProps}
       />
+      <Still id="StoryTold-Thumb-LakeNyos-Doc-16x9" component={LakeNyosDocThumb} width={1920} height={1080} />
     </>
   );
 };
