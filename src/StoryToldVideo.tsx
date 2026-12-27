@@ -238,8 +238,11 @@ const StoryToldVideoInner: React.FC<{
   // truce3d fades dip to its own frozen midnight, not the theme's warm brown
   const isTruce = episode.scenes.every((s) => s.type === 'animated-scene' && s.animationId.startsWith('truce3d-'));
 
+  // nyos3d dips to its own volcanic charcoal
+  const isNyos = episode.scenes.every((s) => s.type === 'animated-scene' && s.animationId.startsWith('nyos3d-'));
+
   return (
-    <AbsoluteFill style={{ backgroundColor: isTruce ? '#060B14' : theme.bg }}>
+    <AbsoluteFill style={{ backgroundColor: isTruce ? '#060B14' : isNyos ? '#0C0A09' : theme.bg }}>
       {/* Narration Track */}
       {episode.voiceoverSrc ? (
         <Audio src={staticFile(episode.voiceoverSrc)} volume={1.0} />

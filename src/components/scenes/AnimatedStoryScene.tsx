@@ -94,6 +94,15 @@ import {
   Vault3DSealedForever,
   Vault3DTripleTimelock,
 } from '../animations/vault3d';
+import {
+  Nyos3DBloodRedLake,
+  Nyos3DDegassingFountains,
+  Nyos3DHookSilence,
+  Nyos3DInvisibleRiver,
+  Nyos3DLimnicEruption,
+  Nyos3DSodaPressure,
+  Nyos3DUnmarkedMystery,
+} from '../animations/nyos3d';
 import { useStoryTheme } from '../../theme';
 import { useHud } from '../../hud';
 import { SceneHeadline } from '../hud/SceneHeadline';
@@ -178,6 +187,14 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'vault3d-triple-timelock': Vault3DTripleTimelock,
   'vault3d-glass-relocker': Vault3DGlassRelocker,
   'vault3d-sealed-forever': Vault3DSealedForever,
+  // Lake Nyos 1986: pure @remotion/three stepped topographic relief & volcanic section scenes
+  'nyos3d-hook-silence': Nyos3DHookSilence,
+  'nyos3d-unmarked-mystery': Nyos3DUnmarkedMystery,
+  'nyos3d-blood-red-lake': Nyos3DBloodRedLake,
+  'nyos3d-soda-pressure': Nyos3DSodaPressure,
+  'nyos3d-limnic-eruption': Nyos3DLimnicEruption,
+  'nyos3d-invisible-river': Nyos3DInvisibleRiver,
+  'nyos3d-degassing-fountains': Nyos3DDegassingFountains,
 };
 
 export const AnimatedStoryScene: React.FC<{
@@ -215,6 +232,7 @@ export const AnimatedStoryScene: React.FC<{
       <SceneHeadline
         kicker={scene.locationTag ?? scene.eyebrow ?? scene.badge}
         stageLabel={scene.locationTag}
+        survey={scene.animationId.startsWith('nyos3d-') ? '6.44° N  10.30° E  •  ELEV 1,091 M' : undefined}
         title={scene.headline}
         subtitle={scene.captionNote}
       />

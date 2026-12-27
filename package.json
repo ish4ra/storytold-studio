@@ -15,6 +15,7 @@
     "thumbs:voice": "remotion still src/index.ts StoryTold-Thumb-RecordedVoice-YT out/recorded-voice-asmr-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-RecordedVoice-TikTok out/recorded-voice-asmr-thumb-tiktok.png",
     "thumbs:truce": "remotion still src/index.ts StoryTold-Thumb-ChristmasTruce-YT out/christmas-truce-1914-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-ChristmasTruce-TikTok out/christmas-truce-1914-thumb-tiktok.png",
     "thumbs:vault": "remotion still src/index.ts StoryTold-Thumb-BankVault-YT out/bank-vault-asmr-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-BankVault-TikTok out/bank-vault-asmr-thumb-tiktok.png",
+    "thumbs:nyos": "remotion still src/index.ts StoryTold-Thumb-LakeNyos-YT out/lake-nyos-1986-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-LakeNyos-TikTok out/lake-nyos-1986-thumb-tiktok.png",
     "gen:sfx": ".venv/bin/python scripts/sfx_generator.py",
     "gen:music-previews": ".venv/bin/python scripts/music_library.py --preview",
     "backup": "python3 scripts/backup_snapshot.py",

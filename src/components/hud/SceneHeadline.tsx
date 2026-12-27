@@ -9,6 +9,8 @@ export interface SceneHeadlineProps {
   kicker?: string;
   /** Clean architectural stage label: replaces the editorial paper card with a hairline label */
   stageLabel?: string;
+  /** Topographic survey line (coordinates, elevation): draws the stage label as a small map stamp */
+  survey?: string;
   title?: string;
   subtitle?: string;
   /** Legacy yellow highlighter headline (tactical) — rendered as an accent line in editorial */
@@ -30,6 +32,7 @@ const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 export const SceneHeadline: React.FC<SceneHeadlineProps> = ({
   kicker,
   stageLabel,
+  survey,
   title,
   subtitle,
   highlight,
@@ -147,6 +150,7 @@ export const SceneHeadline: React.FC<SceneHeadlineProps> = ({
     }
 
     case 'editorial-card': {
+      if (stageLabel && survey) return <SurveyStamp text={stageLabel} survey={survey} />;
       if (stageLabel) return <StageLabel text={stageLabel} />;
       if (!kicker && !title && !highlight) return quietCredit;
       const opacity = Math.min(enter, fadeAfter(4.2));
@@ -542,5 +546,33 @@ export const FocusRing: React.FC<{ callout?: ArchivalCallout }> = ({ callout }) 
         </div>
       ) : null}
     </div>
+  );
+};
+
+/** Map-margin stamp: registration cross, one quiet label, coordinates. No pill, no card. */
+const SurveyStamp: React.FC<{ text: string; survey: string }> = ({ text, survey }) => {
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const layout = getSafeLayout(width, height);
+  const theme = useStoryTheme();
+  const big = layout.isVertical;
+  const wipe = interpolate(frame, [2, 18], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const enter = interpolate(frame, [6, 20], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const shadow = '0 1px 3px rgba(12,10,9,0.85), 0 2px 18px rgba(12,10,9,0.8)';
+  const arm = big ? 34 : 26;
+  return (
+    <>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: big ? 420 : 220, background: 'linear-gradient(180deg, rgba(12,10,9,0.50) 0%, rgba(12,10,9,0.40) 45%, rgba(12,10,9,0) 100%)', opacity: enter, pointerEvents: 'none' }} />
+    <div style={{ position: 'absolute', top: big ? 176 : 72, left: layout.padX, display: 'flex', gap: big ? 22 : 16, pointerEvents: 'none' }}>
+      <div style={{ position: 'relative', width: arm, height: arm, marginTop: 2, filter: 'drop-shadow(0 1px 3px rgba(12,10,9,0.8))' }}>
+        <div style={{ position: 'absolute', left: arm / 2 - 1.5, top: 0, width: 3, height: arm, background: theme.accentPrimary, transform: `scaleY(${wipe})` }} />
+        <div style={{ position: 'absolute', top: arm / 2 - 1.5, left: 0, height: 3, width: arm, background: theme.accentPrimary, transform: `scaleX(${wipe})` }} />
+      </div>
+      <div style={{ position: 'relative', opacity: enter }}>
+        <div style={{ fontFamily: THIN_SANS, fontSize: big ? 33 : 24, fontWeight: 600, letterSpacing: '0.14em', lineHeight: 1.15, color: '#F5F5F4', textShadow: shadow, whiteSpace: 'nowrap' }}>{text}</div>
+        <div style={{ marginTop: big ? 9 : 6, fontFamily: '"JetBrains Mono", "SF Mono", "Menlo", monospace', fontSize: big ? 21 : 15, fontWeight: 600, letterSpacing: '0.06em', color: 'rgba(245,245,244,0.92)', textShadow: shadow, whiteSpace: 'pre' }}>{survey}</div>
+      </div>
+    </div>
+    </>
   );
 };

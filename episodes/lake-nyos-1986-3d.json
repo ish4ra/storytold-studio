@@ -1,0 +1,89 @@
+{
+  "id": "lake-nyos-1986-3d",
+  "channelName": "STORYTOLD",
+  "title": "The Silent Lake That Killed 1,746 People in One Night (1986)",
+  "fps": 30,
+  "voiceProvider": "gemini",
+  "voice": "Orus",
+  "voiceStylePrompt": "Narrate like a gripping, haunting, crystal-clear Netflix investigative mystery documentary host. Strong resonant projection, suspenseful pacing with deliberate dramatic pauses before revelations. Never whispered or breathy, never monotonous.",
+  "voiceTempo": 1.36,
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": false,
+  "viralMotion": false,
+  "musicStyle": "industrial-dread",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.22,
+    "duckedVolume": 0.09
+  },
+  "themePreset": "noir-coldcase",
+  "accentColor": "#DC2626",
+  "captionStyle": "netflix-clean",
+  "hudStyle": "editorial-vox",
+  "scenes": [
+    {
+      "id": "scene-01-silence",
+      "type": "animated-scene",
+      "animationId": "nyos3d-hook-silence",
+      "locationTag": "CAMEROON • AUG 22, 1986",
+      "sfx": [{ "type": "impact-boom", "atSceneSec": 0.05, "volume": 0.34 }],
+      "narration": "On the morning of August twenty second, nineteen eighty six, survivors woke up in northwestern Cameroon to a terrifying silence. Not even the birds or insects were making a sound."
+    },
+    {
+      "id": "scene-02-toll",
+      "type": "animated-scene",
+      "animationId": "nyos3d-unmarked-mystery",
+      "locationTag": "NO FIRE • 1,746 LOST",
+      "sfx": [{ "type": "heartbeat", "atSceneSec": 0.5, "volume": 0.24 }],
+      "narration": "Overnight, one thousand seven hundred forty six people and three thousand five hundred livestock had died without a single flame, or any sign of what killed them."
+    },
+    {
+      "id": "scene-03-red-lake",
+      "type": "animated-scene",
+      "animationId": "nyos3d-blood-red-lake",
+      "locationTag": "LAKE NYOS • TURNED RED",
+      "sfx": [{ "type": "riser", "atSceneSec": 0.2, "volume": 0.26 }],
+      "narration": "The only clue sat high above the valley. Overnight, peaceful blue Lake Nyos had turned deep rusty red."
+    },
+    {
+      "id": "scene-04-magma-trap",
+      "type": "animated-scene",
+      "animationId": "nyos3d-soda-pressure",
+      "locationTag": "650 FT DEEP • CO2 TRAP",
+      "sfx": [{ "type": "hydraulic-hiss", "atSceneSec": 2.8, "volume": 0.26 }],
+      "narration": "Lake Nyos fills a dormant volcanic crater more than six hundred fifty feet deep. For decades, magma far below leaked carbon dioxide into the bottom water, trapped under crushing pressure like a giant unopened soda bottle."
+    },
+    {
+      "id": "scene-05-eruption",
+      "type": "animated-scene",
+      "animationId": "nyos3d-limnic-eruption",
+      "locationTag": "300,000 TONS RELEASED",
+      "sfx": [
+        { "type": "stone-thud", "atSceneSec": 0.6, "volume": 0.36 },
+        { "type": "impact-boom", "atSceneSec": 2.4, "volume": 0.42 },
+        { "type": "water-splash", "atSceneSec": 3.0, "volume": 0.38 }
+      ],
+      "narration": "Geologists suspect a landslide disturbed the water, popping the seal all at once. Up to three hundred thousand tons of pure carbon dioxide exploded three hundred feet into the air."
+    },
+    {
+      "id": "scene-06-gas-river",
+      "type": "animated-scene",
+      "animationId": "nyos3d-invisible-river",
+      "locationTag": "45 MPH • 16 MILES",
+      "sfx": [{ "type": "hydraulic-hiss", "atSceneSec": 0.4, "volume": 0.30 }],
+      "narration": "Because carbon dioxide is heavier than air, the invisible cloud hugged the ground and raced down the valleys at up to forty five miles an hour, silently pushing out the breathable air for sixteen miles."
+    },
+    {
+      "id": "scene-07-fountains",
+      "type": "animated-scene",
+      "animationId": "nyos3d-degassing-fountains",
+      "locationTag": "DEGASSING PIPES • 2001",
+      "sfx": [
+        { "type": "metal-clank", "atSceneSec": 0.5, "volume": 0.30 },
+        { "type": "water-splash", "atSceneSec": 3.2, "volume": 0.34 }
+      ],
+      "narration": "Starting in two thousand one, engineers sank three giant pipes straight to the lake bottom. Driven purely by trapped gas, they shot one hundred fifty foot fountains skyward until the lake was finally disarmed. Would you ever live near a volcanic lake again?"
+    }
+  ]
+}

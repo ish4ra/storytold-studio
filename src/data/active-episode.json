@@ -1,774 +1,1290 @@
 {
-  "id": "bank-vault-glass-trap-asmr-3d",
+  "id": "lake-nyos-1986-3d",
   "channelName": "STORYTOLD",
-  "title": "The Secret Glass Trap Inside a Bank Vault Door",
+  "title": "The Silent Lake That Killed 1,746 People in One Night (1986)",
   "fps": 30,
   "voiceProvider": "gemini",
-  "voice": "Fenrir",
-  "voiceStylePrompt": "Narrate like a crisp, authoritative, high-energy engineering documentary host. Clear, punchy, resonant projection with satisfying rhythmic pauses right before key mechanical sound effects. Never whispered, never slow or monotonous.",
-  "voiceTempo": 1.04,
+  "voice": "Orus",
+  "voiceStylePrompt": "Narrate like a gripping, haunting, crystal-clear Netflix investigative mystery documentary host. Strong resonant projection, suspenseful pacing with deliberate dramatic pauses before revelations. Never whispered or breathy, never monotonous.",
+  "voiceTempo": 1.36,
   "pacing": "shorts",
   "seamlessLoop": false,
   "autoSfx": false,
   "viralMotion": false,
-  "musicStyle": "cold-war-tension",
+  "musicStyle": "industrial-dread",
   "musicDucking": {
     "enabled": true,
-    "normalVolume": 0.1,
-    "duckedVolume": 0.04
+    "normalVolume": 0.22,
+    "duckedVolume": 0.09
   },
-  "themePreset": "modern-radar",
-  "accentColor": "#10B981",
-  "captionStyle": "editorial-highlight",
-  "captionPillAccent": true,
-  "hudStyle": "netflix-doc",
+  "themePreset": "noir-coldcase",
+  "accentColor": "#DC2626",
+  "captionStyle": "netflix-clean",
+  "hudStyle": "editorial-vox",
   "scenes": [
     {
-      "id": "scene-01-hook",
+      "id": "scene-01-silence",
       "type": "animated-scene",
-      "animationId": "vault3d-hook-shatter",
-      "locationTag": "SECRET GLASS RELOCKER",
+      "animationId": "nyos3d-hook-silence",
+      "locationTag": "CAMEROON • AUG 22, 1986",
       "sfx": [
         {
-          "type": "glass-tap",
-          "atSceneSec": 0.25,
-          "volume": 0.46
-        },
-        {
-          "type": "cable-snap",
-          "atSceneSec": 1.1,
-          "volume": 0.44
-        },
-        {
-          "type": "metal-clank",
-          "atSceneSec": 1.7,
-          "volume": 0.48
+          "type": "impact-boom",
+          "atSceneSec": 0.05,
+          "volume": 0.34
         }
       ],
-      "narration": "Inside some bank vault doors hides a secret pane of glass. If a thief cracks it, the vault jams itself shut.",
+      "narration": "On the morning of August twenty second, nineteen eighty six, survivors woke up in northwestern Cameroon to a terrifying silence. Not even the birds or insects were making a sound.",
       "startSec": 0.0,
-      "endSec": 7.764,
-      "durationSec": 7.764
+      "endSec": 11.174,
+      "durationSec": 11.174
     },
     {
-      "id": "scene-02-bolts",
+      "id": "scene-02-toll",
       "type": "animated-scene",
-      "animationId": "vault3d-locking-bolts",
-      "locationTag": "ARMORED LOCKING BOLTS",
+      "animationId": "nyos3d-unmarked-mystery",
+      "locationTag": "NO FIRE • 1,746 LOST",
       "sfx": [
         {
-          "type": "gear-ratchet",
-          "atSceneSec": 0.4,
-          "volume": 0.44
-        },
+          "type": "heartbeat",
+          "atSceneSec": 0.5,
+          "volume": 0.24
+        }
+      ],
+      "narration": "Overnight, one thousand seven hundred forty six people and three thousand five hundred livestock had died without a single flame, or any sign of what killed them.",
+      "startSec": 11.174,
+      "endSec": 21.597,
+      "durationSec": 10.423
+    },
+    {
+      "id": "scene-03-red-lake",
+      "type": "animated-scene",
+      "animationId": "nyos3d-blood-red-lake",
+      "locationTag": "LAKE NYOS • TURNED RED",
+      "sfx": [
         {
-          "type": "metal-clank",
-          "atSceneSec": 2.2,
-          "volume": 0.5
-        },
+          "type": "riser",
+          "atSceneSec": 0.2,
+          "volume": 0.26
+        }
+      ],
+      "narration": "The only clue sat high above the valley. Overnight, peaceful blue Lake Nyos had turned deep rusty red.",
+      "startSec": 21.597,
+      "endSec": 28.744,
+      "durationSec": 7.147
+    },
+    {
+      "id": "scene-04-magma-trap",
+      "type": "animated-scene",
+      "animationId": "nyos3d-soda-pressure",
+      "locationTag": "650 FT DEEP • CO2 TRAP",
+      "sfx": [
+        {
+          "type": "hydraulic-hiss",
+          "atSceneSec": 2.8,
+          "volume": 0.26
+        }
+      ],
+      "narration": "Lake Nyos fills a dormant volcanic crater more than six hundred fifty feet deep. For decades, magma far below leaked carbon dioxide into the bottom water, trapped under crushing pressure like a giant unopened soda bottle.",
+      "startSec": 28.744,
+      "endSec": 42.043,
+      "durationSec": 13.299
+    },
+    {
+      "id": "scene-05-eruption",
+      "type": "animated-scene",
+      "animationId": "nyos3d-limnic-eruption",
+      "locationTag": "300,000 TONS RELEASED",
+      "sfx": [
         {
           "type": "stone-thud",
-          "atSceneSec": 3.4,
-          "volume": 0.42
-        }
-      ],
-      "narration": "First, turning the steel wheel drives heavy solid steel bolts deep into the armored frame on every side.",
-      "startSec": 7.764,
-      "endSec": 15.282,
-      "durationSec": 7.518
-    },
-    {
-      "id": "scene-03-timelock",
-      "type": "animated-scene",
-      "animationId": "vault3d-triple-timelock",
-      "locationTag": "TRIPLE MECHANICAL TIME LOCK",
-      "sfx": [
-        {
-          "type": "crisp-click",
-          "atSceneSec": 0.5,
-          "volume": 0.42
-        },
-        {
-          "type": "gear-ratchet",
-          "atSceneSec": 2.0,
-          "volume": 0.4
-        },
-        {
-          "type": "crisp-click",
-          "atSceneSec": 3.8,
-          "volume": 0.42
-        }
-      ],
-      "narration": "Behind the dials sits a triple mechanical time lock using three watch movements. Until the timer expires, not even the bank manager with the code can open it.",
-      "startSec": 15.282,
-      "endSec": 25.552,
-      "durationSec": 10.271
-    },
-    {
-      "id": "scene-04-glass-trap",
-      "type": "animated-scene",
-      "animationId": "vault3d-glass-relocker",
-      "locationTag": "TEMPERED GLASS TRAP",
-      "sfx": [
-        {
-          "type": "glass-tap",
-          "atSceneSec": 0.5,
-          "volume": 0.44
-        },
-        {
-          "type": "glass-tap",
-          "atSceneSec": 7.0,
-          "volume": 0.48
-        },
-        {
-          "type": "cable-snap",
-          "atSceneSec": 8.12,
-          "volume": 0.48
-        },
-        {
-          "type": "metal-clank",
-          "atSceneSec": 9.7,
-          "volume": 0.52
-        }
-      ],
-      "narration": "Then comes the trap. A tempered glass plate holds spring loaded cables under tension. One drill bit shatters the glass, releasing hidden steel deadbolts straight into the frame.",
-      "startSec": 25.552,
-      "endSec": 37.064,
-      "durationSec": 11.512
-    },
-    {
-      "id": "scene-05-sealed",
-      "type": "animated-scene",
-      "animationId": "vault3d-sealed-forever",
-      "locationTag": "PERMANENTLY JAMMED",
-      "sfx": [
-        {
-          "type": "crisp-click",
           "atSceneSec": 0.6,
           "volume": 0.36
         },
         {
-          "type": "metal-clank",
+          "type": "impact-boom",
           "atSceneSec": 2.4,
-          "volume": 0.4
+          "volume": 0.42
+        },
+        {
+          "type": "water-splash",
+          "atSceneSec": 3.0,
+          "volume": 0.38
         }
       ],
-      "narration": "From that second on, even the real combination will not open it. Would you trust a bank vault with everything you own?",
-      "startSec": 37.064,
-      "endSec": 45.795,
-      "durationSec": 8.731
+      "narration": "Geologists suspect a landslide disturbed the water, popping the seal all at once. Up to three hundred thousand tons of pure carbon dioxide exploded three hundred feet into the air.",
+      "startSec": 42.043,
+      "endSec": 54.364,
+      "durationSec": 12.321
+    },
+    {
+      "id": "scene-06-gas-river",
+      "type": "animated-scene",
+      "animationId": "nyos3d-invisible-river",
+      "locationTag": "45 MPH • 16 MILES",
+      "sfx": [
+        {
+          "type": "hydraulic-hiss",
+          "atSceneSec": 0.4,
+          "volume": 0.3
+        }
+      ],
+      "narration": "Because carbon dioxide is heavier than air, the invisible cloud hugged the ground and raced down the valleys at up to forty five miles an hour, silently pushing out the breathable air for sixteen miles.",
+      "startSec": 54.364,
+      "endSec": 67.375,
+      "durationSec": 13.011
+    },
+    {
+      "id": "scene-07-fountains",
+      "type": "animated-scene",
+      "animationId": "nyos3d-degassing-fountains",
+      "locationTag": "DEGASSING PIPES • 2001",
+      "sfx": [
+        {
+          "type": "metal-clank",
+          "atSceneSec": 0.5,
+          "volume": 0.3
+        },
+        {
+          "type": "water-splash",
+          "atSceneSec": 3.2,
+          "volume": 0.34
+        }
+      ],
+      "narration": "Starting in two thousand one, engineers sank three giant pipes straight to the lake bottom. Driven purely by trapped gas, they shot one hundred fifty foot fountains skyward until the lake was finally disarmed. Would you ever live near a volcanic lake again?",
+      "startSec": 67.375,
+      "endSec": 84.934,
+      "durationSec": 17.559
     }
   ],
-  "totalDurationSec": 45.795,
+  "totalDurationSec": 84.934,
   "words": [
     {
-      "word": "Inside",
+      "word": "On",
       "startSec": 0.06,
-      "endSec": 0.691
+      "endSec": 0.285
     },
     {
-      "word": "some",
-      "startSec": 0.951,
-      "endSec": 1.191
+      "word": "the",
+      "startSec": 0.285,
+      "endSec": 0.445
     },
     {
-      "word": "bank",
-      "startSec": 1.191,
-      "endSec": 1.451
-    },
-    {
-      "word": "vault",
-      "startSec": 1.451,
-      "endSec": 1.751
-    },
-    {
-      "word": "doors",
-      "startSec": 1.751,
-      "endSec": 2.031
-    },
-    {
-      "word": "hides",
-      "startSec": 2.031,
-      "endSec": 2.511
-    },
-    {
-      "word": "a",
-      "startSec": 2.511,
-      "endSec": 2.951
-    },
-    {
-      "word": "secret",
-      "startSec": 2.951,
-      "endSec": 3.151
-    },
-    {
-      "word": "pane",
-      "startSec": 3.151,
-      "endSec": 3.471
+      "word": "morning",
+      "startSec": 0.445,
+      "endSec": 0.645
     },
     {
       "word": "of",
-      "startSec": 3.471,
-      "endSec": 3.711
+      "startSec": 0.645,
+      "endSec": 1.045
     },
     {
-      "word": "glass.",
-      "startSec": 3.711,
-      "endSec": 4.091
+      "word": "August",
+      "startSec": 1.045,
+      "endSec": 1.325
     },
     {
-      "word": "If",
-      "startSec": 4.531,
-      "endSec": 4.731
+      "word": "twenty",
+      "startSec": 1.325,
+      "endSec": 1.658
     },
     {
-      "word": "a",
-      "startSec": 4.731,
-      "endSec": 4.851
+      "word": "second,",
+      "startSec": 1.658,
+      "endSec": 2.046
     },
     {
-      "word": "thief",
-      "startSec": 4.851,
-      "endSec": 5.071
+      "word": "nineteen",
+      "startSec": 2.046,
+      "endSec": 2.49
     },
     {
-      "word": "cracks",
-      "startSec": 5.071,
-      "endSec": 5.371
+      "word": "eighty",
+      "startSec": 2.49,
+      "endSec": 2.823
     },
     {
-      "word": "it,",
-      "startSec": 5.371,
-      "endSec": 5.771
+      "word": "six,",
+      "startSec": 2.823,
+      "endSec": 3.045
     },
     {
-      "word": "the",
-      "startSec": 5.951,
-      "endSec": 6.031
+      "word": "survivors",
+      "startSec": 3.825,
+      "endSec": 4.145
     },
     {
-      "word": "vault",
-      "startSec": 5.991,
-      "endSec": 6.431
+      "word": "woke",
+      "startSec": 4.145,
+      "endSec": 4.465
     },
     {
-      "word": "jams",
-      "startSec": 6.431,
-      "endSec": 6.831
+      "word": "up",
+      "startSec": 4.465,
+      "endSec": 4.725
     },
     {
-      "word": "itself",
-      "startSec": 6.831,
-      "endSec": 7.351
+      "word": "in",
+      "startSec": 4.725,
+      "endSec": 4.965
     },
     {
-      "word": "shut.",
-      "startSec": 7.351,
-      "endSec": 7.551
+      "word": "northwestern",
+      "startSec": 4.965,
+      "endSec": 5.405
     },
     {
-      "word": "First,",
-      "startSec": 7.764,
-      "endSec": 8.236
+      "word": "Cameroon",
+      "startSec": 5.405,
+      "endSec": 5.925
     },
     {
-      "word": "turning",
-      "startSec": 8.676,
-      "endSec": 8.836
-    },
-    {
-      "word": "the",
-      "startSec": 8.836,
-      "endSec": 9.176
-    },
-    {
-      "word": "steel",
-      "startSec": 9.176,
-      "endSec": 9.516
-    },
-    {
-      "word": "wheel",
-      "startSec": 9.516,
-      "endSec": 9.936
-    },
-    {
-      "word": "drives",
-      "startSec": 9.936,
-      "endSec": 10.516
-    },
-    {
-      "word": "heavy",
-      "startSec": 10.516,
-      "endSec": 10.996
-    },
-    {
-      "word": "solid",
-      "startSec": 10.996,
-      "endSec": 11.456
-    },
-    {
-      "word": "steel",
-      "startSec": 11.456,
-      "endSec": 11.876
-    },
-    {
-      "word": "bolts",
-      "startSec": 11.876,
-      "endSec": 12.276
-    },
-    {
-      "word": "deep",
-      "startSec": 12.276,
-      "endSec": 12.816
-    },
-    {
-      "word": "into",
-      "startSec": 12.816,
-      "endSec": 13.116
-    },
-    {
-      "word": "the",
-      "startSec": 13.116,
-      "endSec": 13.696
-    },
-    {
-      "word": "armored",
-      "startSec": 13.696,
-      "endSec": 13.776
-    },
-    {
-      "word": "frame",
-      "startSec": 13.696,
-      "endSec": 14.056
-    },
-    {
-      "word": "on",
-      "startSec": 14.056,
-      "endSec": 14.496
-    },
-    {
-      "word": "every",
-      "startSec": 14.496,
-      "endSec": 14.796
-    },
-    {
-      "word": "side.",
-      "startSec": 14.796,
-      "endSec": 15.116
-    },
-    {
-      "word": "Behind",
-      "startSec": 15.282,
-      "endSec": 15.762
-    },
-    {
-      "word": "the",
-      "startSec": 15.762,
-      "endSec": 16.122
-    },
-    {
-      "word": "dials",
-      "startSec": 16.122,
-      "endSec": 16.642
-    },
-    {
-      "word": "sits",
-      "startSec": 16.642,
-      "endSec": 16.822
+      "word": "to",
+      "startSec": 5.925,
+      "endSec": 6.585
     },
     {
       "word": "a",
-      "startSec": 16.822,
-      "endSec": 17.262
+      "startSec": 6.585,
+      "endSec": 6.925
     },
     {
-      "word": "triple",
-      "startSec": 17.262,
-      "endSec": 17.502
+      "word": "terrifying",
+      "startSec": 6.925,
+      "endSec": 7.065
     },
     {
-      "word": "mechanical",
-      "startSec": 17.502,
-      "endSec": 18.122
+      "word": "silence.",
+      "startSec": 7.065,
+      "endSec": 7.745
     },
     {
-      "word": "time",
-      "startSec": 18.122,
-      "endSec": 18.482
+      "word": "Not",
+      "startSec": 8.445,
+      "endSec": 8.705
     },
     {
-      "word": "lock",
-      "startSec": 18.482,
-      "endSec": 18.782
+      "word": "even",
+      "startSec": 8.705,
+      "endSec": 8.905
     },
     {
-      "word": "using",
-      "startSec": 18.782,
-      "endSec": 19.202
+      "word": "the",
+      "startSec": 8.905,
+      "endSec": 9.105
+    },
+    {
+      "word": "birds",
+      "startSec": 9.105,
+      "endSec": 9.385
+    },
+    {
+      "word": "or",
+      "startSec": 9.385,
+      "endSec": 9.725
+    },
+    {
+      "word": "insects",
+      "startSec": 9.725,
+      "endSec": 10.105
+    },
+    {
+      "word": "were",
+      "startSec": 10.105,
+      "endSec": 10.405
+    },
+    {
+      "word": "making",
+      "startSec": 10.405,
+      "endSec": 10.645
+    },
+    {
+      "word": "a",
+      "startSec": 10.645,
+      "endSec": 10.825
+    },
+    {
+      "word": "sound.",
+      "startSec": 10.825,
+      "endSec": 11.025
+    },
+    {
+      "word": "Overnight,",
+      "startSec": 11.174,
+      "endSec": 11.711
+    },
+    {
+      "word": "one",
+      "startSec": 11.711,
+      "endSec": 11.917
+    },
+    {
+      "word": "thousand",
+      "startSec": 11.917,
+      "endSec": 12.467
+    },
+    {
+      "word": "seven",
+      "startSec": 12.467,
+      "endSec": 12.811
+    },
+    {
+      "word": "hundred",
+      "startSec": 12.811,
+      "endSec": 13.293
+    },
+    {
+      "word": "forty",
+      "startSec": 13.293,
+      "endSec": 13.637
+    },
+    {
+      "word": "six",
+      "startSec": 13.637,
+      "endSec": 13.843
+    },
+    {
+      "word": "people",
+      "startSec": 13.843,
+      "endSec": 14.383
+    },
+    {
+      "word": "and",
+      "startSec": 14.383,
+      "endSec": 15.083
     },
     {
       "word": "three",
-      "startSec": 19.202,
-      "endSec": 19.742
+      "startSec": 15.083,
+      "endSec": 15.279
     },
     {
-      "word": "watch",
-      "startSec": 19.742,
-      "endSec": 20.002
+      "word": "thousand",
+      "startSec": 15.279,
+      "endSec": 15.592
     },
     {
-      "word": "movements.",
-      "startSec": 20.002,
-      "endSec": 20.522
+      "word": "five",
+      "startSec": 15.592,
+      "endSec": 15.749
     },
     {
-      "word": "Until",
-      "startSec": 21.122,
-      "endSec": 21.342
+      "word": "hundred",
+      "startSec": 15.749,
+      "endSec": 16.023
     },
     {
-      "word": "the",
-      "startSec": 21.342,
-      "endSec": 21.622
+      "word": "livestock",
+      "startSec": 16.023,
+      "endSec": 16.623
     },
     {
-      "word": "timer",
-      "startSec": 21.622,
-      "endSec": 21.822
+      "word": "had",
+      "startSec": 16.623,
+      "endSec": 17.123
     },
     {
-      "word": "expires,",
-      "startSec": 21.822,
-      "endSec": 22.342
+      "word": "died",
+      "startSec": 17.123,
+      "endSec": 17.523
     },
     {
-      "word": "not",
-      "startSec": 22.942,
-      "endSec": 23.022
-    },
-    {
-      "word": "even",
-      "startSec": 23.002,
-      "endSec": 23.222
-    },
-    {
-      "word": "the",
-      "startSec": 23.222,
-      "endSec": 23.422
-    },
-    {
-      "word": "bank",
-      "startSec": 23.422,
-      "endSec": 23.642
-    },
-    {
-      "word": "manager",
-      "startSec": 23.642,
-      "endSec": 23.942
-    },
-    {
-      "word": "with",
-      "startSec": 23.942,
-      "endSec": 24.222
-    },
-    {
-      "word": "the",
-      "startSec": 24.222,
-      "endSec": 24.442
-    },
-    {
-      "word": "code",
-      "startSec": 24.442,
-      "endSec": 24.662
-    },
-    {
-      "word": "can",
-      "startSec": 24.662,
-      "endSec": 25.042
-    },
-    {
-      "word": "open",
-      "startSec": 25.042,
-      "endSec": 25.202
-    },
-    {
-      "word": "it.",
-      "startSec": 25.202,
-      "endSec": 25.433
-    },
-    {
-      "word": "Then",
-      "startSec": 25.552,
-      "endSec": 26.113
-    },
-    {
-      "word": "comes",
-      "startSec": 26.113,
-      "endSec": 26.573
-    },
-    {
-      "word": "the",
-      "startSec": 26.573,
-      "endSec": 26.893
-    },
-    {
-      "word": "trap.",
-      "startSec": 26.893,
-      "endSec": 27.273
-    },
-    {
-      "word": "A",
-      "startSec": 27.853,
-      "endSec": 28.093
-    },
-    {
-      "word": "tempered",
-      "startSec": 28.093,
-      "endSec": 28.313
-    },
-    {
-      "word": "glass",
-      "startSec": 28.313,
-      "endSec": 28.693
-    },
-    {
-      "word": "plate",
-      "startSec": 28.693,
-      "endSec": 29.013
-    },
-    {
-      "word": "holds",
-      "startSec": 29.013,
-      "endSec": 29.433
-    },
-    {
-      "word": "spring",
-      "startSec": 29.433,
-      "endSec": 29.723
-    },
-    {
-      "word": "loaded",
-      "startSec": 29.723,
-      "endSec": 30.013
-    },
-    {
-      "word": "cables",
-      "startSec": 30.013,
-      "endSec": 30.473
-    },
-    {
-      "word": "under",
-      "startSec": 30.473,
-      "endSec": 30.733
-    },
-    {
-      "word": "tension.",
-      "startSec": 30.733,
-      "endSec": 31.193
-    },
-    {
-      "word": "One",
-      "startSec": 31.813,
-      "endSec": 32.013
-    },
-    {
-      "word": "drill",
-      "startSec": 32.013,
-      "endSec": 32.233
-    },
-    {
-      "word": "bit",
-      "startSec": 32.233,
-      "endSec": 32.513
-    },
-    {
-      "word": "shatters",
-      "startSec": 32.513,
-      "endSec": 32.953
-    },
-    {
-      "word": "the",
-      "startSec": 32.953,
-      "endSec": 33.213
-    },
-    {
-      "word": "glass,",
-      "startSec": 33.213,
-      "endSec": 33.653
-    },
-    {
-      "word": "releasing",
-      "startSec": 34.333,
-      "endSec": 34.413
-    },
-    {
-      "word": "hidden",
-      "startSec": 34.333,
-      "endSec": 34.893
-    },
-    {
-      "word": "steel",
-      "startSec": 34.893,
-      "endSec": 35.213
-    },
-    {
-      "word": "deadbolts",
-      "startSec": 35.213,
-      "endSec": 35.853
-    },
-    {
-      "word": "straight",
-      "startSec": 35.853,
-      "endSec": 36.293
-    },
-    {
-      "word": "into",
-      "startSec": 36.293,
-      "endSec": 36.533
-    },
-    {
-      "word": "the",
-      "startSec": 36.533,
-      "endSec": 36.713
-    },
-    {
-      "word": "frame.",
-      "startSec": 36.713,
-      "endSec": 36.944
-    },
-    {
-      "word": "From",
-      "startSec": 37.064,
-      "endSec": 37.426
-    },
-    {
-      "word": "that",
-      "startSec": 37.426,
-      "endSec": 37.806
-    },
-    {
-      "word": "second",
-      "startSec": 37.806,
-      "endSec": 38.126
-    },
-    {
-      "word": "on,",
-      "startSec": 38.126,
-      "endSec": 38.546
-    },
-    {
-      "word": "even",
-      "startSec": 38.826,
-      "endSec": 39.006
-    },
-    {
-      "word": "the",
-      "startSec": 39.006,
-      "endSec": 39.306
-    },
-    {
-      "word": "real",
-      "startSec": 39.306,
-      "endSec": 39.626
-    },
-    {
-      "word": "combination",
-      "startSec": 39.626,
-      "endSec": 40.166
-    },
-    {
-      "word": "will",
-      "startSec": 40.166,
-      "endSec": 40.726
-    },
-    {
-      "word": "not",
-      "startSec": 40.726,
-      "endSec": 41.066
-    },
-    {
-      "word": "open",
-      "startSec": 41.066,
-      "endSec": 41.246
-    },
-    {
-      "word": "it.",
-      "startSec": 41.246,
-      "endSec": 41.726
-    },
-    {
-      "word": "Would",
-      "startSec": 42.106,
-      "endSec": 42.306
-    },
-    {
-      "word": "you",
-      "startSec": 42.306,
-      "endSec": 42.606
-    },
-    {
-      "word": "trust",
-      "startSec": 42.606,
-      "endSec": 42.866
+      "word": "without",
+      "startSec": 17.523,
+      "endSec": 18.083
     },
     {
       "word": "a",
-      "startSec": 42.866,
-      "endSec": 43.186
+      "startSec": 18.083,
+      "endSec": 18.323
     },
     {
-      "word": "bank",
-      "startSec": 43.186,
-      "endSec": 43.306
+      "word": "single",
+      "startSec": 18.323,
+      "endSec": 18.643
     },
     {
-      "word": "vault",
-      "startSec": 43.306,
-      "endSec": 43.626
+      "word": "flame,",
+      "startSec": 18.643,
+      "endSec": 19.003
     },
     {
-      "word": "with",
-      "startSec": 43.626,
-      "endSec": 44.126
+      "word": "or",
+      "startSec": 19.003,
+      "endSec": 19.683
     },
     {
-      "word": "everything",
-      "startSec": 44.126,
-      "endSec": 44.506
+      "word": "any",
+      "startSec": 19.683,
+      "endSec": 19.983
+    },
+    {
+      "word": "sign",
+      "startSec": 19.983,
+      "endSec": 20.303
+    },
+    {
+      "word": "of",
+      "startSec": 20.303,
+      "endSec": 20.863
+    },
+    {
+      "word": "what",
+      "startSec": 20.863,
+      "endSec": 21.103
+    },
+    {
+      "word": "killed",
+      "startSec": 21.103,
+      "endSec": 21.283
+    },
+    {
+      "word": "them.",
+      "startSec": 21.283,
+      "endSec": 21.477
+    },
+    {
+      "word": "The",
+      "startSec": 21.597,
+      "endSec": 21.843
+    },
+    {
+      "word": "only",
+      "startSec": 21.843,
+      "endSec": 22.183
+    },
+    {
+      "word": "clue",
+      "startSec": 22.183,
+      "endSec": 22.623
+    },
+    {
+      "word": "sat",
+      "startSec": 22.623,
+      "endSec": 22.963
+    },
+    {
+      "word": "high",
+      "startSec": 22.963,
+      "endSec": 23.283
+    },
+    {
+      "word": "above",
+      "startSec": 23.283,
+      "endSec": 23.563
+    },
+    {
+      "word": "the",
+      "startSec": 23.563,
+      "endSec": 24.163
+    },
+    {
+      "word": "valley.",
+      "startSec": 24.163,
+      "endSec": 24.243
+    },
+    {
+      "word": "Overnight,",
+      "startSec": 24.563,
+      "endSec": 24.963
+    },
+    {
+      "word": "peaceful",
+      "startSec": 25.483,
+      "endSec": 25.763
+    },
+    {
+      "word": "blue",
+      "startSec": 25.763,
+      "endSec": 26.083
+    },
+    {
+      "word": "Lake",
+      "startSec": 26.083,
+      "endSec": 26.303
+    },
+    {
+      "word": "Nyos",
+      "startSec": 26.303,
+      "endSec": 26.703
+    },
+    {
+      "word": "had",
+      "startSec": 26.703,
+      "endSec": 27.103
+    },
+    {
+      "word": "turned",
+      "startSec": 27.103,
+      "endSec": 27.423
+    },
+    {
+      "word": "deep",
+      "startSec": 27.423,
+      "endSec": 27.963
+    },
+    {
+      "word": "rusty",
+      "startSec": 28.103,
+      "endSec": 28.243
+    },
+    {
+      "word": "red.",
+      "startSec": 28.243,
+      "endSec": 28.563
+    },
+    {
+      "word": "Lake",
+      "startSec": 28.744,
+      "endSec": 29.138
+    },
+    {
+      "word": "Nyos",
+      "startSec": 29.138,
+      "endSec": 29.598
+    },
+    {
+      "word": "fills",
+      "startSec": 29.598,
+      "endSec": 30.078
+    },
+    {
+      "word": "a",
+      "startSec": 30.078,
+      "endSec": 30.278
+    },
+    {
+      "word": "dormant",
+      "startSec": 30.278,
+      "endSec": 30.538
+    },
+    {
+      "word": "volcanic",
+      "startSec": 30.538,
+      "endSec": 30.918
+    },
+    {
+      "word": "crater",
+      "startSec": 30.918,
+      "endSec": 31.418
+    },
+    {
+      "word": "more",
+      "startSec": 31.418,
+      "endSec": 31.658
+    },
+    {
+      "word": "than",
+      "startSec": 31.658,
+      "endSec": 32.298
+    },
+    {
+      "word": "six",
+      "startSec": 32.298,
+      "endSec": 32.358
+    },
+    {
+      "word": "hundred",
+      "startSec": 32.342,
+      "endSec": 32.445
+    },
+    {
+      "word": "fifty",
+      "startSec": 32.445,
+      "endSec": 32.518
+    },
+    {
+      "word": "feet",
+      "startSec": 32.518,
+      "endSec": 32.938
+    },
+    {
+      "word": "deep.",
+      "startSec": 32.938,
+      "endSec": 33.318
+    },
+    {
+      "word": "For",
+      "startSec": 33.678,
+      "endSec": 33.778
+    },
+    {
+      "word": "decades,",
+      "startSec": 33.778,
+      "endSec": 34.298
+    },
+    {
+      "word": "magma",
+      "startSec": 34.698,
+      "endSec": 34.938
+    },
+    {
+      "word": "far",
+      "startSec": 34.938,
+      "endSec": 35.178
+    },
+    {
+      "word": "below",
+      "startSec": 35.178,
+      "endSec": 35.558
+    },
+    {
+      "word": "leaked",
+      "startSec": 35.558,
+      "endSec": 36.038
+    },
+    {
+      "word": "carbon",
+      "startSec": 36.038,
+      "endSec": 36.358
+    },
+    {
+      "word": "dioxide",
+      "startSec": 36.358,
+      "endSec": 36.898
+    },
+    {
+      "word": "into",
+      "startSec": 36.898,
+      "endSec": 37.238
+    },
+    {
+      "word": "the",
+      "startSec": 37.238,
+      "endSec": 37.418
+    },
+    {
+      "word": "bottom",
+      "startSec": 37.418,
+      "endSec": 37.578
+    },
+    {
+      "word": "water,",
+      "startSec": 37.578,
+      "endSec": 38.218
+    },
+    {
+      "word": "trapped",
+      "startSec": 38.498,
+      "endSec": 38.618
+    },
+    {
+      "word": "under",
+      "startSec": 38.618,
+      "endSec": 39.078
+    },
+    {
+      "word": "crushing",
+      "startSec": 39.078,
+      "endSec": 39.378
+    },
+    {
+      "word": "pressure",
+      "startSec": 39.378,
+      "endSec": 39.758
+    },
+    {
+      "word": "like",
+      "startSec": 39.758,
+      "endSec": 40.278
+    },
+    {
+      "word": "a",
+      "startSec": 40.278,
+      "endSec": 40.838
+    },
+    {
+      "word": "giant",
+      "startSec": 40.838,
+      "endSec": 40.918
+    },
+    {
+      "word": "unopened",
+      "startSec": 40.838,
+      "endSec": 41.418
+    },
+    {
+      "word": "soda",
+      "startSec": 41.418,
+      "endSec": 41.638
+    },
+    {
+      "word": "bottle.",
+      "startSec": 41.638,
+      "endSec": 41.878
+    },
+    {
+      "word": "Geologists",
+      "startSec": 42.043,
+      "endSec": 42.696
+    },
+    {
+      "word": "suspect",
+      "startSec": 42.696,
+      "endSec": 43.116
+    },
+    {
+      "word": "a",
+      "startSec": 43.116,
+      "endSec": 43.616
+    },
+    {
+      "word": "landslide",
+      "startSec": 43.616,
+      "endSec": 43.796
+    },
+    {
+      "word": "disturbed",
+      "startSec": 43.796,
+      "endSec": 44.316
+    },
+    {
+      "word": "the",
+      "startSec": 44.316,
+      "endSec": 44.596
+    },
+    {
+      "word": "water,",
+      "startSec": 44.596,
+      "endSec": 44.976
+    },
+    {
+      "word": "popping",
+      "startSec": 45.236,
+      "endSec": 45.476
+    },
+    {
+      "word": "the",
+      "startSec": 45.476,
+      "endSec": 45.796
+    },
+    {
+      "word": "seal",
+      "startSec": 45.796,
+      "endSec": 46.076
+    },
+    {
+      "word": "all",
+      "startSec": 46.076,
+      "endSec": 46.496
+    },
+    {
+      "word": "at",
+      "startSec": 46.496,
+      "endSec": 46.676
+    },
+    {
+      "word": "once.",
+      "startSec": 46.676,
+      "endSec": 47.256
+    },
+    {
+      "word": "Up",
+      "startSec": 47.696,
+      "endSec": 47.796
+    },
+    {
+      "word": "to",
+      "startSec": 47.796,
+      "endSec": 48.176
+    },
+    {
+      "word": "three",
+      "startSec": 48.176,
+      "endSec": 48.451
+    },
+    {
+      "word": "hundred",
+      "startSec": 48.451,
+      "endSec": 48.836
+    },
+    {
+      "word": "thousand",
+      "startSec": 48.836,
+      "endSec": 49.276
+    },
+    {
+      "word": "tons",
+      "startSec": 49.276,
+      "endSec": 49.576
+    },
+    {
+      "word": "of",
+      "startSec": 49.576,
+      "endSec": 50.116
+    },
+    {
+      "word": "pure",
+      "startSec": 50.116,
+      "endSec": 50.436
+    },
+    {
+      "word": "carbon",
+      "startSec": 50.436,
+      "endSec": 50.796
+    },
+    {
+      "word": "dioxide",
+      "startSec": 50.796,
+      "endSec": 51.336
+    },
+    {
+      "word": "exploded",
+      "startSec": 51.336,
+      "endSec": 52.096
+    },
+    {
+      "word": "three",
+      "startSec": 52.096,
+      "endSec": 52.421
+    },
+    {
+      "word": "hundred",
+      "startSec": 52.421,
+      "endSec": 52.876
+    },
+    {
+      "word": "feet",
+      "startSec": 52.876,
+      "endSec": 53.516
+    },
+    {
+      "word": "into",
+      "startSec": 53.516,
+      "endSec": 53.836
+    },
+    {
+      "word": "the",
+      "startSec": 53.836,
+      "endSec": 54.016
+    },
+    {
+      "word": "air.",
+      "startSec": 54.016,
+      "endSec": 54.244
+    },
+    {
+      "word": "Because",
+      "startSec": 54.364,
+      "endSec": 54.933
+    },
+    {
+      "word": "carbon",
+      "startSec": 54.933,
+      "endSec": 55.233
+    },
+    {
+      "word": "dioxide",
+      "startSec": 55.233,
+      "endSec": 55.733
+    },
+    {
+      "word": "is",
+      "startSec": 55.733,
+      "endSec": 56.293
+    },
+    {
+      "word": "heavier",
+      "startSec": 56.293,
+      "endSec": 56.453
+    },
+    {
+      "word": "than",
+      "startSec": 56.453,
+      "endSec": 56.753
+    },
+    {
+      "word": "air,",
+      "startSec": 56.753,
+      "endSec": 57.093
+    },
+    {
+      "word": "the",
+      "startSec": 57.393,
+      "endSec": 57.593
+    },
+    {
+      "word": "invisible",
+      "startSec": 57.593,
+      "endSec": 57.973
+    },
+    {
+      "word": "cloud",
+      "startSec": 57.973,
+      "endSec": 58.533
+    },
+    {
+      "word": "hugged",
+      "startSec": 58.533,
+      "endSec": 58.813
+    },
+    {
+      "word": "the",
+      "startSec": 58.813,
+      "endSec": 59.073
+    },
+    {
+      "word": "ground",
+      "startSec": 59.073,
+      "endSec": 59.413
+    },
+    {
+      "word": "and",
+      "startSec": 59.413,
+      "endSec": 59.893
+    },
+    {
+      "word": "raced",
+      "startSec": 59.893,
+      "endSec": 60.113
+    },
+    {
+      "word": "down",
+      "startSec": 60.113,
+      "endSec": 60.453
+    },
+    {
+      "word": "the",
+      "startSec": 60.453,
+      "endSec": 60.713
+    },
+    {
+      "word": "valleys",
+      "startSec": 60.713,
+      "endSec": 60.953
+    },
+    {
+      "word": "at",
+      "startSec": 60.953,
+      "endSec": 61.253
+    },
+    {
+      "word": "up",
+      "startSec": 61.253,
+      "endSec": 61.393
+    },
+    {
+      "word": "to",
+      "startSec": 61.393,
+      "endSec": 61.673
+    },
+    {
+      "word": "forty",
+      "startSec": 61.673,
+      "endSec": 61.906
+    },
+    {
+      "word": "five",
+      "startSec": 61.906,
+      "endSec": 62.093
+    },
+    {
+      "word": "miles",
+      "startSec": 62.093,
+      "endSec": 62.473
+    },
+    {
+      "word": "an",
+      "startSec": 62.473,
+      "endSec": 62.673
+    },
+    {
+      "word": "hour,",
+      "startSec": 62.673,
+      "endSec": 63.373
+    },
+    {
+      "word": "silently",
+      "startSec": 63.593,
+      "endSec": 63.853
+    },
+    {
+      "word": "pushing",
+      "startSec": 63.853,
+      "endSec": 64.313
+    },
+    {
+      "word": "out",
+      "startSec": 64.313,
+      "endSec": 64.713
+    },
+    {
+      "word": "the",
+      "startSec": 64.713,
+      "endSec": 64.913
+    },
+    {
+      "word": "breathable",
+      "startSec": 64.913,
+      "endSec": 65.293
+    },
+    {
+      "word": "air",
+      "startSec": 65.293,
+      "endSec": 65.693
+    },
+    {
+      "word": "for",
+      "startSec": 65.693,
+      "endSec": 66.113
+    },
+    {
+      "word": "sixteen",
+      "startSec": 66.113,
+      "endSec": 66.633
+    },
+    {
+      "word": "miles.",
+      "startSec": 66.633,
+      "endSec": 67.133
+    },
+    {
+      "word": "Starting",
+      "startSec": 67.375,
+      "endSec": 67.873
+    },
+    {
+      "word": "in",
+      "startSec": 67.873,
+      "endSec": 68.333
+    },
+    {
+      "word": "two",
+      "startSec": 68.333,
+      "endSec": 68.505
+    },
+    {
+      "word": "thousand",
+      "startSec": 68.505,
+      "endSec": 68.964
+    },
+    {
+      "word": "one,",
+      "startSec": 68.964,
+      "endSec": 69.193
+    },
+    {
+      "word": "engineers",
+      "startSec": 69.713,
+      "endSec": 69.833
+    },
+    {
+      "word": "sank",
+      "startSec": 69.833,
+      "endSec": 70.273
+    },
+    {
+      "word": "three",
+      "startSec": 70.273,
+      "endSec": 70.733
+    },
+    {
+      "word": "giant",
+      "startSec": 70.733,
+      "endSec": 71.073
+    },
+    {
+      "word": "pipes",
+      "startSec": 71.073,
+      "endSec": 71.453
+    },
+    {
+      "word": "straight",
+      "startSec": 71.453,
+      "endSec": 71.853
+    },
+    {
+      "word": "to",
+      "startSec": 71.853,
+      "endSec": 72.073
+    },
+    {
+      "word": "the",
+      "startSec": 72.073,
+      "endSec": 72.173
+    },
+    {
+      "word": "lake",
+      "startSec": 72.173,
+      "endSec": 72.333
+    },
+    {
+      "word": "bottom.",
+      "startSec": 72.333,
+      "endSec": 72.873
+    },
+    {
+      "word": "Driven",
+      "startSec": 73.333,
+      "endSec": 73.593
+    },
+    {
+      "word": "purely",
+      "startSec": 73.593,
+      "endSec": 74.073
+    },
+    {
+      "word": "by",
+      "startSec": 74.073,
+      "endSec": 74.393
+    },
+    {
+      "word": "trapped",
+      "startSec": 74.393,
+      "endSec": 74.633
+    },
+    {
+      "word": "gas,",
+      "startSec": 74.633,
+      "endSec": 75.033
+    },
+    {
+      "word": "they",
+      "startSec": 75.513,
+      "endSec": 75.593
+    },
+    {
+      "word": "shot",
+      "startSec": 75.533,
+      "endSec": 75.953
+    },
+    {
+      "word": "one",
+      "startSec": 75.953,
+      "endSec": 76.144
+    },
+    {
+      "word": "hundred",
+      "startSec": 76.144,
+      "endSec": 76.589
+    },
+    {
+      "word": "fifty",
+      "startSec": 76.589,
+      "endSec": 76.907
+    },
+    {
+      "word": "foot",
+      "startSec": 76.907,
+      "endSec": 77.161
+    },
+    {
+      "word": "fountains",
+      "startSec": 77.161,
+      "endSec": 77.733
+    },
+    {
+      "word": "skyward",
+      "startSec": 77.733,
+      "endSec": 78.613
+    },
+    {
+      "word": "until",
+      "startSec": 78.613,
+      "endSec": 79.093
+    },
+    {
+      "word": "the",
+      "startSec": 79.093,
+      "endSec": 79.473
+    },
+    {
+      "word": "lake",
+      "startSec": 79.473,
+      "endSec": 79.793
+    },
+    {
+      "word": "was",
+      "startSec": 79.793,
+      "endSec": 80.213
+    },
+    {
+      "word": "finally",
+      "startSec": 80.213,
+      "endSec": 80.613
+    },
+    {
+      "word": "disarmed.",
+      "startSec": 80.613,
+      "endSec": 81.133
+    },
+    {
+      "word": "Would",
+      "startSec": 81.913,
+      "endSec": 82.053
     },
     {
       "word": "you",
-      "startSec": 44.506,
-      "endSec": 44.766
+      "startSec": 82.053,
+      "endSec": 82.413
     },
     {
-      "word": "own?",
-      "startSec": 44.766,
-      "endSec": 44.986
+      "word": "ever",
+      "startSec": 82.413,
+      "endSec": 82.633
+    },
+    {
+      "word": "live",
+      "startSec": 82.633,
+      "endSec": 82.873
+    },
+    {
+      "word": "near",
+      "startSec": 82.873,
+      "endSec": 83.053
+    },
+    {
+      "word": "a",
+      "startSec": 83.053,
+      "endSec": 83.233
+    },
+    {
+      "word": "volcanic",
+      "startSec": 83.233,
+      "endSec": 83.413
+    },
+    {
+      "word": "lake",
+      "startSec": 83.413,
+      "endSec": 83.853
+    },
+    {
+      "word": "again?",
+      "startSec": 83.853,
+      "endSec": 84.113
     }
   ],
   "speechIntervals": [
     [
       0.06,
-      7.644
+      11.054
     ],
     [
-      7.764,
-      15.162
+      11.174,
+      21.477
     ],
     [
-      15.282,
-      25.432
+      21.597,
+      28.624
     ],
     [
-      25.552,
-      36.944
+      28.744,
+      41.923
     ],
     [
-      37.064,
-      45.045
+      42.043,
+      54.244
+    ],
+    [
+      54.364,
+      67.255
+    ],
+    [
+      67.375,
+      84.184
     ]
   ],
-  "voiceoverSrc": "audio/bank-vault-glass-trap-asmr-3d-voiceover.wav",
-  "musicSrc": "audio/bank-vault-glass-trap-asmr-3d-cold-war-tension.wav"
+  "voiceoverSrc": "audio/lake-nyos-1986-3d-voiceover.wav",
+  "musicSrc": "audio/lake-nyos-1986-3d-industrial-dread.wav"
 }
