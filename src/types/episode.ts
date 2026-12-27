@@ -104,6 +104,7 @@ export type MusicStyle =
   | 'abyssal-dive'
   | 'snowfall'
   | 'valor-elegy'
+  /** @deprecated Archived: the owner dislikes this track. Never use, propose or preview it. */
   | 'aftermath-rain'
   | 'dawn-rescue'
   | 'apollo-orbit'
@@ -113,6 +114,7 @@ export type MusicStyle =
   | 'shadow-stalker'
   | 'drone'
   // v4.0 cinema-grade tick-free scores
+  /** @deprecated Archived: the owner dislikes this track. Never use, propose or preview it. */
   | 'zimmer-sub-drone'
   | 'melancholic-cello'
   | 'cold-war-tension'

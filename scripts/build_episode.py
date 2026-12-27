@@ -1220,7 +1220,7 @@ def build_episode(
         from music_library import resolve_music_style
 
         requested_style = music_style_override or episode.get("musicStyle", "snowfall")
-        # Deprecated presets (ticking-doomsday) are swapped for a tick-free replacement unless allowed
+        # Deprecated and archived presets are swapped for a replacement unless allowed
         resolved_style = resolve_music_style(requested_style, allow_deprecated=allow_deprecated_music)
         music_rel = f"audio/{ep_id}-{resolved_style}.wav"
         music_out = PUBLIC_DIR / music_rel
@@ -1328,8 +1328,8 @@ def export_music_previews(
             )
         if PRESET_BY_NAME[style].deprecated and not allow_deprecated_music:
             raise SystemExit(
-                f"[StoryTold v4] '{style}' is DEPRECATED / DO-NOT-USE-BY-DEFAULT (owner dislikes repetitive "
-                "ticking/clicking). Pass --allow-deprecated-music only if the owner explicitly asked for it."
+                f"[StoryTold v4] '{style}' is DEPRECATED / DO-NOT-USE-BY-DEFAULT (the owner ruled this "
+                "track out). Pass --allow-deprecated-music only if the owner explicitly asked for it."
             )
 
     with tempfile.TemporaryDirectory() as tmpdir:
@@ -1365,8 +1365,8 @@ if __name__ == "__main__":
         choices=list(MUSIC_PRESETS),
         default=None,
         help=(
-            "Override built-in copyright-free procedural music preset (29 active presets; "
-            "'ticking-doomsday' is deprecated and needs --allow-deprecated-music)"
+            "Override built-in copyright-free procedural music preset (27 active presets; "
+            "deprecated and archived ones need --allow-deprecated-music)"
         ),
     )
     parser.add_argument(
@@ -1395,13 +1395,13 @@ if __name__ == "__main__":
         help=(
             "Export 15s MP3 auditions to out/music-previews/ and exit (no TTS, no manifest write). "
             "Alone: previews --music-style / the episode's musicStyle / --music-src. "
-            "With a comma list: previews each option, e.g. zimmer-sub-drone,melancholic-cello,noir-piano-rain"
+            "With a comma list: previews each option, e.g. deep-ocean-abyss,melancholic-cello,noir-piano-rain"
         ),
     )
     parser.add_argument(
         "--allow-deprecated-music",
         action="store_true",
-        help="Permit deprecated presets (ticking-doomsday) — ONLY when the owner explicitly requests it",
+        help="Permit deprecated / archived presets — ONLY when the owner explicitly requests it",
     )
     args = parser.parse_args()
     if args.preview_music is not None:

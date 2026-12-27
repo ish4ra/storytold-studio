@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Scenes-10_Templates-A855F7?style=flat-square" alt="10 Scene Templates" />
   <img src="https://img.shields.io/badge/Themes-7_Presets-D9A441?style=flat-square" alt="7 Theme Presets" />
   <img src="https://img.shields.io/badge/Version-4.0_Creative_%26_Audio-F43F5E?style=flat-square" alt="v4.0" />
-  <img src="https://img.shields.io/badge/Music-29_Tick--Free_Scores-EC4899?style=flat-square" alt="29 Original Copyright-Free Scores" />
+  <img src="https://img.shields.io/badge/Music-27_Tick--Free_Scores-EC4899?style=flat-square" alt="27 Original Copyright-Free Scores" />
   <img src="https://img.shields.io/badge/Audio-ElevenLabs_%7C_Gemini_TTS_%7C_Kokoro-10B981?style=flat-square" alt="Multi-Provider TTS" />
   <img src="https://img.shields.io/badge/License-MIT-64748B?style=flat-square" alt="MIT License" />
 </p>
@@ -157,7 +157,7 @@ Switch seamlessly between **pure 2D animation**, **full-frame real archival foot
 
 **5 Caption Styles:** `viral-pop` *(rapid 3-word spring bounce)* · `cinema-subtitle` *(clean Netflix-style text)* · `glass-pill` · `bold-impact` · `archival-bar`
 
-### 29 Original Copyright-Free Procedural Music Presets (`scripts/music_library.py`)
+### 27 Original Copyright-Free Procedural Music Presets (`scripts/music_library.py`)
 100% locally synthesized 44.1 kHz stereo documentary scores with **zero Content ID risk** across YouTube Shorts, Reels, and TikTok — plus external MP3/WAV support in [`public/audio/music/`](public/audio/music/README.md) and **zero-credit `--music-only` swapping**:
 
 | Category | Built-In Presets (`musicStyle`) |
@@ -165,13 +165,13 @@ Switch seamlessly between **pure 2D animation**, **full-frame real archival foot
 | **Aura & Dark Synth** | `aura-dark-synth` · `aura-phonk-drift` · `aura-ethereal-void` · `aura-cyber-noir` |
 | **Mystery & Cold Case** | `mystery-pulse` · `cold-case-box` · `radar-midnight` · `unsolved-archive` |
 | **Survival & Disaster** | `survival-tension` · `storm-catastrophe` · `jungle-labyrinth` · `abyssal-dive` |
-| **Emotional & Heroic** | `snowfall` · `valor-elegy` · `aftermath-rain` · `dawn-rescue` |
+| **Emotional & Heroic** | `snowfall` · `valor-elegy` · ~~`aftermath-rain`~~ *(archived)* · `dawn-rescue` |
 | **Space & Thriller** | `apollo-orbit` · `cosmic-horizon` · ~~`ticking-doomsday`~~ *(DEPRECATED, do not use by default)* · `shadow-stalker` |
-| **v4 Cinema-Grade** *(zero ticking/clicking)* | `zimmer-sub-drone` · `melancholic-cello` · `cold-war-tension` · `deep-ocean-abyss` · `noir-piano-rain` · `tragic-requiem` · `midnight-mystery` · `industrial-dread` · `heroic-rise` · `minimal-heartbeat-pad` |
+| **v4 Cinema-Grade** *(zero ticking/clicking)* | ~~`zimmer-sub-drone`~~ *(archived)* · `melancholic-cello` · `cold-war-tension` · `deep-ocean-abyss` · `noir-piano-rain` · `tragic-requiem` · `midnight-mystery` · `industrial-dread` · `heroic-rise` · `minimal-heartbeat-pad` |
 
-The 10 **v4 Cinema-Grade** scores are slow, deep and atmospheric: warm sub-bass swells, bowed cello and string pads, deep brass drones, melancholic piano, choir-like pads and slow cinematic tension. Every one runs through a warm master low-pass. `python scripts/music_library.py --verify` checks every preset for NaN and peak problems, and runs a click/tick onset detector on the v4 scores.
+The 9 active **v4 Cinema-Grade** scores are slow, deep and atmospheric: warm sub-bass swells, bowed cello and string pads, deep brass drones, melancholic piano, choir-like pads and slow cinematic tension. Every one runs through a warm master low-pass. `python scripts/music_library.py --verify` checks every preset for NaN and peak problems, and runs a click/tick onset detector on the v4 scores.
 
-> ⚠️ **`ticking-doomsday` is DEPRECATED / DO-NOT-USE-BY-DEFAULT.** The owner strongly dislikes repetitive ticking/clicking percussion. Unless `--allow-deprecated-music` is passed, the build substitutes `cold-war-tension` (with a warning) and `--preview-music` refuses it. It is also left out of `npm run gen:music-previews`.
+> ⚠️ **`ticking-doomsday` is DEPRECATED / DO-NOT-USE-BY-DEFAULT.** The owner strongly dislikes repetitive ticking/clicking percussion. Unless `--allow-deprecated-music` is passed, the build substitutes `cold-war-tension` (with a warning) and `--preview-music` refuses it. It is also left out of `npm run gen:music-previews`. The same block applies to **`zimmer-sub-drone`** and **`aftermath-rain`**, archived because the owner dislikes them.
 
 ### v3 High-Retention Viral Shorts Engine (`"pacing": "shorts"`)
 - **Zero Dead Air Audio Trimming:** Strips leading/trailing silence from every TTS clip (`trim_silence_wav`) and tightens scene cuts to `0.12s` so momentum never drops.
@@ -223,11 +223,11 @@ GEMINI_API_KEY=your_google_ai_studio_key
 # Generate narration, exact word timestamps & copyright-free score
 .venv/bin/python scripts/build_episode.py episodes/juliane-koepcke-shorts.json
 
-# Audition all 29 active copyright-free music presets (15s stereo WAVs -> out/music-previews/)
+# Audition all 27 active copyright-free music presets (15s stereo WAVs -> out/music-previews/)
 npm run gen:music-previews
 
 # v4: export 15s MP3 previews of 2–3 options for the owner BEFORE the final render (0 TTS credits)
-.venv/bin/python scripts/build_episode.py episodes/trieste-1960-hybrid.json --preview-music zimmer-sub-drone,melancholic-cello,noir-piano-rain
+.venv/bin/python scripts/build_episode.py episodes/trieste-1960-hybrid.json --preview-music deep-ocean-abyss,melancholic-cello,noir-piano-rain
 .venv/bin/python scripts/build_episode.py episodes/trieste-1960-hybrid.json --preview-music   # previews the episode's musicStyle
 
 # Swap soundtrack without spending TTS credits (procedural preset OR custom MP3 in public/audio/music/)
@@ -261,7 +261,7 @@ storytold-studio/
 ├── public/audio/music/          # Drop external copyright-free MP3/WAV tracks here (gitignored)
 ├── scripts/
 │   ├── build_episode.py         # Multi-provider TTS, Whisper sync, dead-air trim & --music-only swap
-│   ├── music_library.py         # 29 tick-free original scores (+1 deprecated) across 6 categories, --verify
+│   ├── music_library.py         # 27 tick-free original scores (+3 deprecated or archived) across 6 categories, --verify
 │   ├── sfx_generator.py         # 9 procedural stereo SFX cues
 │   └── backup_snapshot.py       # Timestamped core-engine backup snapshots
 ├── src/

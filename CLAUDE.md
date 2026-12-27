@@ -46,6 +46,7 @@ All contributors and AI coding/production agents working on `main` or any featur
 1. **Banned Music Presets:**
    - **NEVER** use `ticking-doomsday` unless explicitly requested by the owner.
    - **NEVER** use, propose or preview `tragic-requiem`: the owner dislikes this track. The preset stays in the library only for older episodes.
+   - **ARCHIVED:** `zimmer-sub-drone` and `aftermath-rain`. The owner dislikes both: **NEVER** use, propose or preview them unless the owner asks to bring them back. The build refuses to preview them and swaps them out.
 2. **Cinema-Grade Music Selection & Auditioning:**
    - Always select from the v4.0 cinema-grade music presets in `scripts/music_library.py` (or use **ultra-minimal / zero music** for tactile 3D Engineering/Construction ASMR episodes so the mechanical SFX shine).
    - Generate 15-second music previews (`--preview-music` / `npm run gen:music-previews`) when auditioning or selecting a new soundtrack mood.
@@ -169,7 +170,7 @@ Everything below is off unless the episode sets this pacing, so Shorts and older
 | `tactical-hud` | Legacy v3 badges, max ONE top tag | theme default | legacy `dossier-frame` |
 
 - **`captionStyle`**: v4 styles are `cinema-serif`, `bold-kinetic`, `netflix-clean`, `noir-minimal`, `editorial-highlight`. Legacy styles are `viral-pop`, `cinema-subtitle`, `glass-pill`, `bold-impact`, `archival-bar`.
-- **`musicStyle`**: prefer the tick-free v4 cinema-grade presets: `zimmer-sub-drone`, `melancholic-cello`, `cold-war-tension`, `deep-ocean-abyss`, `noir-piano-rain`, `midnight-mystery`, `industrial-dread`, `heroic-rise`, `minimal-heartbeat-pad`.
+- **`musicStyle`**: prefer the tick-free v4 cinema-grade presets: `melancholic-cello`, `cold-war-tension`, `deep-ocean-abyss`, `noir-piano-rain`, `midnight-mystery`, `industrial-dread`, `heroic-rise`, `minimal-heartbeat-pad`.
 
 ## Architecture Notes
 

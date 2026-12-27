@@ -12,7 +12,7 @@
   "voiceProvider": "gemini",
   "voice": "Charon",
   "voiceStylePrompt": "Narrate like a prestige Netflix/LEMMiNO long-form investigative documentary host. Clear, rich, measured authority with natural breathing room, thoughtful pauses between chapters, and quiet emotional weight during survivor testimony. Never rushed, never whispered, never robotic.",
-  "musicStyle": "zimmer-sub-drone",
+  "musicStyle": "industrial-dread",
   "musicDucking": {
     "enabled": true,
     "normalVolume": 0.2,
@@ -7091,5 +7091,5 @@
     ]
   ],
   "voiceoverSrc": "audio/lake-nyos-exploding-lakes-doc-voiceover.wav",
-  "musicSrc": "audio/lake-nyos-exploding-lakes-doc-zimmer-sub-drone.wav"
+  "musicSrc": "audio/lake-nyos-exploding-lakes-doc-industrial-dread.wav"
 }

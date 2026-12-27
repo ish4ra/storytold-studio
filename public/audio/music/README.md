@@ -36,11 +36,11 @@ Swap the soundtrack on the currently built episode without regenerating voiceove
 .venv/bin/python scripts/build_episode.py episodes/juliane-koepcke-shorts.json \
   --music-only --music-src audio/music/my-aura-track.mp3 --music-start 14.0
 
-# Or swap to any of the 20 built-in 100% original procedural music presets:
+# Or swap to any of the built-in 100% original procedural music presets:
 #   Aura & Dark Synth : aura-dark-synth | aura-phonk-drift | aura-ethereal-void | aura-cyber-noir
 #   Mystery & Archive : mystery-pulse | cold-case-box | radar-midnight | unsolved-archive
 #   Survival & Nature : survival-tension | storm-catastrophe | jungle-labyrinth | abyssal-dive
-#   Emotional & Tribute: snowfall | valor-elegy | aftermath-rain | dawn-rescue
+#   Emotional & Tribute: snowfall | valor-elegy | dawn-rescue
 #   Space & Thriller  : apollo-orbit | cosmic-horizon | ticking-doomsday | shadow-stalker
 .venv/bin/python scripts/build_episode.py episodes/juliane-koepcke-shorts.json \
   --music-only --music-style aura-phonk-drift

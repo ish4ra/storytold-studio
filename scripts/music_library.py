@@ -3,7 +3,7 @@
 StoryTold Studio v4.0 — 30-Preset 100% Original Copyright-Free Procedural Music Library.
 
 Generates stereo 44.1 kHz 16-bit WAV documentary & edit scores with zero Content ID risk
-across 6 curated categories (29 active presets + 1 deprecated legacy preset):
+across 6 curated categories (27 active presets + 3 deprecated or archived presets):
 
   A. Aura & Dark Synth Edits:
      1. aura-dark-synth    — C minor 80 BPM slowed dark synthwave + warm 808 sub + shimmer arp
@@ -26,7 +26,7 @@ across 6 curated categories (29 active presets + 1 deprecated legacy preset):
   D. Melancholic, Emotional & Heroic Tribute:
     13. snowfall           — F#m9 ambient dreamy felt-pad + crystalline snow-drop motif
     14. valor-elegy        — D minor 66 BPM heroic low brass & cello tribute + solemn timpani
-    15. aftermath-rain     — A minor 62 BPM fragile sparse felt piano + warm cello + steady rain
+    15. aftermath-rain     — [ARCHIVED BY OWNER] A minor 62 BPM sparse felt piano + warm cello + steady rain
     16. dawn-rescue        — C minor -> Eb major 76 BPM dark tension blooming into hopeful chords
 
   E. Space, Sci-Fi & Thriller Tension:
@@ -38,7 +38,7 @@ across 6 curated categories (29 active presets + 1 deprecated legacy preset):
     20. shadow-stalker     — F Phrygian 82 BPM eerie horror minor-2nd clusters + metallic dread knocks
 
   F. v4 Cinema-Grade (Zimmer / Nolan / dark documentary — ZERO ticking or clicking loops):
-    21. zimmer-sub-drone      — D minor 60 BPM warm sub-bass + slow brass swells, massive scale
+    21. zimmer-sub-drone      — [ARCHIVED BY OWNER] D minor 60 BPM warm sub-bass + slow brass swells
     22. melancholic-cello     — A minor 58 BPM emotional slow cello line + dark string pads
     23. cold-war-tension      — E minor 66 BPM low analog synth bass + haunting minor chords
     24. deep-ocean-abyss      — F# minor 50 BPM ethereal underwater pad + whale-like low resonance
@@ -422,7 +422,7 @@ PRESET_SPECS: Tuple[PresetSpec, ...] = (
     PresetSpec(
         name="aftermath-rain",
         category="Emotional & Heroic",
-        description="Quiet heartbreaking A-minor epilogue + sparse felt piano notes + soothing steady rain",
+        description="[ARCHIVED BY OWNER] Quiet heartbreaking A-minor epilogue + sparse felt piano notes + soothing steady rain",
         seed=421,
         bpm=62.0,
         chord_beats=8.0,
@@ -440,6 +440,7 @@ PRESET_SPECS: Tuple[PresetSpec, ...] = (
         texture="rain",
         texture_gain=0.032,
         reverb_mix=1.25,
+        deprecated=True,
     ),
     PresetSpec(
         name="dawn-rescue",
@@ -562,7 +563,7 @@ PRESET_SPECS: Tuple[PresetSpec, ...] = (
     PresetSpec(
         name="zimmer-sub-drone",
         category="v4 Cinema-Grade",
-        description="Massive D-minor warm sub-bass swells + slow deep brass drones + wide string bed",
+        description="[ARCHIVED BY OWNER] Massive D-minor warm sub-bass swells + slow deep brass drones + wide string bed",
         seed=601,
         bpm=60.0,
         chord_beats=8.0,
@@ -584,6 +585,7 @@ PRESET_SPECS: Tuple[PresetSpec, ...] = (
         swell_layer="brass",
         swell_gain=0.17,
         master_lowpass_hz=4200.0,
+        deprecated=True,
     ),
     PresetSpec(
         name="melancholic-cello",
@@ -825,8 +827,12 @@ MUSIC_PRESETS: Tuple[str, ...] = tuple(spec.name for spec in PRESET_SPECS)
 ACTIVE_PRESETS: Tuple[str, ...] = tuple(spec.name for spec in PRESET_SPECS if not spec.deprecated)
 DEPRECATED_PRESETS: Tuple[str, ...] = tuple(spec.name for spec in PRESET_SPECS if spec.deprecated)
 V4_PRESETS: Tuple[str, ...] = tuple(spec.name for spec in PRESET_SPECS if spec.category == "v4 Cinema-Grade")
-# Deprecated preset -> safe tick-free replacement used when the owner has not explicitly asked for it
-DEPRECATED_REPLACEMENTS: Dict[str, str] = {"ticking-doomsday": "cold-war-tension"}
+# Deprecated preset -> replacement used when the owner has not explicitly asked for it
+DEPRECATED_REPLACEMENTS: Dict[str, str] = {
+    "ticking-doomsday": "cold-war-tension",
+    "aftermath-rain": "melancholic-cello",
+    "zimmer-sub-drone": "deep-ocean-abyss",
+}
 
 
 # ---------------------------------------------------------------------------
@@ -1631,7 +1637,7 @@ def resolve_music_style(style: str, allow_deprecated: bool = False) -> str:
         replacement = DEPRECATED_REPLACEMENTS.get(style, "minimal-heartbeat-pad")
         print(
             f"[Music Library] WARNING: '{style}' is DEPRECATED / DO-NOT-USE-BY-DEFAULT "
-            f"(owner dislikes repetitive ticking/clicking). Using '{replacement}' instead. "
+            f"(the owner ruled this track out). Using '{replacement}' instead. "
             "Pass --allow-deprecated / --allow-deprecated-music only if the owner explicitly asked for it."
         )
         return replacement
@@ -1786,7 +1792,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--include-deprecated",
         action="store_true",
-        help="Also render deprecated presets (ticking-doomsday) in --preview / --verify",
+        help="Also render deprecated / archived presets in --preview / --verify",
     )
     parser.add_argument(
         "--allow-deprecated",
