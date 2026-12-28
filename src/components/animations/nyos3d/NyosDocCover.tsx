@@ -9,14 +9,15 @@ import type { Look } from './NyosStage';
 import { PLAIN_VERT, WORLD } from './shaders';
 import { WATER_Y } from './terrain';
 
-const FACE = 'Gloock';
-/** Loads the bundled OFL face and holds the still until it is ready, so it can never fall back to a system font */
-function useGloock(): boolean {
-  const [handle] = useState(() => delayRender(`Loading ${FACE}`));
+/** Fraunces for the words; Corben for the number, because the curled 4 in Fraunces misreads at phone size */
+const FACES = { Fraunces: 'fraunces/fraunces-latin-900-normal.woff2', Corben: 'corben/corben-latin-700-normal.woff2' };
+/** Loads the bundled OFL faces and holds the still until they are ready, so it can never fall back to a system font */
+function useFaces(): boolean {
+  const [handle] = useState(() => delayRender('Loading cover fonts'));
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    new FontFace(FACE, `url(${staticFile('fonts/gloock/gloock-latin-400-normal.woff2')}) format('woff2')`).load().then((f) => {
-      (document.fonts as unknown as { add: (x: FontFace) => void }).add(f);
+    Promise.all(Object.entries(FACES).map(([name, file]) => new FontFace(name, `url(${staticFile(`fonts/${file}`)}) format('woff2')`).load())).then((all) => {
+      all.forEach((f) => (document.fonts as unknown as { add: (x: FontFace) => void }).add(f));
       setReady(true);
     });
   }, []);
@@ -78,15 +79,15 @@ const EyeLake: React.FC<{ radius: number; top?: boolean }> = ({ radius, top = fa
 
 const INK = '#2A0E10';
 const BLOOD = '#B00D12';
-const LINES: { text: string; size: number; color: string; gap: number }[] = [
-  { text: 'This lake killed', size: 116, color: INK, gap: 0 },
-  { text: '1,746', size: 352, color: BLOOD, gap: 6 },
-  { text: 'in one night.', size: 138, color: INK, gap: 22 },
+const LINES: { text: string; face: keyof typeof FACES; size: number; color: string; gap: number; track: string }[] = [
+  { text: 'This lake killed', face: 'Fraunces', size: 108, color: INK, gap: 0, track: '-0.03em' },
+  { text: '1,746', face: 'Corben', size: 266, color: BLOOD, gap: 32, track: '-0.01em' },
+  { text: 'in one night.', face: 'Fraunces', size: 131, color: INK, gap: 60, track: '-0.03em' },
 ];
 
 /** 16:9 documentary cover: straight down on the crater, an eye of iron red opening in turquoise water */
 export const LakeNyosDocCover: React.FC = () => {
-  const ready = useGloock();
+  const ready = useFaces();
   // Seen from the north, so the words sit on calm ground
   const target: Vec3 = [4.25, 1.6, -0.1];
   return (
@@ -97,9 +98,9 @@ export const LakeNyosDocCover: React.FC = () => {
         <EyeLake radius={5} top />
       </NyosStage>
       {ready ? (
-        <div style={{ position: 'absolute', left: 78, top: 0, height: 1080, display: 'flex', flexDirection: 'column', justifyContent: 'center', fontFamily: FACE, whiteSpace: 'nowrap' }}>
-          {LINES.map(({ text, size, color, gap }) => (
-            <div key={text} style={{ fontSize: size, lineHeight: 0.96, letterSpacing: text === '1,746' ? '0' : '-0.02em', marginTop: gap, color }}>{text}</div>
+        <div style={{ position: 'absolute', left: 78, top: 0, height: 1080, display: 'flex', flexDirection: 'column', justifyContent: 'center', whiteSpace: 'nowrap' }}>
+          {LINES.map(({ text, face, size, color, gap, track }) => (
+            <div key={text} style={{ fontFamily: face, fontSize: size, lineHeight: 0.96, letterSpacing: track, marginTop: gap, color }}>{text}</div>
           ))}
         </div>
       ) : null}

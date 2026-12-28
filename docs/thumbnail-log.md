@@ -18,4 +18,4 @@ Every StoryTold cover so far. **A new cover may not reuse a font, palette, pictu
 | Bank vault | `VaultThumb` | Anton, Inter | Dark, white, emerald | Vault door with shattered glass | THE SECRET GLASS TRAP. Stacked capitals |
 | Lake Nyos Short | `NyosThumb` | Anton, Inter | Charcoal, bone, blood red | Lake cutaway erupting | SILENT LAKE. 1,746 GONE. Stacked capitals |
 | Lake Nyos documentary, first version | `NyosDocThumb` | Anton | Charcoal, bone, blood red | Lake cutaway erupting | THE SILENT LAKE. **Rejected by the owner as generic** |
-| Lake Nyos documentary | `NyosDocCover` | Gloock | Pale sand, turquoise, blood red, dark maroon type | Straight down on the crater, like an eye | This lake killed 1,746 in one night. Sentence case, large red number |
+| Lake Nyos documentary | `NyosDocCover` | Fraunces Black, Corben Bold (number) | Pale sand, turquoise, blood red, dark maroon type | Straight down on the crater, like an eye | This lake killed 1,746 in one night. Sentence case, large red number |
