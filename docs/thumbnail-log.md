@@ -19,3 +19,4 @@ Every StoryTold cover so far. **A new cover may not reuse a font, palette, pictu
 | Lake Nyos Short | `NyosThumb` | Anton, Inter | Charcoal, bone, blood red | Lake cutaway erupting | SILENT LAKE. 1,746 GONE. Stacked capitals |
 | Lake Nyos documentary, first version | `NyosDocThumb` | Anton | Charcoal, bone, blood red | Lake cutaway erupting | THE SILENT LAKE. **Rejected by the owner as generic** |
 | Lake Nyos documentary | `NyosDocCover` | Fraunces Black, Corben Bold (number) | Pale sand, turquoise, blood red, dark maroon type | Straight down on the crater, like an eye | This lake killed 1,746 in one night. Sentence case, large red number |
+| Every dog disappears | `DogsThumb` | Young Serif | Navy, ivory, amber | Golden dog of light breaking into stardust beside its collar in a doorway | If every dog vanished today. Sentence case, ivory line over amber line |

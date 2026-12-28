@@ -1,0 +1,69 @@
+{
+  "id": "what-if-dogs-disappeared-3d",
+  "channelName": "STORYTOLD",
+  "title": "What If Every Dog on Earth Suddenly Disappeared Tomorrow?",
+  "fps": 30,
+  "voiceProvider": "gemini",
+  "voice": "Charon",
+  "voiceStylePrompt": "Narrate like a warm, deeply moving, crystal-clear Netflix documentary storyteller. Rich resonant projection with heartfelt humanity and brief emotional pauses before key revelations. Never whispered or breathy, never monotonous.",
+  "voiceTempo": 1.24,
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": false,
+  "viralMotion": false,
+  "musicStyle": "valor-elegy",
+  "musicDucking": { "enabled": true, "normalVolume": 0.24, "duckedVolume": 0.10 },
+  "themePreset": "valor-memorial",
+  "accentColor": "#F59E0B",
+  "captionStyle": "cinema-serif",
+  "hudStyle": "minimal-cinema",
+  "scenes": [
+    {
+      "id": "scene-01-hook",
+      "type": "animated-scene",
+      "animationId": "dogs3d-hook-collar",
+      "narration": "Imagine waking up tomorrow to an empty leash by the door. Nearly one billion dogs across Earth vanished overnight, and the world would feel it within hours.",
+      "sfx": [
+        { "type": "glass-tap", "atSceneSec": 0.2, "volume": 0.26 },
+        { "type": "metal-clank", "atSceneSec": 2.4, "volume": 0.22 }
+      ]
+    },
+    {
+      "id": "scene-02-lifelines",
+      "type": "animated-scene",
+      "animationId": "dogs3d-global-dots",
+      "narration": "In the first twenty four hours, tens of thousands of blind and medically vulnerable people would lose the guide and alert dogs that keep them safe every day.",
+      "sfx": [{ "type": "heartbeat", "atSceneSec": 0.5, "volume": 0.22 }]
+    },
+    {
+      "id": "scene-03-scent",
+      "type": "animated-scene",
+      "animationId": "dogs3d-scent-lifeline",
+      "narration": "Airports and disaster rescue teams would lose their greatest detectors. Even our best machines still cannot match a dog's nose, with up to three hundred million scent receptors.",
+      "sfx": [{ "type": "crisp-click", "atSceneSec": 0.6, "volume": 0.28 }]
+    },
+    {
+      "id": "scene-04-ecosystems",
+      "type": "animated-scene",
+      "animationId": "dogs3d-ecosystem-ripple",
+      "narration": "Within weeks, unprotected farms would face rising predators, and major cities where millions of free roaming dogs clean up food scraps could see rat populations explode.",
+      "sfx": [{ "type": "stone-thud", "atSceneSec": 0.8, "volume": 0.24 }]
+    },
+    {
+      "id": "scene-05-oxytocin",
+      "type": "animated-scene",
+      "animationId": "dogs3d-oxytocin-bridge",
+      "narration": "Yet the deepest loss would happen inside our own brains. Over fifteen thousand years beside us, dogs evolved a special eyebrow muscle wolves do not have, likely because we fell for those expressive eyes. Scientists even found that locking eyes with your dog raises oxytocin in both of you, the same bonding hormone shared between a mother and her baby.",
+      "sfx": [
+        { "type": "riser", "atSceneSec": 0.3, "volume": 0.22 },
+        { "type": "glass-tap", "atSceneSec": 3.4, "volume": 0.24 }
+      ]
+    },
+    {
+      "id": "scene-06-ending",
+      "type": "animated-scene",
+      "animationId": "dogs3d-empty-doorway",
+      "narration": "We did not just domesticate dogs. We grew up together. Go hug your dog tonight, and tell us their name in the comments."
+    }
+  ]
+}

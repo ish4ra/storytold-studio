@@ -94,6 +94,7 @@ import {
   Vault3DSealedForever,
   Vault3DTripleTimelock,
 } from '../animations/vault3d';
+import * as Dogs from '../animations/dogs3d';
 import * as NyosDoc from '../animations/nyos3d/doc';
 import {
   Nyos3DBloodRedLake,
@@ -196,6 +197,13 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'nyos3d-limnic-eruption': Nyos3DLimnicEruption,
   'nyos3d-invisible-river': Nyos3DInvisibleRiver,
   'nyos3d-degassing-fountains': Nyos3DDegassingFountains,
+  // Every dog disappears: pure @remotion/three golden light sculptures in a twilight room
+  'dogs3d-hook-collar': Dogs.Dogs3DHookCollar,
+  'dogs3d-global-dots': Dogs.Dogs3DGlobalDots,
+  'dogs3d-scent-lifeline': Dogs.Dogs3DScentLifeline,
+  'dogs3d-ecosystem-ripple': Dogs.Dogs3DEcosystemRipple,
+  'dogs3d-oxytocin-bridge': Dogs.Dogs3DOxytocinBridge,
+  'dogs3d-empty-doorway': Dogs.Dogs3DEmptyDoorway,
   // Lake Nyos long-form documentary
   'nyos3d-doc-subum-dawn': NyosDoc.DocSubumDawn,
   'nyos3d-doc-hut-night': NyosDoc.DocHutNight,

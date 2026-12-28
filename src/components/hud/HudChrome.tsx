@@ -53,8 +53,8 @@ export const HudChrome: React.FC<{
   // ---------------- v4 cinematic identities ----------------
   // Crisp 3D stage-label scenes stay clean: no sepia paper tone, no grain
   const cleanStage = Boolean(getStageLabel(activeScene)) || (isDoc && activeScene?.type === 'animated-scene');
-  // A stray vertical film scratch reads as a render glitch over the clean halfbrain3d / voice3d / truce3d stages
-  const scratches = !isDoc && !(activeScene?.type === 'animated-scene' && /^(halfbrain3d|voice3d|truce3d)-/.test(activeScene.animationId));
+  // A stray vertical film scratch reads as a render glitch over the clean halfbrain3d / voice3d / truce3d / dogs3d stages
+  const scratches = !isDoc && !(activeScene?.type === 'animated-scene' && /^(halfbrain3d|voice3d|truce3d|dogs3d)-/.test(activeScene.animationId));
   // voice3d scenes cut on matched cameras: the bars ease in once, then hold steady across cuts
   const matchCut = activeScene?.type === 'animated-scene' && activeScene.animationId.startsWith('voice3d-');
   // Documentary plates are pure type on charcoal: a vignette would only grey their left edge

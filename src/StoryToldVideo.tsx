@@ -222,7 +222,7 @@ const StoryToldVideoInner: React.FC<{
   // Pure WebGL episodes (brain3d-* / sleep3d-* / voice3d-*) carry exact art-directed light colors:
   // keep the HUD's contrast grade but never desaturate them.
   const isWebGlEpisode = episode.scenes.every(
-    (s) => s.type === 'animated-scene' && /^(brain3d|sleep3d|voice3d)-/.test(s.animationId)
+    (s) => s.type === 'animated-scene' && /^(brain3d|sleep3d|voice3d|dogs3d)-/.test(s.animationId)
   );
   const sceneFilter =
     isWebGlEpisode && hud.sceneFilter
@@ -249,8 +249,11 @@ const StoryToldVideoInner: React.FC<{
   // nyos3d dips to its own volcanic charcoal
   const isNyos = episode.scenes.every((s) => s.type === 'animated-scene' && s.animationId.startsWith('nyos3d-'));
 
+  // dogs3d dips to its own twilight navy
+  const isDogs = episode.scenes.every((s) => s.type === 'animated-scene' && s.animationId.startsWith('dogs3d-'));
+
   return (
-    <AbsoluteFill style={{ backgroundColor: isTruce ? '#060B14' : isNyos || isDoc ? DOC_BG : theme.bg }}>
+    <AbsoluteFill style={{ backgroundColor: isDogs ? '#070B14' : isTruce ? '#060B14' : isNyos || isDoc ? DOC_BG : theme.bg }}>
       {/* Narration Track */}
       {episode.voiceoverSrc ? (
         <Audio src={staticFile(episode.voiceoverSrc)} volume={1.0} />
