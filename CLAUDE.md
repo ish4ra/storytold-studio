@@ -77,6 +77,13 @@ All contributors and AI coding/production agents working on `main` or any featur
    - Every new Short must ship with **TWO** bespoke 9:16 (`1080x1920`) Remotion `<Still>` thumbnails registered in `src/Root.tsx`:
      - **YouTube Shorts thumbnail:** rendered to `out/*-thumb-yt.png`
      - **TikTok safe-zone thumbnail:** rendered to `out/*-thumb-tiktok.png` — must keep the **right 22%** (`x >= 78%`, interaction icons column) and **bottom 28%** (`y >= 72%`, caption/audio chrome) **completely clear of text and critical focal elements**.
+4. **Every Video Gets a One of a Kind Thumbnail (OWNER RULE):**
+   - Applies to every thumbnail, 9:16 and 16:9. **NEVER** reuse an earlier cover's **font**, **colour palette**, **main picture idea** or **text style**. Only the YouTube and TikTok versions of the same Short may match each other.
+   - **BANNED as a default look:** stacked heavy capitals in white plus one accent colour on a dark background. **NEVER** use Anton on a new cover: it is worn out.
+   - **Check `docs/thumbnail-log.md` BEFORE designing.** It lists every cover so far. Pick a font that is not in it (open licence, bundled with its `OFL.txt` under `public/fonts/<font>/`), and add a row for the new cover in the same commit.
+   - The picture must carry the story by itself. A cutaway or 3D model with a title placed beside it is not a design.
+   - **Compare before delivery:** view the new cover at phone size (320 px wide for 16:9, 180 px for 9:16) beside the most recent covers. If it could be mistaken for one of them, or the words cannot be read, redesign it.
+   - The four layout rotation in section 1 still applies on top of this rule.
 
 ---
 

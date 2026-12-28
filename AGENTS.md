@@ -31,6 +31,7 @@
 - **Dual 9:16 Remotion `<Still>` thumbnails:** Every new Short ships with TWO bespoke 9:16 thumbnails:
   - YouTube Shorts: `out/*-thumb-yt.png`
   - TikTok safe-zone: `out/*-thumb-tiktok.png` (keep right **22%** and bottom **28%** completely clear of text)
+- **One of a kind thumbnails (owner rule):** Every video, Short or 16:9, gets a cover with a new font, palette, picture idea and text style. NEVER reuse one from an earlier cover, never use Anton on a new cover, and never default to stacked white and accent capitals on a dark background. Check `docs/thumbnail-log.md` BEFORE designing, add a row for each new cover, and compare it at phone size beside the recent covers before delivery.
 
 ## 4. Verification & Git Hygiene
 
