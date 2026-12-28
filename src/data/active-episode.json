@@ -395,8 +395,8 @@
       "voiceTake": "toll",
       "narration": "1,746 people. Around 3,500 livestock. In the village closest to the lake, almost no one survived.",
       "startSec": 256.133,
-      "endSec": 264.9,
-      "durationSec": 8.767
+      "endSec": 267.733,
+      "durationSec": 11.6
     },
     {
       "id": "nyos-neutron",
@@ -409,9 +409,9 @@
         "volume": 0.07
       },
       "pauseAfterSec": 1.4,
-      "startSec": 264.9,
-      "endSec": 286.2,
-      "durationSec": 21.3
+      "startSec": 267.733,
+      "endSec": 285.767,
+      "durationSec": 18.033
     },
     {
       "id": "chapter-3",
@@ -429,8 +429,8 @@
           "volume": 0.16
         }
       ],
-      "startSec": 286.2,
-      "endSec": 290.8
+      "startSec": 285.767,
+      "endSec": 290.367
     },
     {
       "id": "red-arrival",
@@ -443,8 +443,8 @@
         "type": "bed-low-wind",
         "volume": 0.06
       },
-      "startSec": 290.8,
-      "endSec": 310.033,
+      "startSec": 290.367,
+      "endSec": 309.6,
       "durationSec": 19.233
     },
     {
@@ -453,8 +453,8 @@
       "animationId": "nyos3d-doc-red-iron",
       "voiceTake": "clue",
       "narration": "The colour was iron. In the airless deep, iron stays dissolved, and invisible. Bring that water up into the air, and it rusts. The red was a message. The bottom of the lake had come to the top.",
-      "startSec": 310.033,
-      "endSec": 325.067,
+      "startSec": 309.6,
+      "endSec": 324.633,
       "durationSec": 15.033
     },
     {
@@ -472,8 +472,8 @@
           "atSceneSec": 4.48
         }
       ],
-      "startSec": 325.067,
-      "endSec": 340.4,
+      "startSec": 324.633,
+      "endSec": 339.967,
       "durationSec": 15.333
     },
     {
@@ -483,8 +483,8 @@
       "locationTag": "680 feet of water",
       "voiceTake": "clue",
       "narration": "But this is the tropics. The layers almost never mix. So the gas collects at the bottom, year after year, held down only by the weight of the water above it. A bottle of soda, almost 700 feet tall, with the cap still on.",
-      "startSec": 340.4,
-      "endSec": 357.3,
+      "startSec": 339.967,
+      "endSec": 356.867,
       "durationSec": 16.9
     },
     {
@@ -508,8 +508,8 @@
           "atSceneSec": 11.41
         }
       ],
-      "startSec": 357.3,
-      "endSec": 375.7,
+      "startSec": 356.867,
+      "endSec": 375.267,
       "durationSec": 18.4
     },
     {
@@ -527,8 +527,8 @@
         }
       ],
       "pauseAfterSec": 1.4,
-      "startSec": 375.7,
-      "endSec": 385.2,
+      "startSec": 375.267,
+      "endSec": 384.767,
       "durationSec": 9.5
     },
     {
@@ -547,8 +547,8 @@
           "volume": 0.16
         }
       ],
-      "startSec": 385.2,
-      "endSec": 389.8
+      "startSec": 384.767,
+      "endSec": 389.367
     },
     {
       "id": "pipe-lower",
@@ -571,8 +571,8 @@
           "atSceneSec": 13.9
         }
       ],
-      "startSec": 389.8,
-      "endSec": 411.133,
+      "startSec": 389.367,
+      "endSec": 410.7,
       "durationSec": 21.333
     },
     {
@@ -599,8 +599,8 @@
         "type": "bed-fountain",
         "volume": 0.07
       },
-      "startSec": 411.133,
-      "endSec": 426.333,
+      "startSec": 410.7,
+      "endSec": 425.9,
       "durationSec": 15.2
     },
     {
@@ -614,8 +614,8 @@
         "type": "bed-fountain",
         "volume": 0.07
       },
-      "startSec": 426.333,
-      "endSec": 443.767,
+      "startSec": 425.9,
+      "endSec": 443.333,
       "durationSec": 17.433
     },
     {
@@ -629,8 +629,8 @@
         "volume": 0.05
       },
       "pauseAfterSec": 1.4,
-      "startSec": 443.767,
-      "endSec": 454.9,
+      "startSec": 443.333,
+      "endSec": 454.467,
       "durationSec": 11.133
     },
     {
@@ -649,8 +649,8 @@
           "volume": 0.16
         }
       ],
-      "startSec": 454.9,
-      "endSec": 459.5
+      "startSec": 454.467,
+      "endSec": 459.067
     },
     {
       "id": "kivu-scale",
@@ -664,12 +664,12 @@
           "atWord": "lake#2",
           "offsetSec": -0.2,
           "volume": 0.16,
-          "atSceneSec": 4.95
+          "atSceneSec": 4.88
         }
       ],
-      "startSec": 459.5,
-      "endSec": 473.467,
-      "durationSec": 13.967
+      "startSec": 459.067,
+      "endSec": 471.667,
+      "durationSec": 12.6
     },
     {
       "id": "kivu-gas",
@@ -678,9 +678,9 @@
       "locationTag": "Lake Kivu  •  Dissolved gas",
       "voiceTake": "kivu",
       "narration": "In its deep water are some 300 cubic kilometres of carbon dioxide. And something Nyos never had. About 60 cubic kilometres of methane, which burns.",
-      "startSec": 473.467,
-      "endSec": 485.8,
-      "durationSec": 12.333
+      "startSec": 471.667,
+      "endSec": 483.767,
+      "durationSec": 12.1
     },
     {
       "id": "kivu-people",
@@ -707,9 +707,9 @@
       ],
       "voiceTake": "kivu",
       "narration": "37 people died at Monoun. 1,746 at Nyos. Around Lake Kivu live about two million.",
-      "startSec": 485.8,
-      "endSec": 494.367,
-      "durationSec": 8.567
+      "startSec": 483.767,
+      "endSec": 493.6,
+      "durationSec": 9.833
     },
     {
       "id": "kivu-risk",
@@ -731,9 +731,9 @@
       "rightAccent": "crimson",
       "voiceTake": "risk",
       "narration": "So, is it about to explode? The evidence says no. In 2020, researchers found no measurable rise in the gas. Even at its worst depth, the lake is only about halfway to erupting by itself. What worries them is a violent push from outside. In May 2021, magma from the volcano Nyiragongo ran beneath the city of Goma, and stopped under the lake. That time, the lake held.",
-      "startSec": 494.367,
-      "endSec": 526.9,
-      "durationSec": 32.533
+      "startSec": 493.6,
+      "endSec": 528.0,
+      "durationSec": 34.4
     },
     {
       "id": "kivu-watt",
@@ -747,9 +747,9 @@
         "volume": 0.03
       },
       "pauseAfterSec": 1.6,
-      "startSec": 526.9,
-      "endSec": 545.8,
-      "durationSec": 18.9
+      "startSec": 528.0,
+      "endSec": 546.333,
+      "durationSec": 18.333
     },
     {
       "id": "closing-road",
@@ -762,9 +762,9 @@
         "volume": 0.08
       },
       "pauseAfterSec": 1.2,
-      "startSec": 545.8,
-      "endSec": 558.5,
-      "durationSec": 12.7
+      "startSec": 546.333,
+      "endSec": 558.833,
+      "durationSec": 12.5
     },
     {
       "id": "closing-lake",
@@ -777,13 +777,13 @@
         "volume": 0.05
       },
       "pauseAfterSec": 5.0,
-      "startSec": 558.5,
-      "endSec": 587.8,
-      "durationSec": 29.3
+      "startSec": 558.833,
+      "endSec": 585.1,
+      "durationSec": 26.267
     }
   ],
   "voiceTempo": 1.05,
-  "totalDurationSec": 587.8,
+  "totalDurationSec": 585.1,
   "words": [
     {
       "word": "On",
@@ -3557,3403 +3557,3403 @@
     },
     {
       "word": "1,746",
-      "startSec": 256.233,
-      "endSec": 256.628
+      "startSec": 256.133,
+      "endSec": 258.673
     },
     {
       "word": "people.",
-      "startSec": 256.658,
-      "endSec": 257.143
+      "startSec": 258.673,
+      "endSec": 259.453
     },
     {
       "word": "Around",
-      "startSec": 257.723,
-      "endSec": 258.163
+      "startSec": 260.273,
+      "endSec": 260.693
     },
     {
       "word": "3,500",
-      "startSec": 258.193,
-      "endSec": 258.588
+      "startSec": 260.693,
+      "endSec": 261.453
     },
     {
       "word": "livestock.",
-      "startSec": 258.618,
-      "endSec": 259.238
+      "startSec": 261.453,
+      "endSec": 262.253
     },
     {
       "word": "In",
-      "startSec": 259.818,
-      "endSec": 260.078
+      "startSec": 263.113,
+      "endSec": 263.193
     },
     {
       "word": "the",
-      "startSec": 260.108,
-      "endSec": 260.413
+      "startSec": 263.193,
+      "endSec": 263.373
     },
     {
       "word": "village",
-      "startSec": 260.443,
-      "endSec": 260.928
+      "startSec": 263.373,
+      "endSec": 263.613
     },
     {
       "word": "closest",
-      "startSec": 260.958,
-      "endSec": 261.443
+      "startSec": 263.613,
+      "endSec": 264.113
     },
     {
       "word": "to",
-      "startSec": 261.473,
-      "endSec": 261.733
+      "startSec": 264.113,
+      "endSec": 264.373
     },
     {
       "word": "the",
-      "startSec": 261.763,
-      "endSec": 262.068
+      "startSec": 264.373,
+      "endSec": 265.013
     },
     {
       "word": "lake,",
-      "startSec": 262.098,
-      "endSec": 262.493
+      "startSec": 265.013,
+      "endSec": 265.093
     },
     {
       "word": "almost",
-      "startSec": 262.773,
-      "endSec": 263.213
+      "startSec": 265.573,
+      "endSec": 265.913
     },
     {
       "word": "no",
-      "startSec": 263.243,
-      "endSec": 263.503
+      "startSec": 265.913,
+      "endSec": 266.253
     },
     {
       "word": "one",
-      "startSec": 263.533,
-      "endSec": 263.838
+      "startSec": 266.253,
+      "endSec": 266.493
     },
     {
       "word": "survived.",
-      "startSec": 263.868,
-      "endSec": 264.243
+      "startSec": 266.493,
+      "endSec": 266.993
     },
     {
       "word": "And",
-      "startSec": 264.9,
-      "endSec": 265.135
+      "startSec": 267.733,
+      "endSec": 268.043
     },
     {
       "word": "the",
-      "startSec": 265.165,
-      "endSec": 265.47
+      "startSec": 268.043,
+      "endSec": 268.203
     },
     {
       "word": "houses",
-      "startSec": 265.5,
-      "endSec": 265.94
+      "startSec": 268.203,
+      "endSec": 268.503
     },
     {
       "word": "had",
-      "startSec": 265.97,
-      "endSec": 266.275
+      "startSec": 268.503,
+      "endSec": 268.783
     },
     {
       "word": "not",
-      "startSec": 266.305,
-      "endSec": 266.61
+      "startSec": 268.783,
+      "endSec": 269.003
     },
     {
       "word": "been",
-      "startSec": 266.64,
-      "endSec": 266.99
+      "startSec": 269.003,
+      "endSec": 269.263
     },
     {
       "word": "touched.",
-      "startSec": 267.02,
-      "endSec": 267.55
+      "startSec": 269.263,
+      "endSec": 269.643
     },
     {
       "word": "A",
-      "startSec": 268.13,
-      "endSec": 268.345
+      "startSec": 270.503,
+      "endSec": 270.603
     },
     {
       "word": "Dutch",
-      "startSec": 268.375,
-      "endSec": 268.77
+      "startSec": 270.603,
+      "endSec": 270.883
     },
     {
       "word": "priest",
-      "startSec": 268.8,
-      "endSec": 269.24
+      "startSec": 270.883,
+      "endSec": 271.203
     },
     {
       "word": "who",
-      "startSec": 269.27,
-      "endSec": 269.575
+      "startSec": 271.203,
+      "endSec": 271.443
     },
     {
       "word": "worked",
-      "startSec": 269.605,
-      "endSec": 270.045
+      "startSec": 271.443,
+      "endSec": 271.623
     },
     {
       "word": "nearby,",
-      "startSec": 270.075,
-      "endSec": 270.56
+      "startSec": 271.623,
+      "endSec": 272.143
     },
     {
       "word": "Fred",
-      "startSec": 270.84,
-      "endSec": 271.19
+      "startSec": 272.743,
+      "endSec": 272.983
     },
     {
       "word": "Tern",
-      "startSec": 271.22,
-      "endSec": 271.57
+      "startSec": 272.983,
+      "endSec": 273.267
     },
     {
       "word": "Horn,",
-      "startSec": 271.6,
-      "endSec": 271.995
+      "startSec": 273.267,
+      "endSec": 273.623
     },
     {
       "word": "said",
-      "startSec": 272.275,
-      "endSec": 272.625
+      "startSec": 274.283,
+      "endSec": 274.423
     },
     {
       "word": "it",
-      "startSec": 272.655,
-      "endSec": 272.915
+      "startSec": 274.423,
+      "endSec": 274.563
     },
     {
       "word": "was",
-      "startSec": 272.945,
-      "endSec": 273.25
+      "startSec": 274.563,
+      "endSec": 274.743
     },
     {
       "word": "as",
-      "startSec": 273.28,
-      "endSec": 273.54
+      "startSec": 274.743,
+      "endSec": 274.943
     },
     {
       "word": "though",
-      "startSec": 273.57,
-      "endSec": 274.01
+      "startSec": 274.943,
+      "endSec": 275.183
     },
     {
       "word": "a",
-      "startSec": 274.04,
-      "endSec": 274.255
+      "startSec": 275.183,
+      "endSec": 275.383
     },
     {
       "word": "neutron",
-      "startSec": 274.285,
-      "endSec": 274.77
+      "startSec": 275.383,
+      "endSec": 275.643
     },
     {
       "word": "bomb",
-      "startSec": 274.8,
-      "endSec": 275.15
+      "startSec": 275.643,
+      "endSec": 276.043
     },
     {
       "word": "had",
-      "startSec": 275.18,
-      "endSec": 275.485
+      "startSec": 276.043,
+      "endSec": 276.343
     },
     {
       "word": "exploded.",
-      "startSec": 275.515,
-      "endSec": 276.09
+      "startSec": 276.343,
+      "endSec": 276.763
     },
     {
       "word": "But",
-      "startSec": 276.67,
-      "endSec": 276.975
+      "startSec": 277.503,
+      "endSec": 277.683
     },
     {
       "word": "there",
-      "startSec": 277.005,
-      "endSec": 277.4
+      "startSec": 277.683,
+      "endSec": 277.883
     },
     {
       "word": "was",
-      "startSec": 277.43,
-      "endSec": 277.735
+      "startSec": 277.883,
+      "endSec": 278.063
     },
     {
       "word": "no",
-      "startSec": 277.765,
-      "endSec": 278.025
+      "startSec": 278.063,
+      "endSec": 278.303
     },
     {
       "word": "bomb.",
-      "startSec": 278.055,
-      "endSec": 278.45
+      "startSec": 278.303,
+      "endSec": 278.823
     },
     {
       "word": "Only",
-      "startSec": 279.03,
-      "endSec": 279.38
+      "startSec": 279.483,
+      "endSec": 279.983
     },
     {
       "word": "a",
-      "startSec": 279.41,
-      "endSec": 279.625
+      "startSec": 279.983,
+      "endSec": 280.283
     },
     {
       "word": "quiet",
-      "startSec": 279.655,
-      "endSec": 280.05
+      "startSec": 280.283,
+      "endSec": 280.583
     },
     {
       "word": "lake.",
-      "startSec": 280.08,
-      "endSec": 280.475
+      "startSec": 280.583,
+      "endSec": 281.083
     },
     {
       "word": "And",
-      "startSec": 281.055,
-      "endSec": 281.36
+      "startSec": 281.083,
+      "endSec": 281.923
     },
     {
       "word": "overnight,",
-      "startSec": 281.39,
-      "endSec": 282.01
+      "startSec": 281.923,
+      "endSec": 282.403
     },
     {
       "word": "it",
-      "startSec": 282.29,
-      "endSec": 282.55
+      "startSec": 283.203,
+      "endSec": 283.283
     },
     {
       "word": "had",
-      "startSec": 282.58,
-      "endSec": 282.885
+      "startSec": 283.263,
+      "endSec": 283.463
     },
     {
       "word": "changed",
-      "startSec": 282.915,
-      "endSec": 283.4
+      "startSec": 283.463,
+      "endSec": 283.803
     },
     {
       "word": "colour.",
-      "startSec": 283.43,
-      "endSec": 283.915
+      "startSec": 283.803,
+      "endSec": 284.083
     },
     {
       "word": "Within",
-      "startSec": 290.8,
-      "endSec": 291.32
+      "startSec": 290.367,
+      "endSec": 290.887
     },
     {
       "word": "days,",
-      "startSec": 291.32,
-      "endSec": 292.02
+      "startSec": 290.887,
+      "endSec": 291.587
     },
     {
       "word": "scientists",
-      "startSec": 292.36,
-      "endSec": 292.74
+      "startSec": 291.927,
+      "endSec": 292.307
     },
     {
       "word": "were",
-      "startSec": 292.74,
-      "endSec": 293.22
+      "startSec": 292.307,
+      "endSec": 292.787
     },
     {
       "word": "arriving",
-      "startSec": 293.22,
-      "endSec": 293.62
+      "startSec": 292.787,
+      "endSec": 293.187
     },
     {
       "word": "from",
-      "startSec": 293.62,
-      "endSec": 293.96
+      "startSec": 293.187,
+      "endSec": 293.527
     },
     {
       "word": "around",
-      "startSec": 293.96,
-      "endSec": 294.24
+      "startSec": 293.527,
+      "endSec": 293.807
     },
     {
       "word": "the",
-      "startSec": 294.24,
-      "endSec": 294.44
+      "startSec": 293.807,
+      "endSec": 294.007
     },
     {
       "word": "world.",
-      "startSec": 294.44,
-      "endSec": 294.96
+      "startSec": 294.007,
+      "endSec": 294.527
     },
     {
       "word": "For",
-      "startSec": 295.42,
-      "endSec": 295.56
+      "startSec": 294.987,
+      "endSec": 295.127
     },
     {
       "word": "one",
-      "startSec": 295.56,
-      "endSec": 295.76
+      "startSec": 295.127,
+      "endSec": 295.327
     },
     {
       "word": "of",
-      "startSec": 295.76,
-      "endSec": 295.92
+      "startSec": 295.327,
+      "endSec": 295.487
     },
     {
       "word": "them,",
-      "startSec": 295.92,
-      "endSec": 296.28
+      "startSec": 295.487,
+      "endSec": 295.847
     },
     {
       "word": "George",
-      "startSec": 296.42,
-      "endSec": 296.72
+      "startSec": 295.987,
+      "endSec": 296.287
     },
     {
       "word": "Kling,",
-      "startSec": 296.72,
-      "endSec": 297.12
+      "startSec": 296.287,
+      "endSec": 296.687
     },
     {
       "word": "it",
-      "startSec": 297.36,
-      "endSec": 297.5
+      "startSec": 296.927,
+      "endSec": 297.067
     },
     {
       "word": "was",
-      "startSec": 297.5,
-      "endSec": 297.66
+      "startSec": 297.067,
+      "endSec": 297.227
     },
     {
       "word": "a",
-      "startSec": 297.66,
-      "endSec": 297.82
+      "startSec": 297.227,
+      "endSec": 297.387
     },
     {
       "word": "second",
-      "startSec": 297.82,
-      "endSec": 298.1
+      "startSec": 297.387,
+      "endSec": 297.667
     },
     {
       "word": "visit.",
-      "startSec": 298.1,
-      "endSec": 298.46
+      "startSec": 297.667,
+      "endSec": 298.027
     },
     {
       "word": "He",
-      "startSec": 299.16,
-      "endSec": 299.28
+      "startSec": 298.727,
+      "endSec": 298.847
     },
     {
       "word": "had",
-      "startSec": 299.28,
-      "endSec": 299.54
+      "startSec": 298.847,
+      "endSec": 299.107
     },
     {
       "word": "sampled",
-      "startSec": 299.54,
-      "endSec": 299.82
+      "startSec": 299.107,
+      "endSec": 299.387
     },
     {
       "word": "this",
-      "startSec": 299.82,
-      "endSec": 300.14
+      "startSec": 299.387,
+      "endSec": 299.707
     },
     {
       "word": "lake",
-      "startSec": 300.14,
-      "endSec": 300.36
+      "startSec": 299.707,
+      "endSec": 299.927
     },
     {
       "word": "the",
-      "startSec": 300.36,
-      "endSec": 300.54
+      "startSec": 299.927,
+      "endSec": 300.107
     },
     {
       "word": "year",
-      "startSec": 300.54,
-      "endSec": 300.7
+      "startSec": 300.107,
+      "endSec": 300.267
     },
     {
       "word": "before,",
-      "startSec": 300.7,
-      "endSec": 301.22
+      "startSec": 300.267,
+      "endSec": 300.787
     },
     {
       "word": "from",
-      "startSec": 301.48,
-      "endSec": 301.62
+      "startSec": 301.047,
+      "endSec": 301.187
     },
     {
       "word": "the",
-      "startSec": 301.62,
-      "endSec": 301.84
+      "startSec": 301.187,
+      "endSec": 301.407
     },
     {
       "word": "shore,",
-      "startSec": 301.84,
-      "endSec": 302.12
+      "startSec": 301.407,
+      "endSec": 301.687
     },
     {
       "word": "and",
-      "startSec": 302.52,
-      "endSec": 302.72
+      "startSec": 302.087,
+      "endSec": 302.287
     },
     {
       "word": "found",
-      "startSec": 302.72,
-      "endSec": 303.0
+      "startSec": 302.287,
+      "endSec": 302.567
     },
     {
       "word": "no",
-      "startSec": 303.0,
-      "endSec": 303.32
+      "startSec": 302.567,
+      "endSec": 302.887
     },
     {
       "word": "hint",
-      "startSec": 303.32,
-      "endSec": 303.48
+      "startSec": 302.887,
+      "endSec": 303.047
     },
     {
       "word": "of",
-      "startSec": 303.48,
-      "endSec": 303.7
+      "startSec": 303.047,
+      "endSec": 303.267
     },
     {
       "word": "danger.",
-      "startSec": 303.7,
-      "endSec": 304.04
+      "startSec": 303.267,
+      "endSec": 303.607
     },
     {
       "word": "Nyos",
-      "startSec": 304.84,
-      "endSec": 305.18
+      "startSec": 304.407,
+      "endSec": 304.747
     },
     {
       "word": "was",
-      "startSec": 305.18,
-      "endSec": 305.56
+      "startSec": 304.747,
+      "endSec": 305.127
     },
     {
       "word": "normally",
-      "startSec": 305.56,
-      "endSec": 305.94
+      "startSec": 305.127,
+      "endSec": 305.507
     },
     {
       "word": "a",
-      "startSec": 305.94,
-      "endSec": 306.22
+      "startSec": 305.507,
+      "endSec": 305.787
     },
     {
       "word": "clear,",
-      "startSec": 306.22,
-      "endSec": 306.72
+      "startSec": 305.787,
+      "endSec": 306.287
     },
     {
       "word": "crystal",
-      "startSec": 306.88,
-      "endSec": 307.08
+      "startSec": 306.447,
+      "endSec": 306.647
     },
     {
       "word": "blue.",
-      "startSec": 307.08,
-      "endSec": 307.56
+      "startSec": 306.647,
+      "endSec": 307.127
     },
     {
       "word": "Now",
-      "startSec": 308.08,
-      "endSec": 308.5
+      "startSec": 307.647,
+      "endSec": 308.067
     },
     {
       "word": "it",
-      "startSec": 308.5,
-      "endSec": 308.84
+      "startSec": 308.067,
+      "endSec": 308.407
     },
     {
       "word": "was",
-      "startSec": 308.84,
-      "endSec": 309.04
+      "startSec": 308.407,
+      "endSec": 308.607
     },
     {
       "word": "red.",
-      "startSec": 309.04,
-      "endSec": 309.36
+      "startSec": 308.607,
+      "endSec": 308.927
     },
     {
       "word": "The",
-      "startSec": 310.063,
-      "endSec": 310.343
+      "startSec": 309.63,
+      "endSec": 309.91
     },
     {
       "word": "colour",
-      "startSec": 310.343,
-      "endSec": 310.683
+      "startSec": 309.91,
+      "endSec": 310.25
     },
     {
       "word": "was",
-      "startSec": 310.683,
-      "endSec": 311.303
+      "startSec": 310.25,
+      "endSec": 310.87
     },
     {
       "word": "iron.",
-      "startSec": 311.303,
-      "endSec": 311.703
+      "startSec": 310.87,
+      "endSec": 311.27
     },
     {
       "word": "In",
-      "startSec": 312.463,
-      "endSec": 312.663
+      "startSec": 312.03,
+      "endSec": 312.23
     },
     {
       "word": "the",
-      "startSec": 312.663,
-      "endSec": 312.863
+      "startSec": 312.23,
+      "endSec": 312.43
     },
     {
       "word": "airless",
-      "startSec": 312.863,
-      "endSec": 313.243
+      "startSec": 312.43,
+      "endSec": 312.81
     },
     {
       "word": "deep,",
-      "startSec": 313.243,
-      "endSec": 313.643
+      "startSec": 312.81,
+      "endSec": 313.21
     },
     {
       "word": "iron",
-      "startSec": 314.083,
-      "endSec": 314.343
+      "startSec": 313.65,
+      "endSec": 313.91
     },
     {
       "word": "stays",
-      "startSec": 314.343,
-      "endSec": 314.723
+      "startSec": 313.91,
+      "endSec": 314.29
     },
     {
       "word": "dissolved,",
-      "startSec": 314.723,
-      "endSec": 315.283
+      "startSec": 314.29,
+      "endSec": 314.85
     },
     {
       "word": "and",
-      "startSec": 315.283,
-      "endSec": 315.663
+      "startSec": 314.85,
+      "endSec": 315.23
     },
     {
       "word": "invisible.",
-      "startSec": 315.663,
-      "endSec": 316.083
+      "startSec": 315.23,
+      "endSec": 315.65
     },
     {
       "word": "Bring",
-      "startSec": 316.803,
-      "endSec": 317.043
+      "startSec": 316.37,
+      "endSec": 316.61
     },
     {
       "word": "that",
-      "startSec": 317.043,
-      "endSec": 317.283
+      "startSec": 316.61,
+      "endSec": 316.85
     },
     {
       "word": "water",
-      "startSec": 317.283,
-      "endSec": 317.503
+      "startSec": 316.85,
+      "endSec": 317.07
     },
     {
       "word": "up",
-      "startSec": 317.503,
-      "endSec": 317.803
+      "startSec": 317.07,
+      "endSec": 317.37
     },
     {
       "word": "into",
-      "startSec": 317.803,
-      "endSec": 318.023
+      "startSec": 317.37,
+      "endSec": 317.59
     },
     {
       "word": "the",
-      "startSec": 318.023,
-      "endSec": 318.243
+      "startSec": 317.59,
+      "endSec": 317.81
     },
     {
       "word": "air,",
-      "startSec": 318.243,
-      "endSec": 318.483
+      "startSec": 317.81,
+      "endSec": 318.05
     },
     {
       "word": "and",
-      "startSec": 318.863,
-      "endSec": 318.983
+      "startSec": 318.43,
+      "endSec": 318.55
     },
     {
       "word": "it",
-      "startSec": 318.983,
-      "endSec": 319.163
+      "startSec": 318.55,
+      "endSec": 318.73
     },
     {
       "word": "rusts.",
-      "startSec": 319.163,
-      "endSec": 319.823
+      "startSec": 318.73,
+      "endSec": 319.39
     },
     {
       "word": "The",
-      "startSec": 319.823,
-      "endSec": 320.343
+      "startSec": 319.39,
+      "endSec": 319.91
     },
     {
       "word": "red",
-      "startSec": 320.343,
-      "endSec": 320.703
+      "startSec": 319.91,
+      "endSec": 320.27
     },
     {
       "word": "was",
-      "startSec": 320.703,
-      "endSec": 321.063
+      "startSec": 320.27,
+      "endSec": 320.63
     },
     {
       "word": "a",
-      "startSec": 321.063,
-      "endSec": 321.243
+      "startSec": 320.63,
+      "endSec": 320.81
     },
     {
       "word": "message.",
-      "startSec": 321.243,
-      "endSec": 321.583
+      "startSec": 320.81,
+      "endSec": 321.15
     },
     {
       "word": "The",
-      "startSec": 322.283,
-      "endSec": 322.363
+      "startSec": 321.85,
+      "endSec": 321.93
     },
     {
       "word": "bottom",
-      "startSec": 322.303,
-      "endSec": 322.583
+      "startSec": 321.87,
+      "endSec": 322.15
     },
     {
       "word": "of",
-      "startSec": 322.583,
-      "endSec": 322.803
+      "startSec": 322.15,
+      "endSec": 322.37
     },
     {
       "word": "the",
-      "startSec": 322.803,
-      "endSec": 322.963
+      "startSec": 322.37,
+      "endSec": 322.53
     },
     {
       "word": "lake",
-      "startSec": 322.963,
-      "endSec": 323.223
+      "startSec": 322.53,
+      "endSec": 322.79
     },
     {
       "word": "had",
-      "startSec": 323.223,
-      "endSec": 323.603
+      "startSec": 322.79,
+      "endSec": 323.17
     },
     {
       "word": "come",
-      "startSec": 323.603,
-      "endSec": 323.823
+      "startSec": 323.17,
+      "endSec": 323.39
     },
     {
       "word": "to",
-      "startSec": 323.823,
-      "endSec": 323.963
+      "startSec": 323.39,
+      "endSec": 323.53
     },
     {
       "word": "the",
-      "startSec": 323.963,
-      "endSec": 324.123
+      "startSec": 323.53,
+      "endSec": 323.69
     },
     {
       "word": "top.",
-      "startSec": 324.123,
-      "endSec": 324.413
+      "startSec": 323.69,
+      "endSec": 323.98
     },
     {
       "word": "Far",
-      "startSec": 325.427,
-      "endSec": 325.507
+      "startSec": 324.993,
+      "endSec": 325.073
     },
     {
       "word": "below",
-      "startSec": 325.487,
-      "endSec": 325.727
+      "startSec": 325.053,
+      "endSec": 325.293
     },
     {
       "word": "the",
-      "startSec": 325.727,
-      "endSec": 326.007
+      "startSec": 325.293,
+      "endSec": 325.573
     },
     {
       "word": "crater,",
-      "startSec": 326.007,
-      "endSec": 326.387
+      "startSec": 325.573,
+      "endSec": 325.953
     },
     {
       "word": "magma",
-      "startSec": 326.807,
-      "endSec": 327.187
+      "startSec": 326.373,
+      "endSec": 326.753
     },
     {
       "word": "gives",
-      "startSec": 327.187,
-      "endSec": 327.487
+      "startSec": 326.753,
+      "endSec": 327.053
     },
     {
       "word": "off",
-      "startSec": 327.487,
-      "endSec": 327.807
+      "startSec": 327.053,
+      "endSec": 327.373
     },
     {
       "word": "carbon",
-      "startSec": 327.807,
-      "endSec": 328.107
+      "startSec": 327.373,
+      "endSec": 327.673
     },
     {
       "word": "dioxide.",
-      "startSec": 328.107,
-      "endSec": 328.687
+      "startSec": 327.673,
+      "endSec": 328.253
     },
     {
       "word": "It",
-      "startSec": 329.447,
-      "endSec": 329.547
+      "startSec": 329.013,
+      "endSec": 329.113
     },
     {
       "word": "rises",
-      "startSec": 329.547,
-      "endSec": 329.867
+      "startSec": 329.113,
+      "endSec": 329.433
     },
     {
       "word": "through",
-      "startSec": 329.867,
-      "endSec": 330.207
+      "startSec": 329.433,
+      "endSec": 329.773
     },
     {
       "word": "the",
-      "startSec": 330.207,
-      "endSec": 330.387
+      "startSec": 329.773,
+      "endSec": 329.953
     },
     {
       "word": "rock,",
-      "startSec": 330.387,
-      "endSec": 330.607
+      "startSec": 329.953,
+      "endSec": 330.173
     },
     {
       "word": "and",
-      "startSec": 331.007,
-      "endSec": 331.147
+      "startSec": 330.573,
+      "endSec": 330.713
     },
     {
       "word": "dissolves",
-      "startSec": 331.147,
-      "endSec": 331.607
+      "startSec": 330.713,
+      "endSec": 331.173
     },
     {
       "word": "into",
-      "startSec": 331.607,
-      "endSec": 331.867
+      "startSec": 331.173,
+      "endSec": 331.433
     },
     {
       "word": "the",
-      "startSec": 331.867,
-      "endSec": 332.027
+      "startSec": 331.433,
+      "endSec": 331.593
     },
     {
       "word": "lake",
-      "startSec": 332.027,
-      "endSec": 332.227
+      "startSec": 331.593,
+      "endSec": 331.793
     },
     {
       "word": "from",
-      "startSec": 332.227,
-      "endSec": 332.447
+      "startSec": 331.793,
+      "endSec": 332.013
     },
     {
       "word": "underneath.",
-      "startSec": 332.447,
-      "endSec": 332.887
+      "startSec": 332.013,
+      "endSec": 332.453
     },
     {
       "word": "In",
-      "startSec": 333.767,
-      "endSec": 333.847
+      "startSec": 333.333,
+      "endSec": 333.413
     },
     {
       "word": "most",
-      "startSec": 333.847,
-      "endSec": 334.127
+      "startSec": 333.413,
+      "endSec": 333.693
     },
     {
       "word": "lakes,",
-      "startSec": 334.127,
-      "endSec": 334.507
+      "startSec": 333.693,
+      "endSec": 334.073
     },
     {
       "word": "that",
-      "startSec": 334.807,
-      "endSec": 334.887
+      "startSec": 334.373,
+      "endSec": 334.453
     },
     {
       "word": "would",
-      "startSec": 334.867,
-      "endSec": 335.107
+      "startSec": 334.433,
+      "endSec": 334.673
     },
     {
       "word": "hardly",
-      "startSec": 335.107,
-      "endSec": 335.327
+      "startSec": 334.673,
+      "endSec": 334.893
     },
     {
       "word": "matter.",
-      "startSec": 335.327,
-      "endSec": 335.727
+      "startSec": 334.893,
+      "endSec": 335.293
     },
     {
       "word": "Cold",
-      "startSec": 336.327,
-      "endSec": 336.607
+      "startSec": 335.893,
+      "endSec": 336.173
     },
     {
       "word": "seasons",
-      "startSec": 336.607,
-      "endSec": 336.967
+      "startSec": 336.173,
+      "endSec": 336.533
     },
     {
       "word": "turn",
-      "startSec": 336.967,
-      "endSec": 337.307
+      "startSec": 336.533,
+      "endSec": 336.873
     },
     {
       "word": "the",
-      "startSec": 337.307,
-      "endSec": 337.507
+      "startSec": 336.873,
+      "endSec": 337.073
     },
     {
       "word": "water",
-      "startSec": 337.507,
-      "endSec": 337.727
+      "startSec": 337.073,
+      "endSec": 337.293
     },
     {
       "word": "over,",
-      "startSec": 337.727,
-      "endSec": 338.167
+      "startSec": 337.293,
+      "endSec": 337.733
     },
     {
       "word": "and",
-      "startSec": 338.447,
-      "endSec": 338.627
+      "startSec": 338.013,
+      "endSec": 338.193
     },
     {
       "word": "the",
-      "startSec": 338.627,
-      "endSec": 338.807
+      "startSec": 338.193,
+      "endSec": 338.373
     },
     {
       "word": "gas",
-      "startSec": 338.807,
-      "endSec": 339.047
+      "startSec": 338.373,
+      "endSec": 338.613
     },
     {
       "word": "slips",
-      "startSec": 339.047,
-      "endSec": 339.307
+      "startSec": 338.613,
+      "endSec": 338.873
     },
     {
       "word": "away.",
-      "startSec": 339.307,
-      "endSec": 339.727
+      "startSec": 338.873,
+      "endSec": 339.293
     },
     {
       "word": "But",
-      "startSec": 340.46,
-      "endSec": 340.7
+      "startSec": 340.027,
+      "endSec": 340.267
     },
     {
       "word": "this",
-      "startSec": 340.7,
-      "endSec": 341.22
+      "startSec": 340.267,
+      "endSec": 340.787
     },
     {
       "word": "is",
-      "startSec": 341.22,
-      "endSec": 341.44
+      "startSec": 340.787,
+      "endSec": 341.007
     },
     {
       "word": "the",
-      "startSec": 341.44,
-      "endSec": 341.58
+      "startSec": 341.007,
+      "endSec": 341.147
     },
     {
       "word": "tropics.",
-      "startSec": 341.58,
-      "endSec": 342.06
+      "startSec": 341.147,
+      "endSec": 341.627
     },
     {
       "word": "The",
-      "startSec": 342.54,
-      "endSec": 342.72
+      "startSec": 342.107,
+      "endSec": 342.287
     },
     {
       "word": "layers",
-      "startSec": 342.72,
-      "endSec": 343.04
+      "startSec": 342.287,
+      "endSec": 342.607
     },
     {
       "word": "almost",
-      "startSec": 343.04,
-      "endSec": 343.64
+      "startSec": 342.607,
+      "endSec": 343.207
     },
     {
       "word": "never",
-      "startSec": 343.64,
-      "endSec": 343.98
+      "startSec": 343.207,
+      "endSec": 343.547
     },
     {
       "word": "mix.",
-      "startSec": 343.98,
-      "endSec": 344.36
+      "startSec": 343.547,
+      "endSec": 343.927
     },
     {
       "word": "So",
-      "startSec": 344.78,
-      "endSec": 344.96
+      "startSec": 344.347,
+      "endSec": 344.527
     },
     {
       "word": "the",
-      "startSec": 344.96,
-      "endSec": 345.18
+      "startSec": 344.527,
+      "endSec": 344.747
     },
     {
       "word": "gas",
-      "startSec": 345.18,
-      "endSec": 345.46
+      "startSec": 344.747,
+      "endSec": 345.027
     },
     {
       "word": "collects",
-      "startSec": 345.46,
-      "endSec": 345.92
+      "startSec": 345.027,
+      "endSec": 345.487
     },
     {
       "word": "at",
-      "startSec": 345.92,
-      "endSec": 346.14
+      "startSec": 345.487,
+      "endSec": 345.707
     },
     {
       "word": "the",
-      "startSec": 346.14,
-      "endSec": 346.26
+      "startSec": 345.707,
+      "endSec": 345.827
     },
     {
       "word": "bottom,",
-      "startSec": 346.26,
-      "endSec": 346.56
+      "startSec": 345.827,
+      "endSec": 346.127
     },
     {
       "word": "year",
-      "startSec": 347.0,
-      "endSec": 347.28
+      "startSec": 346.567,
+      "endSec": 346.847
     },
     {
       "word": "after",
-      "startSec": 347.28,
-      "endSec": 347.6
+      "startSec": 346.847,
+      "endSec": 347.167
     },
     {
       "word": "year,",
-      "startSec": 347.6,
-      "endSec": 348.1
+      "startSec": 347.167,
+      "endSec": 347.667
     },
     {
       "word": "held",
-      "startSec": 348.1,
-      "endSec": 348.68
+      "startSec": 347.667,
+      "endSec": 348.247
     },
     {
       "word": "down",
-      "startSec": 348.68,
-      "endSec": 349.14
+      "startSec": 348.247,
+      "endSec": 348.707
     },
     {
       "word": "only",
-      "startSec": 349.14,
-      "endSec": 349.44
+      "startSec": 348.707,
+      "endSec": 349.007
     },
     {
       "word": "by",
-      "startSec": 349.44,
-      "endSec": 349.64
+      "startSec": 349.007,
+      "endSec": 349.207
     },
     {
       "word": "the",
-      "startSec": 349.64,
-      "endSec": 349.82
+      "startSec": 349.207,
+      "endSec": 349.387
     },
     {
       "word": "weight",
-      "startSec": 349.82,
-      "endSec": 350.04
+      "startSec": 349.387,
+      "endSec": 349.607
     },
     {
       "word": "of",
-      "startSec": 350.04,
-      "endSec": 350.28
+      "startSec": 349.607,
+      "endSec": 349.847
     },
     {
       "word": "the",
-      "startSec": 350.28,
-      "endSec": 350.42
+      "startSec": 349.847,
+      "endSec": 349.987
     },
     {
       "word": "water",
-      "startSec": 350.42,
-      "endSec": 350.62
+      "startSec": 349.987,
+      "endSec": 350.187
     },
     {
       "word": "above",
-      "startSec": 350.62,
-      "endSec": 350.9
+      "startSec": 350.187,
+      "endSec": 350.467
     },
     {
       "word": "it.",
-      "startSec": 350.9,
-      "endSec": 351.62
+      "startSec": 350.467,
+      "endSec": 351.187
     },
     {
       "word": "A",
-      "startSec": 351.96,
-      "endSec": 352.04
+      "startSec": 351.527,
+      "endSec": 351.607
     },
     {
       "word": "bottle",
-      "startSec": 352.04,
-      "endSec": 352.2
+      "startSec": 351.607,
+      "endSec": 351.767
     },
     {
       "word": "of",
-      "startSec": 352.2,
-      "endSec": 352.46
+      "startSec": 351.767,
+      "endSec": 352.027
     },
     {
       "word": "soda,",
-      "startSec": 352.46,
-      "endSec": 352.78
+      "startSec": 352.027,
+      "endSec": 352.347
     },
     {
       "word": "almost",
-      "startSec": 353.3,
-      "endSec": 353.68
+      "startSec": 352.867,
+      "endSec": 353.247
     },
     {
       "word": "700",
-      "startSec": 353.68,
-      "endSec": 354.18
+      "startSec": 353.247,
+      "endSec": 353.747
     },
     {
       "word": "feet",
-      "startSec": 354.18,
-      "endSec": 354.64
+      "startSec": 353.747,
+      "endSec": 354.207
     },
     {
       "word": "tall,",
-      "startSec": 354.64,
-      "endSec": 355.16
+      "startSec": 354.207,
+      "endSec": 354.727
     },
     {
       "word": "with",
-      "startSec": 355.4,
-      "endSec": 355.54
+      "startSec": 354.967,
+      "endSec": 355.107
     },
     {
       "word": "the",
-      "startSec": 355.54,
-      "endSec": 355.76
+      "startSec": 355.107,
+      "endSec": 355.327
     },
     {
       "word": "cap",
-      "startSec": 355.76,
-      "endSec": 355.94
+      "startSec": 355.327,
+      "endSec": 355.507
     },
     {
       "word": "still",
-      "startSec": 355.94,
-      "endSec": 356.3
+      "startSec": 355.507,
+      "endSec": 355.867
     },
     {
       "word": "on.",
-      "startSec": 356.3,
-      "endSec": 356.64
+      "startSec": 355.867,
+      "endSec": 356.207
     },
     {
       "word": "What",
-      "startSec": 357.41,
-      "endSec": 357.59
+      "startSec": 356.977,
+      "endSec": 357.157
     },
     {
       "word": "took",
-      "startSec": 357.59,
-      "endSec": 357.81
+      "startSec": 357.157,
+      "endSec": 357.377
     },
     {
       "word": "the",
-      "startSec": 357.81,
-      "endSec": 358.01
+      "startSec": 357.377,
+      "endSec": 357.577
     },
     {
       "word": "cap",
-      "startSec": 358.01,
-      "endSec": 358.15
+      "startSec": 357.577,
+      "endSec": 357.717
     },
     {
       "word": "off?",
-      "startSec": 358.15,
-      "endSec": 358.57
+      "startSec": 357.717,
+      "endSec": 358.137
     },
     {
       "word": "Perhaps",
-      "startSec": 359.17,
-      "endSec": 359.49
+      "startSec": 358.737,
+      "endSec": 359.057
     },
     {
       "word": "a",
-      "startSec": 359.49,
-      "endSec": 359.73
+      "startSec": 359.057,
+      "endSec": 359.297
     },
     {
       "word": "landslide.",
-      "startSec": 359.73,
-      "endSec": 360.19
+      "startSec": 359.297,
+      "endSec": 359.757
     },
     {
       "word": "Perhaps",
-      "startSec": 360.81,
-      "endSec": 361.15
+      "startSec": 360.377,
+      "endSec": 360.717
     },
     {
       "word": "cool",
-      "startSec": 361.15,
-      "endSec": 361.47
+      "startSec": 360.717,
+      "endSec": 361.037
     },
     {
       "word": "rain,",
-      "startSec": 361.47,
-      "endSec": 361.95
+      "startSec": 361.037,
+      "endSec": 361.517
     },
     {
       "word": "sinking",
-      "startSec": 361.95,
-      "endSec": 362.31
+      "startSec": 361.517,
+      "endSec": 361.877
     },
     {
       "word": "down",
-      "startSec": 362.31,
-      "endSec": 362.65
+      "startSec": 361.877,
+      "endSec": 362.217
     },
     {
       "word": "one",
-      "startSec": 362.65,
-      "endSec": 362.91
+      "startSec": 362.217,
+      "endSec": 362.477
     },
     {
       "word": "side.",
-      "startSec": 362.91,
-      "endSec": 363.25
+      "startSec": 362.477,
+      "endSec": 362.817
     },
     {
       "word": "Nobody",
-      "startSec": 363.95,
-      "endSec": 364.13
+      "startSec": 363.517,
+      "endSec": 363.697
     },
     {
       "word": "knows",
-      "startSec": 364.13,
-      "endSec": 364.55
+      "startSec": 363.697,
+      "endSec": 364.117
     },
     {
       "word": "for",
-      "startSec": 364.55,
-      "endSec": 364.77
+      "startSec": 364.117,
+      "endSec": 364.337
     },
     {
       "word": "certain.",
-      "startSec": 364.77,
-      "endSec": 365.07
+      "startSec": 364.337,
+      "endSec": 364.637
     },
     {
       "word": "But",
-      "startSec": 365.87,
-      "endSec": 366.05
+      "startSec": 365.437,
+      "endSec": 365.617
     },
     {
       "word": "lift",
-      "startSec": 366.05,
-      "endSec": 366.27
+      "startSec": 365.617,
+      "endSec": 365.837
     },
     {
       "word": "a",
-      "startSec": 366.27,
-      "endSec": 366.49
+      "startSec": 365.837,
+      "endSec": 366.057
     },
     {
       "word": "little",
-      "startSec": 366.49,
-      "endSec": 366.73
+      "startSec": 366.057,
+      "endSec": 366.297
     },
     {
       "word": "deep",
-      "startSec": 366.73,
-      "endSec": 367.03
+      "startSec": 366.297,
+      "endSec": 366.597
     },
     {
       "word": "water,",
-      "startSec": 367.03,
-      "endSec": 367.29
+      "startSec": 366.597,
+      "endSec": 366.857
     },
     {
       "word": "and",
-      "startSec": 367.67,
-      "endSec": 367.81
+      "startSec": 367.237,
+      "endSec": 367.377
     },
     {
       "word": "the",
-      "startSec": 367.81,
-      "endSec": 367.95
+      "startSec": 367.377,
+      "endSec": 367.517
     },
     {
       "word": "pressure",
-      "startSec": 367.95,
-      "endSec": 368.17
+      "startSec": 367.517,
+      "endSec": 367.737
     },
     {
       "word": "drops.",
-      "startSec": 368.17,
-      "endSec": 368.59
+      "startSec": 367.737,
+      "endSec": 368.157
     },
     {
       "word": "Bubbles",
-      "startSec": 369.31,
-      "endSec": 369.39
+      "startSec": 368.877,
+      "endSec": 368.957
     },
     {
       "word": "form.",
-      "startSec": 369.31,
-      "endSec": 369.77
+      "startSec": 368.877,
+      "endSec": 369.337
     },
     {
       "word": "They",
-      "startSec": 370.25,
-      "endSec": 370.41
+      "startSec": 369.817,
+      "endSec": 369.977
     },
     {
       "word": "drag",
-      "startSec": 370.41,
-      "endSec": 370.71
+      "startSec": 369.977,
+      "endSec": 370.277
     },
     {
       "word": "up",
-      "startSec": 370.71,
-      "endSec": 370.95
+      "startSec": 370.277,
+      "endSec": 370.517
     },
     {
       "word": "more",
-      "startSec": 370.95,
-      "endSec": 371.19
+      "startSec": 370.517,
+      "endSec": 370.757
     },
     {
       "word": "water,",
-      "startSec": 371.19,
-      "endSec": 371.53
+      "startSec": 370.757,
+      "endSec": 371.097
     },
     {
       "word": "which",
-      "startSec": 371.83,
-      "endSec": 371.97
+      "startSec": 371.397,
+      "endSec": 371.537
     },
     {
       "word": "makes",
-      "startSec": 371.97,
-      "endSec": 372.19
+      "startSec": 371.537,
+      "endSec": 371.757
     },
     {
       "word": "more",
-      "startSec": 372.19,
-      "endSec": 372.45
+      "startSec": 371.757,
+      "endSec": 372.017
     },
     {
       "word": "bubbles.",
-      "startSec": 372.45,
-      "endSec": 372.81
+      "startSec": 372.017,
+      "endSec": 372.377
     },
     {
       "word": "And",
-      "startSec": 373.37,
-      "endSec": 373.67
+      "startSec": 372.937,
+      "endSec": 373.237
     },
     {
       "word": "then",
-      "startSec": 373.67,
-      "endSec": 373.91
+      "startSec": 373.237,
+      "endSec": 373.477
     },
     {
       "word": "the",
-      "startSec": 373.91,
-      "endSec": 374.01
+      "startSec": 373.477,
+      "endSec": 373.577
     },
     {
       "word": "whole",
-      "startSec": 374.01,
-      "endSec": 374.25
+      "startSec": 373.577,
+      "endSec": 373.817
     },
     {
       "word": "lake",
-      "startSec": 374.25,
-      "endSec": 374.49
+      "startSec": 373.817,
+      "endSec": 374.057
     },
     {
       "word": "follows.",
-      "startSec": 374.49,
-      "endSec": 374.87
+      "startSec": 374.057,
+      "endSec": 374.437
     },
     {
       "word": "And",
-      "startSec": 375.7,
-      "endSec": 376.04
+      "startSec": 375.267,
+      "endSec": 375.607
     },
     {
       "word": "the",
-      "startSec": 376.04,
-      "endSec": 376.36
+      "startSec": 375.607,
+      "endSec": 375.927
     },
     {
       "word": "explosion",
-      "startSec": 376.36,
-      "endSec": 376.62
+      "startSec": 375.927,
+      "endSec": 376.187
     },
     {
       "word": "had",
-      "startSec": 376.62,
-      "endSec": 376.96
+      "startSec": 376.187,
+      "endSec": 376.527
     },
     {
       "word": "not",
-      "startSec": 376.96,
-      "endSec": 377.18
+      "startSec": 376.527,
+      "endSec": 376.747
     },
     {
       "word": "emptied",
-      "startSec": 377.18,
-      "endSec": 377.42
+      "startSec": 376.747,
+      "endSec": 376.987
     },
     {
       "word": "it.",
-      "startSec": 377.42,
-      "endSec": 377.96
+      "startSec": 376.987,
+      "endSec": 377.527
     },
     {
       "word": "When",
-      "startSec": 378.22,
-      "endSec": 378.46
+      "startSec": 377.787,
+      "endSec": 378.027
     },
     {
       "word": "scientists",
-      "startSec": 378.46,
-      "endSec": 378.96
+      "startSec": 378.027,
+      "endSec": 378.527
     },
     {
       "word": "measured",
-      "startSec": 378.96,
-      "endSec": 379.36
+      "startSec": 378.527,
+      "endSec": 378.927
     },
     {
       "word": "the",
-      "startSec": 379.36,
-      "endSec": 379.6
+      "startSec": 378.927,
+      "endSec": 379.167
     },
     {
       "word": "deep",
-      "startSec": 379.6,
-      "endSec": 379.8
+      "startSec": 379.167,
+      "endSec": 379.367
     },
     {
       "word": "water,",
-      "startSec": 379.8,
-      "endSec": 380.12
+      "startSec": 379.367,
+      "endSec": 379.687
     },
     {
       "word": "the",
-      "startSec": 380.6,
-      "endSec": 380.68
+      "startSec": 380.167,
+      "endSec": 380.247
     },
     {
       "word": "gas",
-      "startSec": 380.68,
-      "endSec": 380.96
+      "startSec": 380.247,
+      "endSec": 380.527
     },
     {
       "word": "was",
-      "startSec": 380.96,
-      "endSec": 381.22
+      "startSec": 380.527,
+      "endSec": 380.787
     },
     {
       "word": "still",
-      "startSec": 381.22,
-      "endSec": 381.46
+      "startSec": 380.787,
+      "endSec": 381.027
     },
     {
       "word": "there.",
-      "startSec": 381.46,
-      "endSec": 381.88
+      "startSec": 381.027,
+      "endSec": 381.447
     },
     {
       "word": "And",
-      "startSec": 382.26,
-      "endSec": 382.42
+      "startSec": 381.827,
+      "endSec": 381.987
     },
     {
       "word": "it",
-      "startSec": 382.42,
-      "endSec": 382.54
+      "startSec": 381.987,
+      "endSec": 382.107
     },
     {
       "word": "was",
-      "startSec": 382.54,
-      "endSec": 382.72
+      "startSec": 382.107,
+      "endSec": 382.287
     },
     {
       "word": "building",
-      "startSec": 382.72,
-      "endSec": 382.98
+      "startSec": 382.287,
+      "endSec": 382.547
     },
     {
       "word": "up",
-      "startSec": 382.98,
-      "endSec": 383.2
+      "startSec": 382.547,
+      "endSec": 382.767
     },
     {
       "word": "again.",
-      "startSec": 383.2,
-      "endSec": 383.46
+      "startSec": 382.767,
+      "endSec": 383.027
     },
     {
       "word": "The",
-      "startSec": 389.8,
-      "endSec": 390.3
+      "startSec": 389.367,
+      "endSec": 389.867
     },
     {
       "word": "answer",
-      "startSec": 390.3,
-      "endSec": 390.74
+      "startSec": 389.867,
+      "endSec": 390.307
     },
     {
       "word": "was",
-      "startSec": 390.74,
-      "endSec": 391.36
+      "startSec": 390.307,
+      "endSec": 390.927
     },
     {
       "word": "almost",
-      "startSec": 391.36,
-      "endSec": 391.72
+      "startSec": 390.927,
+      "endSec": 391.287
     },
     {
       "word": "absurdly",
-      "startSec": 391.72,
-      "endSec": 392.5
+      "startSec": 391.287,
+      "endSec": 392.067
     },
     {
       "word": "simple.",
-      "startSec": 392.5,
-      "endSec": 393.1
+      "startSec": 392.067,
+      "endSec": 392.667
     },
     {
       "word": "A",
-      "startSec": 394.0,
-      "endSec": 394.1
+      "startSec": 393.567,
+      "endSec": 393.667
     },
     {
       "word": "pipe.",
-      "startSec": 394.1,
-      "endSec": 394.84
+      "startSec": 393.667,
+      "endSec": 394.407
     },
     {
       "word": "Lower",
-      "startSec": 395.44,
-      "endSec": 395.66
+      "startSec": 395.007,
+      "endSec": 395.227
     },
     {
       "word": "it",
-      "startSec": 395.66,
-      "endSec": 395.9
+      "startSec": 395.227,
+      "endSec": 395.467
     },
     {
       "word": "to",
-      "startSec": 395.9,
-      "endSec": 396.06
+      "startSec": 395.467,
+      "endSec": 395.627
     },
     {
       "word": "the",
-      "startSec": 396.06,
-      "endSec": 396.24
+      "startSec": 395.627,
+      "endSec": 395.807
     },
     {
       "word": "bottom",
-      "startSec": 396.24,
-      "endSec": 396.4
+      "startSec": 395.807,
+      "endSec": 395.967
     },
     {
       "word": "of",
-      "startSec": 396.4,
-      "endSec": 396.64
+      "startSec": 395.967,
+      "endSec": 396.207
     },
     {
       "word": "the",
-      "startSec": 396.64,
-      "endSec": 397.32
+      "startSec": 396.207,
+      "endSec": 396.887
     },
     {
       "word": "lake.",
-      "startSec": 397.32,
-      "endSec": 397.4
+      "startSec": 396.887,
+      "endSec": 396.967
     },
     {
       "word": "Use",
-      "startSec": 397.8,
-      "endSec": 397.96
+      "startSec": 397.367,
+      "endSec": 397.527
     },
     {
       "word": "a",
-      "startSec": 397.96,
-      "endSec": 398.52
+      "startSec": 397.527,
+      "endSec": 398.087
     },
     {
       "word": "pump,",
-      "startSec": 398.52,
-      "endSec": 398.6
+      "startSec": 398.087,
+      "endSec": 398.167
     },
     {
       "word": "just",
-      "startSec": 399.48,
-      "endSec": 399.8
+      "startSec": 399.047,
+      "endSec": 399.367
     },
     {
       "word": "once,",
-      "startSec": 399.8,
-      "endSec": 400.26
+      "startSec": 399.367,
+      "endSec": 399.827
     },
     {
       "word": "to",
-      "startSec": 400.94,
-      "endSec": 401.22
+      "startSec": 400.507,
+      "endSec": 400.787
     },
     {
       "word": "start",
-      "startSec": 401.22,
-      "endSec": 401.48
+      "startSec": 400.787,
+      "endSec": 401.047
     },
     {
       "word": "the",
-      "startSec": 401.48,
-      "endSec": 401.68
+      "startSec": 401.047,
+      "endSec": 401.247
     },
     {
       "word": "deep",
-      "startSec": 401.68,
-      "endSec": 401.9
+      "startSec": 401.247,
+      "endSec": 401.467
     },
     {
       "word": "water",
-      "startSec": 401.9,
-      "endSec": 402.12
+      "startSec": 401.467,
+      "endSec": 401.687
     },
     {
       "word": "moving.",
-      "startSec": 402.12,
-      "endSec": 402.6
+      "startSec": 401.687,
+      "endSec": 402.167
     },
     {
       "word": "As",
-      "startSec": 403.32,
-      "endSec": 403.48
+      "startSec": 402.887,
+      "endSec": 403.047
     },
     {
       "word": "it",
-      "startSec": 403.48,
-      "endSec": 403.7
+      "startSec": 403.047,
+      "endSec": 403.267
     },
     {
       "word": "climbs,",
-      "startSec": 403.7,
-      "endSec": 404.16
+      "startSec": 403.267,
+      "endSec": 403.727
     },
     {
       "word": "the",
-      "startSec": 404.56,
-      "endSec": 404.82
+      "startSec": 404.127,
+      "endSec": 404.387
     },
     {
       "word": "gas",
-      "startSec": 404.82,
-      "endSec": 405.06
+      "startSec": 404.387,
+      "endSec": 404.627
     },
     {
       "word": "comes",
-      "startSec": 405.06,
-      "endSec": 405.4
+      "startSec": 404.627,
+      "endSec": 404.967
     },
     {
       "word": "out,",
-      "startSec": 405.4,
-      "endSec": 406.2
+      "startSec": 404.967,
+      "endSec": 405.767
     },
     {
       "word": "and",
-      "startSec": 406.2,
-      "endSec": 406.64
+      "startSec": 405.767,
+      "endSec": 406.207
     },
     {
       "word": "drags",
-      "startSec": 406.64,
-      "endSec": 406.96
+      "startSec": 406.207,
+      "endSec": 406.527
     },
     {
       "word": "the",
-      "startSec": 406.96,
-      "endSec": 407.2
+      "startSec": 406.527,
+      "endSec": 406.767
     },
     {
       "word": "rest",
-      "startSec": 407.2,
-      "endSec": 407.48
+      "startSec": 406.767,
+      "endSec": 407.047
     },
     {
       "word": "up",
-      "startSec": 407.48,
-      "endSec": 407.74
+      "startSec": 407.047,
+      "endSec": 407.307
     },
     {
       "word": "behind",
-      "startSec": 407.74,
-      "endSec": 408.02
+      "startSec": 407.307,
+      "endSec": 407.587
     },
     {
       "word": "it.",
-      "startSec": 408.02,
-      "endSec": 408.6
+      "startSec": 407.587,
+      "endSec": 408.167
     },
     {
       "word": "Then",
-      "startSec": 408.92,
-      "endSec": 409.22
+      "startSec": 408.487,
+      "endSec": 408.787
     },
     {
       "word": "you",
-      "startSec": 409.22,
-      "endSec": 409.34
+      "startSec": 408.787,
+      "endSec": 408.907
     },
     {
       "word": "can",
-      "startSec": 409.34,
-      "endSec": 409.56
+      "startSec": 408.907,
+      "endSec": 409.127
     },
     {
       "word": "switch",
-      "startSec": 409.56,
-      "endSec": 409.72
+      "startSec": 409.127,
+      "endSec": 409.287
     },
     {
       "word": "the",
-      "startSec": 409.72,
-      "endSec": 409.92
+      "startSec": 409.287,
+      "endSec": 409.487
     },
     {
       "word": "pump",
-      "startSec": 409.92,
-      "endSec": 410.1
+      "startSec": 409.487,
+      "endSec": 409.667
     },
     {
       "word": "off.",
-      "startSec": 410.1,
-      "endSec": 410.48
+      "startSec": 409.667,
+      "endSec": 410.047
     },
     {
       "word": "In",
-      "startSec": 411.133,
-      "endSec": 411.543
+      "startSec": 410.7,
+      "endSec": 411.11
     },
     {
       "word": "2001,",
-      "startSec": 411.543,
-      "endSec": 412.283
+      "startSec": 411.11,
+      "endSec": 411.85
     },
     {
       "word": "the",
-      "startSec": 412.903,
-      "endSec": 413.003
+      "startSec": 412.47,
+      "endSec": 412.57
     },
     {
       "word": "French",
-      "startSec": 413.003,
-      "endSec": 413.283
+      "startSec": 412.57,
+      "endSec": 412.85
     },
     {
       "word": "engineer",
-      "startSec": 413.283,
-      "endSec": 413.843
+      "startSec": 412.85,
+      "endSec": 413.41
     },
     {
       "word": "Michel",
-      "startSec": 414.023,
-      "endSec": 414.471
+      "startSec": 413.59,
+      "endSec": 414.038
     },
     {
       "word": "Halbwachs",
-      "startSec": 414.471,
-      "endSec": 415.143
+      "startSec": 414.038,
+      "endSec": 414.71
     },
     {
       "word": "pressed",
-      "startSec": 415.303,
-      "endSec": 415.523
+      "startSec": 414.87,
+      "endSec": 415.09
     },
     {
       "word": "a",
-      "startSec": 415.523,
-      "endSec": 415.723
+      "startSec": 415.09,
+      "endSec": 415.29
     },
     {
       "word": "button",
-      "startSec": 415.723,
-      "endSec": 416.023
+      "startSec": 415.29,
+      "endSec": 415.59
     },
     {
       "word": "on",
-      "startSec": 416.023,
-      "endSec": 416.243
+      "startSec": 415.59,
+      "endSec": 415.81
     },
     {
       "word": "a",
-      "startSec": 416.243,
-      "endSec": 416.383
+      "startSec": 415.81,
+      "endSec": 415.95
     },
     {
       "word": "remote",
-      "startSec": 416.383,
-      "endSec": 416.563
+      "startSec": 415.95,
+      "endSec": 416.13
     },
     {
       "word": "control,",
-      "startSec": 416.563,
-      "endSec": 417.303
+      "startSec": 416.13,
+      "endSec": 416.87
     },
     {
       "word": "and",
-      "startSec": 418.023,
-      "endSec": 418.183
+      "startSec": 417.59,
+      "endSec": 417.75
     },
     {
       "word": "the",
-      "startSec": 418.183,
-      "endSec": 418.423
+      "startSec": 417.75,
+      "endSec": 417.99
     },
     {
       "word": "lake",
-      "startSec": 418.423,
-      "endSec": 418.683
+      "startSec": 417.99,
+      "endSec": 418.25
     },
     {
       "word": "answered.",
-      "startSec": 418.683,
-      "endSec": 419.223
+      "startSec": 418.25,
+      "endSec": 418.79
     },
     {
       "word": "The",
-      "startSec": 420.003,
-      "endSec": 420.123
+      "startSec": 419.57,
+      "endSec": 419.69
     },
     {
       "word": "first",
-      "startSec": 420.123,
-      "endSec": 420.463
+      "startSec": 419.69,
+      "endSec": 420.03
     },
     {
       "word": "jet",
-      "startSec": 420.463,
-      "endSec": 420.743
+      "startSec": 420.03,
+      "endSec": 420.31
     },
     {
       "word": "reached",
-      "startSec": 420.743,
-      "endSec": 421.103
+      "startSec": 420.31,
+      "endSec": 420.67
     },
     {
       "word": "148",
-      "startSec": 421.103,
-      "endSec": 422.023
+      "startSec": 420.67,
+      "endSec": 421.59
     },
     {
       "word": "feet,",
-      "startSec": 422.023,
-      "endSec": 423.143
+      "startSec": 421.59,
+      "endSec": 422.71
     },
     {
       "word": "driven",
-      "startSec": 423.683,
-      "endSec": 423.963
+      "startSec": 423.25,
+      "endSec": 423.53
     },
     {
       "word": "by",
-      "startSec": 423.963,
-      "endSec": 424.323
+      "startSec": 423.53,
+      "endSec": 423.89
     },
     {
       "word": "nothing",
-      "startSec": 424.323,
-      "endSec": 424.683
+      "startSec": 423.89,
+      "endSec": 424.25
     },
     {
       "word": "but",
-      "startSec": 424.683,
-      "endSec": 424.863
+      "startSec": 424.25,
+      "endSec": 424.43
     },
     {
       "word": "the",
-      "startSec": 424.863,
-      "endSec": 425.023
+      "startSec": 424.43,
+      "endSec": 424.59
     },
     {
       "word": "gas",
-      "startSec": 425.023,
-      "endSec": 425.243
+      "startSec": 424.59,
+      "endSec": 424.81
     },
     {
       "word": "itself.",
-      "startSec": 425.243,
-      "endSec": 425.663
+      "startSec": 424.81,
+      "endSec": 425.23
     },
     {
       "word": "Two",
-      "startSec": 426.473,
-      "endSec": 426.753
+      "startSec": 426.04,
+      "endSec": 426.32
     },
     {
       "word": "more",
-      "startSec": 426.753,
-      "endSec": 427.053
+      "startSec": 426.32,
+      "endSec": 426.62
     },
     {
       "word": "pipes",
-      "startSec": 427.053,
-      "endSec": 427.393
+      "startSec": 426.62,
+      "endSec": 426.96
     },
     {
       "word": "followed",
-      "startSec": 427.393,
-      "endSec": 427.793
+      "startSec": 426.96,
+      "endSec": 427.36
     },
     {
       "word": "in",
-      "startSec": 427.793,
-      "endSec": 428.413
+      "startSec": 427.36,
+      "endSec": 427.98
     },
     {
       "word": "2011.",
-      "startSec": 428.413,
-      "endSec": 428.733
+      "startSec": 427.98,
+      "endSec": 428.3
     },
     {
       "word": "And",
-      "startSec": 429.813,
-      "endSec": 430.113
+      "startSec": 429.38,
+      "endSec": 429.68
     },
     {
       "word": "then,",
-      "startSec": 430.113,
-      "endSec": 430.813
+      "startSec": 429.68,
+      "endSec": 430.38
     },
     {
       "word": "slowly,",
-      "startSec": 430.873,
-      "endSec": 431.213
+      "startSec": 430.44,
+      "endSec": 430.78
     },
     {
       "word": "the",
-      "startSec": 431.793,
-      "endSec": 432.013
+      "startSec": 431.36,
+      "endSec": 431.58
     },
     {
       "word": "fountains",
-      "startSec": 432.013,
-      "endSec": 432.433
+      "startSec": 431.58,
+      "endSec": 432.0
     },
     {
       "word": "began",
-      "startSec": 432.433,
-      "endSec": 432.753
+      "startSec": 432.0,
+      "endSec": 432.32
     },
     {
       "word": "to",
-      "startSec": 432.753,
-      "endSec": 432.993
+      "startSec": 432.32,
+      "endSec": 432.56
     },
     {
       "word": "shrink.",
-      "startSec": 432.993,
-      "endSec": 433.473
+      "startSec": 432.56,
+      "endSec": 433.04
     },
     {
       "word": "From",
-      "startSec": 434.053,
-      "endSec": 434.273
+      "startSec": 433.62,
+      "endSec": 433.84
     },
     {
       "word": "around",
-      "startSec": 434.273,
-      "endSec": 434.753
+      "startSec": 433.84,
+      "endSec": 434.32
     },
     {
       "word": "150",
-      "startSec": 434.753,
-      "endSec": 435.433
+      "startSec": 434.32,
+      "endSec": 435.0
     },
     {
       "word": "feet,",
-      "startSec": 435.433,
-      "endSec": 436.333
+      "startSec": 435.0,
+      "endSec": 435.9
     },
     {
       "word": "to",
-      "startSec": 436.333,
-      "endSec": 436.933
+      "startSec": 435.9,
+      "endSec": 436.5
     },
     {
       "word": "less",
-      "startSec": 436.933,
-      "endSec": 437.173
+      "startSec": 436.5,
+      "endSec": 436.74
     },
     {
       "word": "than",
-      "startSec": 437.173,
-      "endSec": 437.373
+      "startSec": 436.74,
+      "endSec": 436.94
     },
     {
       "word": "ten.",
-      "startSec": 437.373,
-      "endSec": 437.973
+      "startSec": 436.94,
+      "endSec": 437.54
     },
     {
       "word": "That",
-      "startSec": 437.973,
-      "endSec": 438.733
+      "startSec": 437.54,
+      "endSec": 438.3
     },
     {
       "word": "was",
-      "startSec": 438.733,
-      "endSec": 438.953
+      "startSec": 438.3,
+      "endSec": 438.52
     },
     {
       "word": "not",
-      "startSec": 438.953,
-      "endSec": 439.213
+      "startSec": 438.52,
+      "endSec": 438.78
     },
     {
       "word": "failure.",
-      "startSec": 439.213,
-      "endSec": 439.693
+      "startSec": 438.78,
+      "endSec": 439.26
     },
     {
       "word": "That",
-      "startSec": 440.613,
-      "endSec": 440.813
+      "startSec": 440.18,
+      "endSec": 440.38
     },
     {
       "word": "was",
-      "startSec": 440.813,
-      "endSec": 441.013
+      "startSec": 440.38,
+      "endSec": 440.58
     },
     {
       "word": "the",
-      "startSec": 441.013,
-      "endSec": 441.813
+      "startSec": 440.58,
+      "endSec": 441.38
     },
     {
       "word": "pressure,",
-      "startSec": 441.813,
-      "endSec": 441.893
+      "startSec": 441.38,
+      "endSec": 441.46
     },
     {
       "word": "leaving",
-      "startSec": 442.373,
-      "endSec": 442.533
+      "startSec": 441.94,
+      "endSec": 442.1
     },
     {
       "word": "the",
-      "startSec": 442.533,
-      "endSec": 442.833
+      "startSec": 442.1,
+      "endSec": 442.4
     },
     {
       "word": "lake.",
-      "startSec": 442.833,
-      "endSec": 443.103
+      "startSec": 442.4,
+      "endSec": 442.67
     },
     {
       "word": "Only",
-      "startSec": 443.997,
-      "endSec": 444.177
+      "startSec": 443.563,
+      "endSec": 443.743
     },
     {
       "word": "three",
-      "startSec": 444.177,
-      "endSec": 444.537
+      "startSec": 443.743,
+      "endSec": 444.103
     },
     {
       "word": "lakes",
-      "startSec": 444.537,
-      "endSec": 444.797
+      "startSec": 444.103,
+      "endSec": 444.363
     },
     {
       "word": "on",
-      "startSec": 444.797,
-      "endSec": 445.037
+      "startSec": 444.363,
+      "endSec": 444.603
     },
     {
       "word": "Earth",
-      "startSec": 445.037,
-      "endSec": 445.277
+      "startSec": 444.603,
+      "endSec": 444.843
     },
     {
       "word": "are",
-      "startSec": 445.277,
-      "endSec": 445.457
+      "startSec": 444.843,
+      "endSec": 445.023
     },
     {
       "word": "known",
-      "startSec": 445.457,
-      "endSec": 445.657
+      "startSec": 445.023,
+      "endSec": 445.223
     },
     {
       "word": "to",
-      "startSec": 445.657,
-      "endSec": 445.877
+      "startSec": 445.223,
+      "endSec": 445.443
     },
     {
       "word": "hold",
-      "startSec": 445.877,
-      "endSec": 446.137
+      "startSec": 445.443,
+      "endSec": 445.703
     },
     {
       "word": "gas",
-      "startSec": 446.137,
-      "endSec": 446.337
+      "startSec": 445.703,
+      "endSec": 445.903
     },
     {
       "word": "like",
-      "startSec": 446.337,
-      "endSec": 446.597
+      "startSec": 445.903,
+      "endSec": 446.163
     },
     {
       "word": "this.",
-      "startSec": 446.597,
-      "endSec": 446.997
+      "startSec": 446.163,
+      "endSec": 446.563
     },
     {
       "word": "Monoun",
-      "startSec": 448.017,
-      "endSec": 448.437
+      "startSec": 447.583,
+      "endSec": 448.003
     },
     {
       "word": "and",
-      "startSec": 448.437,
-      "endSec": 448.697
+      "startSec": 448.003,
+      "endSec": 448.263
     },
     {
       "word": "Nyos",
-      "startSec": 448.697,
-      "endSec": 449.057
+      "startSec": 448.263,
+      "endSec": 448.623
     },
     {
       "word": "now",
-      "startSec": 449.057,
-      "endSec": 449.417
+      "startSec": 448.623,
+      "endSec": 448.983
     },
     {
       "word": "have",
-      "startSec": 449.417,
-      "endSec": 449.617
+      "startSec": 448.983,
+      "endSec": 449.183
     },
     {
       "word": "their",
-      "startSec": 449.617,
-      "endSec": 449.797
+      "startSec": 449.183,
+      "endSec": 449.363
     },
     {
       "word": "pipes.",
-      "startSec": 449.797,
-      "endSec": 450.137
+      "startSec": 449.363,
+      "endSec": 449.703
     },
     {
       "word": "The",
-      "startSec": 451.117,
-      "endSec": 451.317
+      "startSec": 450.683,
+      "endSec": 450.883
     },
     {
       "word": "third",
-      "startSec": 451.317,
-      "endSec": 451.757
+      "startSec": 450.883,
+      "endSec": 451.323
     },
     {
       "word": "is",
-      "startSec": 451.757,
-      "endSec": 452.537
+      "startSec": 451.323,
+      "endSec": 452.103
     },
     {
       "word": "Lake",
-      "startSec": 452.537,
-      "endSec": 452.777
+      "startSec": 452.103,
+      "endSec": 452.343
     },
     {
       "word": "Kivu.",
-      "startSec": 452.777,
-      "endSec": 453.097
+      "startSec": 452.343,
+      "endSec": 452.663
     },
     {
       "word": "This",
-      "startSec": 459.6,
-      "endSec": 459.95
+      "startSec": 459.067,
+      "endSec": 459.787
     },
     {
       "word": "is",
-      "startSec": 459.98,
-      "endSec": 460.24
+      "startSec": 459.787,
+      "endSec": 460.267
     },
     {
       "word": "Lake",
-      "startSec": 460.27,
-      "endSec": 460.62
+      "startSec": 460.267,
+      "endSec": 460.467
     },
     {
       "word": "Nyos.",
-      "startSec": 460.65,
-      "endSec": 461.045
+      "startSec": 460.467,
+      "endSec": 460.867
     },
     {
       "word": "And",
-      "startSec": 461.625,
-      "endSec": 461.93
+      "startSec": 461.487,
+      "endSec": 461.707
     },
     {
       "word": "this,",
-      "startSec": 461.96,
-      "endSec": 462.355
+      "startSec": 461.707,
+      "endSec": 462.467
     },
     {
       "word": "at",
-      "startSec": 462.635,
-      "endSec": 462.895
+      "startSec": 462.487,
+      "endSec": 462.647
     },
     {
       "word": "the",
-      "startSec": 462.925,
-      "endSec": 463.23
+      "startSec": 462.647,
+      "endSec": 462.847
     },
     {
       "word": "same",
-      "startSec": 463.26,
-      "endSec": 463.61
+      "startSec": 462.847,
+      "endSec": 463.087
     },
     {
       "word": "scale,",
-      "startSec": 463.64,
-      "endSec": 464.08
+      "startSec": 463.087,
+      "endSec": 463.647
     },
     {
       "word": "is",
-      "startSec": 464.36,
-      "endSec": 464.62
+      "startSec": 463.887,
+      "endSec": 464.147
     },
     {
       "word": "Lake",
-      "startSec": 464.65,
-      "endSec": 465.0
+      "startSec": 464.147,
+      "endSec": 464.427
     },
     {
       "word": "Kivu,",
-      "startSec": 465.03,
-      "endSec": 465.425
+      "startSec": 464.427,
+      "endSec": 464.787
     },
     {
       "word": "on",
-      "startSec": 465.705,
-      "endSec": 465.965
+      "startSec": 465.287,
+      "endSec": 465.367
     },
     {
       "word": "the",
-      "startSec": 465.995,
-      "endSec": 466.3
+      "startSec": 465.367,
+      "endSec": 465.527
     },
     {
       "word": "border",
-      "startSec": 466.33,
-      "endSec": 466.77
+      "startSec": 465.527,
+      "endSec": 465.747
     },
     {
       "word": "of",
-      "startSec": 466.8,
-      "endSec": 467.06
+      "startSec": 465.747,
+      "endSec": 466.047
     },
     {
       "word": "Rwanda",
-      "startSec": 467.09,
-      "endSec": 467.53
+      "startSec": 466.047,
+      "endSec": 466.307
     },
     {
       "word": "and",
-      "startSec": 467.56,
-      "endSec": 467.865
+      "startSec": 466.307,
+      "endSec": 466.687
     },
     {
       "word": "Congo.",
-      "startSec": 467.895,
-      "endSec": 468.335
+      "startSec": 466.687,
+      "endSec": 467.127
     },
     {
       "word": "Fifty",
-      "startSec": 468.915,
-      "endSec": 469.31
+      "startSec": 468.087,
+      "endSec": 468.227
     },
     {
       "word": "times",
-      "startSec": 469.34,
-      "endSec": 469.735
+      "startSec": 468.227,
+      "endSec": 468.727
     },
     {
       "word": "as",
-      "startSec": 469.765,
-      "endSec": 470.025
+      "startSec": 468.727,
+      "endSec": 468.987
     },
     {
       "word": "long.",
-      "startSec": 470.055,
-      "endSec": 470.45
+      "startSec": 468.987,
+      "endSec": 469.467
     },
     {
       "word": "More",
-      "startSec": 471.03,
-      "endSec": 471.38
+      "startSec": 469.887,
+      "endSec": 469.987
     },
     {
       "word": "than",
-      "startSec": 471.41,
-      "endSec": 471.76
+      "startSec": 469.987,
+      "endSec": 470.227
     },
     {
       "word": "twice",
-      "startSec": 471.79,
-      "endSec": 472.185
+      "startSec": 470.227,
+      "endSec": 470.507
     },
     {
       "word": "as",
-      "startSec": 472.215,
-      "endSec": 472.475
+      "startSec": 470.507,
+      "endSec": 470.727
     },
     {
       "word": "deep.",
-      "startSec": 472.505,
-      "endSec": 472.79
+      "startSec": 470.727,
+      "endSec": 471.007
     },
     {
       "word": "In",
-      "startSec": 473.467,
-      "endSec": 473.677
+      "startSec": 471.797,
+      "endSec": 471.957
     },
     {
       "word": "its",
-      "startSec": 473.707,
-      "endSec": 474.012
+      "startSec": 471.957,
+      "endSec": 472.157
     },
     {
       "word": "deep",
-      "startSec": 474.042,
-      "endSec": 474.392
+      "startSec": 472.157,
+      "endSec": 472.457
     },
     {
       "word": "water",
-      "startSec": 474.422,
-      "endSec": 474.817
+      "startSec": 472.457,
+      "endSec": 472.777
     },
     {
       "word": "are",
-      "startSec": 474.847,
-      "endSec": 475.152
+      "startSec": 472.777,
+      "endSec": 473.337
     },
     {
       "word": "some",
-      "startSec": 475.182,
-      "endSec": 475.532
+      "startSec": 473.337,
+      "endSec": 473.617
     },
     {
       "word": "300",
-      "startSec": 475.562,
-      "endSec": 475.867
+      "startSec": 473.617,
+      "endSec": 474.337
     },
     {
       "word": "cubic",
-      "startSec": 475.897,
-      "endSec": 476.292
+      "startSec": 474.337,
+      "endSec": 474.757
     },
     {
       "word": "kilometres",
-      "startSec": 476.322,
-      "endSec": 476.942
+      "startSec": 474.757,
+      "endSec": 475.177
     },
     {
       "word": "of",
-      "startSec": 476.972,
-      "endSec": 477.232
+      "startSec": 475.177,
+      "endSec": 475.657
     },
     {
       "word": "carbon",
-      "startSec": 477.262,
-      "endSec": 477.702
+      "startSec": 475.657,
+      "endSec": 475.837
     },
     {
       "word": "dioxide.",
-      "startSec": 477.732,
-      "endSec": 478.262
+      "startSec": 475.837,
+      "endSec": 476.417
     },
     {
       "word": "And",
-      "startSec": 478.842,
-      "endSec": 479.147
+      "startSec": 477.157,
+      "endSec": 477.277
     },
     {
       "word": "something",
-      "startSec": 479.177,
-      "endSec": 479.752
+      "startSec": 477.277,
+      "endSec": 477.577
     },
     {
       "word": "Nyos",
-      "startSec": 479.782,
-      "endSec": 480.132
+      "startSec": 477.577,
+      "endSec": 477.997
     },
     {
       "word": "never",
-      "startSec": 480.162,
-      "endSec": 480.557
+      "startSec": 477.997,
+      "endSec": 478.377
     },
     {
       "word": "had.",
-      "startSec": 480.587,
-      "endSec": 480.937
+      "startSec": 478.377,
+      "endSec": 478.937
     },
     {
       "word": "About",
-      "startSec": 481.517,
-      "endSec": 481.912
+      "startSec": 479.517,
+      "endSec": 479.777
     },
     {
       "word": "60",
-      "startSec": 481.942,
-      "endSec": 482.202
+      "startSec": 479.777,
+      "endSec": 480.357
     },
     {
       "word": "cubic",
-      "startSec": 482.232,
-      "endSec": 482.627
+      "startSec": 480.357,
+      "endSec": 480.617
     },
     {
       "word": "kilometres",
-      "startSec": 482.657,
-      "endSec": 483.277
+      "startSec": 480.617,
+      "endSec": 481.097
     },
     {
       "word": "of",
-      "startSec": 483.307,
-      "endSec": 483.567
+      "startSec": 481.097,
+      "endSec": 481.437
     },
     {
       "word": "methane,",
-      "startSec": 483.597,
-      "endSec": 484.127
+      "startSec": 481.437,
+      "endSec": 481.857
     },
     {
       "word": "which",
-      "startSec": 484.407,
-      "endSec": 484.802
+      "startSec": 482.377,
+      "endSec": 482.617
     },
     {
       "word": "burns.",
-      "startSec": 484.832,
-      "endSec": 485.137
+      "startSec": 482.617,
+      "endSec": 483.097
     },
     {
       "word": "37",
-      "startSec": 485.8,
-      "endSec": 486.015
+      "startSec": 483.767,
+      "endSec": 484.307
     },
     {
       "word": "people",
-      "startSec": 486.045,
-      "endSec": 486.485
+      "startSec": 484.307,
+      "endSec": 484.907
     },
     {
       "word": "died",
-      "startSec": 486.515,
-      "endSec": 486.865
+      "startSec": 484.907,
+      "endSec": 485.207
     },
     {
       "word": "at",
-      "startSec": 486.895,
-      "endSec": 487.155
+      "startSec": 485.207,
+      "endSec": 485.407
     },
     {
       "word": "Monoun.",
-      "startSec": 487.185,
-      "endSec": 487.67
+      "startSec": 485.407,
+      "endSec": 487.122
     },
     {
       "word": "1,746",
-      "startSec": 488.25,
-      "endSec": 488.645
+      "startSec": 487.122,
+      "endSec": 488.347
     },
     {
       "word": "at",
-      "startSec": 488.675,
-      "endSec": 488.935
+      "startSec": 488.347,
+      "endSec": 488.627
     },
     {
       "word": "Nyos.",
-      "startSec": 488.965,
-      "endSec": 489.36
+      "startSec": 488.627,
+      "endSec": 489.007
     },
     {
       "word": "Around",
-      "startSec": 489.94,
-      "endSec": 490.38
+      "startSec": 490.007,
+      "endSec": 490.487
     },
     {
       "word": "Lake",
-      "startSec": 490.41,
-      "endSec": 490.76
+      "startSec": 490.487,
+      "endSec": 490.787
     },
     {
       "word": "Kivu",
-      "startSec": 490.79,
-      "endSec": 491.14
+      "startSec": 490.787,
+      "endSec": 491.267
     },
     {
       "word": "live",
-      "startSec": 491.17,
-      "endSec": 491.52
+      "startSec": 491.547,
+      "endSec": 491.727
     },
     {
       "word": "about",
-      "startSec": 491.55,
-      "endSec": 491.945
+      "startSec": 491.727,
+      "endSec": 492.047
     },
     {
       "word": "two",
-      "startSec": 491.975,
-      "endSec": 492.28
+      "startSec": 492.047,
+      "endSec": 492.427
     },
     {
       "word": "million.",
-      "startSec": 492.31,
-      "endSec": 492.84
+      "startSec": 492.427,
+      "endSec": 492.687
     },
     {
       "word": "So,",
-      "startSec": 494.467,
-      "endSec": 494.772
+      "startSec": 493.6,
+      "endSec": 494.54
     },
     {
       "word": "is",
-      "startSec": 495.052,
-      "endSec": 495.312
+      "startSec": 494.76,
+      "endSec": 495.14
     },
     {
       "word": "it",
-      "startSec": 495.342,
-      "endSec": 495.602
+      "startSec": 495.14,
+      "endSec": 495.42
     },
     {
       "word": "about",
-      "startSec": 495.632,
-      "endSec": 496.027
+      "startSec": 495.42,
+      "endSec": 495.84
     },
     {
       "word": "to",
-      "startSec": 496.057,
-      "endSec": 496.317
+      "startSec": 495.84,
+      "endSec": 496.14
     },
     {
       "word": "explode?",
-      "startSec": 496.347,
-      "endSec": 496.877
+      "startSec": 496.14,
+      "endSec": 496.68
     },
     {
       "word": "The",
-      "startSec": 497.457,
-      "endSec": 497.762
+      "startSec": 497.38,
+      "endSec": 497.66
     },
     {
       "word": "evidence",
-      "startSec": 497.792,
-      "endSec": 498.322
+      "startSec": 497.66,
+      "endSec": 497.94
     },
     {
       "word": "says",
-      "startSec": 498.352,
-      "endSec": 498.702
+      "startSec": 497.94,
+      "endSec": 498.42
     },
     {
       "word": "no.",
-      "startSec": 498.732,
-      "endSec": 499.037
+      "startSec": 498.42,
+      "endSec": 499.1
     },
     {
       "word": "In",
-      "startSec": 499.617,
-      "endSec": 499.877
+      "startSec": 499.94,
+      "endSec": 500.02
     },
     {
       "word": "2020,",
-      "startSec": 499.907,
-      "endSec": 500.302
+      "startSec": 499.94,
+      "endSec": 500.82
     },
     {
       "word": "researchers",
-      "startSec": 500.582,
-      "endSec": 501.247
+      "startSec": 501.42,
+      "endSec": 501.72
     },
     {
       "word": "found",
-      "startSec": 501.277,
-      "endSec": 501.672
+      "startSec": 501.72,
+      "endSec": 502.26
     },
     {
       "word": "no",
-      "startSec": 501.702,
-      "endSec": 501.962
+      "startSec": 502.26,
+      "endSec": 502.68
     },
     {
       "word": "measurable",
-      "startSec": 501.992,
-      "endSec": 502.612
+      "startSec": 502.68,
+      "endSec": 503.08
     },
     {
       "word": "rise",
-      "startSec": 502.642,
-      "endSec": 502.992
+      "startSec": 503.08,
+      "endSec": 503.64
     },
     {
       "word": "in",
-      "startSec": 503.022,
-      "endSec": 503.282
+      "startSec": 503.64,
+      "endSec": 503.82
     },
     {
       "word": "the",
-      "startSec": 503.312,
-      "endSec": 503.617
+      "startSec": 503.82,
+      "endSec": 503.98
     },
     {
       "word": "gas.",
-      "startSec": 503.647,
-      "endSec": 503.997
+      "startSec": 503.98,
+      "endSec": 504.4
     },
     {
       "word": "Even",
-      "startSec": 504.577,
-      "endSec": 504.927
+      "startSec": 505.38,
+      "endSec": 505.72
     },
     {
       "word": "at",
-      "startSec": 504.957,
-      "endSec": 505.217
+      "startSec": 505.72,
+      "endSec": 505.94
     },
     {
       "word": "its",
-      "startSec": 505.247,
-      "endSec": 505.552
+      "startSec": 505.94,
+      "endSec": 506.2
     },
     {
       "word": "worst",
-      "startSec": 505.582,
-      "endSec": 505.977
+      "startSec": 506.2,
+      "endSec": 506.6
     },
     {
       "word": "depth,",
-      "startSec": 506.007,
-      "endSec": 506.447
+      "startSec": 506.6,
+      "endSec": 507.14
     },
     {
       "word": "the",
-      "startSec": 506.727,
-      "endSec": 507.032
+      "startSec": 507.68,
+      "endSec": 507.78
     },
     {
       "word": "lake",
-      "startSec": 507.062,
-      "endSec": 507.412
+      "startSec": 507.78,
+      "endSec": 507.98
     },
     {
       "word": "is",
-      "startSec": 507.442,
-      "endSec": 507.702
+      "startSec": 507.98,
+      "endSec": 508.28
     },
     {
       "word": "only",
-      "startSec": 507.732,
-      "endSec": 508.082
+      "startSec": 508.28,
+      "endSec": 508.5
     },
     {
       "word": "about",
-      "startSec": 508.112,
-      "endSec": 508.507
+      "startSec": 508.5,
+      "endSec": 508.9
     },
     {
       "word": "halfway",
-      "startSec": 508.537,
-      "endSec": 509.022
+      "startSec": 508.9,
+      "endSec": 509.42
     },
     {
       "word": "to",
-      "startSec": 509.052,
-      "endSec": 509.312
+      "startSec": 509.42,
+      "endSec": 509.7
     },
     {
       "word": "erupting",
-      "startSec": 509.342,
-      "endSec": 509.872
+      "startSec": 509.7,
+      "endSec": 510.16
     },
     {
       "word": "by",
-      "startSec": 509.902,
-      "endSec": 510.162
+      "startSec": 510.16,
+      "endSec": 510.36
     },
     {
       "word": "itself.",
-      "startSec": 510.192,
-      "endSec": 510.677
+      "startSec": 510.36,
+      "endSec": 510.92
     },
     {
       "word": "What",
-      "startSec": 511.257,
-      "endSec": 511.607
+      "startSec": 511.92,
+      "endSec": 512.14
     },
     {
       "word": "worries",
-      "startSec": 511.637,
-      "endSec": 512.122
+      "startSec": 512.14,
+      "endSec": 512.48
     },
     {
       "word": "them",
-      "startSec": 512.152,
-      "endSec": 512.502
+      "startSec": 512.48,
+      "endSec": 512.88
     },
     {
       "word": "is",
-      "startSec": 512.532,
-      "endSec": 512.792
+      "startSec": 512.88,
+      "endSec": 513.22
     },
     {
       "word": "a",
-      "startSec": 512.822,
-      "endSec": 513.037
+      "startSec": 513.22,
+      "endSec": 513.54
     },
     {
       "word": "violent",
-      "startSec": 513.067,
-      "endSec": 513.552
+      "startSec": 513.54,
+      "endSec": 513.74
     },
     {
       "word": "push",
-      "startSec": 513.582,
-      "endSec": 513.932
+      "startSec": 513.74,
+      "endSec": 514.16
     },
     {
       "word": "from",
-      "startSec": 513.962,
-      "endSec": 514.312
+      "startSec": 514.16,
+      "endSec": 514.38
     },
     {
       "word": "outside.",
-      "startSec": 514.342,
-      "endSec": 514.872
+      "startSec": 514.38,
+      "endSec": 514.98
     },
     {
       "word": "In",
-      "startSec": 515.452,
-      "endSec": 515.712
+      "startSec": 515.9,
+      "endSec": 516.18
     },
     {
       "word": "May",
-      "startSec": 515.742,
-      "endSec": 516.047
+      "startSec": 516.18,
+      "endSec": 516.52
     },
     {
       "word": "2021,",
-      "startSec": 516.077,
-      "endSec": 516.472
+      "startSec": 516.52,
+      "endSec": 517.28
     },
     {
       "word": "magma",
-      "startSec": 516.752,
-      "endSec": 517.147
+      "startSec": 518.16,
+      "endSec": 518.5
     },
     {
       "word": "from",
-      "startSec": 517.177,
-      "endSec": 517.527
+      "startSec": 518.5,
+      "endSec": 518.8
     },
     {
       "word": "the",
-      "startSec": 517.557,
-      "endSec": 517.862
+      "startSec": 518.8,
+      "endSec": 519.04
     },
     {
       "word": "volcano",
-      "startSec": 517.892,
-      "endSec": 518.377
+      "startSec": 519.04,
+      "endSec": 519.38
     },
     {
       "word": "Nyiragongo",
-      "startSec": 518.407,
-      "endSec": 519.027
+      "startSec": 519.38,
+      "endSec": 520.4
     },
     {
       "word": "ran",
-      "startSec": 519.057,
-      "endSec": 519.362
+      "startSec": 520.4,
+      "endSec": 521.06
     },
     {
       "word": "beneath",
-      "startSec": 519.392,
-      "endSec": 519.877
+      "startSec": 521.06,
+      "endSec": 521.5
     },
     {
       "word": "the",
-      "startSec": 519.907,
-      "endSec": 520.212
+      "startSec": 521.5,
+      "endSec": 521.82
     },
     {
       "word": "city",
-      "startSec": 520.242,
-      "endSec": 520.592
+      "startSec": 521.82,
+      "endSec": 521.94
     },
     {
       "word": "of",
-      "startSec": 520.622,
-      "endSec": 520.882
+      "startSec": 521.94,
+      "endSec": 522.14
     },
     {
       "word": "Goma,",
-      "startSec": 520.912,
-      "endSec": 521.307
+      "startSec": 522.14,
+      "endSec": 522.44
     },
     {
       "word": "and",
-      "startSec": 521.587,
-      "endSec": 521.892
+      "startSec": 522.44,
+      "endSec": 523.22
     },
     {
       "word": "stopped",
-      "startSec": 521.922,
-      "endSec": 522.407
+      "startSec": 523.22,
+      "endSec": 523.62
     },
     {
       "word": "under",
-      "startSec": 522.437,
-      "endSec": 522.832
+      "startSec": 523.62,
+      "endSec": 523.98
     },
     {
       "word": "the",
-      "startSec": 522.862,
-      "endSec": 523.167
+      "startSec": 523.98,
+      "endSec": 524.2
     },
     {
       "word": "lake.",
-      "startSec": 523.197,
-      "endSec": 523.592
+      "startSec": 524.2,
+      "endSec": 524.58
     },
     {
       "word": "That",
-      "startSec": 524.172,
-      "endSec": 524.522
+      "startSec": 525.46,
+      "endSec": 525.72
     },
     {
       "word": "time,",
-      "startSec": 524.552,
-      "endSec": 524.947
+      "startSec": 525.72,
+      "endSec": 526.18
     },
     {
       "word": "the",
-      "startSec": 525.227,
-      "endSec": 525.532
+      "startSec": 526.48,
+      "endSec": 526.68
     },
     {
       "word": "lake",
-      "startSec": 525.562,
-      "endSec": 525.912
+      "startSec": 526.68,
+      "endSec": 526.96
     },
     {
       "word": "held.",
-      "startSec": 525.942,
-      "endSec": 526.227
+      "startSec": 526.96,
+      "endSec": 527.35
     },
     {
       "word": "And",
-      "startSec": 526.9,
-      "endSec": 527.135
+      "startSec": 528.18,
+      "endSec": 528.5
     },
     {
       "word": "the",
-      "startSec": 527.165,
-      "endSec": 527.47
+      "startSec": 528.5,
+      "endSec": 528.7
     },
     {
       "word": "gas",
-      "startSec": 527.5,
-      "endSec": 527.805
+      "startSec": 528.7,
+      "endSec": 529.06
     },
     {
       "word": "can",
-      "startSec": 527.835,
-      "endSec": 528.14
+      "startSec": 529.06,
+      "endSec": 529.32
     },
     {
       "word": "be",
-      "startSec": 528.17,
-      "endSec": 528.43
+      "startSec": 529.32,
+      "endSec": 529.58
     },
     {
       "word": "used.",
-      "startSec": 528.46,
-      "endSec": 528.855
+      "startSec": 529.58,
+      "endSec": 529.98
     },
     {
       "word": "Since",
-      "startSec": 529.435,
-      "endSec": 529.83
+      "startSec": 531.04,
+      "endSec": 531.32
     },
     {
       "word": "2016,",
-      "startSec": 529.86,
-      "endSec": 530.255
+      "startSec": 531.32,
+      "endSec": 532.16
     },
     {
       "word": "a",
-      "startSec": 530.535,
-      "endSec": 530.75
+      "startSec": 532.92,
+      "endSec": 533.0
     },
     {
       "word": "floating",
-      "startSec": 530.78,
-      "endSec": 531.31
+      "startSec": 532.98,
+      "endSec": 533.22
     },
     {
       "word": "plant",
-      "startSec": 531.34,
-      "endSec": 531.735
+      "startSec": 533.22,
+      "endSec": 533.66
     },
     {
       "word": "called",
-      "startSec": 531.765,
-      "endSec": 532.205
+      "startSec": 533.66,
+      "endSec": 533.98
     },
     {
       "word": "KivuWatt",
-      "startSec": 532.235,
-      "endSec": 532.765
+      "startSec": 533.98,
+      "endSec": 534.72
     },
     {
       "word": "has",
-      "startSec": 532.795,
-      "endSec": 533.1
-    },
-    {
-      "word": "drawn",
-      "startSec": 533.13,
-      "endSec": 533.525
-    },
-    {
-      "word": "up",
-      "startSec": 533.555,
-      "endSec": 533.815
-    },
-    {
-      "word": "deep",
-      "startSec": 533.845,
-      "endSec": 534.195
-    },
-    {
-      "word": "water,",
-      "startSec": 534.225,
-      "endSec": 534.665
-    },
-    {
-      "word": "taken",
-      "startSec": 534.945,
+      "startSec": 534.72,
       "endSec": 535.34
     },
     {
+      "word": "drawn",
+      "startSec": 535.34,
+      "endSec": 535.64
+    },
+    {
+      "word": "up",
+      "startSec": 535.64,
+      "endSec": 535.9
+    },
+    {
+      "word": "deep",
+      "startSec": 535.9,
+      "endSec": 536.18
+    },
+    {
+      "word": "water,",
+      "startSec": 536.18,
+      "endSec": 536.64
+    },
+    {
+      "word": "taken",
+      "startSec": 537.16,
+      "endSec": 537.26
+    },
+    {
       "word": "out",
-      "startSec": 535.37,
-      "endSec": 535.675
+      "startSec": 537.26,
+      "endSec": 537.52
     },
     {
       "word": "the",
-      "startSec": 535.705,
-      "endSec": 536.01
+      "startSec": 537.52,
+      "endSec": 537.74
     },
     {
       "word": "methane,",
-      "startSec": 536.04,
-      "endSec": 536.57
+      "startSec": 537.74,
+      "endSec": 538.08
     },
     {
       "word": "and",
-      "startSec": 536.85,
-      "endSec": 537.155
+      "startSec": 538.08,
+      "endSec": 538.7
     },
     {
       "word": "burned",
-      "startSec": 537.185,
-      "endSec": 537.625
+      "startSec": 538.7,
+      "endSec": 538.84
     },
     {
       "word": "it",
-      "startSec": 537.655,
-      "endSec": 537.915
+      "startSec": 538.84,
+      "endSec": 539.08
     },
     {
       "word": "for",
-      "startSec": 537.945,
-      "endSec": 538.25
+      "startSec": 539.08,
+      "endSec": 539.26
     },
     {
       "word": "electricity.",
-      "startSec": 538.28,
-      "endSec": 538.99
+      "startSec": 539.26,
+      "endSec": 539.82
     },
     {
       "word": "A",
-      "startSec": 539.57,
-      "endSec": 539.785
+      "startSec": 540.98,
+      "endSec": 541.12
     },
     {
       "word": "monitoring",
-      "startSec": 539.815,
-      "endSec": 540.435
+      "startSec": 541.12,
+      "endSec": 541.38
     },
     {
       "word": "programme",
-      "startSec": 540.465,
-      "endSec": 541.04
+      "startSec": 541.38,
+      "endSec": 542.06
     },
     {
       "word": "keeps",
-      "startSec": 541.07,
-      "endSec": 541.465
+      "startSec": 542.06,
+      "endSec": 542.6
     },
     {
       "word": "measuring",
-      "startSec": 541.495,
-      "endSec": 542.07
+      "startSec": 542.6,
+      "endSec": 543.06
     },
     {
       "word": "what",
-      "startSec": 542.1,
-      "endSec": 542.45
+      "startSec": 543.06,
+      "endSec": 543.62
     },
     {
       "word": "lies",
-      "startSec": 542.48,
-      "endSec": 542.83
+      "startSec": 543.62,
+      "endSec": 543.92
     },
     {
       "word": "below.",
-      "startSec": 542.86,
-      "endSec": 543.3
+      "startSec": 543.92,
+      "endSec": 544.28
     },
     {
       "word": "On",
-      "startSec": 545.9,
-      "endSec": 546.16
+      "startSec": 546.333,
+      "endSec": 546.853
     },
     {
       "word": "that",
-      "startSec": 546.19,
-      "endSec": 546.54
+      "startSec": 546.853,
+      "endSec": 547.113
     },
     {
       "word": "Friday",
-      "startSec": 546.57,
-      "endSec": 547.01
+      "startSec": 547.113,
+      "endSec": 547.553
     },
     {
       "word": "in",
-      "startSec": 547.04,
-      "endSec": 547.3
+      "startSec": 547.913,
+      "endSec": 547.993
     },
     {
       "word": "1986,",
-      "startSec": 547.33,
-      "endSec": 547.725
+      "startSec": 547.953,
+      "endSec": 548.813
     },
     {
       "word": "Joseph",
-      "startSec": 548.005,
-      "endSec": 548.445
+      "startSec": 549.713,
+      "endSec": 549.973
     },
     {
       "word": "Nkwain",
-      "startSec": 548.475,
-      "endSec": 548.915
+      "startSec": 549.973,
+      "endSec": 550.653
     },
     {
       "word": "got",
-      "startSec": 548.945,
-      "endSec": 549.25
+      "startSec": 550.653,
+      "endSec": 551.073
     },
     {
       "word": "on",
-      "startSec": 549.28,
-      "endSec": 549.54
+      "startSec": 551.073,
+      "endSec": 551.233
     },
     {
       "word": "his",
-      "startSec": 549.57,
-      "endSec": 549.875
+      "startSec": 551.233,
+      "endSec": 551.633
     },
     {
       "word": "motorcycle,",
-      "startSec": 549.905,
-      "endSec": 550.57
+      "startSec": 551.633,
+      "endSec": 551.953
     },
     {
       "word": "and",
-      "startSec": 550.85,
-      "endSec": 551.155
+      "startSec": 551.953,
+      "endSec": 552.653
     },
     {
       "word": "rode",
-      "startSec": 551.185,
-      "endSec": 551.535
+      "startSec": 552.653,
+      "endSec": 552.833
     },
     {
       "word": "out",
-      "startSec": 551.565,
-      "endSec": 551.87
+      "startSec": 552.833,
+      "endSec": 553.193
     },
     {
       "word": "through",
-      "startSec": 551.9,
-      "endSec": 552.385
+      "startSec": 553.193,
+      "endSec": 553.393
     },
     {
       "word": "Nyos.",
-      "startSec": 552.415,
-      "endSec": 552.81
+      "startSec": 553.393,
+      "endSec": 553.853
     },
     {
       "word": "He",
-      "startSec": 553.39,
-      "endSec": 553.65
+      "startSec": 554.633,
+      "endSec": 554.793
     },
     {
       "word": "said",
-      "startSec": 553.68,
-      "endSec": 554.03
+      "startSec": 554.793,
+      "endSec": 555.013
     },
     {
       "word": "he",
-      "startSec": 554.06,
-      "endSec": 554.32
+      "startSec": 555.013,
+      "endSec": 555.133
     },
     {
       "word": "didn't",
-      "startSec": 554.35,
-      "endSec": 554.79
+      "startSec": 555.133,
+      "endSec": 555.433
     },
     {
       "word": "see",
-      "startSec": 554.82,
-      "endSec": 555.125
+      "startSec": 555.433,
+      "endSec": 555.653
     },
     {
       "word": "any",
-      "startSec": 555.155,
-      "endSec": 555.46
+      "startSec": 555.653,
+      "endSec": 555.953
     },
     {
       "word": "sign",
-      "startSec": 555.49,
-      "endSec": 555.84
+      "startSec": 555.953,
+      "endSec": 556.393
     },
     {
       "word": "of",
-      "startSec": 555.87,
-      "endSec": 556.13
+      "startSec": 556.393,
+      "endSec": 556.693
     },
     {
       "word": "any",
-      "startSec": 556.16,
-      "endSec": 556.465
+      "startSec": 556.693,
+      "endSec": 556.953
     },
     {
       "word": "living",
-      "startSec": 556.495,
-      "endSec": 556.935
+      "startSec": 556.953,
+      "endSec": 557.193
     },
     {
       "word": "thing.",
-      "startSec": 556.965,
-      "endSec": 557.27
+      "startSec": 557.193,
+      "endSec": 557.623
     },
     {
       "word": "It",
-      "startSec": 558.5,
-      "endSec": 558.715
+      "startSec": 558.923,
+      "endSec": 559.103
     },
     {
       "word": "would",
-      "startSec": 558.745,
-      "endSec": 559.14
+      "startSec": 559.103,
+      "endSec": 559.363
     },
     {
       "word": "be",
-      "startSec": 559.17,
-      "endSec": 559.43
+      "startSec": 559.363,
+      "endSec": 559.663
     },
     {
       "word": "easy",
-      "startSec": 559.46,
-      "endSec": 559.81
+      "startSec": 559.663,
+      "endSec": 559.903
     },
     {
       "word": "to",
-      "startSec": 559.84,
-      "endSec": 560.1
+      "startSec": 559.903,
+      "endSec": 560.163
     },
     {
       "word": "say",
-      "startSec": 560.13,
-      "endSec": 560.435
+      "startSec": 560.163,
+      "endSec": 560.583
     },
     {
       "word": "the",
-      "startSec": 560.465,
-      "endSec": 560.77
+      "startSec": 560.583,
+      "endSec": 560.863
     },
     {
       "word": "lake",
-      "startSec": 560.8,
-      "endSec": 561.15
+      "startSec": 560.863,
+      "endSec": 561.103
     },
     {
       "word": "gave",
-      "startSec": 561.18,
-      "endSec": 561.53
+      "startSec": 561.103,
+      "endSec": 561.483
     },
     {
       "word": "no",
-      "startSec": 561.56,
-      "endSec": 561.82
+      "startSec": 561.483,
+      "endSec": 561.803
     },
     {
       "word": "warning.",
-      "startSec": 561.85,
-      "endSec": 562.38
+      "startSec": 561.803,
+      "endSec": 562.143
     },
     {
       "word": "But",
-      "startSec": 562.96,
-      "endSec": 563.265
+      "startSec": 562.783,
+      "endSec": 562.963
     },
     {
       "word": "there",
-      "startSec": 563.295,
-      "endSec": 563.69
+      "startSec": 562.963,
+      "endSec": 563.223
     },
     {
       "word": "had",
-      "startSec": 563.72,
-      "endSec": 564.025
+      "startSec": 563.223,
+      "endSec": 563.443
     },
     {
       "word": "been",
-      "startSec": 564.055,
-      "endSec": 564.405
+      "startSec": 563.443,
+      "endSec": 563.683
     },
     {
       "word": "one.",
-      "startSec": 564.435,
-      "endSec": 564.785
+      "startSec": 563.683,
+      "endSec": 564.023
     },
     {
       "word": "It",
-      "startSec": 565.365,
-      "endSec": 565.625
+      "startSec": 564.603,
+      "endSec": 564.763
     },
     {
       "word": "came",
-      "startSec": 565.655,
-      "endSec": 566.005
+      "startSec": 564.763,
+      "endSec": 565.103
     },
     {
       "word": "two",
-      "startSec": 566.035,
-      "endSec": 566.34
+      "startSec": 565.103,
+      "endSec": 565.443
     },
     {
       "word": "years",
-      "startSec": 566.37,
-      "endSec": 566.765
+      "startSec": 565.443,
+      "endSec": 565.723
     },
     {
       "word": "early,",
-      "startSec": 566.795,
-      "endSec": 567.235
+      "startSec": 565.723,
+      "endSec": 566.163
     },
     {
       "word": "from",
-      "startSec": 567.515,
-      "endSec": 567.865
+      "startSec": 566.163,
+      "endSec": 566.783
     },
     {
       "word": "another",
-      "startSec": 567.895,
-      "endSec": 568.38
+      "startSec": 566.783,
+      "endSec": 567.083
     },
     {
       "word": "lake,",
-      "startSec": 568.41,
-      "endSec": 568.805
+      "startSec": 567.083,
+      "endSec": 567.483
     },
     {
       "word": "on",
-      "startSec": 569.085,
-      "endSec": 569.345
+      "startSec": 567.483,
+      "endSec": 567.903
     },
     {
       "word": "another",
-      "startSec": 569.375,
-      "endSec": 569.86
+      "startSec": 567.903,
+      "endSec": 568.203
     },
     {
       "word": "road.",
-      "startSec": 569.89,
-      "endSec": 570.285
+      "startSec": 568.203,
+      "endSec": 568.743
     },
     {
       "word": "Somebody",
-      "startSec": 570.865,
-      "endSec": 571.395
+      "startSec": 569.463,
+      "endSec": 569.803
     },
     {
       "word": "understood",
-      "startSec": 571.425,
-      "endSec": 572.045
+      "startSec": 569.803,
+      "endSec": 570.363
     },
     {
       "word": "it.",
-      "startSec": 572.075,
-      "endSec": 572.38
+      "startSec": 570.363,
+      "endSec": 571.043
     },
     {
       "word": "Somebody",
-      "startSec": 572.96,
-      "endSec": 573.49
+      "startSec": 571.403,
+      "endSec": 571.643
     },
     {
       "word": "wrote",
-      "startSec": 573.52,
-      "endSec": 573.915
+      "startSec": 571.643,
+      "endSec": 571.963
     },
     {
       "word": "it",
-      "startSec": 573.945,
-      "endSec": 574.205
+      "startSec": 571.963,
+      "endSec": 572.163
     },
     {
       "word": "down.",
-      "startSec": 574.235,
-      "endSec": 574.63
+      "startSec": 572.163,
+      "endSec": 572.603
     },
     {
       "word": "It",
-      "startSec": 575.21,
-      "endSec": 575.47
+      "startSec": 573.183,
+      "endSec": 573.523
     },
     {
       "word": "just",
-      "startSec": 575.5,
-      "endSec": 575.85
+      "startSec": 573.523,
+      "endSec": 573.823
     },
     {
       "word": "did",
-      "startSec": 575.88,
-      "endSec": 576.185
+      "startSec": 573.823,
+      "endSec": 573.983
     },
     {
       "word": "not",
-      "startSec": 576.215,
-      "endSec": 576.52
+      "startSec": 573.983,
+      "endSec": 574.223
     },
     {
       "word": "reach",
-      "startSec": 576.55,
-      "endSec": 576.945
+      "startSec": 574.223,
+      "endSec": 574.523
     },
     {
       "word": "this",
-      "startSec": 576.975,
-      "endSec": 577.325
+      "startSec": 574.523,
+      "endSec": 574.783
     },
     {
       "word": "valley",
-      "startSec": 577.355,
-      "endSec": 577.795
+      "startSec": 574.783,
+      "endSec": 575.103
     },
     {
       "word": "in",
-      "startSec": 577.825,
-      "endSec": 578.085
+      "startSec": 575.103,
+      "endSec": 575.323
     },
     {
       "word": "time.",
-      "startSec": 578.115,
-      "endSec": 578.51
+      "startSec": 575.323,
+      "endSec": 576.403
     },
     {
       "word": "At",
-      "startSec": 579.09,
-      "endSec": 579.35
+      "startSec": 576.943,
+      "endSec": 577.023
     },
     {
       "word": "Lake",
-      "startSec": 579.38,
-      "endSec": 579.73
+      "startSec": 576.983,
+      "endSec": 577.283
     },
     {
       "word": "Kivu,",
-      "startSec": 579.76,
-      "endSec": 580.155
+      "startSec": 577.283,
+      "endSec": 578.003
     },
     {
       "word": "somebody",
-      "startSec": 580.435,
-      "endSec": 580.965
+      "startSec": 578.343,
+      "endSec": 578.723
     },
     {
       "word": "is",
-      "startSec": 580.995,
-      "endSec": 581.255
+      "startSec": 578.723,
+      "endSec": 579.303
     },
     {
       "word": "listening.",
-      "startSec": 581.285,
-      "endSec": 581.905
+      "startSec": 579.303,
+      "endSec": 579.623
     }
   ],
   "speechIntervals": [
@@ -7015,79 +7015,79 @@
     ],
     [
       256.133,
-      264.243
+      267.083
     ],
     [
-      264.9,
-      284.79
+      267.733,
+      284.363
     ],
     [
-      290.8,
-      309.36
+      290.367,
+      308.927
     ],
     [
-      310.033,
-      324.413
+      309.6,
+      323.98
     ],
     [
-      325.067,
-      339.727
+      324.633,
+      339.293
     ],
     [
-      340.4,
-      356.64
+      339.967,
+      356.207
     ],
     [
-      357.3,
-      375.03
+      356.867,
+      374.597
     ],
     [
-      375.7,
-      383.8
+      375.267,
+      383.367
     ],
     [
-      389.8,
-      410.48
+      389.367,
+      410.047
     ],
     [
-      411.133,
-      425.663
+      410.7,
+      425.23
     ],
     [
-      426.333,
-      443.103
+      425.9,
+      442.67
     ],
     [
-      443.767,
-      453.497
+      443.333,
+      453.063
     ],
     [
-      459.5,
-      472.79
+      459.067,
+      471.007
     ],
     [
-      473.467,
-      485.137
+      471.667,
+      483.097
     ],
     [
-      485.8,
-      493.71
+      483.767,
+      492.937
     ],
     [
-      494.367,
-      526.227
+      493.6,
+      527.35
     ],
     [
-      526.9,
-      544.18
+      528.0,
+      544.72
     ],
     [
-      545.8,
-      557.27
+      546.333,
+      557.623
     ],
     [
-      558.5,
-      582.78
+      558.833,
+      580.093
     ]
   ],
   "voiceoverSrc": "audio/lake-nyos-exploding-lakes-doc-voiceover.wav",
