@@ -108,6 +108,7 @@ varying vec4 vI;
 varying float vRim;
 varying float vNeck;
 varying float vAge;
+varying float vHigh;
 void main() {
   float age = max(0.0, uAge - aInfo.w * uSpan);
   vec3 p = lift(position) + aNormal * age * 0.10;
@@ -128,13 +129,15 @@ void main() {
   vNeck = smoothstep(uNeck, uNeck + 0.20, position.y);
   vAge = age;
   gl_Position = projectionMatrix * viewMatrix * wp;
+  vHigh = gl_Position.y / max(gl_Position.w, 0.05);
 }`;
 export const RIBBON_FRAG = /* glsl */ `
-uniform float uTime, uGain, uCore, uFlow, uCold, uHead, uCut;
+uniform float uTime, uGain, uCore, uFlow, uCold, uHead, uCut, uFoot;
 varying vec4 vI;
 varying float vRim;
 varying float vNeck;
 varying float vAge;
+varying float vHigh;
 ${GOLD}
 void main() {
   float across = 1.0 - abs(vI.x);
@@ -144,6 +147,8 @@ void main() {
   a *= smoothstep(uHead, uHead - 0.05, vI.y) * (1.0 + 2.5 * exp(-pow((vI.y - uHead + 0.03) * 22.0, 2.0)));
   float shard = fract(sin(floor(vI.y * 15.0) * 12.99 + vI.z * 78.23) * 43758.5453);
   a *= smoothstep(uCut - 0.12, uCut, shard + 0.001);
+  // Ease off behind the captions
+  a *= mix(1.0, 0.07 + 0.93 * smoothstep(-0.70, -0.46, vHigh), uFoot);
   vec3 c = mix(gold(a * 0.9 + 0.12), vec3(0.09, 0.22, 0.55), uCold);
   gl_FragColor = vec4(c * a * uGain, 1.0);
 }`;

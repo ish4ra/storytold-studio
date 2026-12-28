@@ -44,7 +44,7 @@ export const DogLight: React.FC<DogLightProps> = ({
   const place = { position, rotation: [pitch, yaw, tilt] as Vec3, scale };
   const uNeck = part === 'head' ? 0.60 : -9;
   const dust = { uSize: size * scale, uAge: age, uSpan: span, uRim: rim, uCore: core, uLift: lift, uBrow: brow, uNeck };
-  const lines = { uWidth: 0.0021 * scale, uAge: age, uSpan: span, uCore: core * 0.9, uFlow: 0.35, uCold: 0, uHead: 1.2, uCut: 0, uBrow: brow, uNeck };
+  const lines = { uWidth: 0.0021 * scale, uAge: age, uSpan: span, uCore: core * 0.9, uFlow: 0.35, uCold: 0, uHead: 1.2, uCut: 0, uFoot: 0, uBrow: brow, uNeck };
   const drawn = useMemo(() => (part === 'head' ? ribbons(getFace().face) : null), [part]);
   if (gain <= 0.001) return null;
   return (

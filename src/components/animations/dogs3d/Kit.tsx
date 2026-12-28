@@ -42,17 +42,19 @@ export interface LinesProps {
   /** 0..1 how much of the ribbon has fractured away */
   cut?: number;
   cold?: number;
+  /** 1 = fade out behind the caption band */
+  foot?: number;
   hidden?: boolean;
   position?: Vec3;
   rotation?: Vec3;
   scale?: number;
 }
-export const Lines: React.FC<LinesProps> = ({ strands, gain, width = 0.004, core = 0.8, age = 0, span = 1, flow = 0.5, head = 1.2, cut = 0, cold = 0, hidden = true, ...place }) => {
+export const Lines: React.FC<LinesProps> = ({ strands, gain, width = 0.004, core = 0.8, age = 0, span = 1, flow = 0.5, head = 1.2, cut = 0, cold = 0, foot = 0, hidden = true, ...place }) => {
   const geo = useMemo(() => ribbons(strands), [strands]);
   if (gain <= 0.001) return null;
   return (
     <Prim geo={geo} vert={RIBBON_VERT} frag={RIBBON_FRAG} blend="add" double hidden={hidden} {...place}
-      u={{ uWidth: width, uAge: age, uSpan: span, uCore: core, uFlow: flow, uCold: cold, uHead: head, uCut: cut, uGain: gain, uMirror: 0, uBrow: 0, uNeck: -9 }} />
+      u={{ uWidth: width, uAge: age, uSpan: span, uCore: core, uFlow: flow, uCold: cold, uHead: head, uCut: cut, uGain: gain, uMirror: 0, uBrow: 0, uNeck: -9, uFoot: foot }} />
   );
 };
 

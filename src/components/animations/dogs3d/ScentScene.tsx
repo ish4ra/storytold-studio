@@ -31,14 +31,15 @@ function build() {
   crate(0.72, 0.10, 0.0, 0.0);
   crate(-0.92, 0.35, 0.15, 0.30); crate(-0.60, 0.12, 0.11, 0.20); crate(1.05, -1.15, 0.17, 0.34); crate(0.25, -1.45, 0.10, 0.17); crate(-1.10, -2.75, 0.16, 0.30); crate(-0.62, -2.95, 0.12, 0.20); crate(1.05, 1.75, 0.18, 0.34);
   const curve = new THREE.CatmullRomCurve3([[0.55, 0.26, 3.6], [0.10, 0.30, 2.2], ...WALLS.flatMap(([z, x]) => [[x, 0.30, z + 0.10], [x, 0.30, z - 0.10]]), [0.24, 0.30, -3.95], GOAL].map(([x, y, z]) => new THREE.Vector3(x, y, z)), false, 'centripetal');
+  curve.arcLengthDivisions = 1600;
   const rnd = mulberry(9), strands: Strand[] = [];
   for (let i = 0; i < 58; i++) {
     const a0 = rnd() * 6.283, r0 = 0.03 + 0.13 * Math.sqrt(rnd()), turns = 1.5 + rnd() * 3.5, pts: Vec3[] = [], nrm: Vec3[] = [];
-    for (let j = 0; j <= 150; j++) {
-      const u = j / 150, p = curve.getPointAt(u);
+    for (let j = 0; j <= 280; j++) {
+      const u = j / 280, p = curve.getPointAt(u);
       // Tight where it slips through an opening, loose in the open rooms, gathered at the goal
       const near = Math.min(...WALLS.map(([z]) => Math.abs(p.z - z)));
-      const r = r0 * (0.55 + 0.75 * Math.min(1, near / 0.6)) * (1 - 0.85 * Math.pow(u, 14)), a = a0 + u * turns * 6.283;
+      const r = r0 * (0.55 + 0.75 * (1 - Math.exp(-Math.pow(near / 0.34, 2)))) * (1 - 0.85 * Math.pow(u, 14)), a = a0 + u * turns * 6.283;
       pts.push([p.x + Math.cos(a) * r, Math.max(0.02, p.y + Math.sin(a) * r * 0.8), p.z + 0.25 * Math.sin(a * 0.7) * r]);
       nrm.push([Math.cos(a), Math.sin(a), 0]);
     }
@@ -82,7 +83,7 @@ export const Dogs3DScentLifeline: React.FC<SceneProps> = ({ sceneFrames }) => {
     <DogsStage camera={camera} bloom={0.8} vignette={0.5} floor={0.8}>
       <Prim geo={g.floor} vert={MODEL_VERT} frag={MAZE_FRAG} u={{ ...u, uIsFloor: 1 }} />
       <Prim geo={g.model} vert={MODEL_VERT} frag={MAZE_FRAG} u={{ ...u, uIsFloor: 0 }} />
-      <Lines strands={g.strands} width={0.0048} core={0.75} flow={0.9} head={head} cut={cut * 1.14} cold={0} gain={0.85 * (1 - range(t, lose + 1.2, lose + 2.1))} />
+      <Lines strands={g.strands} width={0.0048} core={0.75} flow={0.9} head={head} cut={cut * 1.14} cold={0} foot={1} gain={0.85 * (1 - range(t, lose + 1.2, lose + 2.1))} />
       {/* Scent molecules riding the trail; when it breaks they lose their way */}
       <Dots n={1500} each={(i, put) => {
         const free = Math.max(0, t - lose - 1.2 * hash(i, 5)), u0 = (hash(i, 1) + t * (0.085 + 0.05 * hash(i, 2)) - free * 0.04) % 1;
