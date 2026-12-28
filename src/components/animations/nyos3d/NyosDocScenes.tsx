@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
+import { AbsoluteFill, useVideoConfig } from 'remotion';
 import { useSpoken } from '../../../documentary';
 import { orbit } from '../brain3d/Brain3DStage';
 import type { CameraState, Vec3 } from '../brain3d/Brain3DStage';
@@ -330,9 +330,9 @@ export const DocUntouched: React.FC<NyosSceneProps> = ({ sceneFrames }) => {
   const at = useSpoken();
   const cut = at('but', 11.9, -0.35);
   if (t < cut) {
-    const p = glide(t, cut), target = mix3([-3.4, 2.1, -6.5], [-3.6, 2.2, -9.5], p);
+    const p = glide(t, cut), target = mix3([-3.4, 2.0, -7.5], [-3.8, 2.1, -10.5], p);
     return (
-      <Shot camera={{ target, position: mix3([5.2, 3.6, 3.4], [3.2, 3.2, -1.4], p), fov: 34 }} look={blend(DAWN, STARK, 0.55)} set={SUBUM} exposure={1.05} vignette={0.44} bloom={0.32}>
+      <Shot camera={{ target, position: mix3([3.3, 3.3, -1.7], [2.2, 3.0, -4.6], p), fov: 36 }} look={blend(DAWN, STARK, 0.55)} set={SUBUM} exposure={1.05} vignette={0.44} bloom={0.32}>
         <SetModel set={SUBUM} state={{ ...VILLAGE, front: 120, thick: 0.2, dense: 0.35, gasSpeed: 0.02 }} />
       </Shot>
     );
@@ -577,6 +577,73 @@ export const NyosKivuGas: React.FC<NyosSceneProps> = ({ sceneFrames }) => {
       </Shot>
       <MapLabel at={xy([-2.2, y - 1.2, 0.05])} text="Carbon dioxide" note="300 cubic kilometres" on={ease(co2 - 0.3, co2 + 0.7, t)} rise={mix(190, 210, p)} />
       <MapLabel at={xy([6.0, y - 1.7, 0.05])} text="Methane" note="60 cubic kilometres" on={ease(ch4 - 0.3, ch4 + 0.7, t)} rise={mix(230, 250, p)} tone={METHANE} />
+    </AbsoluteFill>
+  );
+};
+
+/** From the crater of Nyiragongo, under Goma, to where the 2021 intrusion stopped below the lake */
+const DIKE: Vec3[] = [[KIVU_PLACES.nyiragongo[0], 0, KIVU_PLACES.nyiragongo[1]], [9.5, 0, -11.6], [KIVU_PLACES.goma[0] + 0.1, 0, KIVU_PLACES.goma[1]], [7.9, 0, -3.4]];
+const dikeAt = (u: number): Vec3 => {
+  const k = clamp01(u) * (DIKE.length - 1), i = Math.min(DIKE.length - 2, Math.floor(k)), [x, , z] = mix3(DIKE[i], DIKE[i + 1], k - i);
+  return [x + 0.12 * Math.sin(z * 1.9), Math.max(WATER_Y, groundOf(KIVU, x, z)) + 0.04, z];
+};
+/** Is it about to explode? A gauge that stops halfway, then the push from outside that worries people */
+export const NyosKivuRisk: React.FC<NyosSceneProps> = ({ sceneFrames }) => {
+  const { t, dur } = useClock(sceneFrames);
+  const { width: w, height: h } = useVideoConfig();
+  const at = useSpoken();
+  const cut = at('what', 18.3, -0.25);
+  const night = t >= cut, u = t - cut, y = mix(KIVU_BED, WATER_Y, 0.46);
+  const p = night ? glide(u, dur - cut) : glide(t, cut);
+  const target: Vec3 = night ? mix3([9.0, 2.6, -11.6], [8.6, 2.6, -12.0], p) : mix3([4.6, -1.0, 0], [6.0, -1.9, 0], p);
+  const camera: CameraState = night
+    ? { target, position: mix3([-3.0, 13.5, 14.5], [4.6, 17.5, 13.5], p), fov: 38 }
+    : { target, position: orbit(target, mix(31, 25, p), mix(-0.26, 0.10, p), mix(0.20, 0.11, p)), fov: 36 };
+  const xy = useProject(camera);
+  if (!night) {
+    const say = at('measurable', 9.1), half = at('halfway', 15.3), no = at('no', 4.8);
+    const gx = w * (w > h ? 0.745 : 0.64), top = h * 0.265, bottom = h * 0.74, frame = ease(no - 0.6, no + 0.8, t), fill = 0.5 * ease(at('worst', 12.6, -0.3), half + 0.4, t);
+    const Y = (k: number) => mix(bottom, top, k);
+    const note = (yy: number, on: number, title: string, sub: string, tone: string) => (
+      <div style={{ position: 'absolute', left: gx + 44, top: yy - 22, opacity: on, whiteSpace: 'nowrap', fontFamily: '"Inter", "Helvetica Neue", sans-serif', color: '#F1EADD', textShadow: '0 0 3px rgba(12,10,9,1), 0 1px 5px rgba(12,10,9,1), 0 0 16px rgba(12,10,9,0.95)' }}>
+        <div style={{ fontWeight: 600, fontSize: 34, lineHeight: 1.1, color: tone }}>{title}</div>
+        <div style={{ fontWeight: 500, fontSize: 26, lineHeight: 1.35 }}>{sub}</div>
+      </div>
+    );
+    return (
+      <AbsoluteFill>
+        <Shot camera={camera} look={SECTION} cut set={KIVU} exposure={1.10} vignette={0.44} bloom={0.45}>
+          <SetModel set={KIVU} cut state={{ ...RIFT, line: 1.1, layer: { y, co2: 0.95, methane: 0.75, bed: KIVU_BED } }} />
+        </Shot>
+        <MapLabel at={xy([-1.6, y - 1.3, 0.05])} text="No measurable rise" note="45 years of data" on={ease(say - 0.3, say + 0.7, t)} rise={210} />
+        <Drawn d={`M ${gx},${bottom} L ${gx},${top}`} draw={frame} width={3} opacity={0.75} />
+        <Drawn d={`M ${gx - 26},${bottom} L ${gx + 26},${bottom}`} draw={frame} width={3} />
+        <Drawn d={`M ${gx - 34},${top} L ${gx + 34},${top}`} draw={ease(no, no + 0.8, t)} width={7} tone="#EF4444" />
+        <Drawn d={`M ${gx},${bottom} L ${gx},${Y(Math.max(fill, 0.001))}`} draw={fill > 0 ? 1 : 0} width={15} tone={METHANE} />
+        {note(top, ease(no + 0.2, no + 1.1, t), 'The lake erupts', 'by itself', '#F87171')}
+        {note(Y(fill), ease(half - 0.6, half + 0.4, t), 'Kivu today', 'at its worst depth', METHANE)}
+      </AbsoluteFill>
+    );
+  }
+  const magma = at('magma', 24.6), ran = at('ran', 26.8), goma = at('goma', 28.5), stop = at('stopped', 29.6);
+  const run = 0.66 * ease(ran - 0.3, goma + 0.3, t) + 0.34 * ease(goma - 0.1, stop + 1.5, t);
+  const crater = 0.35 * smooth(0, 1.6, u) + 0.65 * smooth(at('violent', 19.9, -0.4), magma + 0.4, t), flick = 0.92 + 0.08 * Math.sin(t * 5.1) * Math.sin(t * 2.3 + 1);
+  const lamps: Lamp[] = [...SHORE_LIGHTS()], N = 170;
+  for (let i = 0; i <= N * run && run > 0.002; i++) {
+    const q = i / N, head = smooth(0.12, 0, run - q) * (1 - 0.6 * ease(stop + 1.2, dur, t));
+    lamps.push({ p: dikeAt(q), pool: 0.40 + 0.45 * head, size: 0.085 + 0.07 * head, power: (0.36 + 0.4 * head) * flick, c: [6, 0.75 + 0.9 * head, 0.12] });
+  }
+  const c = dikeAt(0);
+  lamps.push({ p: [c[0], c[1] + 0.25, c[2]], pool: 1.7, size: 0.34, power: crater * flick, c: [6, 1.0, 0.18] });
+  const [gX, gZ] = KIVU_PLACES.goma;
+  return (
+    <AbsoluteFill>
+      <Shot camera={camera} look={NIGHT} set={KIVU} exposure={1.7} vignette={0.44} bloom={0.6}>
+        <SetModel set={KIVU} state={{ ...RIFT, low: '#2B2724', high: '#8A8177', line: 0.9 }} />
+        <Lamps cap={420} lamps={lamps} />
+      </Shot>
+      <MapLabel at={xy([c[0], c[1] + 0.3, c[2]])} text="Nyiragongo" note="Erupted May 2021" on={ease(magma - 0.3, magma + 0.6, t)} rise={64} />
+      <MapLabel at={xy([gX + 0.9, groundOf(KIVU, gX + 0.9, gZ - 0.5) + 0.05, gZ - 0.5])} text="Goma" note="Magma passes underneath" on={ease(goma - 0.6, goma + 0.3, t)} rise={120} />
     </AbsoluteFill>
   );
 };

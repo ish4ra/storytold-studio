@@ -222,6 +222,7 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'nyos3d-doc-third-lake': NyosDoc.DocThirdLake,
   'nyos3d-kivu-scale': NyosDoc.NyosKivuScale,
   'nyos3d-kivu-gas': NyosDoc.NyosKivuGas,
+  'nyos3d-kivu-risk': NyosDoc.NyosKivuRisk,
   'nyos3d-kivu-watt': NyosDoc.NyosKivuWatt,
   'nyos3d-doc-closing-road': NyosDoc.DocClosingRoad,
   'nyos3d-doc-closing-lake': NyosDoc.DocClosingLake,

@@ -713,22 +713,9 @@
     },
     {
       "id": "kivu-risk",
-      "type": "split-reveal",
-      "headline": "Is Kivu about to explode?",
-      "leftTag": "What the measurements say",
-      "leftTitle": "The gas is stable",
-      "leftPoints": [
-        "No measurable rise in 45 years of data",
-        "Gas pressure peaks at about half of saturation"
-      ],
-      "leftAccent": "amber",
-      "rightTag": "What scientists still watch",
-      "rightTitle": "A violent push",
-      "rightPoints": [
-        "Active volcanoes and earthquakes nearby",
-        "Magma stopped beneath the lake in May 2021"
-      ],
-      "rightAccent": "crimson",
+      "type": "animated-scene",
+      "animationId": "nyos3d-kivu-risk",
+      "locationTag": "Lake Kivu  •  Gas pressure",
       "voiceTake": "risk",
       "narration": "So, is it about to explode? The evidence says no. In 2020, researchers found no measurable rise in the gas. Even at its worst depth, the lake is only about halfway to erupting by itself. What worries them is a violent push from outside. In May 2021, magma from the volcano Nyiragongo ran beneath the city of Goma, and stopped under the lake. That time, the lake held.",
       "startSec": 493.6,
