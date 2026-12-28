@@ -1,7082 +1,1116 @@
 {
-  "id": "lake-nyos-exploding-lakes-doc",
-  "title": "The Exploding Lakes of Africa",
-  "subtitle": "Inside the 1986 Lake Nyos disaster",
+  "id": "what-if-dogs-disappeared-3d",
   "channelName": "STORYTOLD",
+  "title": "What If Every Dog on Earth Suddenly Disappeared Tomorrow?",
   "fps": 30,
-  "pacing": "documentary",
-  "hudStyle": "netflix-doc",
-  "captionStyle": "cinema-subtitle",
-  "themePreset": "noir-coldcase",
-  "accentColor": "#DC2626",
   "voiceProvider": "gemini",
   "voice": "Charon",
-  "voiceStylePrompt": "Narrate like a prestige Netflix/LEMMiNO long-form investigative documentary host. Clear, rich, measured authority with natural breathing room, thoughtful pauses between chapters, and quiet emotional weight during survivor testimony. Never rushed, never whispered, never robotic.",
-  "musicStyle": "industrial-dread",
-  "musicDucking": {
-    "enabled": true,
-    "normalVolume": 0.2,
-    "duckedVolume": 0.08
-  },
+  "voiceStylePrompt": "Narrate like a warm, deeply moving, crystal-clear Netflix documentary storyteller. Rich resonant projection with heartfelt humanity and brief emotional pauses before key revelations. Never whispered or breathy, never monotonous.",
+  "voiceTempo": 1.24,
+  "pacing": "shorts",
+  "seamlessLoop": false,
   "autoSfx": false,
   "viralMotion": false,
-  "seamlessLoop": false,
+  "musicStyle": "valor-elegy",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.24,
+    "duckedVolume": 0.1
+  },
+  "themePreset": "valor-memorial",
+  "accentColor": "#F59E0B",
+  "captionStyle": "cinema-serif",
+  "hudStyle": "minimal-cinema",
   "scenes": [
     {
-      "id": "cold-open-knock",
+      "id": "scene-01-hook",
       "type": "animated-scene",
-      "animationId": "nyos3d-doc-subum-dawn",
-      "locationTag": "Subum, Cameroon  •  Friday, 9:00 a.m.",
-      "voiceTake": "open",
-      "narration": "On the morning of Friday, August 22nd, 1986, in a village called Subum, in the highlands of Cameroon, somebody knocked on Joseph Nkwain's door. It was nine o'clock. He was lying on the floor.",
-      "sfx": [
-        {
-          "type": "stone-thud",
-          "atWord": "knocked",
-          "volume": 0.12,
-          "atSceneSec": 10.06
-        }
-      ],
-      "ambience": {
-        "type": "bed-low-wind",
-        "volume": 0.07
-      },
-      "startSec": 0.0,
-      "endSec": 17.267,
-      "durationSec": 17.267
-    },
-    {
-      "id": "cold-open-night",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-hut-night",
-      "locationTag": "The night before",
-      "voiceTake": "open",
-      "narration": "In the night he had woken to a smell he could only call terrible. He tried to speak, and nothing came. Across the room he heard his daughter. Snoring, he said, in a terrible way. Very abnormal. He got up to go to her. He never reached the bed.",
-      "ambience": {
-        "type": "bed-highland-night",
-        "volume": 0.05,
-        "stopAtSec": 9.0
-      },
-      "startSec": 17.267,
-      "endSec": 38.2,
-      "durationSec": 20.933
-    },
-    {
-      "id": "cold-open-village",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-village-morning",
-      "voiceTake": "open",
-      "narration": "Now his daughter was dead. There were wounds on his arms he could not explain. He went to his neighbours' houses, one after another. They were all dead.",
-      "ambience": {
-        "type": "bed-low-wind",
-        "volume": 0.08
-      },
-      "startSec": 38.2,
-      "endSec": 49.467,
-      "durationSec": 11.267
-    },
-    {
-      "id": "cold-open-silence",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-silent-valley",
-      "voiceTake": "open",
-      "narration": "There had been no fire. No sign of a fight. The houses were still standing. A reporter for Time magazine put it in three words. No insects buzz. More than 1,700 people had died in a single night. And what killed them was a lake.",
-      "sfx": [
-        {
-          "type": "heartbeat",
-          "atWord": "lake",
-          "offsetSec": -2.6,
-          "volume": 0.16,
-          "atSceneSec": 16.11
-        }
-      ],
-      "ambience": {
-        "type": "bed-low-wind",
-        "volume": 0.09
-      },
-      "pauseAfterSec": 1.4,
-      "startSec": 49.467,
-      "endSec": 70.167,
-      "durationSec": 20.7
-    },
-    {
-      "id": "main-title",
-      "type": "chapter-beat",
-      "chapterNumber": "",
-      "title": "The Exploding Lakes of Africa",
-      "statement": "The 1986 Lake Nyos disaster, and the giant still sleeping",
-      "accent": "crimson",
-      "narration": "",
-      "durationSec": 5.6,
-      "sfx": [
-        {
-          "type": "impact-boom",
-          "atSceneSec": 0.4,
-          "volume": 0.22
-        }
-      ],
-      "startSec": 70.167,
-      "endSec": 75.767
-    },
-    {
-      "id": "chapter-1",
-      "type": "chapter-beat",
-      "chapterNumber": "1",
-      "title": "The Ignored Warning",
-      "statement": "Lake Monoun, August 1984",
-      "accent": "crimson",
-      "narration": "",
-      "durationSec": 4.6,
-      "sfx": [
-        {
-          "type": "impact-boom",
-          "atSceneSec": 0.35,
-          "volume": 0.16
-        }
-      ],
-      "startSec": 75.767,
-      "endSec": 80.367
-    },
-    {
-      "id": "monoun-fog",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-monoun-fog",
-      "locationTag": "Lake Monoun  •  August 15, 1984",
-      "voiceTake": "monoun",
-      "narration": "It had happened before. Two years earlier, sixty miles to the south, at a lake called Monoun. Late one evening in August 1984, people heard a loud noise. Before dawn, a pale cloud had settled along the shore. It looked like ordinary mist.",
-      "ambience": {
-        "type": "bed-highland-night",
-        "volume": 0.05
-      },
-      "startSec": 80.367,
-      "endSec": 104.267,
-      "durationSec": 23.9
-    },
-    {
-      "id": "monoun-truck",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-monoun-truck",
-      "voiceTake": "monoun",
-      "narration": "A truck carrying twelve people drove into it, and the engine died. The people inside climbed out onto the road, and were killed. Two had been riding on top of the truck. Up there, they could still breathe. They lived.",
-      "sfx": [
-        {
-          "type": "gear-ratchet",
-          "atWord": "engine",
-          "volume": 0.1,
-          "atSceneSec": 3.3
-        }
-      ],
-      "ambience": {
-        "type": "bed-low-wind",
-        "volume": 0.06
-      },
-      "startSec": 104.267,
-      "endSec": 118.1,
-      "durationSec": 13.833
-    },
-    {
-      "id": "monoun-suspects",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-monoun-rings",
-      "locationTag": "37 dead  •  No known cause",
-      "voiceTake": "monoun",
-      "narration": "By morning, 37 people were dead, and nobody could say why. The first suspicions were human ones. Terrorism. A massacre. A chemical attack.",
-      "sfx": [
-        {
-          "type": "heartbeat",
-          "atWord": "37",
-          "offsetSec": -0.3,
-          "volume": 0.14,
-          "atSceneSec": 1.15
-        }
-      ],
-      "ambience": {
-        "type": "bed-low-wind",
-        "volume": 0.06
-      },
-      "startSec": 118.1,
-      "endSec": 129.4,
-      "durationSec": 11.3
-    },
-    {
-      "id": "monoun-bottle",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-bottle",
-      "locationTag": "Water sample  •  Lake floor",
-      "voiceTake": "monoun",
-      "narration": "Then a volcanologist, Haraldur Sigurdsson, hauled up a bottle of water from the bottom of the lake. At the surface, the lid popped off. The water was loaded with carbon dioxide.",
+      "animationId": "dogs3d-hook-collar",
+      "narration": "Imagine waking up tomorrow to an empty leash by the door. Nearly one billion dogs across Earth vanished overnight, and the world would feel it within hours.",
       "sfx": [
         {
           "type": "glass-tap",
-          "atWord": "popped",
-          "volume": 0.22,
-          "atSceneSec": 7.46
+          "atSceneSec": 0.2,
+          "volume": 0.26
         },
         {
-          "type": "hydraulic-hiss",
-          "atWord": "popped",
-          "offsetSec": 0.1,
-          "volume": 0.12,
-          "atSceneSec": 7.56
+          "type": "metal-clank",
+          "atSceneSec": 2.4,
+          "volume": 0.22
         }
       ],
-      "startSec": 129.4,
-      "endSec": 140.633,
-      "durationSec": 11.233
+      "startSec": 0.0,
+      "endSec": 11.086,
+      "durationSec": 11.086
     },
     {
-      "id": "monoun-paper",
+      "id": "scene-02-lifelines",
       "type": "animated-scene",
-      "animationId": "nyos3d-doc-two-lakes",
-      "voiceTake": "monoun",
-      "narration": "He called it a hitherto unknown natural hazard, one that could wipe out entire towns. In 1986 he sent his study to the journal Science. Science rejected it as far fetched. And sixty miles to the north lay another lake, more than twice as deep.",
-      "ambience": {
-        "type": "bed-low-wind",
-        "volume": 0.06
-      },
-      "pauseAfterSec": 1.3,
-      "startSec": 140.633,
-      "endSec": 158.133,
-      "durationSec": 17.5
-    },
-    {
-      "id": "chapter-2",
-      "type": "chapter-beat",
-      "chapterNumber": "2",
-      "title": "The Night the Lake Exploded",
-      "statement": "Lake Nyos, August 21, 1986",
-      "accent": "crimson",
-      "narration": "",
-      "durationSec": 4.6,
-      "sfx": [
-        {
-          "type": "impact-boom",
-          "atSceneSec": 0.35,
-          "volume": 0.16
-        }
-      ],
-      "startSec": 158.133,
-      "endSec": 162.733
-    },
-    {
-      "id": "nyos-calm",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-nyos-calm",
-      "locationTag": "Lake Nyos  •  August 21, 1986",
-      "voiceTake": "night",
-      "narration": "Lake Nyos fills a volcanic crater, high above the valleys. It is just over a mile long, and almost 700 feet deep. On the evening of August 21st, a farmer named Ephriam Che was at home on a cliff above the water, when he heard a rumbling. It sounded, he said, like a rockslide.",
-      "sfx": [
-        {
-          "type": "stone-thud",
-          "atWord": "rumbling",
-          "volume": 0.18,
-          "atSceneSec": 18.1
-        }
-      ],
-      "ambience": {
-        "type": "bed-highland-night",
-        "volume": 0.07,
-        "stopAtSec": 18.6
-      },
-      "startSec": 162.733,
-      "endSec": 185.367,
-      "durationSec": 22.633
-    },
-    {
-      "id": "nyos-eruption",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-eruption",
-      "voiceTake": "night",
-      "narration": "It lasted fifteen or twenty seconds. Then the gas locked in the deep water tore loose, all at once. A column of foam climbed more than 300 feet into the dark. A wave 80 feet high broke over one shore, and scoured it to the rock. The lake itself dropped by about three feet.",
-      "sfx": [
-        {
-          "type": "stone-thud",
-          "atSceneSec": 0.5,
-          "volume": 0.24
-        },
-        {
-          "type": "riser",
-          "atWord": "locked",
-          "offsetSec": -1.2,
-          "volume": 0.12,
-          "atSceneSec": 2.6
-        },
-        {
-          "type": "impact-boom",
-          "atWord": "tore",
-          "volume": 0.42,
-          "atSceneSec": 5.12
-        },
-        {
-          "type": "water-splash",
-          "atWord": "broke",
-          "volume": 0.24,
-          "atSceneSec": 13.74
-        }
-      ],
-      "startSec": 185.367,
-      "endSec": 205.967,
-      "durationSec": 20.6
-    },
-    {
-      "id": "nyos-gas",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-gas-river",
-      "voiceTake": "night",
-      "narration": "What came out was at least 100,000 tons of carbon dioxide. Perhaps three times that. It has no colour. And it is heavier than air. So it did not drift away. It poured over the rim of the crater, and ran downhill in the dark, like water.",
-      "ambience": {
-        "type": "bed-low-wind",
-        "volume": 0.08
-      },
-      "startSec": 205.967,
-      "endSec": 224.233,
-      "durationSec": 18.267
-    },
-    {
-      "id": "nyos-villages",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-villages",
-      "voiceTake": "night",
-      "narration": "Nyos. Cha. Subum. Fang. It followed the valley floors, pushing the air aside, for as far as sixteen miles. Where it settled, there was nothing left to breathe.",
-      "ambience": {
-        "type": "bed-low-wind",
-        "volume": 0.1
-      },
-      "pauseAfterSec": 1.6,
-      "startSec": 224.233,
-      "endSec": 240.7,
-      "durationSec": 16.467
-    },
-    {
-      "id": "nyos-photo",
-      "type": "archival-clip",
-      "src": "archival/nyos/lake-nyos-1986-usgs-lockwood.jpg",
-      "mediaType": "photo",
-      "motion": "zoom-in",
-      "fitMode": "parallax-float",
-      "filterMode": "authentic",
-      "eraLabel": "Lake Nyos, 1986, after the gas burst",
-      "sourceCredit": "U.S. Geological Survey / Public Domain",
-      "voiceTake": "photo",
-      "narration": "This is the lake, photographed after that night by the U.S. Geological Survey. The bare headland on the right stands more than 250 feet high. The water went over the top of it.",
-      "sfx": [
-        {
-          "type": "camera-shutter",
-          "atSceneSec": 0.05,
-          "volume": 0.1
-        }
-      ],
-      "ambience": {
-        "type": "bed-low-wind",
-        "volume": 0.05
-      },
-      "startSec": 240.7,
-      "endSec": 256.133,
-      "durationSec": 15.433
-    },
-    {
-      "id": "nyos-toll",
-      "type": "timeline-stat",
-      "headline": "One night",
-      "subtitle": "Lake Nyos, August 21, 1986",
-      "metrics": [
-        {
-          "label": "People killed",
-          "value": 1746,
-          "accent": "crimson"
-        },
-        {
-          "label": "Livestock killed",
-          "value": 3500,
-          "prefix": "About ",
-          "accent": "amber"
-        }
-      ],
-      "voiceTake": "toll",
-      "narration": "1,746 people. Around 3,500 livestock. In the village closest to the lake, almost no one survived.",
-      "startSec": 256.133,
-      "endSec": 267.733,
-      "durationSec": 11.6
-    },
-    {
-      "id": "nyos-neutron",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-untouched",
-      "voiceTake": "toll",
-      "narration": "And the houses had not been touched. A Dutch priest who worked nearby, Fred Tern Horn, said it was as though a neutron bomb had exploded. But there was no bomb. Only a quiet lake. And overnight, it had changed colour.",
-      "ambience": {
-        "type": "bed-low-wind",
-        "volume": 0.07
-      },
-      "pauseAfterSec": 1.4,
-      "startSec": 267.733,
-      "endSec": 285.767,
-      "durationSec": 18.033
-    },
-    {
-      "id": "chapter-3",
-      "type": "chapter-beat",
-      "chapterNumber": "3",
-      "title": "The Blood Red Clue",
-      "statement": "What the deep water was hiding",
-      "accent": "crimson",
-      "narration": "",
-      "durationSec": 4.6,
-      "sfx": [
-        {
-          "type": "impact-boom",
-          "atSceneSec": 0.35,
-          "volume": 0.16
-        }
-      ],
-      "startSec": 285.767,
-      "endSec": 290.367
-    },
-    {
-      "id": "red-arrival",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-red-arrival",
-      "locationTag": "Lake Nyos  •  Days later",
-      "voiceTake": "clue",
-      "narration": "Within days, scientists were arriving from around the world. For one of them, George Kling, it was a second visit. He had sampled this lake the year before, from the shore, and found no hint of danger. Nyos was normally a clear, crystal blue. Now it was red.",
-      "ambience": {
-        "type": "bed-low-wind",
-        "volume": 0.06
-      },
-      "startSec": 290.367,
-      "endSec": 309.6,
-      "durationSec": 19.233
-    },
-    {
-      "id": "red-iron",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-red-iron",
-      "voiceTake": "clue",
-      "narration": "The colour was iron. In the airless deep, iron stays dissolved, and invisible. Bring that water up into the air, and it rusts. The red was a message. The bottom of the lake had come to the top.",
-      "startSec": 309.6,
-      "endSec": 324.633,
-      "durationSec": 15.033
-    },
-    {
-      "id": "soda-seep",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-seep",
-      "locationTag": "Cross section  •  Lake Nyos",
-      "voiceTake": "clue",
-      "narration": "Far below the crater, magma gives off carbon dioxide. It rises through the rock, and dissolves into the lake from underneath. In most lakes, that would hardly matter. Cold seasons turn the water over, and the gas slips away.",
-      "sfx": [
-        {
-          "type": "hydraulic-hiss",
-          "atWord": "rises",
-          "volume": 0.07,
-          "atSceneSec": 4.48
-        }
-      ],
-      "startSec": 324.633,
-      "endSec": 339.967,
-      "durationSec": 15.333
-    },
-    {
-      "id": "soda-pressure",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-pressure",
-      "locationTag": "680 feet of water",
-      "voiceTake": "clue",
-      "narration": "But this is the tropics. The layers almost never mix. So the gas collects at the bottom, year after year, held down only by the weight of the water above it. A bottle of soda, almost 700 feet tall, with the cap still on.",
-      "startSec": 339.967,
-      "endSec": 356.867,
-      "durationSec": 16.9
-    },
-    {
-      "id": "soda-trigger",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-trigger",
-      "voiceTake": "clue",
-      "narration": "What took the cap off? Perhaps a landslide. Perhaps cool rain, sinking down one side. Nobody knows for certain. But lift a little deep water, and the pressure drops. Bubbles form. They drag up more water, which makes more bubbles. And then the whole lake follows.",
-      "sfx": [
-        {
-          "type": "stone-thud",
-          "atWord": "landslide",
-          "volume": 0.16,
-          "atSceneSec": 2.43
-        },
-        {
-          "type": "riser",
-          "atWord": "bubbles",
-          "offsetSec": -0.6,
-          "volume": 0.12,
-          "atSceneSec": 11.41
-        }
-      ],
-      "startSec": 356.867,
-      "endSec": 375.267,
-      "durationSec": 18.4
-    },
-    {
-      "id": "soda-refill",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-refill",
-      "voiceTake": "clue",
-      "narration": "And the explosion had not emptied it. When scientists measured the deep water, the gas was still there. And it was building up again.",
+      "animationId": "dogs3d-global-dots",
+      "narration": "In the first twenty four hours, tens of thousands of blind and medically vulnerable people would lose the guide and alert dogs that keep them safe every day.",
       "sfx": [
         {
           "type": "heartbeat",
-          "atWord": "still",
-          "volume": 0.18,
-          "atSceneSec": 5.52
+          "atSceneSec": 0.5,
+          "volume": 0.22
         }
       ],
-      "pauseAfterSec": 1.4,
-      "startSec": 375.267,
-      "endSec": 384.767,
-      "durationSec": 9.5
+      "startSec": 11.086,
+      "endSec": 20.341,
+      "durationSec": 9.255
     },
     {
-      "id": "chapter-4",
-      "type": "chapter-beat",
-      "chapterNumber": "4",
-      "title": "Disarming the Bomb",
-      "statement": "Lake Nyos, 2001 to today",
-      "accent": "crimson",
-      "narration": "",
-      "durationSec": 4.6,
-      "sfx": [
-        {
-          "type": "impact-boom",
-          "atSceneSec": 0.35,
-          "volume": 0.16
-        }
-      ],
-      "startSec": 384.767,
-      "endSec": 389.367
-    },
-    {
-      "id": "pipe-lower",
+      "id": "scene-03-scent",
       "type": "animated-scene",
-      "animationId": "nyos3d-doc-pipe",
-      "locationTag": "Lake Nyos  •  2001",
-      "voiceTake": "pipe",
-      "narration": "The answer was almost absurdly simple. A pipe. Lower it to the bottom of the lake. Use a pump, just once, to start the deep water moving. As it climbs, the gas comes out, and drags the rest up behind it. Then you can switch the pump off.",
-      "sfx": [
-        {
-          "type": "metal-clank",
-          "atWord": "lower",
-          "volume": 0.12,
-          "atSceneSec": 5.64
-        },
-        {
-          "type": "hydraulic-hiss",
-          "atWord": "climbs",
-          "volume": 0.1,
-          "atSceneSec": 13.9
-        }
-      ],
-      "startSec": 389.367,
-      "endSec": 410.7,
-      "durationSec": 21.333
-    },
-    {
-      "id": "pipe-photo",
-      "type": "archival-clip",
-      "src": "archival/nyos/nyos-degassing-fountain-usgs-evans.jpg",
-      "mediaType": "photo",
-      "motion": "zoom-out",
-      "fitMode": "parallax-float",
-      "filterMode": "authentic",
-      "eraLabel": "The degassing fountain at Lake Nyos",
-      "sourceCredit": "U.S. Geological Survey / Public Domain",
-      "voiceTake": "pipe",
-      "narration": "In 2001, the French engineer Michel Halbwachs pressed a button on a remote control, and the lake answered. The first jet reached 148 feet, driven by nothing but the gas itself.",
+      "animationId": "dogs3d-scent-lifeline",
+      "narration": "Airports and disaster rescue teams would lose their greatest detectors. Even our best machines still cannot match a dog's nose, with up to three hundred million scent receptors.",
       "sfx": [
         {
           "type": "crisp-click",
-          "atWord": "button",
-          "volume": 0.14,
-          "atSceneSec": 4.59
+          "atSceneSec": 0.6,
+          "volume": 0.28
         }
       ],
-      "ambience": {
-        "type": "bed-fountain",
-        "volume": 0.07
-      },
-      "startSec": 410.7,
-      "endSec": 425.9,
-      "durationSec": 15.2
+      "startSec": 20.341,
+      "endSec": 30.472,
+      "durationSec": 10.131
     },
     {
-      "id": "pipe-three",
+      "id": "scene-04-ecosystems",
       "type": "animated-scene",
-      "animationId": "nyos3d-doc-fountains",
-      "locationTag": "Three pipes  •  2011",
-      "voiceTake": "pipe",
-      "narration": "Two more pipes followed in 2011. And then, slowly, the fountains began to shrink. From around 150 feet, to less than ten. That was not failure. That was the pressure, leaving the lake.",
-      "ambience": {
-        "type": "bed-fountain",
-        "volume": 0.07
-      },
-      "startSec": 425.9,
-      "endSec": 443.333,
-      "durationSec": 17.433
-    },
-    {
-      "id": "pipe-third-lake",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-third-lake",
-      "voiceTake": "pipe",
-      "narration": "Only three lakes on Earth are known to hold gas like this. Monoun and Nyos now have their pipes. The third is Lake Kivu.",
-      "ambience": {
-        "type": "bed-low-wind",
-        "volume": 0.05
-      },
-      "pauseAfterSec": 1.4,
-      "startSec": 443.333,
-      "endSec": 454.467,
-      "durationSec": 11.133
-    },
-    {
-      "id": "chapter-5",
-      "type": "chapter-beat",
-      "chapterNumber": "5",
-      "title": "The Giant",
-      "statement": "Lake Kivu, today",
-      "accent": "crimson",
-      "narration": "",
-      "durationSec": 4.6,
+      "animationId": "dogs3d-ecosystem-ripple",
+      "narration": "Within weeks, unprotected farms would face rising predators, and major cities where millions of free roaming dogs clean up food scraps could see rat populations explode.",
       "sfx": [
         {
-          "type": "impact-boom",
-          "atSceneSec": 0.35,
-          "volume": 0.16
+          "type": "stone-thud",
+          "atSceneSec": 0.8,
+          "volume": 0.24
         }
       ],
-      "startSec": 454.467,
-      "endSec": 459.067
+      "startSec": 30.472,
+      "endSec": 41.432,
+      "durationSec": 10.96
     },
     {
-      "id": "kivu-scale",
+      "id": "scene-05-oxytocin",
       "type": "animated-scene",
-      "animationId": "nyos3d-kivu-scale",
-      "voiceTake": "kivu",
-      "narration": "This is Lake Nyos. And this, at the same scale, is Lake Kivu, on the border of Rwanda and Congo. Fifty times as long. More than twice as deep.",
+      "animationId": "dogs3d-oxytocin-bridge",
+      "narration": "Yet the deepest loss would happen inside our own brains. Over fifteen thousand years beside us, dogs evolved a special eyebrow muscle wolves do not have, likely because we fell for those expressive eyes. Scientists even found that locking eyes with your dog raises oxytocin in both of you, the same bonding hormone shared between a mother and her baby.",
       "sfx": [
         {
-          "type": "impact-boom",
-          "atWord": "lake#2",
-          "offsetSec": -0.2,
-          "volume": 0.16,
-          "atSceneSec": 4.88
-        }
-      ],
-      "startSec": 459.067,
-      "endSec": 471.667,
-      "durationSec": 12.6
-    },
-    {
-      "id": "kivu-gas",
-      "type": "animated-scene",
-      "animationId": "nyos3d-kivu-gas",
-      "locationTag": "Lake Kivu  •  Dissolved gas",
-      "voiceTake": "kivu",
-      "narration": "In its deep water are some 300 cubic kilometres of carbon dioxide. And something Nyos never had. About 60 cubic kilometres of methane, which burns.",
-      "startSec": 471.667,
-      "endSec": 483.767,
-      "durationSec": 12.1
-    },
-    {
-      "id": "kivu-people",
-      "type": "timeline-stat",
-      "headline": "Three lakes",
-      "subtitle": "The only ones known to store gas this way",
-      "metrics": [
-        {
-          "label": "Killed at Monoun, 1984",
-          "value": 37,
-          "accent": "amber"
+          "type": "riser",
+          "atSceneSec": 0.3,
+          "volume": 0.22
         },
         {
-          "label": "Killed at Nyos, 1986",
-          "value": 1746,
-          "accent": "crimson"
-        },
-        {
-          "label": "Living around Kivu today",
-          "value": 2000000,
-          "prefix": "About ",
-          "accent": "amber"
+          "type": "glass-tap",
+          "atSceneSec": 3.4,
+          "volume": 0.24
         }
       ],
-      "voiceTake": "kivu",
-      "narration": "37 people died at Monoun. 1,746 at Nyos. Around Lake Kivu live about two million.",
-      "startSec": 483.767,
-      "endSec": 493.6,
-      "durationSec": 9.833
+      "startSec": 41.432,
+      "endSec": 63.61,
+      "durationSec": 22.179
     },
     {
-      "id": "kivu-risk",
+      "id": "scene-06-ending",
       "type": "animated-scene",
-      "animationId": "nyos3d-kivu-risk",
-      "locationTag": "Lake Kivu  •  Gas pressure",
-      "voiceTake": "risk",
-      "narration": "So, is it about to explode? The evidence says no. In 2020, researchers found no measurable rise in the gas. Even at its worst depth, the lake is only about halfway to erupting by itself. What worries them is a violent push from outside. In May 2021, magma from the volcano Nyiragongo ran beneath the city of Goma, and stopped under the lake. That time, the lake held.",
-      "startSec": 493.6,
-      "endSec": 528.0,
-      "durationSec": 34.4
-    },
-    {
-      "id": "kivu-watt",
-      "type": "animated-scene",
-      "animationId": "nyos3d-kivu-watt",
-      "locationTag": "KivuWatt  •  Lake Kivu, Rwanda",
-      "voiceTake": "risk",
-      "narration": "And the gas can be used. Since 2016, a floating plant called KivuWatt has drawn up deep water, taken out the methane, and burned it for electricity. A monitoring programme keeps measuring what lies below.",
-      "ambience": {
-        "type": "bed-fountain",
-        "volume": 0.03
-      },
-      "pauseAfterSec": 1.6,
-      "startSec": 528.0,
-      "endSec": 546.333,
-      "durationSec": 18.333
-    },
-    {
-      "id": "closing-road",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-closing-road",
-      "voiceTake": "close",
-      "narration": "On that Friday in 1986, Joseph Nkwain got on his motorcycle, and rode out through Nyos. He said he didn't see any sign of any living thing.",
-      "ambience": {
-        "type": "bed-low-wind",
-        "volume": 0.08
-      },
-      "pauseAfterSec": 1.2,
-      "startSec": 546.333,
-      "endSec": 558.833,
-      "durationSec": 12.5
-    },
-    {
-      "id": "closing-lake",
-      "type": "animated-scene",
-      "animationId": "nyos3d-doc-closing-lake",
-      "voiceTake": "close",
-      "narration": "It would be easy to say the lake gave no warning. But there had been one. It came two years early, from another lake, on another road. Somebody understood it. Somebody wrote it down. It just did not reach this valley in time. At Lake Kivu, somebody is listening.",
-      "ambience": {
-        "type": "bed-fountain",
-        "volume": 0.05
-      },
-      "pauseAfterSec": 5.0,
-      "startSec": 558.833,
-      "endSec": 585.1,
-      "durationSec": 26.267
+      "animationId": "dogs3d-empty-doorway",
+      "narration": "We did not just domesticate dogs. We grew up together. Go hug your dog tonight, and tell us their name in the comments.",
+      "startSec": 63.61,
+      "endSec": 72.816,
+      "durationSec": 9.206
     }
   ],
-  "voiceTempo": 1.05,
-  "totalDurationSec": 585.1,
+  "totalDurationSec": 72.816,
   "words": [
     {
-      "word": "On",
-      "startSec": 0.55,
-      "endSec": 0.99
+      "word": "Imagine",
+      "startSec": 0.06,
+      "endSec": 0.689
+    },
+    {
+      "word": "waking",
+      "startSec": 0.689,
+      "endSec": 1.009
+    },
+    {
+      "word": "up",
+      "startSec": 1.009,
+      "endSec": 1.249
+    },
+    {
+      "word": "tomorrow",
+      "startSec": 1.249,
+      "endSec": 1.649
+    },
+    {
+      "word": "to",
+      "startSec": 1.649,
+      "endSec": 2.149
+    },
+    {
+      "word": "an",
+      "startSec": 2.149,
+      "endSec": 2.389
+    },
+    {
+      "word": "empty",
+      "startSec": 2.389,
+      "endSec": 2.609
+    },
+    {
+      "word": "leash",
+      "startSec": 2.609,
+      "endSec": 2.989
+    },
+    {
+      "word": "by",
+      "startSec": 2.989,
+      "endSec": 3.249
     },
     {
       "word": "the",
-      "startSec": 0.99,
-      "endSec": 1.23
-    },
-    {
-      "word": "morning",
-      "startSec": 1.23,
-      "endSec": 1.47
-    },
-    {
-      "word": "of",
-      "startSec": 1.47,
-      "endSec": 1.85
-    },
-    {
-      "word": "Friday,",
-      "startSec": 1.85,
-      "endSec": 2.33
-    },
-    {
-      "word": "August",
-      "startSec": 2.67,
-      "endSec": 2.93
-    },
-    {
-      "word": "22nd,",
-      "startSec": 2.93,
-      "endSec": 4.03
-    },
-    {
-      "word": "1986,",
-      "startSec": 4.21,
-      "endSec": 5.03
-    },
-    {
-      "word": "in",
-      "startSec": 5.93,
-      "endSec": 6.05
-    },
-    {
-      "word": "a",
-      "startSec": 6.05,
-      "endSec": 6.21
-    },
-    {
-      "word": "village",
-      "startSec": 6.21,
-      "endSec": 6.45
-    },
-    {
-      "word": "called",
-      "startSec": 6.45,
-      "endSec": 6.99
-    },
-    {
-      "word": "Subum,",
-      "startSec": 6.99,
-      "endSec": 7.49
-    },
-    {
-      "word": "in",
-      "startSec": 7.97,
-      "endSec": 8.15
-    },
-    {
-      "word": "the",
-      "startSec": 8.15,
-      "endSec": 8.29
-    },
-    {
-      "word": "highlands",
-      "startSec": 8.29,
-      "endSec": 8.65
-    },
-    {
-      "word": "of",
-      "startSec": 8.65,
-      "endSec": 8.93
-    },
-    {
-      "word": "Cameroon,",
-      "startSec": 8.93,
-      "endSec": 9.47
-    },
-    {
-      "word": "somebody",
-      "startSec": 10.27,
-      "endSec": 10.61
-    },
-    {
-      "word": "knocked",
-      "startSec": 10.61,
-      "endSec": 11.09
-    },
-    {
-      "word": "on",
-      "startSec": 11.09,
-      "endSec": 11.43
-    },
-    {
-      "word": "Joseph",
-      "startSec": 11.43,
-      "endSec": 11.867
-    },
-    {
-      "word": "Nkwain's",
-      "startSec": 11.867,
-      "endSec": 12.45
+      "startSec": 3.249,
+      "endSec": 4.109
     },
     {
       "word": "door.",
-      "startSec": 12.45,
-      "endSec": 12.81
+      "startSec": 4.109,
+      "endSec": 4.189
     },
     {
-      "word": "It",
-      "startSec": 13.63,
-      "endSec": 13.71
-    },
-    {
-      "word": "was",
-      "startSec": 13.63,
-      "endSec": 13.85
-    },
-    {
-      "word": "nine",
-      "startSec": 13.85,
-      "endSec": 14.09
-    },
-    {
-      "word": "o'clock.",
-      "startSec": 14.09,
-      "endSec": 14.51
-    },
-    {
-      "word": "He",
-      "startSec": 15.33,
-      "endSec": 15.41
-    },
-    {
-      "word": "was",
-      "startSec": 15.41,
-      "endSec": 15.63
-    },
-    {
-      "word": "lying",
-      "startSec": 15.63,
-      "endSec": 15.89
-    },
-    {
-      "word": "on",
-      "startSec": 15.89,
-      "endSec": 16.09
-    },
-    {
-      "word": "the",
-      "startSec": 16.09,
-      "endSec": 16.25
-    },
-    {
-      "word": "floor.",
-      "startSec": 16.25,
-      "endSec": 16.57
-    },
-    {
-      "word": "In",
-      "startSec": 17.377,
-      "endSec": 17.537
-    },
-    {
-      "word": "the",
-      "startSec": 17.537,
-      "endSec": 17.697
-    },
-    {
-      "word": "night",
-      "startSec": 17.697,
-      "endSec": 18.037
-    },
-    {
-      "word": "he",
-      "startSec": 18.037,
-      "endSec": 18.337
-    },
-    {
-      "word": "had",
-      "startSec": 18.337,
-      "endSec": 18.537
-    },
-    {
-      "word": "woken",
-      "startSec": 18.537,
-      "endSec": 18.757
-    },
-    {
-      "word": "to",
-      "startSec": 18.757,
-      "endSec": 18.997
-    },
-    {
-      "word": "a",
-      "startSec": 18.997,
-      "endSec": 19.217
-    },
-    {
-      "word": "smell",
-      "startSec": 19.217,
-      "endSec": 19.457
-    },
-    {
-      "word": "he",
-      "startSec": 19.457,
-      "endSec": 19.717
-    },
-    {
-      "word": "could",
-      "startSec": 19.717,
-      "endSec": 19.997
-    },
-    {
-      "word": "only",
-      "startSec": 19.997,
-      "endSec": 20.317
-    },
-    {
-      "word": "call",
-      "startSec": 20.317,
-      "endSec": 20.977
-    },
-    {
-      "word": "terrible.",
-      "startSec": 21.377,
-      "endSec": 21.697
-    },
-    {
-      "word": "He",
-      "startSec": 22.757,
-      "endSec": 22.917
-    },
-    {
-      "word": "tried",
-      "startSec": 22.917,
-      "endSec": 23.257
-    },
-    {
-      "word": "to",
-      "startSec": 23.257,
-      "endSec": 23.437
-    },
-    {
-      "word": "speak,",
-      "startSec": 23.437,
-      "endSec": 23.797
-    },
-    {
-      "word": "and",
-      "startSec": 24.337,
-      "endSec": 24.597
-    },
-    {
-      "word": "nothing",
-      "startSec": 24.597,
-      "endSec": 24.857
-    },
-    {
-      "word": "came.",
-      "startSec": 24.857,
-      "endSec": 25.437
-    },
-    {
-      "word": "Across",
-      "startSec": 26.177,
-      "endSec": 26.497
-    },
-    {
-      "word": "the",
-      "startSec": 26.497,
-      "endSec": 26.717
-    },
-    {
-      "word": "room",
-      "startSec": 26.717,
-      "endSec": 26.957
-    },
-    {
-      "word": "he",
-      "startSec": 26.957,
-      "endSec": 27.177
-    },
-    {
-      "word": "heard",
-      "startSec": 27.177,
-      "endSec": 27.357
-    },
-    {
-      "word": "his",
-      "startSec": 27.357,
-      "endSec": 28.317
-    },
-    {
-      "word": "daughter.",
-      "startSec": 28.317,
-      "endSec": 28.397
-    },
-    {
-      "word": "Snoring,",
-      "startSec": 28.317,
-      "endSec": 29.157
-    },
-    {
-      "word": "he",
-      "startSec": 29.157,
-      "endSec": 29.477
-    },
-    {
-      "word": "said,",
-      "startSec": 29.477,
-      "endSec": 29.977
-    },
-    {
-      "word": "in",
-      "startSec": 30.357,
-      "endSec": 30.537
-    },
-    {
-      "word": "a",
-      "startSec": 30.537,
-      "endSec": 30.737
-    },
-    {
-      "word": "terrible",
-      "startSec": 30.737,
-      "endSec": 30.997
-    },
-    {
-      "word": "way.",
-      "startSec": 30.997,
-      "endSec": 31.617
-    },
-    {
-      "word": "Very",
-      "startSec": 32.277,
-      "endSec": 32.617
-    },
-    {
-      "word": "abnormal.",
-      "startSec": 32.617,
-      "endSec": 33.117
-    },
-    {
-      "word": "He",
-      "startSec": 34.097,
-      "endSec": 34.277
-    },
-    {
-      "word": "got",
-      "startSec": 34.277,
-      "endSec": 34.517
-    },
-    {
-      "word": "up",
-      "startSec": 34.517,
-      "endSec": 34.697
-    },
-    {
-      "word": "to",
-      "startSec": 34.697,
-      "endSec": 34.817
-    },
-    {
-      "word": "go",
-      "startSec": 34.817,
-      "endSec": 35.017
-    },
-    {
-      "word": "to",
-      "startSec": 35.017,
-      "endSec": 35.177
-    },
-    {
-      "word": "her.",
-      "startSec": 35.177,
-      "endSec": 35.857
-    },
-    {
-      "word": "He",
-      "startSec": 36.177,
-      "endSec": 36.477
-    },
-    {
-      "word": "never",
-      "startSec": 36.477,
-      "endSec": 36.777
-    },
-    {
-      "word": "reached",
-      "startSec": 36.777,
-      "endSec": 37.057
-    },
-    {
-      "word": "the",
-      "startSec": 37.057,
-      "endSec": 37.277
-    },
-    {
-      "word": "bed.",
-      "startSec": 37.277,
-      "endSec": 37.547
-    },
-    {
-      "word": "Now",
-      "startSec": 38.35,
-      "endSec": 38.71
-    },
-    {
-      "word": "his",
-      "startSec": 38.71,
-      "endSec": 38.95
-    },
-    {
-      "word": "daughter",
-      "startSec": 38.95,
-      "endSec": 39.15
-    },
-    {
-      "word": "was",
-      "startSec": 39.15,
-      "endSec": 39.47
-    },
-    {
-      "word": "dead.",
-      "startSec": 39.47,
-      "endSec": 39.79
-    },
-    {
-      "word": "There",
-      "startSec": 40.59,
-      "endSec": 40.73
-    },
-    {
-      "word": "were",
-      "startSec": 40.73,
-      "endSec": 40.93
-    },
-    {
-      "word": "wounds",
-      "startSec": 40.93,
-      "endSec": 41.15
-    },
-    {
-      "word": "on",
-      "startSec": 41.15,
-      "endSec": 41.35
-    },
-    {
-      "word": "his",
-      "startSec": 41.35,
-      "endSec": 41.55
-    },
-    {
-      "word": "arms",
-      "startSec": 41.55,
-      "endSec": 41.83
-    },
-    {
-      "word": "he",
-      "startSec": 41.83,
-      "endSec": 42.05
-    },
-    {
-      "word": "could",
-      "startSec": 42.05,
-      "endSec": 42.25
-    },
-    {
-      "word": "not",
-      "startSec": 42.25,
-      "endSec": 42.49
-    },
-    {
-      "word": "explain.",
-      "startSec": 42.49,
-      "endSec": 42.91
-    },
-    {
-      "word": "He",
-      "startSec": 43.75,
-      "endSec": 43.91
-    },
-    {
-      "word": "went",
-      "startSec": 43.91,
-      "endSec": 44.17
-    },
-    {
-      "word": "to",
-      "startSec": 44.17,
-      "endSec": 44.29
-    },
-    {
-      "word": "his",
-      "startSec": 44.29,
-      "endSec": 44.55
-    },
-    {
-      "word": "neighbours'",
-      "startSec": 44.55,
-      "endSec": 44.79
-    },
-    {
-      "word": "houses,",
-      "startSec": 44.79,
-      "endSec": 45.21
+      "word": "Nearly",
+      "startSec": 4.729,
+      "endSec": 4.809
     },
     {
       "word": "one",
-      "startSec": 45.87,
-      "endSec": 46.17
+      "startSec": 4.729,
+      "endSec": 5.149
     },
     {
-      "word": "after",
-      "startSec": 46.17,
-      "endSec": 46.51
+      "word": "billion",
+      "startSec": 5.149,
+      "endSec": 5.489
     },
     {
-      "word": "another.",
-      "startSec": 46.51,
-      "endSec": 46.85
+      "word": "dogs",
+      "startSec": 5.489,
+      "endSec": 5.829
     },
     {
-      "word": "They",
-      "startSec": 47.77,
-      "endSec": 47.97
-    },
-    {
-      "word": "were",
-      "startSec": 47.97,
-      "endSec": 48.19
-    },
-    {
-      "word": "all",
-      "startSec": 48.19,
-      "endSec": 48.47
-    },
-    {
-      "word": "dead.",
-      "startSec": 48.47,
-      "endSec": 48.77
-    },
-    {
-      "word": "There",
-      "startSec": 49.597,
-      "endSec": 49.737
-    },
-    {
-      "word": "had",
-      "startSec": 49.737,
-      "endSec": 49.917
-    },
-    {
-      "word": "been",
-      "startSec": 49.917,
-      "endSec": 50.097
-    },
-    {
-      "word": "no",
-      "startSec": 50.097,
-      "endSec": 50.397
-    },
-    {
-      "word": "fire.",
-      "startSec": 50.397,
-      "endSec": 50.737
-    },
-    {
-      "word": "No",
-      "startSec": 51.177,
-      "endSec": 51.457
-    },
-    {
-      "word": "sign",
-      "startSec": 51.457,
-      "endSec": 51.697
-    },
-    {
-      "word": "of",
-      "startSec": 51.697,
-      "endSec": 51.917
-    },
-    {
-      "word": "a",
-      "startSec": 51.917,
-      "endSec": 52.037
-    },
-    {
-      "word": "fight.",
-      "startSec": 52.037,
-      "endSec": 52.297
-    },
-    {
-      "word": "The",
-      "startSec": 52.857,
-      "endSec": 53.097
-    },
-    {
-      "word": "houses",
-      "startSec": 53.097,
-      "endSec": 53.397
-    },
-    {
-      "word": "were",
-      "startSec": 53.397,
-      "endSec": 53.677
-    },
-    {
-      "word": "still",
-      "startSec": 53.677,
-      "endSec": 53.957
-    },
-    {
-      "word": "standing.",
-      "startSec": 53.957,
-      "endSec": 54.397
-    },
-    {
-      "word": "A",
-      "startSec": 54.977,
-      "endSec": 55.297
-    },
-    {
-      "word": "reporter",
-      "startSec": 55.297,
-      "endSec": 55.617
-    },
-    {
-      "word": "for",
-      "startSec": 55.617,
-      "endSec": 55.957
-    },
-    {
-      "word": "Time",
-      "startSec": 55.957,
-      "endSec": 56.157
-    },
-    {
-      "word": "magazine",
-      "startSec": 56.157,
-      "endSec": 56.597
-    },
-    {
-      "word": "put",
-      "startSec": 56.597,
-      "endSec": 56.897
-    },
-    {
-      "word": "it",
-      "startSec": 56.897,
-      "endSec": 57.057
-    },
-    {
-      "word": "in",
-      "startSec": 57.057,
-      "endSec": 57.197
-    },
-    {
-      "word": "three",
-      "startSec": 57.197,
-      "endSec": 57.437
-    },
-    {
-      "word": "words.",
-      "startSec": 57.437,
-      "endSec": 57.997
-    },
-    {
-      "word": "No",
-      "startSec": 58.637,
-      "endSec": 58.837
-    },
-    {
-      "word": "insects",
-      "startSec": 58.837,
-      "endSec": 59.297
-    },
-    {
-      "word": "buzz.",
-      "startSec": 59.297,
-      "endSec": 59.957
-    },
-    {
-      "word": "More",
-      "startSec": 60.877,
-      "endSec": 60.997
-    },
-    {
-      "word": "than",
-      "startSec": 60.997,
-      "endSec": 61.337
-    },
-    {
-      "word": "1,700",
-      "startSec": 61.337,
-      "endSec": 62.377
-    },
-    {
-      "word": "people",
-      "startSec": 62.377,
-      "endSec": 63.097
-    },
-    {
-      "word": "had",
-      "startSec": 63.097,
-      "endSec": 63.557
-    },
-    {
-      "word": "died",
-      "startSec": 63.557,
-      "endSec": 63.877
-    },
-    {
-      "word": "in",
-      "startSec": 63.877,
-      "endSec": 64.117
-    },
-    {
-      "word": "a",
-      "startSec": 64.117,
-      "endSec": 64.277
-    },
-    {
-      "word": "single",
-      "startSec": 64.277,
-      "endSec": 64.457
-    },
-    {
-      "word": "night.",
-      "startSec": 64.457,
-      "endSec": 65.017
-    },
-    {
-      "word": "And",
-      "startSec": 65.837,
-      "endSec": 66.077
-    },
-    {
-      "word": "what",
-      "startSec": 66.077,
-      "endSec": 66.257
-    },
-    {
-      "word": "killed",
-      "startSec": 66.257,
-      "endSec": 66.437
-    },
-    {
-      "word": "them",
-      "startSec": 66.437,
-      "endSec": 67.317
-    },
-    {
-      "word": "was",
-      "startSec": 67.317,
-      "endSec": 67.997
-    },
-    {
-      "word": "a",
-      "startSec": 67.997,
-      "endSec": 68.177
-    },
-    {
-      "word": "lake.",
-      "startSec": 68.177,
-      "endSec": 68.417
-    },
-    {
-      "word": "It",
-      "startSec": 80.367,
-      "endSec": 80.927
-    },
-    {
-      "word": "had",
-      "startSec": 80.927,
-      "endSec": 81.507
-    },
-    {
-      "word": "happened",
-      "startSec": 81.507,
-      "endSec": 81.927
-    },
-    {
-      "word": "before.",
-      "startSec": 81.927,
-      "endSec": 82.987
-    },
-    {
-      "word": "Two",
-      "startSec": 83.567,
-      "endSec": 83.827
-    },
-    {
-      "word": "years",
-      "startSec": 83.827,
-      "endSec": 84.107
-    },
-    {
-      "word": "earlier,",
-      "startSec": 84.107,
-      "endSec": 84.807
-    },
-    {
-      "word": "sixty",
-      "startSec": 85.467,
-      "endSec": 85.647
-    },
-    {
-      "word": "miles",
-      "startSec": 85.647,
-      "endSec": 86.047
-    },
-    {
-      "word": "to",
-      "startSec": 86.047,
-      "endSec": 86.227
-    },
-    {
-      "word": "the",
-      "startSec": 86.227,
-      "endSec": 86.467
-    },
-    {
-      "word": "south,",
-      "startSec": 86.467,
-      "endSec": 86.947
-    },
-    {
-      "word": "at",
-      "startSec": 87.567,
-      "endSec": 87.727
-    },
-    {
-      "word": "a",
-      "startSec": 87.727,
-      "endSec": 88.007
-    },
-    {
-      "word": "lake",
-      "startSec": 88.007,
-      "endSec": 88.087
-    },
-    {
-      "word": "called",
-      "startSec": 88.087,
-      "endSec": 88.507
-    },
-    {
-      "word": "Monoun.",
-      "startSec": 88.507,
-      "endSec": 89.027
-    },
-    {
-      "word": "Late",
-      "startSec": 89.947,
-      "endSec": 90.207
-    },
-    {
-      "word": "one",
-      "startSec": 90.207,
-      "endSec": 90.467
-    },
-    {
-      "word": "evening",
-      "startSec": 90.467,
-      "endSec": 90.727
-    },
-    {
-      "word": "in",
-      "startSec": 90.727,
-      "endSec": 91.047
-    },
-    {
-      "word": "August",
-      "startSec": 91.047,
-      "endSec": 91.387
-    },
-    {
-      "word": "1984,",
-      "startSec": 91.387,
-      "endSec": 92.447
-    },
-    {
-      "word": "people",
-      "startSec": 93.327,
-      "endSec": 93.447
-    },
-    {
-      "word": "heard",
-      "startSec": 93.447,
-      "endSec": 94.007
-    },
-    {
-      "word": "a",
-      "startSec": 94.007,
-      "endSec": 94.187
-    },
-    {
-      "word": "loud",
-      "startSec": 94.187,
-      "endSec": 94.487
-    },
-    {
-      "word": "noise.",
-      "startSec": 94.487,
-      "endSec": 95.147
-    },
-    {
-      "word": "Before",
-      "startSec": 96.907,
-      "endSec": 97.207
-    },
-    {
-      "word": "dawn,",
-      "startSec": 97.207,
-      "endSec": 97.707
-    },
-    {
-      "word": "a",
-      "startSec": 98.247,
-      "endSec": 98.407
-    },
-    {
-      "word": "pale",
-      "startSec": 98.407,
-      "endSec": 98.667
-    },
-    {
-      "word": "cloud",
-      "startSec": 98.667,
-      "endSec": 99.087
-    },
-    {
-      "word": "had",
-      "startSec": 99.087,
-      "endSec": 99.447
-    },
-    {
-      "word": "settled",
-      "startSec": 99.447,
-      "endSec": 99.627
-    },
-    {
-      "word": "along",
-      "startSec": 99.627,
-      "endSec": 100.007
-    },
-    {
-      "word": "the",
-      "startSec": 100.007,
-      "endSec": 100.287
-    },
-    {
-      "word": "shore.",
-      "startSec": 100.287,
-      "endSec": 100.647
-    },
-    {
-      "word": "It",
-      "startSec": 101.187,
-      "endSec": 101.267
-    },
-    {
-      "word": "looked",
-      "startSec": 101.267,
-      "endSec": 101.487
-    },
-    {
-      "word": "like",
-      "startSec": 101.487,
-      "endSec": 102.027
-    },
-    {
-      "word": "ordinary",
-      "startSec": 102.027,
-      "endSec": 102.347
-    },
-    {
-      "word": "mist.",
-      "startSec": 102.347,
-      "endSec": 103.007
-    },
-    {
-      "word": "A",
-      "startSec": 104.407,
-      "endSec": 104.627
-    },
-    {
-      "word": "truck",
-      "startSec": 104.627,
-      "endSec": 104.927
-    },
-    {
-      "word": "carrying",
-      "startSec": 104.927,
-      "endSec": 105.347
-    },
-    {
-      "word": "twelve",
-      "startSec": 105.347,
-      "endSec": 105.767
-    },
-    {
-      "word": "people",
-      "startSec": 105.767,
-      "endSec": 106.147
-    },
-    {
-      "word": "drove",
-      "startSec": 106.147,
-      "endSec": 106.427
-    },
-    {
-      "word": "into",
-      "startSec": 106.427,
-      "endSec": 106.687
-    },
-    {
-      "word": "it,",
-      "startSec": 106.687,
-      "endSec": 106.987
-    },
-    {
-      "word": "and",
-      "startSec": 107.307,
-      "endSec": 107.427
-    },
-    {
-      "word": "the",
-      "startSec": 107.427,
-      "endSec": 107.567
-    },
-    {
-      "word": "engine",
-      "startSec": 107.567,
-      "endSec": 107.807
-    },
-    {
-      "word": "died.",
-      "startSec": 107.807,
-      "endSec": 108.227
-    },
-    {
-      "word": "The",
-      "startSec": 108.227,
-      "endSec": 108.847
-    },
-    {
-      "word": "people",
-      "startSec": 108.847,
-      "endSec": 109.187
-    },
-    {
-      "word": "inside",
-      "startSec": 109.187,
-      "endSec": 109.767
-    },
-    {
-      "word": "climbed",
-      "startSec": 109.767,
-      "endSec": 110.047
-    },
-    {
-      "word": "out",
-      "startSec": 110.047,
-      "endSec": 110.347
-    },
-    {
-      "word": "onto",
-      "startSec": 110.347,
-      "endSec": 110.527
-    },
-    {
-      "word": "the",
-      "startSec": 110.527,
-      "endSec": 110.707
-    },
-    {
-      "word": "road,",
-      "startSec": 110.707,
-      "endSec": 111.007
-    },
-    {
-      "word": "and",
-      "startSec": 111.487,
-      "endSec": 111.567
-    },
-    {
-      "word": "were",
-      "startSec": 111.547,
-      "endSec": 111.747
-    },
-    {
-      "word": "killed.",
-      "startSec": 111.747,
-      "endSec": 112.087
-    },
-    {
-      "word": "Two",
-      "startSec": 112.687,
-      "endSec": 112.927
-    },
-    {
-      "word": "had",
-      "startSec": 112.927,
-      "endSec": 113.087
-    },
-    {
-      "word": "been",
-      "startSec": 113.087,
-      "endSec": 113.267
-    },
-    {
-      "word": "riding",
-      "startSec": 113.267,
-      "endSec": 113.527
-    },
-    {
-      "word": "on",
-      "startSec": 113.527,
-      "endSec": 113.747
-    },
-    {
-      "word": "top",
-      "startSec": 113.747,
-      "endSec": 113.947
-    },
-    {
-      "word": "of",
-      "startSec": 113.947,
-      "endSec": 114.107
-    },
-    {
-      "word": "the",
-      "startSec": 114.107,
-      "endSec": 114.607
-    },
-    {
-      "word": "truck.",
-      "startSec": 114.607,
-      "endSec": 114.687
-    },
-    {
-      "word": "Up",
-      "startSec": 115.067,
-      "endSec": 115.247
-    },
-    {
-      "word": "there,",
-      "startSec": 115.247,
-      "endSec": 115.467
-    },
-    {
-      "word": "they",
-      "startSec": 115.527,
-      "endSec": 115.667
-    },
-    {
-      "word": "could",
-      "startSec": 115.667,
-      "endSec": 115.827
-    },
-    {
-      "word": "still",
-      "startSec": 115.827,
-      "endSec": 116.027
-    },
-    {
-      "word": "breathe.",
-      "startSec": 116.027,
-      "endSec": 116.367
-    },
-    {
-      "word": "They",
-      "startSec": 116.887,
-      "endSec": 117.067
-    },
-    {
-      "word": "lived.",
-      "startSec": 117.067,
-      "endSec": 117.427
-    },
-    {
-      "word": "By",
-      "startSec": 118.25,
-      "endSec": 118.45
-    },
-    {
-      "word": "morning,",
-      "startSec": 118.45,
-      "endSec": 118.91
-    },
-    {
-      "word": "37",
-      "startSec": 119.55,
-      "endSec": 119.71
-    },
-    {
-      "word": "people",
-      "startSec": 119.71,
-      "endSec": 120.21
-    },
-    {
-      "word": "were",
-      "startSec": 120.21,
-      "endSec": 120.41
-    },
-    {
-      "word": "dead,",
-      "startSec": 120.41,
-      "endSec": 120.73
-    },
-    {
-      "word": "and",
-      "startSec": 121.13,
-      "endSec": 121.27
-    },
-    {
-      "word": "nobody",
-      "startSec": 121.27,
-      "endSec": 121.55
-    },
-    {
-      "word": "could",
-      "startSec": 121.55,
-      "endSec": 121.83
-    },
-    {
-      "word": "say",
-      "startSec": 121.83,
-      "endSec": 122.01
-    },
-    {
-      "word": "why.",
-      "startSec": 122.01,
-      "endSec": 122.61
-    },
-    {
-      "word": "The",
-      "startSec": 123.07,
-      "endSec": 123.27
-    },
-    {
-      "word": "first",
-      "startSec": 123.27,
-      "endSec": 123.61
-    },
-    {
-      "word": "suspicions",
-      "startSec": 123.61,
-      "endSec": 124.05
-    },
-    {
-      "word": "were",
-      "startSec": 124.05,
-      "endSec": 124.41
-    },
-    {
-      "word": "human",
-      "startSec": 124.41,
-      "endSec": 124.63
-    },
-    {
-      "word": "ones.",
-      "startSec": 124.63,
-      "endSec": 125.13
-    },
-    {
-      "word": "Terrorism.",
-      "startSec": 125.13,
-      "endSec": 126.71
-    },
-    {
-      "word": "A",
-      "startSec": 126.71,
-      "endSec": 126.83
-    },
-    {
-      "word": "massacre.",
-      "startSec": 126.83,
-      "endSec": 127.11
-    },
-    {
-      "word": "A",
-      "startSec": 127.87,
-      "endSec": 127.99
-    },
-    {
-      "word": "chemical",
-      "startSec": 127.99,
-      "endSec": 128.27
-    },
-    {
-      "word": "attack.",
-      "startSec": 128.27,
-      "endSec": 128.67
-    },
-    {
-      "word": "Then",
-      "startSec": 129.5,
-      "endSec": 129.84
-    },
-    {
-      "word": "a",
-      "startSec": 129.84,
-      "endSec": 130.08
-    },
-    {
-      "word": "volcanologist,",
-      "startSec": 130.08,
-      "endSec": 130.72
-    },
-    {
-      "word": "Haraldur",
-      "startSec": 131.18,
-      "endSec": 131.584
-    },
-    {
-      "word": "Sigurdsson,",
-      "startSec": 131.584,
-      "endSec": 132.14
-    },
-    {
-      "word": "hauled",
-      "startSec": 132.68,
-      "endSec": 132.86
-    },
-    {
-      "word": "up",
-      "startSec": 132.86,
-      "endSec": 133.1
-    },
-    {
-      "word": "a",
-      "startSec": 133.1,
-      "endSec": 133.36
-    },
-    {
-      "word": "bottle",
-      "startSec": 133.36,
-      "endSec": 133.44
-    },
-    {
-      "word": "of",
-      "startSec": 133.4,
-      "endSec": 133.62
-    },
-    {
-      "word": "water",
-      "startSec": 133.62,
-      "endSec": 133.8
-    },
-    {
-      "word": "from",
-      "startSec": 133.8,
-      "endSec": 134.06
-    },
-    {
-      "word": "the",
-      "startSec": 134.06,
-      "endSec": 134.28
-    },
-    {
-      "word": "bottom",
-      "startSec": 134.28,
-      "endSec": 134.36
-    },
-    {
-      "word": "of",
-      "startSec": 134.36,
-      "endSec": 134.62
-    },
-    {
-      "word": "the",
-      "startSec": 134.62,
-      "endSec": 135.1
-    },
-    {
-      "word": "lake.",
-      "startSec": 135.1,
-      "endSec": 135.18
-    },
-    {
-      "word": "At",
-      "startSec": 135.1,
-      "endSec": 135.64
-    },
-    {
-      "word": "the",
-      "startSec": 135.64,
-      "endSec": 135.86
-    },
-    {
-      "word": "surface,",
-      "startSec": 135.86,
-      "endSec": 136.12
-    },
-    {
-      "word": "the",
-      "startSec": 136.6,
-      "endSec": 136.7
-    },
-    {
-      "word": "lid",
-      "startSec": 136.7,
-      "endSec": 136.86
-    },
-    {
-      "word": "popped",
-      "startSec": 136.86,
-      "endSec": 137.08
-    },
-    {
-      "word": "off.",
-      "startSec": 137.08,
-      "endSec": 137.52
-    },
-    {
-      "word": "The",
-      "startSec": 137.82,
-      "endSec": 138.02
-    },
-    {
-      "word": "water",
-      "startSec": 138.02,
-      "endSec": 138.28
-    },
-    {
-      "word": "was",
-      "startSec": 138.28,
-      "endSec": 138.56
-    },
-    {
-      "word": "loaded",
-      "startSec": 138.56,
-      "endSec": 138.78
-    },
-    {
-      "word": "with",
-      "startSec": 138.78,
-      "endSec": 139.1
-    },
-    {
-      "word": "carbon",
-      "startSec": 139.1,
-      "endSec": 139.32
-    },
-    {
-      "word": "dioxide.",
-      "startSec": 139.32,
-      "endSec": 139.76
-    },
-    {
-      "word": "He",
-      "startSec": 140.763,
-      "endSec": 140.943
-    },
-    {
-      "word": "called",
-      "startSec": 140.943,
-      "endSec": 141.143
-    },
-    {
-      "word": "it",
-      "startSec": 141.143,
-      "endSec": 141.663
-    },
-    {
-      "word": "a",
-      "startSec": 141.663,
-      "endSec": 141.923
-    },
-    {
-      "word": "hitherto",
-      "startSec": 141.923,
-      "endSec": 142.263
-    },
-    {
-      "word": "unknown",
-      "startSec": 142.263,
-      "endSec": 142.903
-    },
-    {
-      "word": "natural",
-      "startSec": 142.903,
-      "endSec": 143.323
-    },
-    {
-      "word": "hazard,",
-      "startSec": 143.323,
-      "endSec": 143.763
-    },
-    {
-      "word": "one",
-      "startSec": 144.263,
-      "endSec": 144.343
-    },
-    {
-      "word": "that",
-      "startSec": 144.323,
-      "endSec": 144.443
-    },
-    {
-      "word": "could",
-      "startSec": 144.443,
-      "endSec": 144.643
-    },
-    {
-      "word": "wipe",
-      "startSec": 144.643,
-      "endSec": 144.823
-    },
-    {
-      "word": "out",
-      "startSec": 144.823,
-      "endSec": 145.103
-    },
-    {
-      "word": "entire",
-      "startSec": 145.103,
-      "endSec": 145.383
-    },
-    {
-      "word": "towns.",
-      "startSec": 145.383,
-      "endSec": 145.823
-    },
-    {
-      "word": "In",
-      "startSec": 146.363,
-      "endSec": 146.543
-    },
-    {
-      "word": "1986",
-      "startSec": 146.543,
-      "endSec": 147.103
-    },
-    {
-      "word": "he",
-      "startSec": 147.663,
-      "endSec": 147.743
-    },
-    {
-      "word": "sent",
-      "startSec": 147.743,
-      "endSec": 147.903
-    },
-    {
-      "word": "his",
-      "startSec": 147.903,
-      "endSec": 148.123
-    },
-    {
-      "word": "study",
-      "startSec": 148.123,
-      "endSec": 148.283
-    },
-    {
-      "word": "to",
-      "startSec": 148.283,
-      "endSec": 148.523
-    },
-    {
-      "word": "the",
-      "startSec": 148.523,
-      "endSec": 148.643
-    },
-    {
-      "word": "journal",
-      "startSec": 148.643,
-      "endSec": 148.883
-    },
-    {
-      "word": "Science.",
-      "startSec": 148.883,
-      "endSec": 149.343
-    },
-    {
-      "word": "Science",
-      "startSec": 149.863,
-      "endSec": 150.243
-    },
-    {
-      "word": "rejected",
-      "startSec": 150.243,
-      "endSec": 150.563
-    },
-    {
-      "word": "it",
-      "startSec": 150.563,
-      "endSec": 151.063
-    },
-    {
-      "word": "as",
-      "startSec": 151.063,
-      "endSec": 151.263
-    },
-    {
-      "word": "far",
-      "startSec": 151.263,
-      "endSec": 151.483
-    },
-    {
-      "word": "fetched.",
-      "startSec": 151.483,
-      "endSec": 151.883
-    },
-    {
-      "word": "And",
-      "startSec": 152.623,
-      "endSec": 152.843
-    },
-    {
-      "word": "sixty",
-      "startSec": 152.843,
-      "endSec": 153.143
-    },
-    {
-      "word": "miles",
-      "startSec": 153.143,
-      "endSec": 153.423
-    },
-    {
-      "word": "to",
-      "startSec": 153.423,
-      "endSec": 153.623
-    },
-    {
-      "word": "the",
-      "startSec": 153.623,
-      "endSec": 153.783
-    },
-    {
-      "word": "north",
-      "startSec": 153.783,
-      "endSec": 154.063
-    },
-    {
-      "word": "lay",
-      "startSec": 154.063,
-      "endSec": 154.523
-    },
-    {
-      "word": "another",
-      "startSec": 154.523,
-      "endSec": 154.783
-    },
-    {
-      "word": "lake,",
-      "startSec": 154.783,
-      "endSec": 155.223
-    },
-    {
-      "word": "more",
-      "startSec": 155.603,
-      "endSec": 155.683
-    },
-    {
-      "word": "than",
-      "startSec": 155.623,
-      "endSec": 155.843
-    },
-    {
-      "word": "twice",
-      "startSec": 155.843,
-      "endSec": 156.043
-    },
-    {
-      "word": "as",
-      "startSec": 156.043,
-      "endSec": 156.223
-    },
-    {
-      "word": "deep.",
-      "startSec": 156.223,
-      "endSec": 156.403
-    },
-    {
-      "word": "Lake",
-      "startSec": 162.733,
-      "endSec": 163.333
-    },
-    {
-      "word": "Nyos",
-      "startSec": 163.333,
-      "endSec": 163.953
-    },
-    {
-      "word": "fills",
-      "startSec": 163.953,
-      "endSec": 164.453
-    },
-    {
-      "word": "a",
-      "startSec": 164.453,
-      "endSec": 164.793
-    },
-    {
-      "word": "volcanic",
-      "startSec": 164.793,
-      "endSec": 165.073
-    },
-    {
-      "word": "crater,",
-      "startSec": 165.073,
-      "endSec": 165.813
-    },
-    {
-      "word": "high",
-      "startSec": 165.813,
-      "endSec": 166.413
-    },
-    {
-      "word": "above",
-      "startSec": 166.413,
-      "endSec": 166.653
-    },
-    {
-      "word": "the",
-      "startSec": 166.653,
-      "endSec": 166.953
-    },
-    {
-      "word": "valleys.",
-      "startSec": 166.953,
-      "endSec": 167.273
-    },
-    {
-      "word": "It",
-      "startSec": 168.153,
-      "endSec": 168.233
-    },
-    {
-      "word": "is",
-      "startSec": 168.213,
-      "endSec": 168.473
-    },
-    {
-      "word": "just",
-      "startSec": 168.473,
-      "endSec": 168.793
-    },
-    {
-      "word": "over",
-      "startSec": 168.793,
-      "endSec": 168.953
-    },
-    {
-      "word": "a",
-      "startSec": 168.953,
-      "endSec": 169.093
-    },
-    {
-      "word": "mile",
-      "startSec": 169.093,
-      "endSec": 169.333
-    },
-    {
-      "word": "long,",
-      "startSec": 169.333,
-      "endSec": 169.893
-    },
-    {
-      "word": "and",
-      "startSec": 169.893,
-      "endSec": 170.373
-    },
-    {
-      "word": "almost",
-      "startSec": 170.373,
-      "endSec": 170.873
-    },
-    {
-      "word": "700",
-      "startSec": 170.873,
-      "endSec": 171.413
-    },
-    {
-      "word": "feet",
-      "startSec": 171.413,
-      "endSec": 171.833
-    },
-    {
-      "word": "deep.",
-      "startSec": 171.833,
-      "endSec": 172.333
-    },
-    {
-      "word": "On",
-      "startSec": 173.153,
-      "endSec": 173.293
-    },
-    {
-      "word": "the",
-      "startSec": 173.293,
-      "endSec": 173.573
-    },
-    {
-      "word": "evening",
-      "startSec": 173.573,
-      "endSec": 173.753
-    },
-    {
-      "word": "of",
-      "startSec": 173.753,
-      "endSec": 174.013
-    },
-    {
-      "word": "August",
-      "startSec": 174.013,
-      "endSec": 174.313
-    },
-    {
-      "word": "21st,",
-      "startSec": 174.313,
-      "endSec": 175.553
-    },
-    {
-      "word": "a",
-      "startSec": 175.653,
-      "endSec": 175.733
-    },
-    {
-      "word": "farmer",
-      "startSec": 175.653,
-      "endSec": 175.913
-    },
-    {
-      "word": "named",
-      "startSec": 175.913,
-      "endSec": 176.293
-    },
-    {
-      "word": "Ephriam",
-      "startSec": 176.293,
-      "endSec": 176.733
-    },
-    {
-      "word": "Che",
-      "startSec": 176.733,
-      "endSec": 177.113
-    },
-    {
-      "word": "was",
-      "startSec": 177.113,
-      "endSec": 177.513
-    },
-    {
-      "word": "at",
-      "startSec": 177.513,
-      "endSec": 177.773
-    },
-    {
-      "word": "home",
-      "startSec": 177.773,
-      "endSec": 178.033
-    },
-    {
-      "word": "on",
-      "startSec": 178.033,
-      "endSec": 178.273
-    },
-    {
-      "word": "a",
-      "startSec": 178.273,
-      "endSec": 178.373
-    },
-    {
-      "word": "cliff",
-      "startSec": 178.373,
-      "endSec": 178.573
-    },
-    {
-      "word": "above",
-      "startSec": 178.573,
-      "endSec": 178.873
-    },
-    {
-      "word": "the",
-      "startSec": 178.873,
-      "endSec": 179.353
-    },
-    {
-      "word": "water,",
-      "startSec": 179.353,
-      "endSec": 179.433
-    },
-    {
-      "word": "when",
-      "startSec": 179.353,
-      "endSec": 180.073
-    },
-    {
-      "word": "he",
-      "startSec": 180.073,
-      "endSec": 180.313
-    },
-    {
-      "word": "heard",
-      "startSec": 180.313,
-      "endSec": 180.593
-    },
-    {
-      "word": "a",
-      "startSec": 180.593,
-      "endSec": 180.833
-    },
-    {
-      "word": "rumbling.",
-      "startSec": 180.833,
-      "endSec": 181.113
-    },
-    {
-      "word": "It",
-      "startSec": 182.053,
-      "endSec": 182.293
-    },
-    {
-      "word": "sounded,",
-      "startSec": 182.293,
-      "endSec": 182.633
-    },
-    {
-      "word": "he",
-      "startSec": 182.833,
-      "endSec": 183.013
-    },
-    {
-      "word": "said,",
-      "startSec": 183.013,
-      "endSec": 183.453
-    },
-    {
-      "word": "like",
-      "startSec": 183.793,
-      "endSec": 183.993
-    },
-    {
-      "word": "a",
-      "startSec": 183.993,
-      "endSec": 184.273
-    },
-    {
-      "word": "rockslide.",
-      "startSec": 184.273,
-      "endSec": 184.693
-    },
-    {
-      "word": "It",
-      "startSec": 185.487,
-      "endSec": 185.667
-    },
-    {
-      "word": "lasted",
-      "startSec": 185.667,
-      "endSec": 185.987
-    },
-    {
-      "word": "fifteen",
-      "startSec": 185.987,
-      "endSec": 186.687
-    },
-    {
-      "word": "or",
-      "startSec": 186.687,
-      "endSec": 186.927
-    },
-    {
-      "word": "twenty",
-      "startSec": 186.927,
-      "endSec": 187.267
-    },
-    {
-      "word": "seconds.",
-      "startSec": 187.267,
-      "endSec": 187.747
-    },
-    {
-      "word": "Then",
-      "startSec": 187.747,
-      "endSec": 188.567
-    },
-    {
-      "word": "the",
-      "startSec": 188.567,
-      "endSec": 188.847
-    },
-    {
-      "word": "gas",
-      "startSec": 188.847,
-      "endSec": 189.167
-    },
-    {
-      "word": "locked",
-      "startSec": 189.167,
-      "endSec": 189.527
-    },
-    {
-      "word": "in",
-      "startSec": 189.527,
-      "endSec": 189.707
-    },
-    {
-      "word": "the",
-      "startSec": 189.707,
-      "endSec": 189.847
-    },
-    {
-      "word": "deep",
-      "startSec": 189.847,
-      "endSec": 190.107
-    },
-    {
-      "word": "water",
-      "startSec": 190.107,
-      "endSec": 190.487
-    },
-    {
-      "word": "tore",
-      "startSec": 190.487,
-      "endSec": 190.847
-    },
-    {
-      "word": "loose,",
-      "startSec": 190.847,
-      "endSec": 191.287
-    },
-    {
-      "word": "all",
-      "startSec": 191.287,
-      "endSec": 191.747
-    },
-    {
-      "word": "at",
-      "startSec": 191.747,
-      "endSec": 191.967
-    },
-    {
-      "word": "once.",
-      "startSec": 191.967,
-      "endSec": 192.627
-    },
-    {
-      "word": "A",
-      "startSec": 193.167,
-      "endSec": 193.267
-    },
-    {
-      "word": "column",
-      "startSec": 193.267,
-      "endSec": 193.487
-    },
-    {
-      "word": "of",
-      "startSec": 193.487,
-      "endSec": 193.827
-    },
-    {
-      "word": "foam",
-      "startSec": 193.827,
-      "endSec": 194.207
-    },
-    {
-      "word": "climbed",
-      "startSec": 194.207,
-      "endSec": 194.567
-    },
-    {
-      "word": "more",
-      "startSec": 194.567,
-      "endSec": 194.807
-    },
-    {
-      "word": "than",
-      "startSec": 194.807,
-      "endSec": 195.107
-    },
-    {
-      "word": "300",
-      "startSec": 195.107,
-      "endSec": 195.447
-    },
-    {
-      "word": "feet",
-      "startSec": 195.447,
-      "endSec": 195.907
-    },
-    {
-      "word": "into",
-      "startSec": 195.907,
-      "endSec": 196.167
-    },
-    {
-      "word": "the",
-      "startSec": 196.167,
-      "endSec": 196.827
-    },
-    {
-      "word": "dark.",
-      "startSec": 196.827,
-      "endSec": 196.907
-    },
-    {
-      "word": "A",
-      "startSec": 197.527,
-      "endSec": 197.627
-    },
-    {
-      "word": "wave",
-      "startSec": 197.627,
-      "endSec": 197.927
-    },
-    {
-      "word": "80",
-      "startSec": 198.387,
-      "endSec": 198.467
-    },
-    {
-      "word": "feet",
-      "startSec": 198.387,
-      "endSec": 198.747
-    },
-    {
-      "word": "high",
-      "startSec": 198.747,
-      "endSec": 199.107
-    },
-    {
-      "word": "broke",
-      "startSec": 199.107,
-      "endSec": 199.427
-    },
-    {
-      "word": "over",
-      "startSec": 199.427,
-      "endSec": 199.727
-    },
-    {
-      "word": "one",
-      "startSec": 199.727,
-      "endSec": 200.007
-    },
-    {
-      "word": "shore,",
-      "startSec": 200.007,
-      "endSec": 200.367
-    },
-    {
-      "word": "and",
-      "startSec": 200.367,
-      "endSec": 201.027
-    },
-    {
-      "word": "scoured",
-      "startSec": 201.027,
-      "endSec": 201.267
-    },
-    {
-      "word": "it",
-      "startSec": 201.267,
-      "endSec": 201.567
-    },
-    {
-      "word": "to",
-      "startSec": 201.567,
-      "endSec": 201.687
-    },
-    {
-      "word": "the",
-      "startSec": 201.687,
-      "endSec": 201.867
-    },
-    {
-      "word": "rock.",
-      "startSec": 201.867,
-      "endSec": 202.087
-    },
-    {
-      "word": "The",
-      "startSec": 202.887,
-      "endSec": 203.047
-    },
-    {
-      "word": "lake",
-      "startSec": 203.047,
-      "endSec": 203.227
-    },
-    {
-      "word": "itself",
-      "startSec": 203.227,
-      "endSec": 203.887
-    },
-    {
-      "word": "dropped",
-      "startSec": 203.887,
-      "endSec": 204.227
-    },
-    {
-      "word": "by",
-      "startSec": 204.227,
-      "endSec": 204.467
-    },
-    {
-      "word": "about",
-      "startSec": 204.467,
-      "endSec": 204.747
-    },
-    {
-      "word": "three",
-      "startSec": 204.747,
-      "endSec": 205.007
-    },
-    {
-      "word": "feet.",
-      "startSec": 205.007,
-      "endSec": 205.297
-    },
-    {
-      "word": "What",
-      "startSec": 206.097,
-      "endSec": 206.297
-    },
-    {
-      "word": "came",
-      "startSec": 206.297,
-      "endSec": 206.517
-    },
-    {
-      "word": "out",
-      "startSec": 206.517,
-      "endSec": 206.977
-    },
-    {
-      "word": "was",
-      "startSec": 206.977,
-      "endSec": 207.357
-    },
-    {
-      "word": "at",
-      "startSec": 207.357,
-      "endSec": 207.477
-    },
-    {
-      "word": "least",
-      "startSec": 207.477,
-      "endSec": 207.857
-    },
-    {
-      "word": "100,000",
-      "startSec": 207.857,
-      "endSec": 208.777
-    },
-    {
-      "word": "tons",
-      "startSec": 208.777,
-      "endSec": 209.117
-    },
-    {
-      "word": "of",
-      "startSec": 209.117,
-      "endSec": 209.377
-    },
-    {
-      "word": "carbon",
-      "startSec": 209.377,
-      "endSec": 209.657
-    },
-    {
-      "word": "dioxide.",
-      "startSec": 209.657,
-      "endSec": 210.237
-    },
-    {
-      "word": "Perhaps",
-      "startSec": 210.997,
-      "endSec": 211.277
-    },
-    {
-      "word": "three",
-      "startSec": 211.277,
-      "endSec": 211.577
-    },
-    {
-      "word": "times",
-      "startSec": 211.577,
-      "endSec": 211.877
-    },
-    {
-      "word": "that.",
-      "startSec": 211.877,
-      "endSec": 212.437
-    },
-    {
-      "word": "It",
-      "startSec": 212.877,
-      "endSec": 213.077
-    },
-    {
-      "word": "has",
-      "startSec": 213.077,
-      "endSec": 213.397
-    },
-    {
-      "word": "no",
-      "startSec": 213.397,
-      "endSec": 213.677
-    },
-    {
-      "word": "colour.",
-      "startSec": 213.677,
-      "endSec": 214.017
-    },
-    {
-      "word": "And",
-      "startSec": 214.497,
-      "endSec": 214.737
-    },
-    {
-      "word": "it",
-      "startSec": 214.737,
-      "endSec": 214.817
-    },
-    {
-      "word": "is",
-      "startSec": 214.817,
-      "endSec": 215.077
-    },
-    {
-      "word": "heavier",
-      "startSec": 215.077,
-      "endSec": 215.317
-    },
-    {
-      "word": "than",
-      "startSec": 215.317,
-      "endSec": 215.617
-    },
-    {
-      "word": "air.",
-      "startSec": 215.617,
-      "endSec": 216.037
-    },
-    {
-      "word": "So",
-      "startSec": 216.037,
-      "endSec": 216.757
-    },
-    {
-      "word": "it",
-      "startSec": 216.757,
-      "endSec": 216.877
-    },
-    {
-      "word": "did",
-      "startSec": 216.877,
-      "endSec": 217.037
-    },
-    {
-      "word": "not",
-      "startSec": 217.037,
-      "endSec": 217.277
-    },
-    {
-      "word": "drift",
-      "startSec": 217.277,
-      "endSec": 217.457
-    },
-    {
-      "word": "away.",
-      "startSec": 217.457,
-      "endSec": 217.957
-    },
-    {
-      "word": "It",
-      "startSec": 218.757,
-      "endSec": 218.957
-    },
-    {
-      "word": "poured",
-      "startSec": 218.957,
-      "endSec": 219.277
-    },
-    {
-      "word": "over",
-      "startSec": 219.277,
-      "endSec": 219.577
-    },
-    {
-      "word": "the",
-      "startSec": 219.577,
-      "endSec": 219.877
-    },
-    {
-      "word": "rim",
-      "startSec": 219.877,
-      "endSec": 219.957
-    },
-    {
-      "word": "of",
-      "startSec": 219.897,
-      "endSec": 220.137
-    },
-    {
-      "word": "the",
-      "startSec": 220.137,
-      "endSec": 220.237
-    },
-    {
-      "word": "crater,",
-      "startSec": 220.237,
-      "endSec": 220.537
-    },
-    {
-      "word": "and",
-      "startSec": 220.537,
-      "endSec": 221.257
-    },
-    {
-      "word": "ran",
-      "startSec": 221.257,
-      "endSec": 221.457
-    },
-    {
-      "word": "downhill",
-      "startSec": 221.457,
-      "endSec": 221.877
-    },
-    {
-      "word": "in",
-      "startSec": 221.877,
-      "endSec": 222.197
-    },
-    {
-      "word": "the",
-      "startSec": 222.197,
-      "endSec": 222.377
-    },
-    {
-      "word": "dark,",
-      "startSec": 222.377,
-      "endSec": 222.717
-    },
-    {
-      "word": "like",
-      "startSec": 222.717,
-      "endSec": 223.117
-    },
-    {
-      "word": "water.",
-      "startSec": 223.117,
-      "endSec": 223.577
-    },
-    {
-      "word": "Nyos.",
-      "startSec": 224.563,
-      "endSec": 225.163
-    },
-    {
-      "word": "Cha.",
-      "startSec": 225.723,
-      "endSec": 226.123
-    },
-    {
-      "word": "Subum.",
-      "startSec": 227.223,
-      "endSec": 227.843
-    },
-    {
-      "word": "Fang.",
-      "startSec": 228.643,
-      "endSec": 228.983
-    },
-    {
-      "word": "It",
-      "startSec": 229.943,
-      "endSec": 230.183
-    },
-    {
-      "word": "followed",
-      "startSec": 230.183,
-      "endSec": 230.443
-    },
-    {
-      "word": "the",
-      "startSec": 230.443,
-      "endSec": 230.943
-    },
-    {
-      "word": "valley",
-      "startSec": 230.943,
-      "endSec": 231.023
-    },
-    {
-      "word": "floors,",
-      "startSec": 230.943,
-      "endSec": 231.423
-    },
-    {
-      "word": "pushing",
-      "startSec": 232.083,
-      "endSec": 232.203
-    },
-    {
-      "word": "the",
-      "startSec": 232.203,
-      "endSec": 232.503
-    },
-    {
-      "word": "air",
-      "startSec": 232.503,
-      "endSec": 232.583
-    },
-    {
-      "word": "aside,",
-      "startSec": 232.583,
-      "endSec": 233.103
-    },
-    {
-      "word": "for",
-      "startSec": 233.103,
-      "endSec": 233.723
-    },
-    {
-      "word": "as",
-      "startSec": 233.723,
-      "endSec": 233.903
-    },
-    {
-      "word": "far",
-      "startSec": 233.903,
-      "endSec": 234.183
-    },
-    {
-      "word": "as",
-      "startSec": 234.183,
-      "endSec": 234.563
-    },
-    {
-      "word": "sixteen",
-      "startSec": 234.563,
-      "endSec": 234.843
-    },
-    {
-      "word": "miles.",
-      "startSec": 234.843,
-      "endSec": 235.263
-    },
-    {
-      "word": "Where",
-      "startSec": 236.243,
-      "endSec": 236.383
-    },
-    {
-      "word": "it",
-      "startSec": 236.383,
-      "endSec": 236.583
-    },
-    {
-      "word": "settled,",
-      "startSec": 236.583,
-      "endSec": 236.883
-    },
-    {
-      "word": "there",
-      "startSec": 237.563,
-      "endSec": 237.643
-    },
-    {
-      "word": "was",
-      "startSec": 237.643,
-      "endSec": 237.843
-    },
-    {
-      "word": "nothing",
-      "startSec": 237.843,
-      "endSec": 238.123
-    },
-    {
-      "word": "left",
-      "startSec": 238.123,
-      "endSec": 238.423
-    },
-    {
-      "word": "to",
-      "startSec": 238.423,
-      "endSec": 238.623
-    },
-    {
-      "word": "breathe.",
-      "startSec": 238.623,
-      "endSec": 238.883
-    },
-    {
-      "word": "This",
-      "startSec": 240.7,
-      "endSec": 241.52
-    },
-    {
-      "word": "is",
-      "startSec": 241.52,
-      "endSec": 242.02
-    },
-    {
-      "word": "the",
-      "startSec": 242.02,
-      "endSec": 242.84
-    },
-    {
-      "word": "lake,",
-      "startSec": 242.84,
-      "endSec": 242.92
-    },
-    {
-      "word": "photographed",
-      "startSec": 243.34,
-      "endSec": 243.54
-    },
-    {
-      "word": "after",
-      "startSec": 243.54,
-      "endSec": 244.14
-    },
-    {
-      "word": "that",
-      "startSec": 244.14,
-      "endSec": 244.4
-    },
-    {
-      "word": "night",
-      "startSec": 244.4,
-      "endSec": 244.72
-    },
-    {
-      "word": "by",
-      "startSec": 244.72,
-      "endSec": 245.04
-    },
-    {
-      "word": "the",
-      "startSec": 245.04,
-      "endSec": 245.24
-    },
-    {
-      "word": "U.S.",
-      "startSec": 245.24,
-      "endSec": 245.58
-    },
-    {
-      "word": "Geological",
-      "startSec": 245.58,
-      "endSec": 246.08
-    },
-    {
-      "word": "Survey.",
-      "startSec": 246.08,
-      "endSec": 246.68
-    },
-    {
-      "word": "The",
-      "startSec": 247.62,
-      "endSec": 247.86
-    },
-    {
-      "word": "bare",
-      "startSec": 247.86,
-      "endSec": 248.28
-    },
-    {
-      "word": "headland",
-      "startSec": 248.28,
-      "endSec": 248.76
-    },
-    {
-      "word": "on",
-      "startSec": 248.76,
-      "endSec": 248.9
-    },
-    {
-      "word": "the",
-      "startSec": 248.9,
-      "endSec": 249.08
-    },
-    {
-      "word": "right",
-      "startSec": 249.08,
-      "endSec": 249.6
-    },
-    {
-      "word": "stands",
-      "startSec": 249.6,
-      "endSec": 250.0
-    },
-    {
-      "word": "more",
-      "startSec": 250.0,
-      "endSec": 250.22
-    },
-    {
-      "word": "than",
-      "startSec": 250.22,
-      "endSec": 251.18
-    },
-    {
-      "word": "250",
-      "startSec": 251.18,
-      "endSec": 251.42
-    },
-    {
-      "word": "feet",
-      "startSec": 251.42,
-      "endSec": 251.9
-    },
-    {
-      "word": "high.",
-      "startSec": 251.9,
-      "endSec": 252.4
-    },
-    {
-      "word": "The",
-      "startSec": 252.98,
-      "endSec": 253.18
-    },
-    {
-      "word": "water",
-      "startSec": 253.18,
-      "endSec": 253.48
-    },
-    {
-      "word": "went",
-      "startSec": 253.48,
-      "endSec": 254.02
-    },
-    {
-      "word": "over",
-      "startSec": 254.02,
-      "endSec": 254.38
-    },
-    {
-      "word": "the",
-      "startSec": 254.38,
-      "endSec": 254.58
-    },
-    {
-      "word": "top",
-      "startSec": 254.58,
-      "endSec": 254.76
-    },
-    {
-      "word": "of",
-      "startSec": 254.76,
-      "endSec": 254.9
-    },
-    {
-      "word": "it.",
-      "startSec": 254.9,
-      "endSec": 255.36
-    },
-    {
-      "word": "1,746",
-      "startSec": 256.133,
-      "endSec": 258.673
-    },
-    {
-      "word": "people.",
-      "startSec": 258.673,
-      "endSec": 259.453
-    },
-    {
-      "word": "Around",
-      "startSec": 260.273,
-      "endSec": 260.693
-    },
-    {
-      "word": "3,500",
-      "startSec": 260.693,
-      "endSec": 261.453
-    },
-    {
-      "word": "livestock.",
-      "startSec": 261.453,
-      "endSec": 262.253
-    },
-    {
-      "word": "In",
-      "startSec": 263.113,
-      "endSec": 263.193
-    },
-    {
-      "word": "the",
-      "startSec": 263.193,
-      "endSec": 263.373
-    },
-    {
-      "word": "village",
-      "startSec": 263.373,
-      "endSec": 263.613
-    },
-    {
-      "word": "closest",
-      "startSec": 263.613,
-      "endSec": 264.113
-    },
-    {
-      "word": "to",
-      "startSec": 264.113,
-      "endSec": 264.373
-    },
-    {
-      "word": "the",
-      "startSec": 264.373,
-      "endSec": 265.013
-    },
-    {
-      "word": "lake,",
-      "startSec": 265.013,
-      "endSec": 265.093
-    },
-    {
-      "word": "almost",
-      "startSec": 265.573,
-      "endSec": 265.913
-    },
-    {
-      "word": "no",
-      "startSec": 265.913,
-      "endSec": 266.253
-    },
-    {
-      "word": "one",
-      "startSec": 266.253,
-      "endSec": 266.493
-    },
-    {
-      "word": "survived.",
-      "startSec": 266.493,
-      "endSec": 266.993
-    },
-    {
-      "word": "And",
-      "startSec": 267.733,
-      "endSec": 268.043
-    },
-    {
-      "word": "the",
-      "startSec": 268.043,
-      "endSec": 268.203
-    },
-    {
-      "word": "houses",
-      "startSec": 268.203,
-      "endSec": 268.503
-    },
-    {
-      "word": "had",
-      "startSec": 268.503,
-      "endSec": 268.783
-    },
-    {
-      "word": "not",
-      "startSec": 268.783,
-      "endSec": 269.003
-    },
-    {
-      "word": "been",
-      "startSec": 269.003,
-      "endSec": 269.263
-    },
-    {
-      "word": "touched.",
-      "startSec": 269.263,
-      "endSec": 269.643
-    },
-    {
-      "word": "A",
-      "startSec": 270.503,
-      "endSec": 270.603
-    },
-    {
-      "word": "Dutch",
-      "startSec": 270.603,
-      "endSec": 270.883
-    },
-    {
-      "word": "priest",
-      "startSec": 270.883,
-      "endSec": 271.203
-    },
-    {
-      "word": "who",
-      "startSec": 271.203,
-      "endSec": 271.443
-    },
-    {
-      "word": "worked",
-      "startSec": 271.443,
-      "endSec": 271.623
-    },
-    {
-      "word": "nearby,",
-      "startSec": 271.623,
-      "endSec": 272.143
-    },
-    {
-      "word": "Fred",
-      "startSec": 272.743,
-      "endSec": 272.983
-    },
-    {
-      "word": "Tern",
-      "startSec": 272.983,
-      "endSec": 273.267
-    },
-    {
-      "word": "Horn,",
-      "startSec": 273.267,
-      "endSec": 273.623
-    },
-    {
-      "word": "said",
-      "startSec": 274.283,
-      "endSec": 274.423
-    },
-    {
-      "word": "it",
-      "startSec": 274.423,
-      "endSec": 274.563
-    },
-    {
-      "word": "was",
-      "startSec": 274.563,
-      "endSec": 274.743
-    },
-    {
-      "word": "as",
-      "startSec": 274.743,
-      "endSec": 274.943
-    },
-    {
-      "word": "though",
-      "startSec": 274.943,
-      "endSec": 275.183
-    },
-    {
-      "word": "a",
-      "startSec": 275.183,
-      "endSec": 275.383
-    },
-    {
-      "word": "neutron",
-      "startSec": 275.383,
-      "endSec": 275.643
-    },
-    {
-      "word": "bomb",
-      "startSec": 275.643,
-      "endSec": 276.043
-    },
-    {
-      "word": "had",
-      "startSec": 276.043,
-      "endSec": 276.343
-    },
-    {
-      "word": "exploded.",
-      "startSec": 276.343,
-      "endSec": 276.763
-    },
-    {
-      "word": "But",
-      "startSec": 277.503,
-      "endSec": 277.683
-    },
-    {
-      "word": "there",
-      "startSec": 277.683,
-      "endSec": 277.883
-    },
-    {
-      "word": "was",
-      "startSec": 277.883,
-      "endSec": 278.063
-    },
-    {
-      "word": "no",
-      "startSec": 278.063,
-      "endSec": 278.303
-    },
-    {
-      "word": "bomb.",
-      "startSec": 278.303,
-      "endSec": 278.823
-    },
-    {
-      "word": "Only",
-      "startSec": 279.483,
-      "endSec": 279.983
-    },
-    {
-      "word": "a",
-      "startSec": 279.983,
-      "endSec": 280.283
-    },
-    {
-      "word": "quiet",
-      "startSec": 280.283,
-      "endSec": 280.583
-    },
-    {
-      "word": "lake.",
-      "startSec": 280.583,
-      "endSec": 281.083
-    },
-    {
-      "word": "And",
-      "startSec": 281.083,
-      "endSec": 281.923
-    },
-    {
-      "word": "overnight,",
-      "startSec": 281.923,
-      "endSec": 282.403
-    },
-    {
-      "word": "it",
-      "startSec": 283.203,
-      "endSec": 283.283
-    },
-    {
-      "word": "had",
-      "startSec": 283.263,
-      "endSec": 283.463
-    },
-    {
-      "word": "changed",
-      "startSec": 283.463,
-      "endSec": 283.803
-    },
-    {
-      "word": "colour.",
-      "startSec": 283.803,
-      "endSec": 284.083
-    },
-    {
-      "word": "Within",
-      "startSec": 290.367,
-      "endSec": 290.887
-    },
-    {
-      "word": "days,",
-      "startSec": 290.887,
-      "endSec": 291.587
-    },
-    {
-      "word": "scientists",
-      "startSec": 291.927,
-      "endSec": 292.307
-    },
-    {
-      "word": "were",
-      "startSec": 292.307,
-      "endSec": 292.787
-    },
-    {
-      "word": "arriving",
-      "startSec": 292.787,
-      "endSec": 293.187
-    },
-    {
-      "word": "from",
-      "startSec": 293.187,
-      "endSec": 293.527
-    },
-    {
-      "word": "around",
-      "startSec": 293.527,
-      "endSec": 293.807
-    },
-    {
-      "word": "the",
-      "startSec": 293.807,
-      "endSec": 294.007
-    },
-    {
-      "word": "world.",
-      "startSec": 294.007,
-      "endSec": 294.527
-    },
-    {
-      "word": "For",
-      "startSec": 294.987,
-      "endSec": 295.127
-    },
-    {
-      "word": "one",
-      "startSec": 295.127,
-      "endSec": 295.327
-    },
-    {
-      "word": "of",
-      "startSec": 295.327,
-      "endSec": 295.487
-    },
-    {
-      "word": "them,",
-      "startSec": 295.487,
-      "endSec": 295.847
-    },
-    {
-      "word": "George",
-      "startSec": 295.987,
-      "endSec": 296.287
-    },
-    {
-      "word": "Kling,",
-      "startSec": 296.287,
-      "endSec": 296.687
-    },
-    {
-      "word": "it",
-      "startSec": 296.927,
-      "endSec": 297.067
-    },
-    {
-      "word": "was",
-      "startSec": 297.067,
-      "endSec": 297.227
-    },
-    {
-      "word": "a",
-      "startSec": 297.227,
-      "endSec": 297.387
-    },
-    {
-      "word": "second",
-      "startSec": 297.387,
-      "endSec": 297.667
-    },
-    {
-      "word": "visit.",
-      "startSec": 297.667,
-      "endSec": 298.027
-    },
-    {
-      "word": "He",
-      "startSec": 298.727,
-      "endSec": 298.847
-    },
-    {
-      "word": "had",
-      "startSec": 298.847,
-      "endSec": 299.107
-    },
-    {
-      "word": "sampled",
-      "startSec": 299.107,
-      "endSec": 299.387
-    },
-    {
-      "word": "this",
-      "startSec": 299.387,
-      "endSec": 299.707
-    },
-    {
-      "word": "lake",
-      "startSec": 299.707,
-      "endSec": 299.927
-    },
-    {
-      "word": "the",
-      "startSec": 299.927,
-      "endSec": 300.107
-    },
-    {
-      "word": "year",
-      "startSec": 300.107,
-      "endSec": 300.267
-    },
-    {
-      "word": "before,",
-      "startSec": 300.267,
-      "endSec": 300.787
-    },
-    {
-      "word": "from",
-      "startSec": 301.047,
-      "endSec": 301.187
-    },
-    {
-      "word": "the",
-      "startSec": 301.187,
-      "endSec": 301.407
-    },
-    {
-      "word": "shore,",
-      "startSec": 301.407,
-      "endSec": 301.687
-    },
-    {
-      "word": "and",
-      "startSec": 302.087,
-      "endSec": 302.287
-    },
-    {
-      "word": "found",
-      "startSec": 302.287,
-      "endSec": 302.567
-    },
-    {
-      "word": "no",
-      "startSec": 302.567,
-      "endSec": 302.887
-    },
-    {
-      "word": "hint",
-      "startSec": 302.887,
-      "endSec": 303.047
-    },
-    {
-      "word": "of",
-      "startSec": 303.047,
-      "endSec": 303.267
-    },
-    {
-      "word": "danger.",
-      "startSec": 303.267,
-      "endSec": 303.607
-    },
-    {
-      "word": "Nyos",
-      "startSec": 304.407,
-      "endSec": 304.747
-    },
-    {
-      "word": "was",
-      "startSec": 304.747,
-      "endSec": 305.127
-    },
-    {
-      "word": "normally",
-      "startSec": 305.127,
-      "endSec": 305.507
-    },
-    {
-      "word": "a",
-      "startSec": 305.507,
-      "endSec": 305.787
-    },
-    {
-      "word": "clear,",
-      "startSec": 305.787,
-      "endSec": 306.287
-    },
-    {
-      "word": "crystal",
-      "startSec": 306.447,
-      "endSec": 306.647
-    },
-    {
-      "word": "blue.",
-      "startSec": 306.647,
-      "endSec": 307.127
-    },
-    {
-      "word": "Now",
-      "startSec": 307.647,
-      "endSec": 308.067
-    },
-    {
-      "word": "it",
-      "startSec": 308.067,
-      "endSec": 308.407
-    },
-    {
-      "word": "was",
-      "startSec": 308.407,
-      "endSec": 308.607
-    },
-    {
-      "word": "red.",
-      "startSec": 308.607,
-      "endSec": 308.927
-    },
-    {
-      "word": "The",
-      "startSec": 309.63,
-      "endSec": 309.91
-    },
-    {
-      "word": "colour",
-      "startSec": 309.91,
-      "endSec": 310.25
-    },
-    {
-      "word": "was",
-      "startSec": 310.25,
-      "endSec": 310.87
-    },
-    {
-      "word": "iron.",
-      "startSec": 310.87,
-      "endSec": 311.27
-    },
-    {
-      "word": "In",
-      "startSec": 312.03,
-      "endSec": 312.23
-    },
-    {
-      "word": "the",
-      "startSec": 312.23,
-      "endSec": 312.43
-    },
-    {
-      "word": "airless",
-      "startSec": 312.43,
-      "endSec": 312.81
-    },
-    {
-      "word": "deep,",
-      "startSec": 312.81,
-      "endSec": 313.21
-    },
-    {
-      "word": "iron",
-      "startSec": 313.65,
-      "endSec": 313.91
-    },
-    {
-      "word": "stays",
-      "startSec": 313.91,
-      "endSec": 314.29
-    },
-    {
-      "word": "dissolved,",
-      "startSec": 314.29,
-      "endSec": 314.85
-    },
-    {
-      "word": "and",
-      "startSec": 314.85,
-      "endSec": 315.23
-    },
-    {
-      "word": "invisible.",
-      "startSec": 315.23,
-      "endSec": 315.65
-    },
-    {
-      "word": "Bring",
-      "startSec": 316.37,
-      "endSec": 316.61
-    },
-    {
-      "word": "that",
-      "startSec": 316.61,
-      "endSec": 316.85
-    },
-    {
-      "word": "water",
-      "startSec": 316.85,
-      "endSec": 317.07
-    },
-    {
-      "word": "up",
-      "startSec": 317.07,
-      "endSec": 317.37
-    },
-    {
-      "word": "into",
-      "startSec": 317.37,
-      "endSec": 317.59
-    },
-    {
-      "word": "the",
-      "startSec": 317.59,
-      "endSec": 317.81
-    },
-    {
-      "word": "air,",
-      "startSec": 317.81,
-      "endSec": 318.05
-    },
-    {
-      "word": "and",
-      "startSec": 318.43,
-      "endSec": 318.55
-    },
-    {
-      "word": "it",
-      "startSec": 318.55,
-      "endSec": 318.73
-    },
-    {
-      "word": "rusts.",
-      "startSec": 318.73,
-      "endSec": 319.39
-    },
-    {
-      "word": "The",
-      "startSec": 319.39,
-      "endSec": 319.91
-    },
-    {
-      "word": "red",
-      "startSec": 319.91,
-      "endSec": 320.27
-    },
-    {
-      "word": "was",
-      "startSec": 320.27,
-      "endSec": 320.63
-    },
-    {
-      "word": "a",
-      "startSec": 320.63,
-      "endSec": 320.81
-    },
-    {
-      "word": "message.",
-      "startSec": 320.81,
-      "endSec": 321.15
-    },
-    {
-      "word": "The",
-      "startSec": 321.85,
-      "endSec": 321.93
-    },
-    {
-      "word": "bottom",
-      "startSec": 321.87,
-      "endSec": 322.15
-    },
-    {
-      "word": "of",
-      "startSec": 322.15,
-      "endSec": 322.37
-    },
-    {
-      "word": "the",
-      "startSec": 322.37,
-      "endSec": 322.53
-    },
-    {
-      "word": "lake",
-      "startSec": 322.53,
-      "endSec": 322.79
-    },
-    {
-      "word": "had",
-      "startSec": 322.79,
-      "endSec": 323.17
-    },
-    {
-      "word": "come",
-      "startSec": 323.17,
-      "endSec": 323.39
-    },
-    {
-      "word": "to",
-      "startSec": 323.39,
-      "endSec": 323.53
-    },
-    {
-      "word": "the",
-      "startSec": 323.53,
-      "endSec": 323.69
-    },
-    {
-      "word": "top.",
-      "startSec": 323.69,
-      "endSec": 323.98
-    },
-    {
-      "word": "Far",
-      "startSec": 324.993,
-      "endSec": 325.073
-    },
-    {
-      "word": "below",
-      "startSec": 325.053,
-      "endSec": 325.293
-    },
-    {
-      "word": "the",
-      "startSec": 325.293,
-      "endSec": 325.573
-    },
-    {
-      "word": "crater,",
-      "startSec": 325.573,
-      "endSec": 325.953
-    },
-    {
-      "word": "magma",
-      "startSec": 326.373,
-      "endSec": 326.753
-    },
-    {
-      "word": "gives",
-      "startSec": 326.753,
-      "endSec": 327.053
-    },
-    {
-      "word": "off",
-      "startSec": 327.053,
-      "endSec": 327.373
-    },
-    {
-      "word": "carbon",
-      "startSec": 327.373,
-      "endSec": 327.673
-    },
-    {
-      "word": "dioxide.",
-      "startSec": 327.673,
-      "endSec": 328.253
-    },
-    {
-      "word": "It",
-      "startSec": 329.013,
-      "endSec": 329.113
-    },
-    {
-      "word": "rises",
-      "startSec": 329.113,
-      "endSec": 329.433
-    },
-    {
-      "word": "through",
-      "startSec": 329.433,
-      "endSec": 329.773
-    },
-    {
-      "word": "the",
-      "startSec": 329.773,
-      "endSec": 329.953
-    },
-    {
-      "word": "rock,",
-      "startSec": 329.953,
-      "endSec": 330.173
-    },
-    {
-      "word": "and",
-      "startSec": 330.573,
-      "endSec": 330.713
-    },
-    {
-      "word": "dissolves",
-      "startSec": 330.713,
-      "endSec": 331.173
-    },
-    {
-      "word": "into",
-      "startSec": 331.173,
-      "endSec": 331.433
-    },
-    {
-      "word": "the",
-      "startSec": 331.433,
-      "endSec": 331.593
-    },
-    {
-      "word": "lake",
-      "startSec": 331.593,
-      "endSec": 331.793
-    },
-    {
-      "word": "from",
-      "startSec": 331.793,
-      "endSec": 332.013
-    },
-    {
-      "word": "underneath.",
-      "startSec": 332.013,
-      "endSec": 332.453
-    },
-    {
-      "word": "In",
-      "startSec": 333.333,
-      "endSec": 333.413
-    },
-    {
-      "word": "most",
-      "startSec": 333.413,
-      "endSec": 333.693
-    },
-    {
-      "word": "lakes,",
-      "startSec": 333.693,
-      "endSec": 334.073
-    },
-    {
-      "word": "that",
-      "startSec": 334.373,
-      "endSec": 334.453
-    },
-    {
-      "word": "would",
-      "startSec": 334.433,
-      "endSec": 334.673
-    },
-    {
-      "word": "hardly",
-      "startSec": 334.673,
-      "endSec": 334.893
-    },
-    {
-      "word": "matter.",
-      "startSec": 334.893,
-      "endSec": 335.293
-    },
-    {
-      "word": "Cold",
-      "startSec": 335.893,
-      "endSec": 336.173
-    },
-    {
-      "word": "seasons",
-      "startSec": 336.173,
-      "endSec": 336.533
-    },
-    {
-      "word": "turn",
-      "startSec": 336.533,
-      "endSec": 336.873
-    },
-    {
-      "word": "the",
-      "startSec": 336.873,
-      "endSec": 337.073
-    },
-    {
-      "word": "water",
-      "startSec": 337.073,
-      "endSec": 337.293
-    },
-    {
-      "word": "over,",
-      "startSec": 337.293,
-      "endSec": 337.733
-    },
-    {
-      "word": "and",
-      "startSec": 338.013,
-      "endSec": 338.193
-    },
-    {
-      "word": "the",
-      "startSec": 338.193,
-      "endSec": 338.373
-    },
-    {
-      "word": "gas",
-      "startSec": 338.373,
-      "endSec": 338.613
-    },
-    {
-      "word": "slips",
-      "startSec": 338.613,
-      "endSec": 338.873
-    },
-    {
-      "word": "away.",
-      "startSec": 338.873,
-      "endSec": 339.293
-    },
-    {
-      "word": "But",
-      "startSec": 340.027,
-      "endSec": 340.267
-    },
-    {
-      "word": "this",
-      "startSec": 340.267,
-      "endSec": 340.787
-    },
-    {
-      "word": "is",
-      "startSec": 340.787,
-      "endSec": 341.007
-    },
-    {
-      "word": "the",
-      "startSec": 341.007,
-      "endSec": 341.147
-    },
-    {
-      "word": "tropics.",
-      "startSec": 341.147,
-      "endSec": 341.627
-    },
-    {
-      "word": "The",
-      "startSec": 342.107,
-      "endSec": 342.287
-    },
-    {
-      "word": "layers",
-      "startSec": 342.287,
-      "endSec": 342.607
-    },
-    {
-      "word": "almost",
-      "startSec": 342.607,
-      "endSec": 343.207
-    },
-    {
-      "word": "never",
-      "startSec": 343.207,
-      "endSec": 343.547
-    },
-    {
-      "word": "mix.",
-      "startSec": 343.547,
-      "endSec": 343.927
-    },
-    {
-      "word": "So",
-      "startSec": 344.347,
-      "endSec": 344.527
-    },
-    {
-      "word": "the",
-      "startSec": 344.527,
-      "endSec": 344.747
-    },
-    {
-      "word": "gas",
-      "startSec": 344.747,
-      "endSec": 345.027
-    },
-    {
-      "word": "collects",
-      "startSec": 345.027,
-      "endSec": 345.487
-    },
-    {
-      "word": "at",
-      "startSec": 345.487,
-      "endSec": 345.707
-    },
-    {
-      "word": "the",
-      "startSec": 345.707,
-      "endSec": 345.827
-    },
-    {
-      "word": "bottom,",
-      "startSec": 345.827,
-      "endSec": 346.127
-    },
-    {
-      "word": "year",
-      "startSec": 346.567,
-      "endSec": 346.847
-    },
-    {
-      "word": "after",
-      "startSec": 346.847,
-      "endSec": 347.167
-    },
-    {
-      "word": "year,",
-      "startSec": 347.167,
-      "endSec": 347.667
-    },
-    {
-      "word": "held",
-      "startSec": 347.667,
-      "endSec": 348.247
-    },
-    {
-      "word": "down",
-      "startSec": 348.247,
-      "endSec": 348.707
-    },
-    {
-      "word": "only",
-      "startSec": 348.707,
-      "endSec": 349.007
-    },
-    {
-      "word": "by",
-      "startSec": 349.007,
-      "endSec": 349.207
-    },
-    {
-      "word": "the",
-      "startSec": 349.207,
-      "endSec": 349.387
-    },
-    {
-      "word": "weight",
-      "startSec": 349.387,
-      "endSec": 349.607
-    },
-    {
-      "word": "of",
-      "startSec": 349.607,
-      "endSec": 349.847
-    },
-    {
-      "word": "the",
-      "startSec": 349.847,
-      "endSec": 349.987
-    },
-    {
-      "word": "water",
-      "startSec": 349.987,
-      "endSec": 350.187
-    },
-    {
-      "word": "above",
-      "startSec": 350.187,
-      "endSec": 350.467
-    },
-    {
-      "word": "it.",
-      "startSec": 350.467,
-      "endSec": 351.187
-    },
-    {
-      "word": "A",
-      "startSec": 351.527,
-      "endSec": 351.607
-    },
-    {
-      "word": "bottle",
-      "startSec": 351.607,
-      "endSec": 351.767
-    },
-    {
-      "word": "of",
-      "startSec": 351.767,
-      "endSec": 352.027
-    },
-    {
-      "word": "soda,",
-      "startSec": 352.027,
-      "endSec": 352.347
-    },
-    {
-      "word": "almost",
-      "startSec": 352.867,
-      "endSec": 353.247
-    },
-    {
-      "word": "700",
-      "startSec": 353.247,
-      "endSec": 353.747
-    },
-    {
-      "word": "feet",
-      "startSec": 353.747,
-      "endSec": 354.207
-    },
-    {
-      "word": "tall,",
-      "startSec": 354.207,
-      "endSec": 354.727
-    },
-    {
-      "word": "with",
-      "startSec": 354.967,
-      "endSec": 355.107
-    },
-    {
-      "word": "the",
-      "startSec": 355.107,
-      "endSec": 355.327
-    },
-    {
-      "word": "cap",
-      "startSec": 355.327,
-      "endSec": 355.507
-    },
-    {
-      "word": "still",
-      "startSec": 355.507,
-      "endSec": 355.867
-    },
-    {
-      "word": "on.",
-      "startSec": 355.867,
-      "endSec": 356.207
-    },
-    {
-      "word": "What",
-      "startSec": 356.977,
-      "endSec": 357.157
-    },
-    {
-      "word": "took",
-      "startSec": 357.157,
-      "endSec": 357.377
-    },
-    {
-      "word": "the",
-      "startSec": 357.377,
-      "endSec": 357.577
-    },
-    {
-      "word": "cap",
-      "startSec": 357.577,
-      "endSec": 357.717
-    },
-    {
-      "word": "off?",
-      "startSec": 357.717,
-      "endSec": 358.137
-    },
-    {
-      "word": "Perhaps",
-      "startSec": 358.737,
-      "endSec": 359.057
-    },
-    {
-      "word": "a",
-      "startSec": 359.057,
-      "endSec": 359.297
-    },
-    {
-      "word": "landslide.",
-      "startSec": 359.297,
-      "endSec": 359.757
-    },
-    {
-      "word": "Perhaps",
-      "startSec": 360.377,
-      "endSec": 360.717
-    },
-    {
-      "word": "cool",
-      "startSec": 360.717,
-      "endSec": 361.037
-    },
-    {
-      "word": "rain,",
-      "startSec": 361.037,
-      "endSec": 361.517
-    },
-    {
-      "word": "sinking",
-      "startSec": 361.517,
-      "endSec": 361.877
-    },
-    {
-      "word": "down",
-      "startSec": 361.877,
-      "endSec": 362.217
-    },
-    {
-      "word": "one",
-      "startSec": 362.217,
-      "endSec": 362.477
-    },
-    {
-      "word": "side.",
-      "startSec": 362.477,
-      "endSec": 362.817
-    },
-    {
-      "word": "Nobody",
-      "startSec": 363.517,
-      "endSec": 363.697
-    },
-    {
-      "word": "knows",
-      "startSec": 363.697,
-      "endSec": 364.117
-    },
-    {
-      "word": "for",
-      "startSec": 364.117,
-      "endSec": 364.337
-    },
-    {
-      "word": "certain.",
-      "startSec": 364.337,
-      "endSec": 364.637
-    },
-    {
-      "word": "But",
-      "startSec": 365.437,
-      "endSec": 365.617
-    },
-    {
-      "word": "lift",
-      "startSec": 365.617,
-      "endSec": 365.837
-    },
-    {
-      "word": "a",
-      "startSec": 365.837,
-      "endSec": 366.057
-    },
-    {
-      "word": "little",
-      "startSec": 366.057,
-      "endSec": 366.297
-    },
-    {
-      "word": "deep",
-      "startSec": 366.297,
-      "endSec": 366.597
-    },
-    {
-      "word": "water,",
-      "startSec": 366.597,
-      "endSec": 366.857
-    },
-    {
-      "word": "and",
-      "startSec": 367.237,
-      "endSec": 367.377
-    },
-    {
-      "word": "the",
-      "startSec": 367.377,
-      "endSec": 367.517
-    },
-    {
-      "word": "pressure",
-      "startSec": 367.517,
-      "endSec": 367.737
-    },
-    {
-      "word": "drops.",
-      "startSec": 367.737,
-      "endSec": 368.157
-    },
-    {
-      "word": "Bubbles",
-      "startSec": 368.877,
-      "endSec": 368.957
-    },
-    {
-      "word": "form.",
-      "startSec": 368.877,
-      "endSec": 369.337
-    },
-    {
-      "word": "They",
-      "startSec": 369.817,
-      "endSec": 369.977
-    },
-    {
-      "word": "drag",
-      "startSec": 369.977,
-      "endSec": 370.277
-    },
-    {
-      "word": "up",
-      "startSec": 370.277,
-      "endSec": 370.517
-    },
-    {
-      "word": "more",
-      "startSec": 370.517,
-      "endSec": 370.757
-    },
-    {
-      "word": "water,",
-      "startSec": 370.757,
-      "endSec": 371.097
-    },
-    {
-      "word": "which",
-      "startSec": 371.397,
-      "endSec": 371.537
-    },
-    {
-      "word": "makes",
-      "startSec": 371.537,
-      "endSec": 371.757
-    },
-    {
-      "word": "more",
-      "startSec": 371.757,
-      "endSec": 372.017
-    },
-    {
-      "word": "bubbles.",
-      "startSec": 372.017,
-      "endSec": 372.377
-    },
-    {
-      "word": "And",
-      "startSec": 372.937,
-      "endSec": 373.237
-    },
-    {
-      "word": "then",
-      "startSec": 373.237,
-      "endSec": 373.477
-    },
-    {
-      "word": "the",
-      "startSec": 373.477,
-      "endSec": 373.577
-    },
-    {
-      "word": "whole",
-      "startSec": 373.577,
-      "endSec": 373.817
-    },
-    {
-      "word": "lake",
-      "startSec": 373.817,
-      "endSec": 374.057
-    },
-    {
-      "word": "follows.",
-      "startSec": 374.057,
-      "endSec": 374.437
-    },
-    {
-      "word": "And",
-      "startSec": 375.267,
-      "endSec": 375.607
-    },
-    {
-      "word": "the",
-      "startSec": 375.607,
-      "endSec": 375.927
-    },
-    {
-      "word": "explosion",
-      "startSec": 375.927,
-      "endSec": 376.187
-    },
-    {
-      "word": "had",
-      "startSec": 376.187,
-      "endSec": 376.527
-    },
-    {
-      "word": "not",
-      "startSec": 376.527,
-      "endSec": 376.747
-    },
-    {
-      "word": "emptied",
-      "startSec": 376.747,
-      "endSec": 376.987
-    },
-    {
-      "word": "it.",
-      "startSec": 376.987,
-      "endSec": 377.527
-    },
-    {
-      "word": "When",
-      "startSec": 377.787,
-      "endSec": 378.027
-    },
-    {
-      "word": "scientists",
-      "startSec": 378.027,
-      "endSec": 378.527
-    },
-    {
-      "word": "measured",
-      "startSec": 378.527,
-      "endSec": 378.927
-    },
-    {
-      "word": "the",
-      "startSec": 378.927,
-      "endSec": 379.167
-    },
-    {
-      "word": "deep",
-      "startSec": 379.167,
-      "endSec": 379.367
-    },
-    {
-      "word": "water,",
-      "startSec": 379.367,
-      "endSec": 379.687
-    },
-    {
-      "word": "the",
-      "startSec": 380.167,
-      "endSec": 380.247
-    },
-    {
-      "word": "gas",
-      "startSec": 380.247,
-      "endSec": 380.527
-    },
-    {
-      "word": "was",
-      "startSec": 380.527,
-      "endSec": 380.787
-    },
-    {
-      "word": "still",
-      "startSec": 380.787,
-      "endSec": 381.027
-    },
-    {
-      "word": "there.",
-      "startSec": 381.027,
-      "endSec": 381.447
-    },
-    {
-      "word": "And",
-      "startSec": 381.827,
-      "endSec": 381.987
-    },
-    {
-      "word": "it",
-      "startSec": 381.987,
-      "endSec": 382.107
-    },
-    {
-      "word": "was",
-      "startSec": 382.107,
-      "endSec": 382.287
-    },
-    {
-      "word": "building",
-      "startSec": 382.287,
-      "endSec": 382.547
-    },
-    {
-      "word": "up",
-      "startSec": 382.547,
-      "endSec": 382.767
-    },
-    {
-      "word": "again.",
-      "startSec": 382.767,
-      "endSec": 383.027
-    },
-    {
-      "word": "The",
-      "startSec": 389.367,
-      "endSec": 389.867
-    },
-    {
-      "word": "answer",
-      "startSec": 389.867,
-      "endSec": 390.307
-    },
-    {
-      "word": "was",
-      "startSec": 390.307,
-      "endSec": 390.927
-    },
-    {
-      "word": "almost",
-      "startSec": 390.927,
-      "endSec": 391.287
-    },
-    {
-      "word": "absurdly",
-      "startSec": 391.287,
-      "endSec": 392.067
-    },
-    {
-      "word": "simple.",
-      "startSec": 392.067,
-      "endSec": 392.667
-    },
-    {
-      "word": "A",
-      "startSec": 393.567,
-      "endSec": 393.667
-    },
-    {
-      "word": "pipe.",
-      "startSec": 393.667,
-      "endSec": 394.407
-    },
-    {
-      "word": "Lower",
-      "startSec": 395.007,
-      "endSec": 395.227
-    },
-    {
-      "word": "it",
-      "startSec": 395.227,
-      "endSec": 395.467
-    },
-    {
-      "word": "to",
-      "startSec": 395.467,
-      "endSec": 395.627
-    },
-    {
-      "word": "the",
-      "startSec": 395.627,
-      "endSec": 395.807
-    },
-    {
-      "word": "bottom",
-      "startSec": 395.807,
-      "endSec": 395.967
-    },
-    {
-      "word": "of",
-      "startSec": 395.967,
-      "endSec": 396.207
-    },
-    {
-      "word": "the",
-      "startSec": 396.207,
-      "endSec": 396.887
-    },
-    {
-      "word": "lake.",
-      "startSec": 396.887,
-      "endSec": 396.967
-    },
-    {
-      "word": "Use",
-      "startSec": 397.367,
-      "endSec": 397.527
-    },
-    {
-      "word": "a",
-      "startSec": 397.527,
-      "endSec": 398.087
-    },
-    {
-      "word": "pump,",
-      "startSec": 398.087,
-      "endSec": 398.167
-    },
-    {
-      "word": "just",
-      "startSec": 399.047,
-      "endSec": 399.367
-    },
-    {
-      "word": "once,",
-      "startSec": 399.367,
-      "endSec": 399.827
-    },
-    {
-      "word": "to",
-      "startSec": 400.507,
-      "endSec": 400.787
-    },
-    {
-      "word": "start",
-      "startSec": 400.787,
-      "endSec": 401.047
-    },
-    {
-      "word": "the",
-      "startSec": 401.047,
-      "endSec": 401.247
-    },
-    {
-      "word": "deep",
-      "startSec": 401.247,
-      "endSec": 401.467
-    },
-    {
-      "word": "water",
-      "startSec": 401.467,
-      "endSec": 401.687
-    },
-    {
-      "word": "moving.",
-      "startSec": 401.687,
-      "endSec": 402.167
-    },
-    {
-      "word": "As",
-      "startSec": 402.887,
-      "endSec": 403.047
-    },
-    {
-      "word": "it",
-      "startSec": 403.047,
-      "endSec": 403.267
-    },
-    {
-      "word": "climbs,",
-      "startSec": 403.267,
-      "endSec": 403.727
-    },
-    {
-      "word": "the",
-      "startSec": 404.127,
-      "endSec": 404.387
-    },
-    {
-      "word": "gas",
-      "startSec": 404.387,
-      "endSec": 404.627
-    },
-    {
-      "word": "comes",
-      "startSec": 404.627,
-      "endSec": 404.967
-    },
-    {
-      "word": "out,",
-      "startSec": 404.967,
-      "endSec": 405.767
-    },
-    {
-      "word": "and",
-      "startSec": 405.767,
-      "endSec": 406.207
-    },
-    {
-      "word": "drags",
-      "startSec": 406.207,
-      "endSec": 406.527
-    },
-    {
-      "word": "the",
-      "startSec": 406.527,
-      "endSec": 406.767
-    },
-    {
-      "word": "rest",
-      "startSec": 406.767,
-      "endSec": 407.047
-    },
-    {
-      "word": "up",
-      "startSec": 407.047,
-      "endSec": 407.307
-    },
-    {
-      "word": "behind",
-      "startSec": 407.307,
-      "endSec": 407.587
-    },
-    {
-      "word": "it.",
-      "startSec": 407.587,
-      "endSec": 408.167
-    },
-    {
-      "word": "Then",
-      "startSec": 408.487,
-      "endSec": 408.787
-    },
-    {
-      "word": "you",
-      "startSec": 408.787,
-      "endSec": 408.907
-    },
-    {
-      "word": "can",
-      "startSec": 408.907,
-      "endSec": 409.127
-    },
-    {
-      "word": "switch",
-      "startSec": 409.127,
-      "endSec": 409.287
-    },
-    {
-      "word": "the",
-      "startSec": 409.287,
-      "endSec": 409.487
-    },
-    {
-      "word": "pump",
-      "startSec": 409.487,
-      "endSec": 409.667
-    },
-    {
-      "word": "off.",
-      "startSec": 409.667,
-      "endSec": 410.047
-    },
-    {
-      "word": "In",
-      "startSec": 410.7,
-      "endSec": 411.11
-    },
-    {
-      "word": "2001,",
-      "startSec": 411.11,
-      "endSec": 411.85
-    },
-    {
-      "word": "the",
-      "startSec": 412.47,
-      "endSec": 412.57
-    },
-    {
-      "word": "French",
-      "startSec": 412.57,
-      "endSec": 412.85
-    },
-    {
-      "word": "engineer",
-      "startSec": 412.85,
-      "endSec": 413.41
-    },
-    {
-      "word": "Michel",
-      "startSec": 413.59,
-      "endSec": 414.038
-    },
-    {
-      "word": "Halbwachs",
-      "startSec": 414.038,
-      "endSec": 414.71
-    },
-    {
-      "word": "pressed",
-      "startSec": 414.87,
-      "endSec": 415.09
-    },
-    {
-      "word": "a",
-      "startSec": 415.09,
-      "endSec": 415.29
-    },
-    {
-      "word": "button",
-      "startSec": 415.29,
-      "endSec": 415.59
-    },
-    {
-      "word": "on",
-      "startSec": 415.59,
-      "endSec": 415.81
-    },
-    {
-      "word": "a",
-      "startSec": 415.81,
-      "endSec": 415.95
-    },
-    {
-      "word": "remote",
-      "startSec": 415.95,
-      "endSec": 416.13
-    },
-    {
-      "word": "control,",
-      "startSec": 416.13,
-      "endSec": 416.87
-    },
-    {
-      "word": "and",
-      "startSec": 417.59,
-      "endSec": 417.75
-    },
-    {
-      "word": "the",
-      "startSec": 417.75,
-      "endSec": 417.99
-    },
-    {
-      "word": "lake",
-      "startSec": 417.99,
-      "endSec": 418.25
-    },
-    {
-      "word": "answered.",
-      "startSec": 418.25,
-      "endSec": 418.79
-    },
-    {
-      "word": "The",
-      "startSec": 419.57,
-      "endSec": 419.69
-    },
-    {
-      "word": "first",
-      "startSec": 419.69,
-      "endSec": 420.03
-    },
-    {
-      "word": "jet",
-      "startSec": 420.03,
-      "endSec": 420.31
-    },
-    {
-      "word": "reached",
-      "startSec": 420.31,
-      "endSec": 420.67
-    },
-    {
-      "word": "148",
-      "startSec": 420.67,
-      "endSec": 421.59
-    },
-    {
-      "word": "feet,",
-      "startSec": 421.59,
-      "endSec": 422.71
-    },
-    {
-      "word": "driven",
-      "startSec": 423.25,
-      "endSec": 423.53
-    },
-    {
-      "word": "by",
-      "startSec": 423.53,
-      "endSec": 423.89
-    },
-    {
-      "word": "nothing",
-      "startSec": 423.89,
-      "endSec": 424.25
-    },
-    {
-      "word": "but",
-      "startSec": 424.25,
-      "endSec": 424.43
-    },
-    {
-      "word": "the",
-      "startSec": 424.43,
-      "endSec": 424.59
-    },
-    {
-      "word": "gas",
-      "startSec": 424.59,
-      "endSec": 424.81
-    },
-    {
-      "word": "itself.",
-      "startSec": 424.81,
-      "endSec": 425.23
-    },
-    {
-      "word": "Two",
-      "startSec": 426.04,
-      "endSec": 426.32
-    },
-    {
-      "word": "more",
-      "startSec": 426.32,
-      "endSec": 426.62
-    },
-    {
-      "word": "pipes",
-      "startSec": 426.62,
-      "endSec": 426.96
-    },
-    {
-      "word": "followed",
-      "startSec": 426.96,
-      "endSec": 427.36
-    },
-    {
-      "word": "in",
-      "startSec": 427.36,
-      "endSec": 427.98
-    },
-    {
-      "word": "2011.",
-      "startSec": 427.98,
-      "endSec": 428.3
-    },
-    {
-      "word": "And",
-      "startSec": 429.38,
-      "endSec": 429.68
-    },
-    {
-      "word": "then,",
-      "startSec": 429.68,
-      "endSec": 430.38
-    },
-    {
-      "word": "slowly,",
-      "startSec": 430.44,
-      "endSec": 430.78
-    },
-    {
-      "word": "the",
-      "startSec": 431.36,
-      "endSec": 431.58
-    },
-    {
-      "word": "fountains",
-      "startSec": 431.58,
-      "endSec": 432.0
-    },
-    {
-      "word": "began",
-      "startSec": 432.0,
-      "endSec": 432.32
-    },
-    {
-      "word": "to",
-      "startSec": 432.32,
-      "endSec": 432.56
-    },
-    {
-      "word": "shrink.",
-      "startSec": 432.56,
-      "endSec": 433.04
-    },
-    {
-      "word": "From",
-      "startSec": 433.62,
-      "endSec": 433.84
-    },
-    {
-      "word": "around",
-      "startSec": 433.84,
-      "endSec": 434.32
-    },
-    {
-      "word": "150",
-      "startSec": 434.32,
-      "endSec": 435.0
-    },
-    {
-      "word": "feet,",
-      "startSec": 435.0,
-      "endSec": 435.9
-    },
-    {
-      "word": "to",
-      "startSec": 435.9,
-      "endSec": 436.5
-    },
-    {
-      "word": "less",
-      "startSec": 436.5,
-      "endSec": 436.74
-    },
-    {
-      "word": "than",
-      "startSec": 436.74,
-      "endSec": 436.94
-    },
-    {
-      "word": "ten.",
-      "startSec": 436.94,
-      "endSec": 437.54
-    },
-    {
-      "word": "That",
-      "startSec": 437.54,
-      "endSec": 438.3
-    },
-    {
-      "word": "was",
-      "startSec": 438.3,
-      "endSec": 438.52
-    },
-    {
-      "word": "not",
-      "startSec": 438.52,
-      "endSec": 438.78
-    },
-    {
-      "word": "failure.",
-      "startSec": 438.78,
-      "endSec": 439.26
-    },
-    {
-      "word": "That",
-      "startSec": 440.18,
-      "endSec": 440.38
-    },
-    {
-      "word": "was",
-      "startSec": 440.38,
-      "endSec": 440.58
-    },
-    {
-      "word": "the",
-      "startSec": 440.58,
-      "endSec": 441.38
-    },
-    {
-      "word": "pressure,",
-      "startSec": 441.38,
-      "endSec": 441.46
-    },
-    {
-      "word": "leaving",
-      "startSec": 441.94,
-      "endSec": 442.1
-    },
-    {
-      "word": "the",
-      "startSec": 442.1,
-      "endSec": 442.4
-    },
-    {
-      "word": "lake.",
-      "startSec": 442.4,
-      "endSec": 442.67
-    },
-    {
-      "word": "Only",
-      "startSec": 443.563,
-      "endSec": 443.743
-    },
-    {
-      "word": "three",
-      "startSec": 443.743,
-      "endSec": 444.103
-    },
-    {
-      "word": "lakes",
-      "startSec": 444.103,
-      "endSec": 444.363
-    },
-    {
-      "word": "on",
-      "startSec": 444.363,
-      "endSec": 444.603
+      "word": "across",
+      "startSec": 5.829,
+      "endSec": 6.289
     },
     {
       "word": "Earth",
-      "startSec": 444.603,
-      "endSec": 444.843
+      "startSec": 6.289,
+      "endSec": 6.969
     },
     {
-      "word": "are",
-      "startSec": 444.843,
-      "endSec": 445.023
+      "word": "vanished",
+      "startSec": 6.969,
+      "endSec": 7.389
     },
     {
-      "word": "known",
-      "startSec": 445.023,
-      "endSec": 445.223
-    },
-    {
-      "word": "to",
-      "startSec": 445.223,
-      "endSec": 445.443
-    },
-    {
-      "word": "hold",
-      "startSec": 445.443,
-      "endSec": 445.703
-    },
-    {
-      "word": "gas",
-      "startSec": 445.703,
-      "endSec": 445.903
-    },
-    {
-      "word": "like",
-      "startSec": 445.903,
-      "endSec": 446.163
-    },
-    {
-      "word": "this.",
-      "startSec": 446.163,
-      "endSec": 446.563
-    },
-    {
-      "word": "Monoun",
-      "startSec": 447.583,
-      "endSec": 448.003
+      "word": "overnight,",
+      "startSec": 7.389,
+      "endSec": 7.969
     },
     {
       "word": "and",
-      "startSec": 448.003,
-      "endSec": 448.263
-    },
-    {
-      "word": "Nyos",
-      "startSec": 448.263,
-      "endSec": 448.623
-    },
-    {
-      "word": "now",
-      "startSec": 448.623,
-      "endSec": 448.983
-    },
-    {
-      "word": "have",
-      "startSec": 448.983,
-      "endSec": 449.183
-    },
-    {
-      "word": "their",
-      "startSec": 449.183,
-      "endSec": 449.363
-    },
-    {
-      "word": "pipes.",
-      "startSec": 449.363,
-      "endSec": 449.703
-    },
-    {
-      "word": "The",
-      "startSec": 450.683,
-      "endSec": 450.883
-    },
-    {
-      "word": "third",
-      "startSec": 450.883,
-      "endSec": 451.323
-    },
-    {
-      "word": "is",
-      "startSec": 451.323,
-      "endSec": 452.103
-    },
-    {
-      "word": "Lake",
-      "startSec": 452.103,
-      "endSec": 452.343
-    },
-    {
-      "word": "Kivu.",
-      "startSec": 452.343,
-      "endSec": 452.663
-    },
-    {
-      "word": "This",
-      "startSec": 459.067,
-      "endSec": 459.787
-    },
-    {
-      "word": "is",
-      "startSec": 459.787,
-      "endSec": 460.267
-    },
-    {
-      "word": "Lake",
-      "startSec": 460.267,
-      "endSec": 460.467
-    },
-    {
-      "word": "Nyos.",
-      "startSec": 460.467,
-      "endSec": 460.867
-    },
-    {
-      "word": "And",
-      "startSec": 461.487,
-      "endSec": 461.707
-    },
-    {
-      "word": "this,",
-      "startSec": 461.707,
-      "endSec": 462.467
-    },
-    {
-      "word": "at",
-      "startSec": 462.487,
-      "endSec": 462.647
+      "startSec": 8.729,
+      "endSec": 8.929
     },
     {
       "word": "the",
-      "startSec": 462.647,
-      "endSec": 462.847
+      "startSec": 8.929,
+      "endSec": 9.149
     },
     {
-      "word": "same",
-      "startSec": 462.847,
-      "endSec": 463.087
-    },
-    {
-      "word": "scale,",
-      "startSec": 463.087,
-      "endSec": 463.647
-    },
-    {
-      "word": "is",
-      "startSec": 463.887,
-      "endSec": 464.147
-    },
-    {
-      "word": "Lake",
-      "startSec": 464.147,
-      "endSec": 464.427
-    },
-    {
-      "word": "Kivu,",
-      "startSec": 464.427,
-      "endSec": 464.787
-    },
-    {
-      "word": "on",
-      "startSec": 465.287,
-      "endSec": 465.367
-    },
-    {
-      "word": "the",
-      "startSec": 465.367,
-      "endSec": 465.527
-    },
-    {
-      "word": "border",
-      "startSec": 465.527,
-      "endSec": 465.747
-    },
-    {
-      "word": "of",
-      "startSec": 465.747,
-      "endSec": 466.047
-    },
-    {
-      "word": "Rwanda",
-      "startSec": 466.047,
-      "endSec": 466.307
-    },
-    {
-      "word": "and",
-      "startSec": 466.307,
-      "endSec": 466.687
-    },
-    {
-      "word": "Congo.",
-      "startSec": 466.687,
-      "endSec": 467.127
-    },
-    {
-      "word": "Fifty",
-      "startSec": 468.087,
-      "endSec": 468.227
-    },
-    {
-      "word": "times",
-      "startSec": 468.227,
-      "endSec": 468.727
-    },
-    {
-      "word": "as",
-      "startSec": 468.727,
-      "endSec": 468.987
-    },
-    {
-      "word": "long.",
-      "startSec": 468.987,
-      "endSec": 469.467
-    },
-    {
-      "word": "More",
-      "startSec": 469.887,
-      "endSec": 469.987
-    },
-    {
-      "word": "than",
-      "startSec": 469.987,
-      "endSec": 470.227
-    },
-    {
-      "word": "twice",
-      "startSec": 470.227,
-      "endSec": 470.507
-    },
-    {
-      "word": "as",
-      "startSec": 470.507,
-      "endSec": 470.727
-    },
-    {
-      "word": "deep.",
-      "startSec": 470.727,
-      "endSec": 471.007
-    },
-    {
-      "word": "In",
-      "startSec": 471.797,
-      "endSec": 471.957
-    },
-    {
-      "word": "its",
-      "startSec": 471.957,
-      "endSec": 472.157
-    },
-    {
-      "word": "deep",
-      "startSec": 472.157,
-      "endSec": 472.457
-    },
-    {
-      "word": "water",
-      "startSec": 472.457,
-      "endSec": 472.777
-    },
-    {
-      "word": "are",
-      "startSec": 472.777,
-      "endSec": 473.337
-    },
-    {
-      "word": "some",
-      "startSec": 473.337,
-      "endSec": 473.617
-    },
-    {
-      "word": "300",
-      "startSec": 473.617,
-      "endSec": 474.337
-    },
-    {
-      "word": "cubic",
-      "startSec": 474.337,
-      "endSec": 474.757
-    },
-    {
-      "word": "kilometres",
-      "startSec": 474.757,
-      "endSec": 475.177
-    },
-    {
-      "word": "of",
-      "startSec": 475.177,
-      "endSec": 475.657
-    },
-    {
-      "word": "carbon",
-      "startSec": 475.657,
-      "endSec": 475.837
-    },
-    {
-      "word": "dioxide.",
-      "startSec": 475.837,
-      "endSec": 476.417
-    },
-    {
-      "word": "And",
-      "startSec": 477.157,
-      "endSec": 477.277
-    },
-    {
-      "word": "something",
-      "startSec": 477.277,
-      "endSec": 477.577
-    },
-    {
-      "word": "Nyos",
-      "startSec": 477.577,
-      "endSec": 477.997
-    },
-    {
-      "word": "never",
-      "startSec": 477.997,
-      "endSec": 478.377
-    },
-    {
-      "word": "had.",
-      "startSec": 478.377,
-      "endSec": 478.937
-    },
-    {
-      "word": "About",
-      "startSec": 479.517,
-      "endSec": 479.777
-    },
-    {
-      "word": "60",
-      "startSec": 479.777,
-      "endSec": 480.357
-    },
-    {
-      "word": "cubic",
-      "startSec": 480.357,
-      "endSec": 480.617
-    },
-    {
-      "word": "kilometres",
-      "startSec": 480.617,
-      "endSec": 481.097
-    },
-    {
-      "word": "of",
-      "startSec": 481.097,
-      "endSec": 481.437
-    },
-    {
-      "word": "methane,",
-      "startSec": 481.437,
-      "endSec": 481.857
-    },
-    {
-      "word": "which",
-      "startSec": 482.377,
-      "endSec": 482.617
-    },
-    {
-      "word": "burns.",
-      "startSec": 482.617,
-      "endSec": 483.097
-    },
-    {
-      "word": "37",
-      "startSec": 483.767,
-      "endSec": 484.307
-    },
-    {
-      "word": "people",
-      "startSec": 484.307,
-      "endSec": 484.907
-    },
-    {
-      "word": "died",
-      "startSec": 484.907,
-      "endSec": 485.207
-    },
-    {
-      "word": "at",
-      "startSec": 485.207,
-      "endSec": 485.407
-    },
-    {
-      "word": "Monoun.",
-      "startSec": 485.407,
-      "endSec": 487.122
-    },
-    {
-      "word": "1,746",
-      "startSec": 487.122,
-      "endSec": 488.347
-    },
-    {
-      "word": "at",
-      "startSec": 488.347,
-      "endSec": 488.627
-    },
-    {
-      "word": "Nyos.",
-      "startSec": 488.627,
-      "endSec": 489.007
-    },
-    {
-      "word": "Around",
-      "startSec": 490.007,
-      "endSec": 490.487
-    },
-    {
-      "word": "Lake",
-      "startSec": 490.487,
-      "endSec": 490.787
-    },
-    {
-      "word": "Kivu",
-      "startSec": 490.787,
-      "endSec": 491.267
-    },
-    {
-      "word": "live",
-      "startSec": 491.547,
-      "endSec": 491.727
-    },
-    {
-      "word": "about",
-      "startSec": 491.727,
-      "endSec": 492.047
-    },
-    {
-      "word": "two",
-      "startSec": 492.047,
-      "endSec": 492.427
-    },
-    {
-      "word": "million.",
-      "startSec": 492.427,
-      "endSec": 492.687
-    },
-    {
-      "word": "So,",
-      "startSec": 493.6,
-      "endSec": 494.54
-    },
-    {
-      "word": "is",
-      "startSec": 494.76,
-      "endSec": 495.14
-    },
-    {
-      "word": "it",
-      "startSec": 495.14,
-      "endSec": 495.42
-    },
-    {
-      "word": "about",
-      "startSec": 495.42,
-      "endSec": 495.84
-    },
-    {
-      "word": "to",
-      "startSec": 495.84,
-      "endSec": 496.14
-    },
-    {
-      "word": "explode?",
-      "startSec": 496.14,
-      "endSec": 496.68
-    },
-    {
-      "word": "The",
-      "startSec": 497.38,
-      "endSec": 497.66
-    },
-    {
-      "word": "evidence",
-      "startSec": 497.66,
-      "endSec": 497.94
-    },
-    {
-      "word": "says",
-      "startSec": 497.94,
-      "endSec": 498.42
-    },
-    {
-      "word": "no.",
-      "startSec": 498.42,
-      "endSec": 499.1
-    },
-    {
-      "word": "In",
-      "startSec": 499.94,
-      "endSec": 500.02
-    },
-    {
-      "word": "2020,",
-      "startSec": 499.94,
-      "endSec": 500.82
-    },
-    {
-      "word": "researchers",
-      "startSec": 501.42,
-      "endSec": 501.72
-    },
-    {
-      "word": "found",
-      "startSec": 501.72,
-      "endSec": 502.26
-    },
-    {
-      "word": "no",
-      "startSec": 502.26,
-      "endSec": 502.68
-    },
-    {
-      "word": "measurable",
-      "startSec": 502.68,
-      "endSec": 503.08
-    },
-    {
-      "word": "rise",
-      "startSec": 503.08,
-      "endSec": 503.64
-    },
-    {
-      "word": "in",
-      "startSec": 503.64,
-      "endSec": 503.82
-    },
-    {
-      "word": "the",
-      "startSec": 503.82,
-      "endSec": 503.98
-    },
-    {
-      "word": "gas.",
-      "startSec": 503.98,
-      "endSec": 504.4
-    },
-    {
-      "word": "Even",
-      "startSec": 505.38,
-      "endSec": 505.72
-    },
-    {
-      "word": "at",
-      "startSec": 505.72,
-      "endSec": 505.94
-    },
-    {
-      "word": "its",
-      "startSec": 505.94,
-      "endSec": 506.2
-    },
-    {
-      "word": "worst",
-      "startSec": 506.2,
-      "endSec": 506.6
-    },
-    {
-      "word": "depth,",
-      "startSec": 506.6,
-      "endSec": 507.14
-    },
-    {
-      "word": "the",
-      "startSec": 507.68,
-      "endSec": 507.78
-    },
-    {
-      "word": "lake",
-      "startSec": 507.78,
-      "endSec": 507.98
-    },
-    {
-      "word": "is",
-      "startSec": 507.98,
-      "endSec": 508.28
-    },
-    {
-      "word": "only",
-      "startSec": 508.28,
-      "endSec": 508.5
-    },
-    {
-      "word": "about",
-      "startSec": 508.5,
-      "endSec": 508.9
-    },
-    {
-      "word": "halfway",
-      "startSec": 508.9,
-      "endSec": 509.42
-    },
-    {
-      "word": "to",
-      "startSec": 509.42,
-      "endSec": 509.7
-    },
-    {
-      "word": "erupting",
-      "startSec": 509.7,
-      "endSec": 510.16
-    },
-    {
-      "word": "by",
-      "startSec": 510.16,
-      "endSec": 510.36
-    },
-    {
-      "word": "itself.",
-      "startSec": 510.36,
-      "endSec": 510.92
-    },
-    {
-      "word": "What",
-      "startSec": 511.92,
-      "endSec": 512.14
-    },
-    {
-      "word": "worries",
-      "startSec": 512.14,
-      "endSec": 512.48
-    },
-    {
-      "word": "them",
-      "startSec": 512.48,
-      "endSec": 512.88
-    },
-    {
-      "word": "is",
-      "startSec": 512.88,
-      "endSec": 513.22
-    },
-    {
-      "word": "a",
-      "startSec": 513.22,
-      "endSec": 513.54
-    },
-    {
-      "word": "violent",
-      "startSec": 513.54,
-      "endSec": 513.74
-    },
-    {
-      "word": "push",
-      "startSec": 513.74,
-      "endSec": 514.16
-    },
-    {
-      "word": "from",
-      "startSec": 514.16,
-      "endSec": 514.38
-    },
-    {
-      "word": "outside.",
-      "startSec": 514.38,
-      "endSec": 514.98
-    },
-    {
-      "word": "In",
-      "startSec": 515.9,
-      "endSec": 516.18
-    },
-    {
-      "word": "May",
-      "startSec": 516.18,
-      "endSec": 516.52
-    },
-    {
-      "word": "2021,",
-      "startSec": 516.52,
-      "endSec": 517.28
-    },
-    {
-      "word": "magma",
-      "startSec": 518.16,
-      "endSec": 518.5
-    },
-    {
-      "word": "from",
-      "startSec": 518.5,
-      "endSec": 518.8
-    },
-    {
-      "word": "the",
-      "startSec": 518.8,
-      "endSec": 519.04
-    },
-    {
-      "word": "volcano",
-      "startSec": 519.04,
-      "endSec": 519.38
-    },
-    {
-      "word": "Nyiragongo",
-      "startSec": 519.38,
-      "endSec": 520.4
-    },
-    {
-      "word": "ran",
-      "startSec": 520.4,
-      "endSec": 521.06
-    },
-    {
-      "word": "beneath",
-      "startSec": 521.06,
-      "endSec": 521.5
-    },
-    {
-      "word": "the",
-      "startSec": 521.5,
-      "endSec": 521.82
-    },
-    {
-      "word": "city",
-      "startSec": 521.82,
-      "endSec": 521.94
-    },
-    {
-      "word": "of",
-      "startSec": 521.94,
-      "endSec": 522.14
-    },
-    {
-      "word": "Goma,",
-      "startSec": 522.14,
-      "endSec": 522.44
-    },
-    {
-      "word": "and",
-      "startSec": 522.44,
-      "endSec": 523.22
-    },
-    {
-      "word": "stopped",
-      "startSec": 523.22,
-      "endSec": 523.62
-    },
-    {
-      "word": "under",
-      "startSec": 523.62,
-      "endSec": 523.98
-    },
-    {
-      "word": "the",
-      "startSec": 523.98,
-      "endSec": 524.2
-    },
-    {
-      "word": "lake.",
-      "startSec": 524.2,
-      "endSec": 524.58
-    },
-    {
-      "word": "That",
-      "startSec": 525.46,
-      "endSec": 525.72
-    },
-    {
-      "word": "time,",
-      "startSec": 525.72,
-      "endSec": 526.18
-    },
-    {
-      "word": "the",
-      "startSec": 526.48,
-      "endSec": 526.68
-    },
-    {
-      "word": "lake",
-      "startSec": 526.68,
-      "endSec": 526.96
-    },
-    {
-      "word": "held.",
-      "startSec": 526.96,
-      "endSec": 527.35
-    },
-    {
-      "word": "And",
-      "startSec": 528.18,
-      "endSec": 528.5
-    },
-    {
-      "word": "the",
-      "startSec": 528.5,
-      "endSec": 528.7
-    },
-    {
-      "word": "gas",
-      "startSec": 528.7,
-      "endSec": 529.06
-    },
-    {
-      "word": "can",
-      "startSec": 529.06,
-      "endSec": 529.32
-    },
-    {
-      "word": "be",
-      "startSec": 529.32,
-      "endSec": 529.58
-    },
-    {
-      "word": "used.",
-      "startSec": 529.58,
-      "endSec": 529.98
-    },
-    {
-      "word": "Since",
-      "startSec": 531.04,
-      "endSec": 531.32
-    },
-    {
-      "word": "2016,",
-      "startSec": 531.32,
-      "endSec": 532.16
-    },
-    {
-      "word": "a",
-      "startSec": 532.92,
-      "endSec": 533.0
-    },
-    {
-      "word": "floating",
-      "startSec": 532.98,
-      "endSec": 533.22
-    },
-    {
-      "word": "plant",
-      "startSec": 533.22,
-      "endSec": 533.66
-    },
-    {
-      "word": "called",
-      "startSec": 533.66,
-      "endSec": 533.98
-    },
-    {
-      "word": "KivuWatt",
-      "startSec": 533.98,
-      "endSec": 534.72
-    },
-    {
-      "word": "has",
-      "startSec": 534.72,
-      "endSec": 535.34
-    },
-    {
-      "word": "drawn",
-      "startSec": 535.34,
-      "endSec": 535.64
-    },
-    {
-      "word": "up",
-      "startSec": 535.64,
-      "endSec": 535.9
-    },
-    {
-      "word": "deep",
-      "startSec": 535.9,
-      "endSec": 536.18
-    },
-    {
-      "word": "water,",
-      "startSec": 536.18,
-      "endSec": 536.64
-    },
-    {
-      "word": "taken",
-      "startSec": 537.16,
-      "endSec": 537.26
-    },
-    {
-      "word": "out",
-      "startSec": 537.26,
-      "endSec": 537.52
-    },
-    {
-      "word": "the",
-      "startSec": 537.52,
-      "endSec": 537.74
-    },
-    {
-      "word": "methane,",
-      "startSec": 537.74,
-      "endSec": 538.08
-    },
-    {
-      "word": "and",
-      "startSec": 538.08,
-      "endSec": 538.7
-    },
-    {
-      "word": "burned",
-      "startSec": 538.7,
-      "endSec": 538.84
-    },
-    {
-      "word": "it",
-      "startSec": 538.84,
-      "endSec": 539.08
-    },
-    {
-      "word": "for",
-      "startSec": 539.08,
-      "endSec": 539.26
-    },
-    {
-      "word": "electricity.",
-      "startSec": 539.26,
-      "endSec": 539.82
-    },
-    {
-      "word": "A",
-      "startSec": 540.98,
-      "endSec": 541.12
-    },
-    {
-      "word": "monitoring",
-      "startSec": 541.12,
-      "endSec": 541.38
-    },
-    {
-      "word": "programme",
-      "startSec": 541.38,
-      "endSec": 542.06
-    },
-    {
-      "word": "keeps",
-      "startSec": 542.06,
-      "endSec": 542.6
-    },
-    {
-      "word": "measuring",
-      "startSec": 542.6,
-      "endSec": 543.06
-    },
-    {
-      "word": "what",
-      "startSec": 543.06,
-      "endSec": 543.62
-    },
-    {
-      "word": "lies",
-      "startSec": 543.62,
-      "endSec": 543.92
-    },
-    {
-      "word": "below.",
-      "startSec": 543.92,
-      "endSec": 544.28
-    },
-    {
-      "word": "On",
-      "startSec": 546.333,
-      "endSec": 546.853
-    },
-    {
-      "word": "that",
-      "startSec": 546.853,
-      "endSec": 547.113
-    },
-    {
-      "word": "Friday",
-      "startSec": 547.113,
-      "endSec": 547.553
-    },
-    {
-      "word": "in",
-      "startSec": 547.913,
-      "endSec": 547.993
-    },
-    {
-      "word": "1986,",
-      "startSec": 547.953,
-      "endSec": 548.813
-    },
-    {
-      "word": "Joseph",
-      "startSec": 549.713,
-      "endSec": 549.973
-    },
-    {
-      "word": "Nkwain",
-      "startSec": 549.973,
-      "endSec": 550.653
-    },
-    {
-      "word": "got",
-      "startSec": 550.653,
-      "endSec": 551.073
-    },
-    {
-      "word": "on",
-      "startSec": 551.073,
-      "endSec": 551.233
-    },
-    {
-      "word": "his",
-      "startSec": 551.233,
-      "endSec": 551.633
-    },
-    {
-      "word": "motorcycle,",
-      "startSec": 551.633,
-      "endSec": 551.953
-    },
-    {
-      "word": "and",
-      "startSec": 551.953,
-      "endSec": 552.653
-    },
-    {
-      "word": "rode",
-      "startSec": 552.653,
-      "endSec": 552.833
-    },
-    {
-      "word": "out",
-      "startSec": 552.833,
-      "endSec": 553.193
-    },
-    {
-      "word": "through",
-      "startSec": 553.193,
-      "endSec": 553.393
-    },
-    {
-      "word": "Nyos.",
-      "startSec": 553.393,
-      "endSec": 553.853
-    },
-    {
-      "word": "He",
-      "startSec": 554.633,
-      "endSec": 554.793
-    },
-    {
-      "word": "said",
-      "startSec": 554.793,
-      "endSec": 555.013
-    },
-    {
-      "word": "he",
-      "startSec": 555.013,
-      "endSec": 555.133
-    },
-    {
-      "word": "didn't",
-      "startSec": 555.133,
-      "endSec": 555.433
-    },
-    {
-      "word": "see",
-      "startSec": 555.433,
-      "endSec": 555.653
-    },
-    {
-      "word": "any",
-      "startSec": 555.653,
-      "endSec": 555.953
-    },
-    {
-      "word": "sign",
-      "startSec": 555.953,
-      "endSec": 556.393
-    },
-    {
-      "word": "of",
-      "startSec": 556.393,
-      "endSec": 556.693
-    },
-    {
-      "word": "any",
-      "startSec": 556.693,
-      "endSec": 556.953
-    },
-    {
-      "word": "living",
-      "startSec": 556.953,
-      "endSec": 557.193
-    },
-    {
-      "word": "thing.",
-      "startSec": 557.193,
-      "endSec": 557.623
-    },
-    {
-      "word": "It",
-      "startSec": 558.923,
-      "endSec": 559.103
+      "word": "world",
+      "startSec": 9.149,
+      "endSec": 9.389
     },
     {
       "word": "would",
-      "startSec": 559.103,
-      "endSec": 559.363
+      "startSec": 9.389,
+      "endSec": 9.629
     },
     {
-      "word": "be",
-      "startSec": 559.363,
-      "endSec": 559.663
-    },
-    {
-      "word": "easy",
-      "startSec": 559.663,
-      "endSec": 559.903
-    },
-    {
-      "word": "to",
-      "startSec": 559.903,
-      "endSec": 560.163
-    },
-    {
-      "word": "say",
-      "startSec": 560.163,
-      "endSec": 560.583
-    },
-    {
-      "word": "the",
-      "startSec": 560.583,
-      "endSec": 560.863
-    },
-    {
-      "word": "lake",
-      "startSec": 560.863,
-      "endSec": 561.103
-    },
-    {
-      "word": "gave",
-      "startSec": 561.103,
-      "endSec": 561.483
-    },
-    {
-      "word": "no",
-      "startSec": 561.483,
-      "endSec": 561.803
-    },
-    {
-      "word": "warning.",
-      "startSec": 561.803,
-      "endSec": 562.143
-    },
-    {
-      "word": "But",
-      "startSec": 562.783,
-      "endSec": 562.963
-    },
-    {
-      "word": "there",
-      "startSec": 562.963,
-      "endSec": 563.223
-    },
-    {
-      "word": "had",
-      "startSec": 563.223,
-      "endSec": 563.443
-    },
-    {
-      "word": "been",
-      "startSec": 563.443,
-      "endSec": 563.683
-    },
-    {
-      "word": "one.",
-      "startSec": 563.683,
-      "endSec": 564.023
-    },
-    {
-      "word": "It",
-      "startSec": 564.603,
-      "endSec": 564.763
-    },
-    {
-      "word": "came",
-      "startSec": 564.763,
-      "endSec": 565.103
-    },
-    {
-      "word": "two",
-      "startSec": 565.103,
-      "endSec": 565.443
-    },
-    {
-      "word": "years",
-      "startSec": 565.443,
-      "endSec": 565.723
-    },
-    {
-      "word": "early,",
-      "startSec": 565.723,
-      "endSec": 566.163
-    },
-    {
-      "word": "from",
-      "startSec": 566.163,
-      "endSec": 566.783
-    },
-    {
-      "word": "another",
-      "startSec": 566.783,
-      "endSec": 567.083
-    },
-    {
-      "word": "lake,",
-      "startSec": 567.083,
-      "endSec": 567.483
-    },
-    {
-      "word": "on",
-      "startSec": 567.483,
-      "endSec": 567.903
-    },
-    {
-      "word": "another",
-      "startSec": 567.903,
-      "endSec": 568.203
-    },
-    {
-      "word": "road.",
-      "startSec": 568.203,
-      "endSec": 568.743
-    },
-    {
-      "word": "Somebody",
-      "startSec": 569.463,
-      "endSec": 569.803
-    },
-    {
-      "word": "understood",
-      "startSec": 569.803,
-      "endSec": 570.363
-    },
-    {
-      "word": "it.",
-      "startSec": 570.363,
-      "endSec": 571.043
-    },
-    {
-      "word": "Somebody",
-      "startSec": 571.403,
-      "endSec": 571.643
-    },
-    {
-      "word": "wrote",
-      "startSec": 571.643,
-      "endSec": 571.963
+      "word": "feel",
+      "startSec": 9.629,
+      "endSec": 9.829
     },
     {
       "word": "it",
-      "startSec": 571.963,
-      "endSec": 572.163
+      "startSec": 9.829,
+      "endSec": 10.349
     },
     {
-      "word": "down.",
-      "startSec": 572.163,
-      "endSec": 572.603
+      "word": "within",
+      "startSec": 10.349,
+      "endSec": 10.589
     },
     {
-      "word": "It",
-      "startSec": 573.183,
-      "endSec": 573.523
+      "word": "hours.",
+      "startSec": 10.589,
+      "endSec": 10.909
     },
     {
-      "word": "just",
-      "startSec": 573.523,
-      "endSec": 573.823
+      "word": "In",
+      "startSec": 11.086,
+      "endSec": 11.287
     },
     {
-      "word": "did",
-      "startSec": 573.823,
-      "endSec": 573.983
+      "word": "the",
+      "startSec": 11.287,
+      "endSec": 11.467
+    },
+    {
+      "word": "first",
+      "startSec": 11.467,
+      "endSec": 11.767
+    },
+    {
+      "word": "twenty",
+      "startSec": 11.767,
+      "endSec": 12.019
+    },
+    {
+      "word": "four",
+      "startSec": 12.019,
+      "endSec": 12.187
+    },
+    {
+      "word": "hours,",
+      "startSec": 12.187,
+      "endSec": 12.827
+    },
+    {
+      "word": "tens",
+      "startSec": 13.227,
+      "endSec": 13.427
+    },
+    {
+      "word": "of",
+      "startSec": 13.427,
+      "endSec": 13.647
+    },
+    {
+      "word": "thousands",
+      "startSec": 13.647,
+      "endSec": 14.127
+    },
+    {
+      "word": "of",
+      "startSec": 14.127,
+      "endSec": 14.387
+    },
+    {
+      "word": "blind",
+      "startSec": 14.387,
+      "endSec": 14.707
+    },
+    {
+      "word": "and",
+      "startSec": 14.707,
+      "endSec": 15.107
+    },
+    {
+      "word": "medically",
+      "startSec": 15.107,
+      "endSec": 15.347
+    },
+    {
+      "word": "vulnerable",
+      "startSec": 15.347,
+      "endSec": 15.727
+    },
+    {
+      "word": "people",
+      "startSec": 15.727,
+      "endSec": 16.327
+    },
+    {
+      "word": "would",
+      "startSec": 16.327,
+      "endSec": 16.647
+    },
+    {
+      "word": "lose",
+      "startSec": 16.647,
+      "endSec": 16.967
+    },
+    {
+      "word": "the",
+      "startSec": 16.967,
+      "endSec": 17.247
+    },
+    {
+      "word": "guide",
+      "startSec": 17.247,
+      "endSec": 17.567
+    },
+    {
+      "word": "and",
+      "startSec": 17.567,
+      "endSec": 17.747
+    },
+    {
+      "word": "alert",
+      "startSec": 17.747,
+      "endSec": 17.927
+    },
+    {
+      "word": "dogs",
+      "startSec": 17.927,
+      "endSec": 18.407
+    },
+    {
+      "word": "that",
+      "startSec": 18.407,
+      "endSec": 18.647
+    },
+    {
+      "word": "keep",
+      "startSec": 18.647,
+      "endSec": 18.847
+    },
+    {
+      "word": "them",
+      "startSec": 18.847,
+      "endSec": 19.147
+    },
+    {
+      "word": "safe",
+      "startSec": 19.147,
+      "endSec": 19.607
+    },
+    {
+      "word": "every",
+      "startSec": 19.607,
+      "endSec": 19.927
+    },
+    {
+      "word": "day.",
+      "startSec": 19.927,
+      "endSec": 20.207
+    },
+    {
+      "word": "Airports",
+      "startSec": 20.341,
+      "endSec": 20.969
+    },
+    {
+      "word": "and",
+      "startSec": 20.969,
+      "endSec": 21.249
+    },
+    {
+      "word": "disaster",
+      "startSec": 21.249,
+      "endSec": 21.649
+    },
+    {
+      "word": "rescue",
+      "startSec": 21.649,
+      "endSec": 21.989
+    },
+    {
+      "word": "teams",
+      "startSec": 21.989,
+      "endSec": 22.449
+    },
+    {
+      "word": "would",
+      "startSec": 22.449,
+      "endSec": 22.809
+    },
+    {
+      "word": "lose",
+      "startSec": 22.809,
+      "endSec": 23.069
+    },
+    {
+      "word": "their",
+      "startSec": 23.069,
+      "endSec": 23.369
+    },
+    {
+      "word": "greatest",
+      "startSec": 23.369,
+      "endSec": 23.649
+    },
+    {
+      "word": "detectors.",
+      "startSec": 23.649,
+      "endSec": 24.149
+    },
+    {
+      "word": "Even",
+      "startSec": 24.849,
+      "endSec": 24.929
+    },
+    {
+      "word": "our",
+      "startSec": 24.909,
+      "endSec": 25.109
+    },
+    {
+      "word": "best",
+      "startSec": 25.109,
+      "endSec": 25.329
+    },
+    {
+      "word": "machines",
+      "startSec": 25.329,
+      "endSec": 25.869
+    },
+    {
+      "word": "still",
+      "startSec": 25.869,
+      "endSec": 26.389
+    },
+    {
+      "word": "cannot",
+      "startSec": 26.389,
+      "endSec": 26.669
+    },
+    {
+      "word": "match",
+      "startSec": 26.669,
+      "endSec": 26.969
+    },
+    {
+      "word": "a",
+      "startSec": 26.969,
+      "endSec": 27.129
+    },
+    {
+      "word": "dog's",
+      "startSec": 27.129,
+      "endSec": 27.389
+    },
+    {
+      "word": "nose,",
+      "startSec": 27.389,
+      "endSec": 27.729
+    },
+    {
+      "word": "with",
+      "startSec": 28.129,
+      "endSec": 28.289
+    },
+    {
+      "word": "up",
+      "startSec": 28.289,
+      "endSec": 28.429
+    },
+    {
+      "word": "to",
+      "startSec": 28.429,
+      "endSec": 28.789
+    },
+    {
+      "word": "three",
+      "startSec": 28.789,
+      "endSec": 28.981
+    },
+    {
+      "word": "hundred",
+      "startSec": 28.981,
+      "endSec": 29.249
+    },
+    {
+      "word": "million",
+      "startSec": 29.249,
+      "endSec": 29.689
+    },
+    {
+      "word": "scent",
+      "startSec": 29.689,
+      "endSec": 29.889
+    },
+    {
+      "word": "receptors.",
+      "startSec": 29.889,
+      "endSec": 30.249
+    },
+    {
+      "word": "Within",
+      "startSec": 30.472,
+      "endSec": 30.812
+    },
+    {
+      "word": "weeks,",
+      "startSec": 30.812,
+      "endSec": 31.472
+    },
+    {
+      "word": "unprotected",
+      "startSec": 31.832,
+      "endSec": 32.212
+    },
+    {
+      "word": "farms",
+      "startSec": 32.212,
+      "endSec": 32.792
+    },
+    {
+      "word": "would",
+      "startSec": 32.792,
+      "endSec": 33.112
+    },
+    {
+      "word": "face",
+      "startSec": 33.112,
+      "endSec": 33.372
+    },
+    {
+      "word": "rising",
+      "startSec": 33.372,
+      "endSec": 33.752
+    },
+    {
+      "word": "predators,",
+      "startSec": 33.752,
+      "endSec": 34.272
+    },
+    {
+      "word": "and",
+      "startSec": 34.272,
+      "endSec": 35.092
+    },
+    {
+      "word": "major",
+      "startSec": 35.092,
+      "endSec": 35.392
+    },
+    {
+      "word": "cities",
+      "startSec": 35.392,
+      "endSec": 35.892
+    },
+    {
+      "word": "where",
+      "startSec": 35.892,
+      "endSec": 36.352
+    },
+    {
+      "word": "millions",
+      "startSec": 36.352,
+      "endSec": 36.712
+    },
+    {
+      "word": "of",
+      "startSec": 36.712,
+      "endSec": 37.032
+    },
+    {
+      "word": "free",
+      "startSec": 37.032,
+      "endSec": 37.214
+    },
+    {
+      "word": "roaming",
+      "startSec": 37.214,
+      "endSec": 37.532
+    },
+    {
+      "word": "dogs",
+      "startSec": 37.532,
+      "endSec": 37.932
+    },
+    {
+      "word": "clean",
+      "startSec": 37.932,
+      "endSec": 38.212
+    },
+    {
+      "word": "up",
+      "startSec": 38.212,
+      "endSec": 38.412
+    },
+    {
+      "word": "food",
+      "startSec": 38.412,
+      "endSec": 38.632
+    },
+    {
+      "word": "scraps",
+      "startSec": 38.632,
+      "endSec": 39.052
+    },
+    {
+      "word": "could",
+      "startSec": 39.052,
+      "endSec": 39.572
+    },
+    {
+      "word": "see",
+      "startSec": 39.572,
+      "endSec": 39.792
+    },
+    {
+      "word": "rat",
+      "startSec": 39.792,
+      "endSec": 40.012
+    },
+    {
+      "word": "populations",
+      "startSec": 40.012,
+      "endSec": 40.632
+    },
+    {
+      "word": "explode.",
+      "startSec": 40.632,
+      "endSec": 41.212
+    },
+    {
+      "word": "Yet",
+      "startSec": 41.432,
+      "endSec": 41.651
+    },
+    {
+      "word": "the",
+      "startSec": 41.681,
+      "endSec": 41.9
+    },
+    {
+      "word": "deepest",
+      "startSec": 41.93,
+      "endSec": 42.348
+    },
+    {
+      "word": "loss",
+      "startSec": 42.378,
+      "endSec": 42.646
+    },
+    {
+      "word": "would",
+      "startSec": 42.676,
+      "endSec": 42.995
+    },
+    {
+      "word": "happen",
+      "startSec": 43.025,
+      "endSec": 43.393
+    },
+    {
+      "word": "inside",
+      "startSec": 43.423,
+      "endSec": 43.792
+    },
+    {
+      "word": "our",
+      "startSec": 43.822,
+      "endSec": 44.041
+    },
+    {
+      "word": "own",
+      "startSec": 44.071,
+      "endSec": 44.29
+    },
+    {
+      "word": "brains.",
+      "startSec": 44.32,
+      "endSec": 44.987
+    },
+    {
+      "word": "Over",
+      "startSec": 45.017,
+      "endSec": 45.286
+    },
+    {
+      "word": "fifteen",
+      "startSec": 45.316,
+      "endSec": 45.734
+    },
+    {
+      "word": "thousand",
+      "startSec": 45.764,
+      "endSec": 46.232
+    },
+    {
+      "word": "years",
+      "startSec": 46.262,
+      "endSec": 46.58
+    },
+    {
+      "word": "beside",
+      "startSec": 46.61,
+      "endSec": 46.979
+    },
+    {
+      "word": "us,",
+      "startSec": 47.009,
+      "endSec": 47.476
+    },
+    {
+      "word": "dogs",
+      "startSec": 47.506,
+      "endSec": 47.775
+    },
+    {
+      "word": "evolved",
+      "startSec": 47.805,
+      "endSec": 48.223
+    },
+    {
+      "word": "a",
+      "startSec": 48.253,
+      "endSec": 48.373
+    },
+    {
+      "word": "special",
+      "startSec": 48.403,
+      "endSec": 48.821
+    },
+    {
+      "word": "eyebrow",
+      "startSec": 48.851,
+      "endSec": 49.269
+    },
+    {
+      "word": "muscle",
+      "startSec": 49.299,
+      "endSec": 49.667
+    },
+    {
+      "word": "wolves",
+      "startSec": 49.697,
+      "endSec": 50.066
+    },
+    {
+      "word": "do",
+      "startSec": 50.096,
+      "endSec": 50.265
     },
     {
       "word": "not",
-      "startSec": 573.983,
-      "endSec": 574.223
+      "startSec": 50.295,
+      "endSec": 50.514
     },
     {
-      "word": "reach",
-      "startSec": 574.223,
-      "endSec": 574.523
+      "word": "have,",
+      "startSec": 50.544,
+      "endSec": 51.111
     },
     {
-      "word": "this",
-      "startSec": 574.523,
-      "endSec": 574.783
+      "word": "likely",
+      "startSec": 51.141,
+      "endSec": 51.51
     },
     {
-      "word": "valley",
-      "startSec": 574.783,
-      "endSec": 575.103
+      "word": "because",
+      "startSec": 51.54,
+      "endSec": 51.958
+    },
+    {
+      "word": "we",
+      "startSec": 51.988,
+      "endSec": 52.157
+    },
+    {
+      "word": "fell",
+      "startSec": 52.187,
+      "endSec": 52.456
+    },
+    {
+      "word": "for",
+      "startSec": 52.486,
+      "endSec": 52.705
+    },
+    {
+      "word": "those",
+      "startSec": 52.735,
+      "endSec": 53.053
+    },
+    {
+      "word": "expressive",
+      "startSec": 53.083,
+      "endSec": 53.651
+    },
+    {
+      "word": "eyes.",
+      "startSec": 53.681,
+      "endSec": 54.248
+    },
+    {
+      "word": "Scientists",
+      "startSec": 54.278,
+      "endSec": 54.846
+    },
+    {
+      "word": "even",
+      "startSec": 54.876,
+      "endSec": 55.145
+    },
+    {
+      "word": "found",
+      "startSec": 55.175,
+      "endSec": 55.493
+    },
+    {
+      "word": "that",
+      "startSec": 55.523,
+      "endSec": 55.792
+    },
+    {
+      "word": "locking",
+      "startSec": 55.822,
+      "endSec": 56.24
+    },
+    {
+      "word": "eyes",
+      "startSec": 56.27,
+      "endSec": 56.539
+    },
+    {
+      "word": "with",
+      "startSec": 56.569,
+      "endSec": 56.838
+    },
+    {
+      "word": "your",
+      "startSec": 56.868,
+      "endSec": 57.137
+    },
+    {
+      "word": "dog",
+      "startSec": 57.167,
+      "endSec": 57.386
+    },
+    {
+      "word": "raises",
+      "startSec": 57.416,
+      "endSec": 57.784
+    },
+    {
+      "word": "oxytocin",
+      "startSec": 57.814,
+      "endSec": 58.282
     },
     {
       "word": "in",
-      "startSec": 575.103,
-      "endSec": 575.323
+      "startSec": 58.312,
+      "endSec": 58.481
     },
     {
-      "word": "time.",
-      "startSec": 575.323,
-      "endSec": 576.403
+      "word": "both",
+      "startSec": 58.511,
+      "endSec": 58.78
     },
     {
-      "word": "At",
-      "startSec": 576.943,
-      "endSec": 577.023
+      "word": "of",
+      "startSec": 58.81,
+      "endSec": 58.979
     },
     {
-      "word": "Lake",
-      "startSec": 576.983,
-      "endSec": 577.283
+      "word": "you,",
+      "startSec": 59.009,
+      "endSec": 59.527
     },
     {
-      "word": "Kivu,",
-      "startSec": 577.283,
-      "endSec": 578.003
+      "word": "the",
+      "startSec": 59.557,
+      "endSec": 59.776
     },
     {
-      "word": "somebody",
-      "startSec": 578.343,
-      "endSec": 578.723
+      "word": "same",
+      "startSec": 59.806,
+      "endSec": 60.074
     },
     {
-      "word": "is",
-      "startSec": 578.723,
-      "endSec": 579.303
+      "word": "bonding",
+      "startSec": 60.104,
+      "endSec": 60.523
     },
     {
-      "word": "listening.",
-      "startSec": 579.303,
-      "endSec": 579.623
+      "word": "hormone",
+      "startSec": 60.553,
+      "endSec": 60.971
+    },
+    {
+      "word": "shared",
+      "startSec": 61.001,
+      "endSec": 61.369
+    },
+    {
+      "word": "between",
+      "startSec": 61.399,
+      "endSec": 61.817
+    },
+    {
+      "word": "a",
+      "startSec": 61.847,
+      "endSec": 61.967
+    },
+    {
+      "word": "mother",
+      "startSec": 61.997,
+      "endSec": 62.365
+    },
+    {
+      "word": "and",
+      "startSec": 62.395,
+      "endSec": 62.614
+    },
+    {
+      "word": "her",
+      "startSec": 62.644,
+      "endSec": 62.863
+    },
+    {
+      "word": "baby.",
+      "startSec": 62.893,
+      "endSec": 63.46
+    },
+    {
+      "word": "We",
+      "startSec": 63.61,
+      "endSec": 63.788
+    },
+    {
+      "word": "did",
+      "startSec": 63.818,
+      "endSec": 64.047
+    },
+    {
+      "word": "not",
+      "startSec": 64.077,
+      "endSec": 64.307
+    },
+    {
+      "word": "just",
+      "startSec": 64.337,
+      "endSec": 64.618
+    },
+    {
+      "word": "domesticate",
+      "startSec": 64.648,
+      "endSec": 65.292
+    },
+    {
+      "word": "dogs.",
+      "startSec": 65.322,
+      "endSec": 65.915
+    },
+    {
+      "word": "We",
+      "startSec": 65.945,
+      "endSec": 66.122
+    },
+    {
+      "word": "grew",
+      "startSec": 66.152,
+      "endSec": 66.434
+    },
+    {
+      "word": "up",
+      "startSec": 66.464,
+      "endSec": 66.641
+    },
+    {
+      "word": "together.",
+      "startSec": 66.671,
+      "endSec": 67.471
+    },
+    {
+      "word": "Go",
+      "startSec": 67.501,
+      "endSec": 67.679
+    },
+    {
+      "word": "hug",
+      "startSec": 67.709,
+      "endSec": 67.938
+    },
+    {
+      "word": "your",
+      "startSec": 67.968,
+      "endSec": 68.249
+    },
+    {
+      "word": "dog",
+      "startSec": 68.279,
+      "endSec": 68.509
+    },
+    {
+      "word": "tonight,",
+      "startSec": 68.539,
+      "endSec": 69.287
+    },
+    {
+      "word": "and",
+      "startSec": 69.317,
+      "endSec": 69.546
+    },
+    {
+      "word": "tell",
+      "startSec": 69.576,
+      "endSec": 69.857
+    },
+    {
+      "word": "us",
+      "startSec": 69.887,
+      "endSec": 70.065
+    },
+    {
+      "word": "their",
+      "startSec": 70.095,
+      "endSec": 70.428
+    },
+    {
+      "word": "name",
+      "startSec": 70.458,
+      "endSec": 70.739
+    },
+    {
+      "word": "in",
+      "startSec": 70.769,
+      "endSec": 70.947
+    },
+    {
+      "word": "the",
+      "startSec": 70.977,
+      "endSec": 71.206
+    },
+    {
+      "word": "comments.",
+      "startSec": 71.236,
+      "endSec": 72.036
     }
   ],
   "speechIntervals": [
     [
-      0.55,
-      16.59
+      0.06,
+      10.966
     ],
     [
-      17.267,
-      37.547
+      11.086,
+      20.221
     ],
     [
-      38.2,
-      48.81
+      20.341,
+      30.352
     ],
     [
-      49.467,
-      68.767
+      30.472,
+      41.312
     ],
     [
-      80.367,
-      103.607
+      41.432,
+      63.49
     ],
     [
-      104.267,
-      117.427
-    ],
-    [
-      118.1,
-      128.74
-    ],
-    [
-      129.4,
-      139.98
-    ],
-    [
-      140.633,
-      156.803
-    ],
-    [
-      162.733,
-      184.703
-    ],
-    [
-      185.367,
-      205.297
-    ],
-    [
-      205.967,
-      223.577
-    ],
-    [
-      224.233,
-      239.093
-    ],
-    [
-      240.7,
-      255.47
-    ],
-    [
-      256.133,
-      267.083
-    ],
-    [
-      267.733,
-      284.363
-    ],
-    [
-      290.367,
-      308.927
-    ],
-    [
-      309.6,
-      323.98
-    ],
-    [
-      324.633,
-      339.293
-    ],
-    [
-      339.967,
-      356.207
-    ],
-    [
-      356.867,
-      374.597
-    ],
-    [
-      375.267,
-      383.367
-    ],
-    [
-      389.367,
-      410.047
-    ],
-    [
-      410.7,
-      425.23
-    ],
-    [
-      425.9,
-      442.67
-    ],
-    [
-      443.333,
-      453.063
-    ],
-    [
-      459.067,
-      471.007
-    ],
-    [
-      471.667,
-      483.097
-    ],
-    [
-      483.767,
-      492.937
-    ],
-    [
-      493.6,
-      527.35
-    ],
-    [
-      528.0,
-      544.72
-    ],
-    [
-      546.333,
-      557.623
-    ],
-    [
-      558.833,
-      580.093
+      63.61,
+      72.066
     ]
   ],
-  "voiceoverSrc": "audio/lake-nyos-exploding-lakes-doc-voiceover.wav",
-  "musicSrc": "audio/lake-nyos-exploding-lakes-doc-industrial-dread.wav"
+  "voiceoverSrc": "audio/what-if-dogs-disappeared-3d-voiceover.wav",
+  "musicSrc": "audio/what-if-dogs-disappeared-3d-valor-elegy.wav"
 }
