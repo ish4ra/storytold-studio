@@ -337,7 +337,8 @@ const StoryToldVideoInner: React.FC<{
           const endFrame = Math.round(
             (scene.endSec ?? (scene.startSec ?? 0) + (scene.durationSec ?? 5)) * fps
           );
-          const sceneDurFrames = Math.max(1, endFrame - startFrame);
+          // The composition can round one frame longer than its last scene; sleepeat3d never fades, so it must fill it
+          const sceneDurFrames = Math.max(1, (isSleepEat && idx === episode.scenes.length - 1 ? Math.max(endFrame, durationInFrames) : endFrame) - startFrame);
 
           return (
             <Sequence
