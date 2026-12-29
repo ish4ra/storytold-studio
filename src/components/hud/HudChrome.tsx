@@ -52,14 +52,16 @@ export const HudChrome: React.FC<{
 
   // ---------------- v4 cinematic identities ----------------
   // Crisp 3D stage-label scenes stay clean: no sepia paper tone, no grain
-  const cleanStage = Boolean(getStageLabel(activeScene)) || (isDoc && activeScene?.type === 'animated-scene');
+  // sleepeat3d is a bright studio: grain and a dark vignette would only grey it
+  const brightStage = activeScene?.type === 'animated-scene' && activeScene.animationId.startsWith('sleepeat3d-');
+  const cleanStage = brightStage || Boolean(getStageLabel(activeScene)) || (isDoc && activeScene?.type === 'animated-scene');
   // A stray vertical film scratch reads as a render glitch over the clean halfbrain3d / voice3d / truce3d / dogs3d stages
   const scratches = !isDoc && !(activeScene?.type === 'animated-scene' && /^(halfbrain3d|voice3d|truce3d|dogs3d)-/.test(activeScene.animationId));
   // voice3d scenes cut on matched cameras: the bars ease in once, then hold steady across cuts
   const matchCut = activeScene?.type === 'animated-scene' && activeScene.animationId.startsWith('voice3d-');
   // Documentary plates are pure type on charcoal: a vignette would only grey their left edge
   const plate = isDoc && !!activeScene && ['chapter-beat', 'timeline-stat', 'split-reveal'].includes(activeScene.type);
-  const vignetteAlpha = plate ? 0 : hud.vignette;
+  const vignetteAlpha = plate || brightStage ? 0 : hud.vignette;
   const flashOn = hud.id === 'noir-cinema' && isKeyBeat(activeScene);
   const flash = flashOn ? interpolate(sceneFrame, [0, 3, 12], [0, 1, 0], clamp) : 0;
 

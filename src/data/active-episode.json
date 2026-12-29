@@ -1,1116 +1,849 @@
 {
-  "id": "what-if-dogs-disappeared-3d",
+  "id": "brain-eats-itself-sleep-3d",
   "channelName": "STORYTOLD",
-  "title": "What If Every Dog on Earth Suddenly Disappeared Tomorrow?",
+  "title": "Why Your Brain Starts Eating Itself When You Skip Sleep",
   "fps": 30,
   "voiceProvider": "gemini",
-  "voice": "Charon",
-  "voiceStylePrompt": "Narrate like a warm, deeply moving, crystal-clear Netflix documentary storyteller. Rich resonant projection with heartfelt humanity and brief emotional pauses before key revelations. Never whispered or breathy, never monotonous.",
-  "voiceTempo": 1.24,
+  "voice": "Orus",
+  "voiceStylePrompt": "Narrate like a punchy, fast-paced, crystal-clear science explainer host like Zack D. Films. Energetic, crisp, authoritative projection with sharp emphasis on shocking numbers and zero wasted pauses. Never whispered, never slow or sleepy.",
+  "voiceTempo": 1.04,
   "pacing": "shorts",
   "seamlessLoop": false,
   "autoSfx": false,
   "viralMotion": false,
-  "musicStyle": "valor-elegy",
+  "musicStyle": "mystery-pulse",
   "musicDucking": {
     "enabled": true,
-    "normalVolume": 0.24,
-    "duckedVolume": 0.1
+    "normalVolume": 0.14,
+    "duckedVolume": 0.06
   },
-  "themePreset": "valor-memorial",
-  "accentColor": "#F59E0B",
-  "captionStyle": "cinema-serif",
+  "themePreset": "modern-radar",
+  "accentColor": "#F43F5E",
+  "captionStyle": "bold-kinetic",
+  "captionPop": "#FBBF24",
   "hudStyle": "minimal-cinema",
   "scenes": [
     {
       "id": "scene-01-hook",
       "type": "animated-scene",
-      "animationId": "dogs3d-hook-collar",
-      "narration": "Imagine waking up tomorrow to an empty leash by the door. Nearly one billion dogs across Earth vanished overnight, and the world would feel it within hours.",
-      "sfx": [
-        {
-          "type": "glass-tap",
-          "atSceneSec": 0.2,
-          "volume": 0.26
-        },
-        {
-          "type": "metal-clank",
-          "atSceneSec": 2.4,
-          "volume": 0.22
-        }
-      ],
-      "startSec": 0.0,
-      "endSec": 11.086,
-      "durationSec": 11.086
-    },
-    {
-      "id": "scene-02-lifelines",
-      "type": "animated-scene",
-      "animationId": "dogs3d-global-dots",
-      "narration": "In the first twenty four hours, tens of thousands of blind and medically vulnerable people would lose the guide and alert dogs that keep them safe every day.",
-      "sfx": [
-        {
-          "type": "heartbeat",
-          "atSceneSec": 0.5,
-          "volume": 0.22
-        }
-      ],
-      "startSec": 11.086,
-      "endSec": 20.341,
-      "durationSec": 9.255
-    },
-    {
-      "id": "scene-03-scent",
-      "type": "animated-scene",
-      "animationId": "dogs3d-scent-lifeline",
-      "narration": "Airports and disaster rescue teams would lose their greatest detectors. Even our best machines still cannot match a dog's nose, with up to three hundred million scent receptors.",
+      "animationId": "sleepeat3d-hook-bite",
+      "narration": "If you skip sleep for just a few nights, your brain's own cleaner cells may start eating parts of your living brain connections.",
       "sfx": [
         {
           "type": "crisp-click",
-          "atSceneSec": 0.6,
-          "volume": 0.28
-        }
-      ],
-      "startSec": 20.341,
-      "endSec": 30.472,
-      "durationSec": 10.131
-    },
-    {
-      "id": "scene-04-ecosystems",
-      "type": "animated-scene",
-      "animationId": "dogs3d-ecosystem-ripple",
-      "narration": "Within weeks, unprotected farms would face rising predators, and major cities where millions of free roaming dogs clean up food scraps could see rat populations explode.",
-      "sfx": [
-        {
-          "type": "stone-thud",
-          "atSceneSec": 0.8,
-          "volume": 0.24
-        }
-      ],
-      "startSec": 30.472,
-      "endSec": 41.432,
-      "durationSec": 10.96
-    },
-    {
-      "id": "scene-05-oxytocin",
-      "type": "animated-scene",
-      "animationId": "dogs3d-oxytocin-bridge",
-      "narration": "Yet the deepest loss would happen inside our own brains. Over fifteen thousand years beside us, dogs evolved a special eyebrow muscle wolves do not have, likely because we fell for those expressive eyes. Scientists even found that locking eyes with your dog raises oxytocin in both of you, the same bonding hormone shared between a mother and her baby.",
-      "sfx": [
-        {
-          "type": "riser",
-          "atSceneSec": 0.3,
-          "volume": 0.22
+          "atSceneSec": 0.2,
+          "volume": 0.42
         },
         {
-          "type": "glass-tap",
-          "atSceneSec": 3.4,
-          "volume": 0.24
+          "type": "cable-snap",
+          "atSceneSec": 1.6,
+          "volume": 0.4
         }
       ],
-      "startSec": 41.432,
-      "endSec": 64.193,
-      "durationSec": 22.762
+      "startSec": 0.0,
+      "endSec": 6.714,
+      "durationSec": 6.714
     },
     {
-      "id": "scene-06-ending",
+      "id": "scene-02-housekeeping",
       "type": "animated-scene",
-      "animationId": "dogs3d-empty-doorway",
-      "narration": "We did not just domesticate dogs. We grew up together. Go hug your dog tonight, and tell us their name in the comments.",
-      "startSec": 64.193,
-      "endSec": 73.826,
-      "durationSec": 9.632
+      "animationId": "sleepeat3d-rested-6pct",
+      "narration": "Normally while you sleep, star shaped cells called astrocytes act like gentle housekeepers, trimming away worn out debris across about six percent of synapses.",
+      "sfx": [
+        {
+          "type": "glass-tap",
+          "atSceneSec": 0.6,
+          "volume": 0.34
+        }
+      ],
+      "startSec": 6.714,
+      "endSec": 15.247,
+      "durationSec": 8.533
+    },
+    {
+      "id": "scene-03-study-13pct",
+      "type": "animated-scene",
+      "animationId": "sleepeat3d-overdrive-13pct",
+      "narration": "In a landmark twenty seventeen study, neuroscientist Michele Bellesi scanned sleep deprived mouse brains after five days of chronic sleep loss. Astrocyte activity more than doubled to thirteen point five percent, literally devouring portions of the brain's largest, most heavily used synapses.",
+      "sfx": [
+        {
+          "type": "crisp-click",
+          "atSceneSec": 0.5,
+          "volume": 0.38
+        },
+        {
+          "type": "stone-thud",
+          "atSceneSec": 4.2,
+          "volume": 0.38
+        },
+        {
+          "type": "cable-snap",
+          "atSceneSec": 6.4,
+          "volume": 0.42
+        }
+      ],
+      "startSec": 15.247,
+      "endSec": 33.204,
+      "durationSec": 17.957
+    },
+    {
+      "id": "scene-04-microglia",
+      "type": "animated-scene",
+      "animationId": "sleepeat3d-microglia-alarm",
+      "narration": "Even worse, chronic sleep loss triggered sustained activation of microglia, immune scavenger cells whose long term overdrive is linked to brain diseases like Alzheimer's.",
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "atSceneSec": 0.4,
+          "volume": 0.32
+        },
+        {
+          "type": "riser",
+          "atSceneSec": 2.6,
+          "volume": 0.26
+        }
+      ],
+      "startSec": 33.204,
+      "endSec": 43.288,
+      "durationSec": 10.085
+    },
+    {
+      "id": "scene-05-ending",
+      "type": "animated-scene",
+      "animationId": "sleepeat3d-wake-question",
+      "narration": "Scientists still do not know if catching up on weekend sleep fully reverses it. Be honest: how many hours of sleep did you get last night?",
+      "sfx": [
+        {
+          "type": "glass-tap",
+          "atSceneSec": 0.5,
+          "volume": 0.3
+        }
+      ],
+      "startSec": 43.288,
+      "endSec": 52.972,
+      "durationSec": 9.684
     }
   ],
-  "totalDurationSec": 73.826,
+  "totalDurationSec": 52.972,
   "words": [
     {
-      "word": "Imagine",
+      "word": "If",
       "startSec": 0.06,
-      "endSec": 0.689
+      "endSec": 0.311
     },
     {
-      "word": "waking",
-      "startSec": 0.689,
-      "endSec": 1.009
+      "word": "you",
+      "startSec": 0.311,
+      "endSec": 0.511
     },
     {
-      "word": "up",
-      "startSec": 1.009,
-      "endSec": 1.249
+      "word": "skip",
+      "startSec": 0.511,
+      "endSec": 0.791
     },
     {
-      "word": "tomorrow",
-      "startSec": 1.249,
-      "endSec": 1.649
-    },
-    {
-      "word": "to",
-      "startSec": 1.649,
-      "endSec": 2.149
-    },
-    {
-      "word": "an",
-      "startSec": 2.149,
-      "endSec": 2.389
-    },
-    {
-      "word": "empty",
-      "startSec": 2.389,
-      "endSec": 2.609
-    },
-    {
-      "word": "leash",
-      "startSec": 2.609,
-      "endSec": 2.989
-    },
-    {
-      "word": "by",
-      "startSec": 2.989,
-      "endSec": 3.249
-    },
-    {
-      "word": "the",
-      "startSec": 3.249,
-      "endSec": 4.109
-    },
-    {
-      "word": "door.",
-      "startSec": 4.109,
-      "endSec": 4.189
-    },
-    {
-      "word": "Nearly",
-      "startSec": 4.729,
-      "endSec": 4.809
-    },
-    {
-      "word": "one",
-      "startSec": 4.729,
-      "endSec": 5.149
-    },
-    {
-      "word": "billion",
-      "startSec": 5.149,
-      "endSec": 5.489
-    },
-    {
-      "word": "dogs",
-      "startSec": 5.489,
-      "endSec": 5.829
-    },
-    {
-      "word": "across",
-      "startSec": 5.829,
-      "endSec": 6.289
-    },
-    {
-      "word": "Earth",
-      "startSec": 6.289,
-      "endSec": 6.969
-    },
-    {
-      "word": "vanished",
-      "startSec": 6.969,
-      "endSec": 7.389
-    },
-    {
-      "word": "overnight,",
-      "startSec": 7.389,
-      "endSec": 7.969
-    },
-    {
-      "word": "and",
-      "startSec": 8.729,
-      "endSec": 8.929
-    },
-    {
-      "word": "the",
-      "startSec": 8.929,
-      "endSec": 9.149
-    },
-    {
-      "word": "world",
-      "startSec": 9.149,
-      "endSec": 9.389
-    },
-    {
-      "word": "would",
-      "startSec": 9.389,
-      "endSec": 9.629
-    },
-    {
-      "word": "feel",
-      "startSec": 9.629,
-      "endSec": 9.829
-    },
-    {
-      "word": "it",
-      "startSec": 9.829,
-      "endSec": 10.349
-    },
-    {
-      "word": "within",
-      "startSec": 10.349,
-      "endSec": 10.589
-    },
-    {
-      "word": "hours.",
-      "startSec": 10.589,
-      "endSec": 10.909
-    },
-    {
-      "word": "In",
-      "startSec": 11.086,
-      "endSec": 11.287
-    },
-    {
-      "word": "the",
-      "startSec": 11.287,
-      "endSec": 11.467
-    },
-    {
-      "word": "first",
-      "startSec": 11.467,
-      "endSec": 11.767
-    },
-    {
-      "word": "twenty",
-      "startSec": 11.767,
-      "endSec": 12.019
-    },
-    {
-      "word": "four",
-      "startSec": 12.019,
-      "endSec": 12.187
-    },
-    {
-      "word": "hours,",
-      "startSec": 12.187,
-      "endSec": 12.827
-    },
-    {
-      "word": "tens",
-      "startSec": 13.227,
-      "endSec": 13.427
-    },
-    {
-      "word": "of",
-      "startSec": 13.427,
-      "endSec": 13.647
-    },
-    {
-      "word": "thousands",
-      "startSec": 13.647,
-      "endSec": 14.127
-    },
-    {
-      "word": "of",
-      "startSec": 14.127,
-      "endSec": 14.387
-    },
-    {
-      "word": "blind",
-      "startSec": 14.387,
-      "endSec": 14.707
-    },
-    {
-      "word": "and",
-      "startSec": 14.707,
-      "endSec": 15.107
-    },
-    {
-      "word": "medically",
-      "startSec": 15.107,
-      "endSec": 15.347
-    },
-    {
-      "word": "vulnerable",
-      "startSec": 15.347,
-      "endSec": 15.727
-    },
-    {
-      "word": "people",
-      "startSec": 15.727,
-      "endSec": 16.327
-    },
-    {
-      "word": "would",
-      "startSec": 16.327,
-      "endSec": 16.647
-    },
-    {
-      "word": "lose",
-      "startSec": 16.647,
-      "endSec": 16.967
-    },
-    {
-      "word": "the",
-      "startSec": 16.967,
-      "endSec": 17.247
-    },
-    {
-      "word": "guide",
-      "startSec": 17.247,
-      "endSec": 17.567
-    },
-    {
-      "word": "and",
-      "startSec": 17.567,
-      "endSec": 17.747
-    },
-    {
-      "word": "alert",
-      "startSec": 17.747,
-      "endSec": 17.927
-    },
-    {
-      "word": "dogs",
-      "startSec": 17.927,
-      "endSec": 18.407
-    },
-    {
-      "word": "that",
-      "startSec": 18.407,
-      "endSec": 18.647
-    },
-    {
-      "word": "keep",
-      "startSec": 18.647,
-      "endSec": 18.847
-    },
-    {
-      "word": "them",
-      "startSec": 18.847,
-      "endSec": 19.147
-    },
-    {
-      "word": "safe",
-      "startSec": 19.147,
-      "endSec": 19.607
-    },
-    {
-      "word": "every",
-      "startSec": 19.607,
-      "endSec": 19.927
-    },
-    {
-      "word": "day.",
-      "startSec": 19.927,
-      "endSec": 20.207
-    },
-    {
-      "word": "Airports",
-      "startSec": 20.341,
-      "endSec": 20.969
-    },
-    {
-      "word": "and",
-      "startSec": 20.969,
-      "endSec": 21.249
-    },
-    {
-      "word": "disaster",
-      "startSec": 21.249,
-      "endSec": 21.649
-    },
-    {
-      "word": "rescue",
-      "startSec": 21.649,
-      "endSec": 21.989
-    },
-    {
-      "word": "teams",
-      "startSec": 21.989,
-      "endSec": 22.449
-    },
-    {
-      "word": "would",
-      "startSec": 22.449,
-      "endSec": 22.809
-    },
-    {
-      "word": "lose",
-      "startSec": 22.809,
-      "endSec": 23.069
-    },
-    {
-      "word": "their",
-      "startSec": 23.069,
-      "endSec": 23.369
-    },
-    {
-      "word": "greatest",
-      "startSec": 23.369,
-      "endSec": 23.649
-    },
-    {
-      "word": "detectors.",
-      "startSec": 23.649,
-      "endSec": 24.149
-    },
-    {
-      "word": "Even",
-      "startSec": 24.849,
-      "endSec": 24.929
-    },
-    {
-      "word": "our",
-      "startSec": 24.909,
-      "endSec": 25.109
-    },
-    {
-      "word": "best",
-      "startSec": 25.109,
-      "endSec": 25.329
-    },
-    {
-      "word": "machines",
-      "startSec": 25.329,
-      "endSec": 25.869
-    },
-    {
-      "word": "still",
-      "startSec": 25.869,
-      "endSec": 26.389
-    },
-    {
-      "word": "cannot",
-      "startSec": 26.389,
-      "endSec": 26.669
-    },
-    {
-      "word": "match",
-      "startSec": 26.669,
-      "endSec": 26.969
-    },
-    {
-      "word": "a",
-      "startSec": 26.969,
-      "endSec": 27.129
-    },
-    {
-      "word": "dog's",
-      "startSec": 27.129,
-      "endSec": 27.389
-    },
-    {
-      "word": "nose,",
-      "startSec": 27.389,
-      "endSec": 27.729
-    },
-    {
-      "word": "with",
-      "startSec": 28.129,
-      "endSec": 28.289
-    },
-    {
-      "word": "up",
-      "startSec": 28.289,
-      "endSec": 28.429
-    },
-    {
-      "word": "to",
-      "startSec": 28.429,
-      "endSec": 28.789
-    },
-    {
-      "word": "three",
-      "startSec": 28.789,
-      "endSec": 28.981
-    },
-    {
-      "word": "hundred",
-      "startSec": 28.981,
-      "endSec": 29.249
-    },
-    {
-      "word": "million",
-      "startSec": 29.249,
-      "endSec": 29.689
-    },
-    {
-      "word": "scent",
-      "startSec": 29.689,
-      "endSec": 29.889
-    },
-    {
-      "word": "receptors.",
-      "startSec": 29.889,
-      "endSec": 30.249
-    },
-    {
-      "word": "Within",
-      "startSec": 30.472,
-      "endSec": 30.812
-    },
-    {
-      "word": "weeks,",
-      "startSec": 30.812,
-      "endSec": 31.472
-    },
-    {
-      "word": "unprotected",
-      "startSec": 31.832,
-      "endSec": 32.212
-    },
-    {
-      "word": "farms",
-      "startSec": 32.212,
-      "endSec": 32.792
-    },
-    {
-      "word": "would",
-      "startSec": 32.792,
-      "endSec": 33.112
-    },
-    {
-      "word": "face",
-      "startSec": 33.112,
-      "endSec": 33.372
-    },
-    {
-      "word": "rising",
-      "startSec": 33.372,
-      "endSec": 33.752
-    },
-    {
-      "word": "predators,",
-      "startSec": 33.752,
-      "endSec": 34.272
-    },
-    {
-      "word": "and",
-      "startSec": 34.272,
-      "endSec": 35.092
-    },
-    {
-      "word": "major",
-      "startSec": 35.092,
-      "endSec": 35.392
-    },
-    {
-      "word": "cities",
-      "startSec": 35.392,
-      "endSec": 35.892
-    },
-    {
-      "word": "where",
-      "startSec": 35.892,
-      "endSec": 36.352
-    },
-    {
-      "word": "millions",
-      "startSec": 36.352,
-      "endSec": 36.712
-    },
-    {
-      "word": "of",
-      "startSec": 36.712,
-      "endSec": 37.032
-    },
-    {
-      "word": "free",
-      "startSec": 37.032,
-      "endSec": 37.214
-    },
-    {
-      "word": "roaming",
-      "startSec": 37.214,
-      "endSec": 37.532
-    },
-    {
-      "word": "dogs",
-      "startSec": 37.532,
-      "endSec": 37.932
-    },
-    {
-      "word": "clean",
-      "startSec": 37.932,
-      "endSec": 38.212
-    },
-    {
-      "word": "up",
-      "startSec": 38.212,
-      "endSec": 38.412
-    },
-    {
-      "word": "food",
-      "startSec": 38.412,
-      "endSec": 38.632
-    },
-    {
-      "word": "scraps",
-      "startSec": 38.632,
-      "endSec": 39.052
-    },
-    {
-      "word": "could",
-      "startSec": 39.052,
-      "endSec": 39.572
-    },
-    {
-      "word": "see",
-      "startSec": 39.572,
-      "endSec": 39.792
-    },
-    {
-      "word": "rat",
-      "startSec": 39.792,
-      "endSec": 40.012
-    },
-    {
-      "word": "populations",
-      "startSec": 40.012,
-      "endSec": 40.632
-    },
-    {
-      "word": "explode.",
-      "startSec": 40.632,
-      "endSec": 41.212
-    },
-    {
-      "word": "Yet",
-      "startSec": 41.432,
-      "endSec": 41.754
-    },
-    {
-      "word": "the",
-      "startSec": 42.074,
-      "endSec": 42.154
-    },
-    {
-      "word": "deepest",
-      "startSec": 42.074,
-      "endSec": 42.334
-    },
-    {
-      "word": "loss",
-      "startSec": 42.334,
-      "endSec": 42.754
-    },
-    {
-      "word": "would",
-      "startSec": 42.754,
-      "endSec": 43.034
-    },
-    {
-      "word": "happen",
-      "startSec": 43.034,
-      "endSec": 43.374
-    },
-    {
-      "word": "inside",
-      "startSec": 43.374,
-      "endSec": 43.934
-    },
-    {
-      "word": "our",
-      "startSec": 43.934,
-      "endSec": 44.374
-    },
-    {
-      "word": "own",
-      "startSec": 44.374,
-      "endSec": 44.654
-    },
-    {
-      "word": "brains.",
-      "startSec": 44.654,
-      "endSec": 45.094
-    },
-    {
-      "word": "Over",
-      "startSec": 45.614,
-      "endSec": 45.914
-    },
-    {
-      "word": "fifteen",
-      "startSec": 45.914,
-      "endSec": 46.371
-    },
-    {
-      "word": "thousand",
-      "startSec": 46.371,
-      "endSec": 46.894
-    },
-    {
-      "word": "years",
-      "startSec": 46.894,
-      "endSec": 47.354
-    },
-    {
-      "word": "beside",
-      "startSec": 47.354,
-      "endSec": 47.654
-    },
-    {
-      "word": "us,",
-      "startSec": 47.654,
-      "endSec": 48.294
-    },
-    {
-      "word": "dogs",
-      "startSec": 48.694,
-      "endSec": 48.774
-    },
-    {
-      "word": "evolved",
-      "startSec": 48.694,
-      "endSec": 49.074
-    },
-    {
-      "word": "a",
-      "startSec": 49.074,
-      "endSec": 49.394
-    },
-    {
-      "word": "special",
-      "startSec": 49.394,
-      "endSec": 49.834
-    },
-    {
-      "word": "eyebrow",
-      "startSec": 49.834,
-      "endSec": 50.214
-    },
-    {
-      "word": "muscle",
-      "startSec": 50.214,
-      "endSec": 50.534
-    },
-    {
-      "word": "wolves",
-      "startSec": 51.114,
-      "endSec": 51.194
-    },
-    {
-      "word": "do",
-      "startSec": 51.114,
-      "endSec": 51.254
-    },
-    {
-      "word": "not",
-      "startSec": 51.254,
-      "endSec": 51.494
-    },
-    {
-      "word": "have,",
-      "startSec": 51.494,
-      "endSec": 51.934
-    },
-    {
-      "word": "likely",
-      "startSec": 52.214,
-      "endSec": 52.554
-    },
-    {
-      "word": "because",
-      "startSec": 52.554,
-      "endSec": 52.954
-    },
-    {
-      "word": "we",
-      "startSec": 52.954,
-      "endSec": 53.214
-    },
-    {
-      "word": "fell",
-      "startSec": 53.214,
-      "endSec": 53.534
+      "word": "sleep",
+      "startSec": 0.791,
+      "endSec": 1.031
     },
     {
       "word": "for",
-      "startSec": 53.534,
-      "endSec": 53.734
-    },
-    {
-      "word": "those",
-      "startSec": 53.734,
-      "endSec": 54.034
-    },
-    {
-      "word": "expressive",
-      "startSec": 54.034,
-      "endSec": 54.494
-    },
-    {
-      "word": "eyes.",
-      "startSec": 54.494,
-      "endSec": 55.154
-    },
-    {
-      "word": "Scientists",
-      "startSec": 55.974,
-      "endSec": 56.194
-    },
-    {
-      "word": "even",
-      "startSec": 56.194,
-      "endSec": 56.654
-    },
-    {
-      "word": "found",
-      "startSec": 56.654,
-      "endSec": 56.934
-    },
-    {
-      "word": "that",
-      "startSec": 56.934,
-      "endSec": 57.214
-    },
-    {
-      "word": "locking",
-      "startSec": 57.214,
-      "endSec": 57.394
-    },
-    {
-      "word": "eyes",
-      "startSec": 57.394,
-      "endSec": 57.814
-    },
-    {
-      "word": "with",
-      "startSec": 57.814,
-      "endSec": 57.994
-    },
-    {
-      "word": "your",
-      "startSec": 57.994,
-      "endSec": 58.154
-    },
-    {
-      "word": "dog",
-      "startSec": 58.154,
-      "endSec": 58.534
-    },
-    {
-      "word": "raises",
-      "startSec": 58.534,
-      "endSec": 59.074
-    },
-    {
-      "word": "oxytocin",
-      "startSec": 59.074,
-      "endSec": 59.794
-    },
-    {
-      "word": "in",
-      "startSec": 59.794,
-      "endSec": 60.034
-    },
-    {
-      "word": "both",
-      "startSec": 60.034,
-      "endSec": 60.214
-    },
-    {
-      "word": "of",
-      "startSec": 60.214,
-      "endSec": 60.334
-    },
-    {
-      "word": "you,",
-      "startSec": 60.334,
-      "endSec": 60.594
-    },
-    {
-      "word": "the",
-      "startSec": 60.814,
-      "endSec": 61.054
-    },
-    {
-      "word": "same",
-      "startSec": 61.054,
-      "endSec": 61.414
-    },
-    {
-      "word": "bonding",
-      "startSec": 61.414,
-      "endSec": 61.794
-    },
-    {
-      "word": "hormone",
-      "startSec": 61.794,
-      "endSec": 62.114
-    },
-    {
-      "word": "shared",
-      "startSec": 62.114,
-      "endSec": 62.494
-    },
-    {
-      "word": "between",
-      "startSec": 62.494,
-      "endSec": 62.854
-    },
-    {
-      "word": "a",
-      "startSec": 62.854,
-      "endSec": 63.074
-    },
-    {
-      "word": "mother",
-      "startSec": 63.074,
-      "endSec": 63.234
-    },
-    {
-      "word": "and",
-      "startSec": 63.234,
-      "endSec": 63.654
-    },
-    {
-      "word": "her",
-      "startSec": 63.654,
-      "endSec": 63.834
-    },
-    {
-      "word": "baby.",
-      "startSec": 63.834,
-      "endSec": 63.994
-    },
-    {
-      "word": "We",
-      "startSec": 64.193,
-      "endSec": 64.743
-    },
-    {
-      "word": "did",
-      "startSec": 64.743,
-      "endSec": 65.083
-    },
-    {
-      "word": "not",
-      "startSec": 65.083,
-      "endSec": 65.443
+      "startSec": 1.031,
+      "endSec": 1.231
     },
     {
       "word": "just",
-      "startSec": 65.443,
-      "endSec": 65.943
+      "startSec": 1.231,
+      "endSec": 1.471
     },
     {
-      "word": "domesticate",
-      "startSec": 65.943,
-      "endSec": 66.723
+      "word": "a",
+      "startSec": 1.471,
+      "endSec": 1.551
     },
     {
-      "word": "dogs.",
-      "startSec": 66.723,
-      "endSec": 67.023
+      "word": "few",
+      "startSec": 1.531,
+      "endSec": 1.691
     },
     {
-      "word": "We",
-      "startSec": 67.603,
-      "endSec": 68.043
-    },
-    {
-      "word": "grew",
-      "startSec": 68.043,
-      "endSec": 68.383
-    },
-    {
-      "word": "up",
-      "startSec": 68.383,
-      "endSec": 68.643
-    },
-    {
-      "word": "together.",
-      "startSec": 68.643,
-      "endSec": 69.143
-    },
-    {
-      "word": "Go",
-      "startSec": 69.783,
-      "endSec": 70.003
-    },
-    {
-      "word": "hug",
-      "startSec": 70.003,
-      "endSec": 70.163
+      "word": "nights,",
+      "startSec": 1.691,
+      "endSec": 1.991
     },
     {
       "word": "your",
-      "startSec": 70.163,
-      "endSec": 70.363
+      "startSec": 2.371,
+      "endSec": 2.531
     },
     {
-      "word": "dog",
-      "startSec": 70.363,
-      "endSec": 70.563
+      "word": "brain's",
+      "startSec": 2.531,
+      "endSec": 2.931
     },
     {
-      "word": "tonight,",
-      "startSec": 70.563,
-      "endSec": 70.923
+      "word": "own",
+      "startSec": 2.931,
+      "endSec": 3.191
     },
     {
-      "word": "and",
-      "startSec": 70.923,
-      "endSec": 71.543
+      "word": "cleaner",
+      "startSec": 3.191,
+      "endSec": 3.391
     },
     {
-      "word": "tell",
-      "startSec": 71.543,
-      "endSec": 71.683
+      "word": "cells",
+      "startSec": 3.391,
+      "endSec": 3.851
     },
     {
-      "word": "us",
-      "startSec": 71.683,
-      "endSec": 71.943
+      "word": "may",
+      "startSec": 3.851,
+      "endSec": 4.171
     },
     {
-      "word": "their",
-      "startSec": 71.943,
-      "endSec": 72.123
+      "word": "start",
+      "startSec": 4.171,
+      "endSec": 4.471
     },
     {
-      "word": "name",
-      "startSec": 72.123,
-      "endSec": 72.403
+      "word": "eating",
+      "startSec": 4.471,
+      "endSec": 4.831
     },
     {
-      "word": "in",
-      "startSec": 72.403,
-      "endSec": 72.563
+      "word": "parts",
+      "startSec": 4.831,
+      "endSec": 5.111
+    },
+    {
+      "word": "of",
+      "startSec": 5.111,
+      "endSec": 5.231
+    },
+    {
+      "word": "your",
+      "startSec": 5.231,
+      "endSec": 5.691
+    },
+    {
+      "word": "living",
+      "startSec": 5.691,
+      "endSec": 5.771
+    },
+    {
+      "word": "brain",
+      "startSec": 5.711,
+      "endSec": 6.051
+    },
+    {
+      "word": "connections.",
+      "startSec": 6.051,
+      "endSec": 6.411
+    },
+    {
+      "word": "Normally",
+      "startSec": 6.714,
+      "endSec": 7.185
+    },
+    {
+      "word": "while",
+      "startSec": 7.485,
+      "endSec": 7.565
+    },
+    {
+      "word": "you",
+      "startSec": 7.545,
+      "endSec": 7.765
+    },
+    {
+      "word": "sleep,",
+      "startSec": 7.765,
+      "endSec": 8.165
+    },
+    {
+      "word": "star",
+      "startSec": 8.485,
+      "endSec": 8.629
+    },
+    {
+      "word": "shaped",
+      "startSec": 8.629,
+      "endSec": 8.845
+    },
+    {
+      "word": "cells",
+      "startSec": 8.845,
+      "endSec": 9.185
+    },
+    {
+      "word": "called",
+      "startSec": 9.185,
+      "endSec": 9.545
+    },
+    {
+      "word": "astrocytes",
+      "startSec": 9.545,
+      "endSec": 10.165
+    },
+    {
+      "word": "act",
+      "startSec": 10.165,
+      "endSec": 10.385
+    },
+    {
+      "word": "like",
+      "startSec": 10.385,
+      "endSec": 10.685
+    },
+    {
+      "word": "gentle",
+      "startSec": 10.685,
+      "endSec": 10.965
+    },
+    {
+      "word": "housekeepers,",
+      "startSec": 10.965,
+      "endSec": 11.545
+    },
+    {
+      "word": "trimming",
+      "startSec": 11.885,
+      "endSec": 12.165
+    },
+    {
+      "word": "away",
+      "startSec": 12.165,
+      "endSec": 12.445
+    },
+    {
+      "word": "worn",
+      "startSec": 12.445,
+      "endSec": 12.625
+    },
+    {
+      "word": "out",
+      "startSec": 12.625,
+      "endSec": 12.805
+    },
+    {
+      "word": "debris",
+      "startSec": 12.805,
+      "endSec": 13.125
+    },
+    {
+      "word": "across",
+      "startSec": 13.125,
+      "endSec": 13.405
+    },
+    {
+      "word": "about",
+      "startSec": 13.405,
+      "endSec": 13.725
+    },
+    {
+      "word": "six",
+      "startSec": 13.725,
+      "endSec": 13.959
+    },
+    {
+      "word": "percent",
+      "startSec": 13.959,
+      "endSec": 14.505
+    },
+    {
+      "word": "of",
+      "startSec": 14.505,
+      "endSec": 14.585
+    },
+    {
+      "word": "synapses.",
+      "startSec": 14.585,
+      "endSec": 14.985
+    },
+    {
+      "word": "In",
+      "startSec": 15.247,
+      "endSec": 15.541
+    },
+    {
+      "word": "a",
+      "startSec": 15.541,
+      "endSec": 15.681
+    },
+    {
+      "word": "landmark",
+      "startSec": 15.681,
+      "endSec": 16.001
+    },
+    {
+      "word": "twenty",
+      "startSec": 16.001,
+      "endSec": 16.329
+    },
+    {
+      "word": "seventeen",
+      "startSec": 16.329,
+      "endSec": 16.821
+    },
+    {
+      "word": "study,",
+      "startSec": 16.821,
+      "endSec": 17.561
+    },
+    {
+      "word": "neuroscientist",
+      "startSec": 17.901,
+      "endSec": 18.581
+    },
+    {
+      "word": "Michele",
+      "startSec": 18.581,
+      "endSec": 19.091
+    },
+    {
+      "word": "Bellesi",
+      "startSec": 19.091,
+      "endSec": 19.601
+    },
+    {
+      "word": "scanned",
+      "startSec": 19.601,
+      "endSec": 20.001
+    },
+    {
+      "word": "sleep",
+      "startSec": 20.001,
+      "endSec": 20.286
+    },
+    {
+      "word": "deprived",
+      "startSec": 20.286,
+      "endSec": 20.741
+    },
+    {
+      "word": "mouse",
+      "startSec": 20.741,
+      "endSec": 21.041
+    },
+    {
+      "word": "brains",
+      "startSec": 21.041,
+      "endSec": 21.301
+    },
+    {
+      "word": "after",
+      "startSec": 21.301,
+      "endSec": 21.701
+    },
+    {
+      "word": "five",
+      "startSec": 21.701,
+      "endSec": 22.121
+    },
+    {
+      "word": "days",
+      "startSec": 22.121,
+      "endSec": 22.461
+    },
+    {
+      "word": "of",
+      "startSec": 22.461,
+      "endSec": 22.741
+    },
+    {
+      "word": "chronic",
+      "startSec": 22.741,
+      "endSec": 23.001
+    },
+    {
+      "word": "sleep",
+      "startSec": 23.001,
+      "endSec": 23.321
+    },
+    {
+      "word": "loss.",
+      "startSec": 23.321,
+      "endSec": 23.621
+    },
+    {
+      "word": "Astrocyte",
+      "startSec": 24.221,
+      "endSec": 24.721
+    },
+    {
+      "word": "activity",
+      "startSec": 24.721,
+      "endSec": 25.201
+    },
+    {
+      "word": "more",
+      "startSec": 25.201,
+      "endSec": 25.681
+    },
+    {
+      "word": "than",
+      "startSec": 25.681,
+      "endSec": 25.941
+    },
+    {
+      "word": "doubled",
+      "startSec": 25.941,
+      "endSec": 26.321
+    },
+    {
+      "word": "to",
+      "startSec": 26.321,
+      "endSec": 26.681
+    },
+    {
+      "word": "thirteen",
+      "startSec": 26.681,
+      "endSec": 27.265
+    },
+    {
+      "word": "point",
+      "startSec": 27.265,
+      "endSec": 27.629
+    },
+    {
+      "word": "five",
+      "startSec": 27.629,
+      "endSec": 27.921
+    },
+    {
+      "word": "percent,",
+      "startSec": 27.921,
+      "endSec": 28.521
+    },
+    {
+      "word": "literally",
+      "startSec": 29.041,
+      "endSec": 29.121
+    },
+    {
+      "word": "devouring",
+      "startSec": 29.041,
+      "endSec": 29.701
+    },
+    {
+      "word": "portions",
+      "startSec": 29.701,
+      "endSec": 30.161
+    },
+    {
+      "word": "of",
+      "startSec": 30.161,
+      "endSec": 30.401
     },
     {
       "word": "the",
-      "startSec": 72.563,
-      "endSec": 72.703
+      "startSec": 30.401,
+      "endSec": 30.521
     },
     {
-      "word": "comments.",
-      "startSec": 72.703,
-      "endSec": 72.963
+      "word": "brain's",
+      "startSec": 30.521,
+      "endSec": 30.901
+    },
+    {
+      "word": "largest,",
+      "startSec": 31.421,
+      "endSec": 31.501
+    },
+    {
+      "word": "most",
+      "startSec": 31.481,
+      "endSec": 31.781
+    },
+    {
+      "word": "heavily",
+      "startSec": 31.781,
+      "endSec": 32.161
+    },
+    {
+      "word": "used",
+      "startSec": 32.161,
+      "endSec": 32.521
+    },
+    {
+      "word": "synapses.",
+      "startSec": 32.521,
+      "endSec": 32.921
+    },
+    {
+      "word": "Even",
+      "startSec": 33.204,
+      "endSec": 33.684
+    },
+    {
+      "word": "worse,",
+      "startSec": 33.684,
+      "endSec": 34.064
+    },
+    {
+      "word": "chronic",
+      "startSec": 34.684,
+      "endSec": 34.764
+    },
+    {
+      "word": "sleep",
+      "startSec": 34.684,
+      "endSec": 35.044
+    },
+    {
+      "word": "loss",
+      "startSec": 35.044,
+      "endSec": 35.364
+    },
+    {
+      "word": "triggered",
+      "startSec": 35.364,
+      "endSec": 35.764
+    },
+    {
+      "word": "sustained",
+      "startSec": 35.764,
+      "endSec": 36.424
+    },
+    {
+      "word": "activation",
+      "startSec": 36.424,
+      "endSec": 36.964
+    },
+    {
+      "word": "of",
+      "startSec": 36.964,
+      "endSec": 37.304
+    },
+    {
+      "word": "microglia,",
+      "startSec": 37.304,
+      "endSec": 38.104
+    },
+    {
+      "word": "immune",
+      "startSec": 38.304,
+      "endSec": 38.624
+    },
+    {
+      "word": "scavenger",
+      "startSec": 38.624,
+      "endSec": 39.224
+    },
+    {
+      "word": "cells",
+      "startSec": 39.224,
+      "endSec": 39.484
+    },
+    {
+      "word": "whose",
+      "startSec": 39.784,
+      "endSec": 39.904
+    },
+    {
+      "word": "long",
+      "startSec": 39.904,
+      "endSec": 40.204
+    },
+    {
+      "word": "term",
+      "startSec": 40.204,
+      "endSec": 40.504
+    },
+    {
+      "word": "overdrive",
+      "startSec": 40.504,
+      "endSec": 41.004
+    },
+    {
+      "word": "is",
+      "startSec": 41.004,
+      "endSec": 41.264
+    },
+    {
+      "word": "linked",
+      "startSec": 41.264,
+      "endSec": 41.444
+    },
+    {
+      "word": "to",
+      "startSec": 41.444,
+      "endSec": 41.684
+    },
+    {
+      "word": "brain",
+      "startSec": 41.684,
+      "endSec": 41.864
+    },
+    {
+      "word": "diseases",
+      "startSec": 41.864,
+      "endSec": 42.204
+    },
+    {
+      "word": "like",
+      "startSec": 42.204,
+      "endSec": 42.564
+    },
+    {
+      "word": "Alzheimer's.",
+      "startSec": 42.564,
+      "endSec": 43.124
+    },
+    {
+      "word": "Scientists",
+      "startSec": 43.288,
+      "endSec": 44.029
+    },
+    {
+      "word": "still",
+      "startSec": 44.029,
+      "endSec": 44.609
+    },
+    {
+      "word": "do",
+      "startSec": 44.609,
+      "endSec": 44.849
+    },
+    {
+      "word": "not",
+      "startSec": 44.849,
+      "endSec": 45.129
+    },
+    {
+      "word": "know",
+      "startSec": 45.129,
+      "endSec": 45.389
+    },
+    {
+      "word": "if",
+      "startSec": 45.389,
+      "endSec": 45.609
+    },
+    {
+      "word": "catching",
+      "startSec": 45.609,
+      "endSec": 45.849
+    },
+    {
+      "word": "up",
+      "startSec": 45.849,
+      "endSec": 46.109
+    },
+    {
+      "word": "on",
+      "startSec": 46.109,
+      "endSec": 46.269
+    },
+    {
+      "word": "weekend",
+      "startSec": 46.269,
+      "endSec": 46.649
+    },
+    {
+      "word": "sleep",
+      "startSec": 46.649,
+      "endSec": 47.069
+    },
+    {
+      "word": "fully",
+      "startSec": 47.069,
+      "endSec": 47.489
+    },
+    {
+      "word": "reverses",
+      "startSec": 47.489,
+      "endSec": 48.149
+    },
+    {
+      "word": "it.",
+      "startSec": 48.149,
+      "endSec": 48.629
+    },
+    {
+      "word": "Be",
+      "startSec": 48.709,
+      "endSec": 48.849
+    },
+    {
+      "word": "honest:",
+      "startSec": 48.849,
+      "endSec": 49.149
+    },
+    {
+      "word": "how",
+      "startSec": 49.669,
+      "endSec": 49.749
+    },
+    {
+      "word": "many",
+      "startSec": 49.749,
+      "endSec": 49.989
+    },
+    {
+      "word": "hours",
+      "startSec": 49.989,
+      "endSec": 50.269
+    },
+    {
+      "word": "of",
+      "startSec": 50.269,
+      "endSec": 50.589
+    },
+    {
+      "word": "sleep",
+      "startSec": 50.589,
+      "endSec": 50.789
+    },
+    {
+      "word": "did",
+      "startSec": 50.789,
+      "endSec": 51.149
+    },
+    {
+      "word": "you",
+      "startSec": 51.149,
+      "endSec": 51.409
+    },
+    {
+      "word": "get",
+      "startSec": 51.409,
+      "endSec": 51.649
+    },
+    {
+      "word": "last",
+      "startSec": 51.649,
+      "endSec": 51.929
+    },
+    {
+      "word": "night?",
+      "startSec": 51.929,
+      "endSec": 52.169
     }
   ],
   "speechIntervals": [
     [
       0.06,
-      10.966
+      6.594
     ],
     [
-      11.086,
-      20.221
+      6.714,
+      15.127
     ],
     [
-      20.341,
-      30.352
+      15.247,
+      33.084
     ],
     [
-      30.472,
-      41.312
+      33.204,
+      43.168
     ],
     [
-      41.432,
-      64.073
-    ],
-    [
-      64.193,
-      73.076
+      43.288,
+      52.222
     ]
   ],
-  "voiceoverSrc": "audio/what-if-dogs-disappeared-3d-voiceover.wav",
-  "musicSrc": "audio/what-if-dogs-disappeared-3d-valor-elegy.wav"
+  "voiceoverSrc": "audio/brain-eats-itself-sleep-3d-voiceover.wav",
+  "musicSrc": "audio/brain-eats-itself-sleep-3d-mystery-pulse.wav"
 }

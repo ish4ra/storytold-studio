@@ -1,0 +1,68 @@
+{
+  "id": "brain-eats-itself-sleep-3d",
+  "channelName": "STORYTOLD",
+  "title": "Why Your Brain Starts Eating Itself When You Skip Sleep",
+  "fps": 30,
+  "voiceProvider": "gemini",
+  "voice": "Orus",
+  "voiceStylePrompt": "Narrate like a punchy, fast-paced, crystal-clear science explainer host like Zack D. Films. Energetic, crisp, authoritative projection with sharp emphasis on shocking numbers and zero wasted pauses. Never whispered, never slow or sleepy.",
+  "voiceTempo": 1.04,
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": false,
+  "viralMotion": false,
+  "musicStyle": "mystery-pulse",
+  "musicDucking": { "enabled": true, "normalVolume": 0.14, "duckedVolume": 0.06 },
+  "themePreset": "modern-radar",
+  "accentColor": "#F43F5E",
+  "captionStyle": "bold-kinetic",
+  "captionPop": "#FBBF24",
+  "hudStyle": "minimal-cinema",
+  "scenes": [
+    {
+      "id": "scene-01-hook",
+      "type": "animated-scene",
+      "animationId": "sleepeat3d-hook-bite",
+      "narration": "If you skip sleep for just a few nights, your brain's own cleaner cells may start eating parts of your living brain connections.",
+      "sfx": [
+        { "type": "crisp-click", "atSceneSec": 0.2, "volume": 0.42 },
+        { "type": "cable-snap", "atSceneSec": 1.6, "volume": 0.40 }
+      ]
+    },
+    {
+      "id": "scene-02-housekeeping",
+      "type": "animated-scene",
+      "animationId": "sleepeat3d-rested-6pct",
+      "narration": "Normally while you sleep, star shaped cells called astrocytes act like gentle housekeepers, trimming away worn out debris across about six percent of synapses.",
+      "sfx": [{ "type": "glass-tap", "atSceneSec": 0.6, "volume": 0.34 }]
+    },
+    {
+      "id": "scene-03-study-13pct",
+      "type": "animated-scene",
+      "animationId": "sleepeat3d-overdrive-13pct",
+      "narration": "In a landmark twenty seventeen study, neuroscientist Michele Bellesi scanned sleep deprived mouse brains after five days of chronic sleep loss. Astrocyte activity more than doubled to thirteen point five percent, literally devouring portions of the brain's largest, most heavily used synapses.",
+      "sfx": [
+        { "type": "crisp-click", "atSceneSec": 0.5, "volume": 0.38 },
+        { "type": "stone-thud", "atSceneSec": 4.2, "volume": 0.38 },
+        { "type": "cable-snap", "atSceneSec": 6.4, "volume": 0.42 }
+      ]
+    },
+    {
+      "id": "scene-04-microglia",
+      "type": "animated-scene",
+      "animationId": "sleepeat3d-microglia-alarm",
+      "narration": "Even worse, chronic sleep loss triggered sustained activation of microglia, immune scavenger cells whose long term overdrive is linked to brain diseases like Alzheimer's.",
+      "sfx": [
+        { "type": "heartbeat", "atSceneSec": 0.4, "volume": 0.32 },
+        { "type": "riser", "atSceneSec": 2.6, "volume": 0.26 }
+      ]
+    },
+    {
+      "id": "scene-05-ending",
+      "type": "animated-scene",
+      "animationId": "sleepeat3d-wake-question",
+      "narration": "Scientists still do not know if catching up on weekend sleep fully reverses it. Be honest: how many hours of sleep did you get last night?",
+      "sfx": [{ "type": "glass-tap", "atSceneSec": 0.5, "volume": 0.30 }]
+    }
+  ]
+}

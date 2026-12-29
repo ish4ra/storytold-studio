@@ -55,8 +55,11 @@ const SceneWrapper: React.FC<{
 
   // Snappier 5-frame crossfade for viral Shorts vs 12-frame cinematic dissolve for long-form
   const transFrames = isShortsPacing ? 5 : docCut ? 16 : 12;
-  // voice3d scenes match cameras across their cuts and vault3d scenes hard cut on the beat: no dip to black
-  const matchCut = scene.type === 'animated-scene' && /^(voice3d|vault3d)-/.test(scene.animationId);
+  // voice3d scenes match cameras across their cuts, vault3d and sleepeat3d scenes hard cut on the beat: no dip to black
+  const matchCut = scene.type === 'animated-scene' && /^(voice3d|vault3d|sleepeat3d)-/.test(scene.animationId);
+
+  // The bright studio holds its last frame instead of greying out under the closing question
+  const holdEnd = scene.type === 'animated-scene' && scene.animationId.startsWith('sleepeat3d-');
 
   const fadeIn = isFirst || matchCut || docCut?.in
     ? 1
@@ -66,7 +69,7 @@ const SceneWrapper: React.FC<{
       });
 
   const fadeOut =
-    (isLast && seamlessLoop) || (!isLast && (matchCut || docCut?.out))
+    (isLast && (seamlessLoop || holdEnd)) || (!isLast && (matchCut || docCut?.out))
       ? 1
       : isLast
         ? interpolate(frame, [Math.max(0, sceneFrames - 24), sceneFrames], [1, 0], {
@@ -222,7 +225,7 @@ const StoryToldVideoInner: React.FC<{
   // Pure WebGL episodes (brain3d-* / sleep3d-* / voice3d-*) carry exact art-directed light colors:
   // keep the HUD's contrast grade but never desaturate them.
   const isWebGlEpisode = episode.scenes.every(
-    (s) => s.type === 'animated-scene' && /^(brain3d|sleep3d|voice3d|dogs3d)-/.test(s.animationId)
+    (s) => s.type === 'animated-scene' && /^(brain3d|sleep3d|voice3d|dogs3d|sleepeat3d)-/.test(s.animationId)
   );
   const sceneFilter =
     isWebGlEpisode && hud.sceneFilter
@@ -252,8 +255,11 @@ const StoryToldVideoInner: React.FC<{
   // dogs3d dips to its own twilight navy
   const isDogs = episode.scenes.every((s) => s.type === 'animated-scene' && s.animationId.startsWith('dogs3d-'));
 
+  // sleepeat3d stays in its bright studio: slate, never black
+  const isSleepEat = episode.scenes.every((s) => s.type === 'animated-scene' && s.animationId.startsWith('sleepeat3d-'));
+
   return (
-    <AbsoluteFill style={{ backgroundColor: isDogs ? '#070B14' : isTruce ? '#060B14' : isNyos || isDoc ? DOC_BG : theme.bg }}>
+    <AbsoluteFill style={{ backgroundColor: isSleepEat ? '#334155' : isDogs ? '#070B14' : isTruce ? '#060B14' : isNyos || isDoc ? DOC_BG : theme.bg }}>
       {/* Narration Track */}
       {episode.voiceoverSrc ? (
         <Audio src={staticFile(episode.voiceoverSrc)} volume={1.0} />
@@ -394,6 +400,7 @@ export const StoryToldVideo: React.FC<{
       accentOverride={episode.accentColor}
       captionStyleOverride={episode.captionStyle}
       captionPillAccent={episode.captionPillAccent}
+      captionPop={episode.captionPop}
       hudStyle={resolveHudStyle(episode)}
     >
       <DocumentaryProvider active={episode.pacing === 'documentary'}>

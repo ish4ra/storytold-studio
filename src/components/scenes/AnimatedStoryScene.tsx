@@ -95,6 +95,7 @@ import {
   Vault3DTripleTimelock,
 } from '../animations/vault3d';
 import * as Dogs from '../animations/dogs3d';
+import * as SleepEat from '../animations/sleepeat3d';
 import * as NyosDoc from '../animations/nyos3d/doc';
 import {
   Nyos3DBloodRedLake,
@@ -204,6 +205,12 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'dogs3d-ecosystem-ripple': Dogs.Dogs3DEcosystemRipple,
   'dogs3d-oxytocin-bridge': Dogs.Dogs3DOxytocinBridge,
   'dogs3d-empty-doorway': Dogs.Dogs3DEmptyDoorway,
+  // Brain eats itself without sleep: pure @remotion/three bright bio studio macro scenes
+  'sleepeat3d-hook-bite': SleepEat.SleepEat3DHookBite,
+  'sleepeat3d-rested-6pct': SleepEat.SleepEat3DRested,
+  'sleepeat3d-overdrive-13pct': SleepEat.SleepEat3DOverdrive,
+  'sleepeat3d-microglia-alarm': SleepEat.SleepEat3DMicroglia,
+  'sleepeat3d-wake-question': SleepEat.SleepEat3DWakeQuestion,
   // Lake Nyos long-form documentary
   'nyos3d-doc-subum-dawn': NyosDoc.DocSubumDawn,
   'nyos3d-doc-hut-night': NyosDoc.DocHutNight,

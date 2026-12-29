@@ -481,6 +481,8 @@ export interface EpisodeConfig {
   captionStyle?: CaptionStyle;
   /** editorial-highlight only: tint the active word pill with `accentColor` (default: neutral dark glass) */
   captionPillAccent?: boolean;
+  /** `bold-kinetic` only: larger words with a heavy dark outline, for bright scenes. The value is the active word colour */
+  captionPop?: string;
   /** v4 visual identity for HUD chrome & scene typography (default 'minimal-cinema') */
   hudStyle?: HudStyle;
   /** Pacing preset: 'shorts' (zero dead air, 50-75s high-retention), 'cinematic' or 'documentary' (16:9 long-form) */

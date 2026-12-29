@@ -18,6 +18,8 @@ import { ChristmasTruceThumb, ChristmasTruceThumbProps } from './components/anim
 import { BankVaultThumb, BankVaultThumbProps } from './components/animations/vault3d';
 import { DogsDisappearThumb } from './components/animations/dogs3d';
 import type { DogsDisappearThumbProps } from './components/animations/dogs3d';
+import { BrainEatsItselfThumb } from './components/animations/sleepeat3d';
+import type { BrainEatsItselfThumbProps } from './components/animations/sleepeat3d';
 import { LakeNyosThumb, LakeNyosThumbProps } from './components/animations/nyos3d/NyosThumb';
 import { LakeNyosDocThumb } from './components/animations/nyos3d/NyosDocThumb';
 import { LakeNyosDocCover } from './components/animations/nyos3d/NyosDocCover';
@@ -312,6 +314,20 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ variant: 'tiktok' } satisfies DogsDisappearThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-BrainEatsItself-YT"
+        component={BrainEatsItselfThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'yt' } satisfies BrainEatsItselfThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-BrainEatsItself-TikTok"
+        component={BrainEatsItselfThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'tiktok' } satisfies BrainEatsItselfThumbProps}
       />
       <Still id="StoryTold-Thumb-LakeNyos-Doc-16x9" component={LakeNyosDocThumb} width={1920} height={1080} />
       <Still id="StoryTold-Thumb-LakeNyos-Doc-Cover" component={LakeNyosDocCover} width={1920} height={1080} />

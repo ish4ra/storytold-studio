@@ -549,9 +549,10 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
   const opacity = Math.min(enter, exit);
   const translateY = interpolate(enter, [0, 1], [styleMode === 'cinema-serif' ? 10 : 8, 0]);
 
-  const baseFontSize = layout.captionSize + spec.sizeDelta;
+  const pop = styleMode === 'bold-kinetic' ? theme.captionPop : undefined;
+  const baseFontSize = layout.captionSize + spec.sizeDelta + (pop ? 16 : 0);
   const keywordIdx = styleMode === 'noir-minimal' ? pickKeywordIndex(activePhrase) : -1;
-  const accent = theme.accentPrimary;
+  const accent = pop ?? theme.accentPrimary;
   const keywordColor = theme.accentOverridden ? theme.accentPrimary : theme.accentAlert;
 
   // Explicit balanced lines that never wrap, so no line ever holds a lone word
@@ -561,7 +562,7 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
   const wordPad = styleMode === 'editorial-highlight' ? 26 : 0;
   const availWidth = (width - layout.padX * 2) * (layout.isVertical ? 0.92 : 0.74) - 32;
   const trackingEm = parseFloat(spec.letterSpacing) || 0;
-  const charWidth = (size: number) => size * ((spec.uppercase ? 0.66 : 0.56) + trackingEm);
+  const charWidth = (size: number) => size * ((pop ? 0.52 : spec.uppercase ? 0.66 : 0.56) + trackingEm);
   const fitsAt = (size: number) => (chars: number, count = activePhrase.words.length) =>
     chars * charWidth(size) + count * wordPad <= availWidth;
   let fontSize = baseFontSize;
@@ -592,7 +593,7 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
         position: 'absolute',
         left: layout.padX,
         right: layout.padX,
-        bottom: layout.captionBottom + spec.bottomDelta,
+        bottom: layout.captionBottom + spec.bottomDelta + (pop && layout.isVertical ? 75 : 0),
         display: 'flex',
         justifyContent: 'center',
         pointerEvents: 'none',
@@ -650,7 +651,8 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
                     ...base,
                     fontStretch: 'condensed',
                     color: level > 0.5 ? accent : '#FFFFFF',
-                    WebkitTextStroke: '3px #000000',
+                    WebkitTextStroke: pop ? `${Math.round(fontSize * 0.17)}px #0B1120` : '3px #000000',
+                    strokeLinejoin: pop ? 'round' : undefined,
                     paintOrder: 'stroke fill',
                     textShadow: `0 4px 12px rgba(0,0,0,0.75)${level > 0.3 ? `, 0 0 ${Math.round(18 * level)}px ${accent}66` : ''}`,
                     transform: `scale(${(1 + 0.08 * level).toFixed(4)})`,
@@ -730,7 +732,7 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
                 flexWrap: 'nowrap',
                 justifyContent: 'center',
                 // bold-kinetic pops the active word (scale), so keep a font-relative gap that it can't eat
-                gap: styleMode === 'bold-kinetic' ? `${Math.round(fontSize * 0.4)}px` : spec.gap.split(' ').pop(),
+                gap: styleMode === 'bold-kinetic' ? `${Math.round(fontSize * (pop ? 0.34 : 0.4))}px` : spec.gap.split(' ').pop(),
               }}
             >
               {rendered}
