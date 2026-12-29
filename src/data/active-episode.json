@@ -109,20 +109,20 @@
         }
       ],
       "startSec": 41.432,
-      "endSec": 63.61,
-      "durationSec": 22.179
+      "endSec": 64.193,
+      "durationSec": 22.762
     },
     {
       "id": "scene-06-ending",
       "type": "animated-scene",
       "animationId": "dogs3d-empty-doorway",
       "narration": "We did not just domesticate dogs. We grew up together. Go hug your dog tonight, and tell us their name in the comments.",
-      "startSec": 63.61,
-      "endSec": 72.816,
-      "durationSec": 9.206
+      "startSec": 64.193,
+      "endSec": 73.826,
+      "durationSec": 9.632
     }
   ],
-  "totalDurationSec": 72.816,
+  "totalDurationSec": 73.826,
   "words": [
     {
       "word": "Imagine",
@@ -672,417 +672,417 @@
     {
       "word": "Yet",
       "startSec": 41.432,
-      "endSec": 41.651
+      "endSec": 41.754
     },
     {
       "word": "the",
-      "startSec": 41.681,
-      "endSec": 41.9
+      "startSec": 42.074,
+      "endSec": 42.154
     },
     {
       "word": "deepest",
-      "startSec": 41.93,
-      "endSec": 42.348
+      "startSec": 42.074,
+      "endSec": 42.334
     },
     {
       "word": "loss",
-      "startSec": 42.378,
-      "endSec": 42.646
+      "startSec": 42.334,
+      "endSec": 42.754
     },
     {
       "word": "would",
-      "startSec": 42.676,
-      "endSec": 42.995
+      "startSec": 42.754,
+      "endSec": 43.034
     },
     {
       "word": "happen",
-      "startSec": 43.025,
-      "endSec": 43.393
+      "startSec": 43.034,
+      "endSec": 43.374
     },
     {
       "word": "inside",
-      "startSec": 43.423,
-      "endSec": 43.792
+      "startSec": 43.374,
+      "endSec": 43.934
     },
     {
       "word": "our",
-      "startSec": 43.822,
-      "endSec": 44.041
+      "startSec": 43.934,
+      "endSec": 44.374
     },
     {
       "word": "own",
-      "startSec": 44.071,
-      "endSec": 44.29
+      "startSec": 44.374,
+      "endSec": 44.654
     },
     {
       "word": "brains.",
-      "startSec": 44.32,
-      "endSec": 44.987
+      "startSec": 44.654,
+      "endSec": 45.094
     },
     {
       "word": "Over",
-      "startSec": 45.017,
-      "endSec": 45.286
+      "startSec": 45.614,
+      "endSec": 45.914
     },
     {
       "word": "fifteen",
-      "startSec": 45.316,
-      "endSec": 45.734
+      "startSec": 45.914,
+      "endSec": 46.371
     },
     {
       "word": "thousand",
-      "startSec": 45.764,
-      "endSec": 46.232
+      "startSec": 46.371,
+      "endSec": 46.894
     },
     {
       "word": "years",
-      "startSec": 46.262,
-      "endSec": 46.58
+      "startSec": 46.894,
+      "endSec": 47.354
     },
     {
       "word": "beside",
-      "startSec": 46.61,
-      "endSec": 46.979
+      "startSec": 47.354,
+      "endSec": 47.654
     },
     {
       "word": "us,",
-      "startSec": 47.009,
-      "endSec": 47.476
+      "startSec": 47.654,
+      "endSec": 48.294
     },
     {
       "word": "dogs",
-      "startSec": 47.506,
-      "endSec": 47.775
+      "startSec": 48.694,
+      "endSec": 48.774
     },
     {
       "word": "evolved",
-      "startSec": 47.805,
-      "endSec": 48.223
+      "startSec": 48.694,
+      "endSec": 49.074
     },
     {
       "word": "a",
-      "startSec": 48.253,
-      "endSec": 48.373
+      "startSec": 49.074,
+      "endSec": 49.394
     },
     {
       "word": "special",
-      "startSec": 48.403,
-      "endSec": 48.821
+      "startSec": 49.394,
+      "endSec": 49.834
     },
     {
       "word": "eyebrow",
-      "startSec": 48.851,
-      "endSec": 49.269
+      "startSec": 49.834,
+      "endSec": 50.214
     },
     {
       "word": "muscle",
-      "startSec": 49.299,
-      "endSec": 49.667
+      "startSec": 50.214,
+      "endSec": 50.534
     },
     {
       "word": "wolves",
-      "startSec": 49.697,
-      "endSec": 50.066
+      "startSec": 51.114,
+      "endSec": 51.194
     },
     {
       "word": "do",
-      "startSec": 50.096,
-      "endSec": 50.265
+      "startSec": 51.114,
+      "endSec": 51.254
     },
     {
       "word": "not",
-      "startSec": 50.295,
-      "endSec": 50.514
+      "startSec": 51.254,
+      "endSec": 51.494
     },
     {
       "word": "have,",
-      "startSec": 50.544,
-      "endSec": 51.111
+      "startSec": 51.494,
+      "endSec": 51.934
     },
     {
       "word": "likely",
-      "startSec": 51.141,
-      "endSec": 51.51
+      "startSec": 52.214,
+      "endSec": 52.554
     },
     {
       "word": "because",
-      "startSec": 51.54,
-      "endSec": 51.958
+      "startSec": 52.554,
+      "endSec": 52.954
     },
     {
       "word": "we",
-      "startSec": 51.988,
-      "endSec": 52.157
+      "startSec": 52.954,
+      "endSec": 53.214
     },
     {
       "word": "fell",
-      "startSec": 52.187,
-      "endSec": 52.456
+      "startSec": 53.214,
+      "endSec": 53.534
     },
     {
       "word": "for",
-      "startSec": 52.486,
-      "endSec": 52.705
+      "startSec": 53.534,
+      "endSec": 53.734
     },
     {
       "word": "those",
-      "startSec": 52.735,
-      "endSec": 53.053
+      "startSec": 53.734,
+      "endSec": 54.034
     },
     {
       "word": "expressive",
-      "startSec": 53.083,
-      "endSec": 53.651
+      "startSec": 54.034,
+      "endSec": 54.494
     },
     {
       "word": "eyes.",
-      "startSec": 53.681,
-      "endSec": 54.248
+      "startSec": 54.494,
+      "endSec": 55.154
     },
     {
       "word": "Scientists",
-      "startSec": 54.278,
-      "endSec": 54.846
+      "startSec": 55.974,
+      "endSec": 56.194
     },
     {
       "word": "even",
-      "startSec": 54.876,
-      "endSec": 55.145
+      "startSec": 56.194,
+      "endSec": 56.654
     },
     {
       "word": "found",
-      "startSec": 55.175,
-      "endSec": 55.493
+      "startSec": 56.654,
+      "endSec": 56.934
     },
     {
       "word": "that",
-      "startSec": 55.523,
-      "endSec": 55.792
+      "startSec": 56.934,
+      "endSec": 57.214
     },
     {
       "word": "locking",
-      "startSec": 55.822,
-      "endSec": 56.24
+      "startSec": 57.214,
+      "endSec": 57.394
     },
     {
       "word": "eyes",
-      "startSec": 56.27,
-      "endSec": 56.539
+      "startSec": 57.394,
+      "endSec": 57.814
     },
     {
       "word": "with",
-      "startSec": 56.569,
-      "endSec": 56.838
+      "startSec": 57.814,
+      "endSec": 57.994
     },
     {
       "word": "your",
-      "startSec": 56.868,
-      "endSec": 57.137
+      "startSec": 57.994,
+      "endSec": 58.154
     },
     {
       "word": "dog",
-      "startSec": 57.167,
-      "endSec": 57.386
+      "startSec": 58.154,
+      "endSec": 58.534
     },
     {
       "word": "raises",
-      "startSec": 57.416,
-      "endSec": 57.784
+      "startSec": 58.534,
+      "endSec": 59.074
     },
     {
       "word": "oxytocin",
-      "startSec": 57.814,
-      "endSec": 58.282
+      "startSec": 59.074,
+      "endSec": 59.794
     },
     {
       "word": "in",
-      "startSec": 58.312,
-      "endSec": 58.481
+      "startSec": 59.794,
+      "endSec": 60.034
     },
     {
       "word": "both",
-      "startSec": 58.511,
-      "endSec": 58.78
+      "startSec": 60.034,
+      "endSec": 60.214
     },
     {
       "word": "of",
-      "startSec": 58.81,
-      "endSec": 58.979
+      "startSec": 60.214,
+      "endSec": 60.334
     },
     {
       "word": "you,",
-      "startSec": 59.009,
-      "endSec": 59.527
+      "startSec": 60.334,
+      "endSec": 60.594
     },
     {
       "word": "the",
-      "startSec": 59.557,
-      "endSec": 59.776
+      "startSec": 60.814,
+      "endSec": 61.054
     },
     {
       "word": "same",
-      "startSec": 59.806,
-      "endSec": 60.074
+      "startSec": 61.054,
+      "endSec": 61.414
     },
     {
       "word": "bonding",
-      "startSec": 60.104,
-      "endSec": 60.523
+      "startSec": 61.414,
+      "endSec": 61.794
     },
     {
       "word": "hormone",
-      "startSec": 60.553,
-      "endSec": 60.971
+      "startSec": 61.794,
+      "endSec": 62.114
     },
     {
       "word": "shared",
-      "startSec": 61.001,
-      "endSec": 61.369
+      "startSec": 62.114,
+      "endSec": 62.494
     },
     {
       "word": "between",
-      "startSec": 61.399,
-      "endSec": 61.817
+      "startSec": 62.494,
+      "endSec": 62.854
     },
     {
       "word": "a",
-      "startSec": 61.847,
-      "endSec": 61.967
+      "startSec": 62.854,
+      "endSec": 63.074
     },
     {
       "word": "mother",
-      "startSec": 61.997,
-      "endSec": 62.365
+      "startSec": 63.074,
+      "endSec": 63.234
     },
     {
       "word": "and",
-      "startSec": 62.395,
-      "endSec": 62.614
+      "startSec": 63.234,
+      "endSec": 63.654
     },
     {
       "word": "her",
-      "startSec": 62.644,
-      "endSec": 62.863
+      "startSec": 63.654,
+      "endSec": 63.834
     },
     {
       "word": "baby.",
-      "startSec": 62.893,
-      "endSec": 63.46
+      "startSec": 63.834,
+      "endSec": 63.994
     },
     {
       "word": "We",
-      "startSec": 63.61,
-      "endSec": 63.788
+      "startSec": 64.193,
+      "endSec": 64.743
     },
     {
       "word": "did",
-      "startSec": 63.818,
-      "endSec": 64.047
+      "startSec": 64.743,
+      "endSec": 65.083
     },
     {
       "word": "not",
-      "startSec": 64.077,
-      "endSec": 64.307
+      "startSec": 65.083,
+      "endSec": 65.443
     },
     {
       "word": "just",
-      "startSec": 64.337,
-      "endSec": 64.618
+      "startSec": 65.443,
+      "endSec": 65.943
     },
     {
       "word": "domesticate",
-      "startSec": 64.648,
-      "endSec": 65.292
+      "startSec": 65.943,
+      "endSec": 66.723
     },
     {
       "word": "dogs.",
-      "startSec": 65.322,
-      "endSec": 65.915
+      "startSec": 66.723,
+      "endSec": 67.023
     },
     {
       "word": "We",
-      "startSec": 65.945,
-      "endSec": 66.122
+      "startSec": 67.603,
+      "endSec": 68.043
     },
     {
       "word": "grew",
-      "startSec": 66.152,
-      "endSec": 66.434
+      "startSec": 68.043,
+      "endSec": 68.383
     },
     {
       "word": "up",
-      "startSec": 66.464,
-      "endSec": 66.641
+      "startSec": 68.383,
+      "endSec": 68.643
     },
     {
       "word": "together.",
-      "startSec": 66.671,
-      "endSec": 67.471
+      "startSec": 68.643,
+      "endSec": 69.143
     },
     {
       "word": "Go",
-      "startSec": 67.501,
-      "endSec": 67.679
+      "startSec": 69.783,
+      "endSec": 70.003
     },
     {
       "word": "hug",
-      "startSec": 67.709,
-      "endSec": 67.938
+      "startSec": 70.003,
+      "endSec": 70.163
     },
     {
       "word": "your",
-      "startSec": 67.968,
-      "endSec": 68.249
+      "startSec": 70.163,
+      "endSec": 70.363
     },
     {
       "word": "dog",
-      "startSec": 68.279,
-      "endSec": 68.509
+      "startSec": 70.363,
+      "endSec": 70.563
     },
     {
       "word": "tonight,",
-      "startSec": 68.539,
-      "endSec": 69.287
+      "startSec": 70.563,
+      "endSec": 70.923
     },
     {
       "word": "and",
-      "startSec": 69.317,
-      "endSec": 69.546
+      "startSec": 70.923,
+      "endSec": 71.543
     },
     {
       "word": "tell",
-      "startSec": 69.576,
-      "endSec": 69.857
+      "startSec": 71.543,
+      "endSec": 71.683
     },
     {
       "word": "us",
-      "startSec": 69.887,
-      "endSec": 70.065
+      "startSec": 71.683,
+      "endSec": 71.943
     },
     {
       "word": "their",
-      "startSec": 70.095,
-      "endSec": 70.428
+      "startSec": 71.943,
+      "endSec": 72.123
     },
     {
       "word": "name",
-      "startSec": 70.458,
-      "endSec": 70.739
+      "startSec": 72.123,
+      "endSec": 72.403
     },
     {
       "word": "in",
-      "startSec": 70.769,
-      "endSec": 70.947
+      "startSec": 72.403,
+      "endSec": 72.563
     },
     {
       "word": "the",
-      "startSec": 70.977,
-      "endSec": 71.206
+      "startSec": 72.563,
+      "endSec": 72.703
     },
     {
       "word": "comments.",
-      "startSec": 71.236,
-      "endSec": 72.036
+      "startSec": 72.703,
+      "endSec": 72.963
     }
   ],
   "speechIntervals": [
@@ -1104,11 +1104,11 @@
     ],
     [
       41.432,
-      63.49
+      64.073
     ],
     [
-      63.61,
-      72.066
+      64.193,
+      73.076
     ]
   ],
   "voiceoverSrc": "audio/what-if-dogs-disappeared-3d-voiceover.wav",
