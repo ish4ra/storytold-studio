@@ -52,8 +52,8 @@ export const HudChrome: React.FC<{
 
   // ---------------- v4 cinematic identities ----------------
   // Crisp 3D stage-label scenes stay clean: no sepia paper tone, no grain
-  // sleepeat3d is a bright studio: grain and a dark vignette would only grey it
-  const brightStage = activeScene?.type === 'animated-scene' && activeScene.animationId.startsWith('sleepeat3d-');
+  // sleepeat3d and time3d are bright studios: grain and a dark vignette would only grey them
+  const brightStage = activeScene?.type === 'animated-scene' && /^(sleepeat3d|time3d)-/.test(activeScene.animationId);
   const cleanStage = brightStage || Boolean(getStageLabel(activeScene)) || (isDoc && activeScene?.type === 'animated-scene');
   // A stray vertical film scratch reads as a render glitch over the clean halfbrain3d / voice3d / truce3d / dogs3d stages
   const scratches = !isDoc && !(activeScene?.type === 'animated-scene' && /^(halfbrain3d|voice3d|truce3d|dogs3d)-/.test(activeScene.animationId));

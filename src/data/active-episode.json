@@ -1,849 +1,849 @@
 {
-  "id": "brain-eats-itself-sleep-3d",
+  "id": "why-years-feel-faster-3d",
   "channelName": "STORYTOLD",
-  "title": "Why Your Brain Starts Eating Itself When You Skip Sleep",
+  "title": "Why Every Year Feels Faster As You Get Older",
   "fps": 30,
   "voiceProvider": "gemini",
-  "voice": "Orus",
-  "voiceStylePrompt": "Narrate like a punchy, fast-paced, crystal-clear science explainer host like Zack D. Films. Energetic, crisp, authoritative projection with sharp emphasis on shocking numbers and zero wasted pauses. Never whispered, never slow or sleepy.",
-  "voiceTempo": 1.04,
+  "voice": "Charon",
+  "voiceStylePrompt": "Narrate like a warm, captivating, crystal-clear science documentary storyteller. Crisp resonant projection, brisk engaging pace with nostalgic warmth and clear emphasis on key ideas. Never whispered, never slow or monotonous.",
+  "voiceTempo": 1.05,
   "pacing": "shorts",
   "seamlessLoop": false,
   "autoSfx": false,
   "viralMotion": false,
-  "musicStyle": "mystery-pulse",
+  "musicStyle": "dawn-rescue",
   "musicDucking": {
     "enabled": true,
-    "normalVolume": 0.14,
-    "duckedVolume": 0.06
+    "normalVolume": 0.17,
+    "duckedVolume": 0.07
   },
-  "themePreset": "modern-radar",
-  "accentColor": "#F43F5E",
-  "captionStyle": "bold-kinetic",
-  "captionPop": "#FBBF24",
+  "themePreset": "valor-memorial",
+  "accentColor": "#F59E0B",
+  "captionStyle": "cinema-serif",
+  "captionPop": "#F59E0B",
   "hudStyle": "minimal-cinema",
   "scenes": [
     {
       "id": "scene-01-hook",
       "type": "animated-scene",
-      "animationId": "sleepeat3d-hook-bite",
-      "narration": "If you skip sleep for just a few nights, your brain's own cleaner cells may start eating parts of your living brain connections.",
+      "animationId": "time3d-hook-frames",
+      "narration": "Remember when a single summer felt like forever as a kid, yet an entire year now vanishes in a blink? Physics might explain why.",
       "sfx": [
         {
           "type": "crisp-click",
-          "atSceneSec": 0.2,
-          "volume": 0.42
+          "atSceneSec": 0.15,
+          "volume": 0.36
         },
         {
-          "type": "cable-snap",
-          "atSceneSec": 1.6,
-          "volume": 0.4
+          "type": "glass-tap",
+          "atSceneSec": 2.4,
+          "volume": 0.32
         }
       ],
       "startSec": 0.0,
-      "endSec": 6.714,
-      "durationSec": 6.714
+      "endSec": 8.554,
+      "durationSec": 8.554
     },
     {
-      "id": "scene-02-housekeeping",
+      "id": "scene-02-mind-time",
       "type": "animated-scene",
-      "animationId": "sleepeat3d-rested-6pct",
-      "narration": "Normally while you sleep, star shaped cells called astrocytes act like gentle housekeepers, trimming away worn out debris across about six percent of synapses.",
+      "animationId": "time3d-clock-vs-mind",
+      "narration": "In twenty nineteen, Duke University professor Adrian Bejan proposed that our brains do not measure clock time. They measure mind time: the number of new mental images we process.",
       "sfx": [
         {
-          "type": "glass-tap",
-          "atSceneSec": 0.6,
-          "volume": 0.34
-        }
-      ],
-      "startSec": 6.714,
-      "endSec": 15.247,
-      "durationSec": 8.533
-    },
-    {
-      "id": "scene-03-study-13pct",
-      "type": "animated-scene",
-      "animationId": "sleepeat3d-overdrive-13pct",
-      "narration": "In a landmark twenty seventeen study, neuroscientist Michele Bellesi scanned sleep deprived mouse brains after five days of chronic sleep loss. Astrocyte activity more than doubled to thirteen point five percent, literally devouring portions of the brain's largest, most heavily used synapses.",
-      "sfx": [
-        {
-          "type": "crisp-click",
-          "atSceneSec": 0.5,
-          "volume": 0.38
-        },
-        {
-          "type": "stone-thud",
-          "atSceneSec": 4.2,
-          "volume": 0.38
-        },
-        {
-          "type": "cable-snap",
-          "atSceneSec": 6.4,
-          "volume": 0.42
-        }
-      ],
-      "startSec": 15.247,
-      "endSec": 33.204,
-      "durationSec": 17.957
-    },
-    {
-      "id": "scene-04-microglia",
-      "type": "animated-scene",
-      "animationId": "sleepeat3d-microglia-alarm",
-      "narration": "Even worse, chronic sleep loss triggered sustained activation of microglia, immune scavenger cells whose long term overdrive is linked to brain diseases like Alzheimer's.",
-      "sfx": [
-        {
-          "type": "heartbeat",
+          "type": "gear-ratchet",
           "atSceneSec": 0.4,
           "volume": 0.32
         },
         {
-          "type": "riser",
-          "atSceneSec": 2.6,
-          "volume": 0.26
+          "type": "crisp-click",
+          "atSceneSec": 3.0,
+          "volume": 0.34
         }
       ],
-      "startSec": 33.204,
-      "endSec": 43.288,
-      "durationSec": 10.085
+      "startSec": 8.554,
+      "endSec": 20.414,
+      "durationSec": 11.86
     },
     {
-      "id": "scene-05-ending",
+      "id": "scene-03-youth-speed",
       "type": "animated-scene",
-      "animationId": "sleepeat3d-wake-question",
-      "narration": "Scientists still do not know if catching up on weekend sleep fully reverses it. Be honest: how many hours of sleep did you get last night?",
+      "animationId": "time3d-young-vs-old-paths",
+      "narration": "When you are young, your brain's neural pathways are short and fresh, and your eyes dart rapidly, capturing far more new images every single second.",
       "sfx": [
         {
           "type": "glass-tap",
           "atSceneSec": 0.5,
+          "volume": 0.32
+        },
+        {
+          "type": "crisp-click",
+          "atSceneSec": 2.8,
           "volume": 0.3
         }
       ],
-      "startSec": 43.288,
-      "endSec": 52.972,
-      "durationSec": 9.684
+      "startSec": 20.414,
+      "endSec": 30.007,
+      "durationSec": 9.594
+    },
+    {
+      "id": "scene-04-aging-frames",
+      "type": "animated-scene",
+      "animationId": "time3d-24h-compression",
+      "narration": "As you age, those neural networks grow larger and more complex, signals travel slower, and fewer new frames fit into the exact same twenty four hours, making time seem to race.",
+      "sfx": [
+        {
+          "type": "gear-ratchet",
+          "atSceneSec": 0.5,
+          "volume": 0.3
+        },
+        {
+          "type": "stone-thud",
+          "atSceneSec": 4.2,
+          "volume": 0.28
+        }
+      ],
+      "startSec": 30.007,
+      "endSec": 41.814,
+      "durationSec": 11.806
+    },
+    {
+      "id": "scene-05-novelty-ending",
+      "type": "animated-scene",
+      "animationId": "time3d-novelty-bloom",
+      "narration": "The good news? Bejan says to break your routine, because new experiences give your brain more frames to record. At what age did the years start flying by for you?",
+      "sfx": [
+        {
+          "type": "glass-tap",
+          "atSceneSec": 0.6,
+          "volume": 0.32
+        }
+      ],
+      "startSec": 41.814,
+      "endSec": 53.224,
+      "durationSec": 11.41
     }
   ],
-  "totalDurationSec": 52.972,
+  "totalDurationSec": 53.224,
   "words": [
     {
-      "word": "If",
+      "word": "Remember",
       "startSec": 0.06,
-      "endSec": 0.311
+      "endSec": 0.464
     },
     {
-      "word": "you",
-      "startSec": 0.311,
-      "endSec": 0.511
-    },
-    {
-      "word": "skip",
-      "startSec": 0.511,
-      "endSec": 0.791
-    },
-    {
-      "word": "sleep",
-      "startSec": 0.791,
-      "endSec": 1.031
-    },
-    {
-      "word": "for",
-      "startSec": 1.031,
-      "endSec": 1.231
-    },
-    {
-      "word": "just",
-      "startSec": 1.231,
-      "endSec": 1.471
+      "word": "when",
+      "startSec": 0.464,
+      "endSec": 0.724
     },
     {
       "word": "a",
-      "startSec": 1.471,
-      "endSec": 1.551
+      "startSec": 0.724,
+      "endSec": 0.984
     },
     {
-      "word": "few",
-      "startSec": 1.531,
-      "endSec": 1.691
+      "word": "single",
+      "startSec": 0.984,
+      "endSec": 1.264
     },
     {
-      "word": "nights,",
-      "startSec": 1.691,
-      "endSec": 1.991
+      "word": "summer",
+      "startSec": 1.264,
+      "endSec": 1.664
     },
     {
-      "word": "your",
-      "startSec": 2.371,
-      "endSec": 2.531
-    },
-    {
-      "word": "brain's",
-      "startSec": 2.531,
-      "endSec": 2.931
-    },
-    {
-      "word": "own",
-      "startSec": 2.931,
-      "endSec": 3.191
-    },
-    {
-      "word": "cleaner",
-      "startSec": 3.191,
-      "endSec": 3.391
-    },
-    {
-      "word": "cells",
-      "startSec": 3.391,
-      "endSec": 3.851
-    },
-    {
-      "word": "may",
-      "startSec": 3.851,
-      "endSec": 4.171
-    },
-    {
-      "word": "start",
-      "startSec": 4.171,
-      "endSec": 4.471
-    },
-    {
-      "word": "eating",
-      "startSec": 4.471,
-      "endSec": 4.831
-    },
-    {
-      "word": "parts",
-      "startSec": 4.831,
-      "endSec": 5.111
-    },
-    {
-      "word": "of",
-      "startSec": 5.111,
-      "endSec": 5.231
-    },
-    {
-      "word": "your",
-      "startSec": 5.231,
-      "endSec": 5.691
-    },
-    {
-      "word": "living",
-      "startSec": 5.691,
-      "endSec": 5.771
-    },
-    {
-      "word": "brain",
-      "startSec": 5.711,
-      "endSec": 6.051
-    },
-    {
-      "word": "connections.",
-      "startSec": 6.051,
-      "endSec": 6.411
-    },
-    {
-      "word": "Normally",
-      "startSec": 6.714,
-      "endSec": 7.185
-    },
-    {
-      "word": "while",
-      "startSec": 7.485,
-      "endSec": 7.565
-    },
-    {
-      "word": "you",
-      "startSec": 7.545,
-      "endSec": 7.765
-    },
-    {
-      "word": "sleep,",
-      "startSec": 7.765,
-      "endSec": 8.165
-    },
-    {
-      "word": "star",
-      "startSec": 8.485,
-      "endSec": 8.629
-    },
-    {
-      "word": "shaped",
-      "startSec": 8.629,
-      "endSec": 8.845
-    },
-    {
-      "word": "cells",
-      "startSec": 8.845,
-      "endSec": 9.185
-    },
-    {
-      "word": "called",
-      "startSec": 9.185,
-      "endSec": 9.545
-    },
-    {
-      "word": "astrocytes",
-      "startSec": 9.545,
-      "endSec": 10.165
-    },
-    {
-      "word": "act",
-      "startSec": 10.165,
-      "endSec": 10.385
+      "word": "felt",
+      "startSec": 1.664,
+      "endSec": 1.944
     },
     {
       "word": "like",
-      "startSec": 10.385,
-      "endSec": 10.685
+      "startSec": 1.944,
+      "endSec": 2.204
     },
     {
-      "word": "gentle",
-      "startSec": 10.685,
-      "endSec": 10.965
+      "word": "forever",
+      "startSec": 2.204,
+      "endSec": 2.604
     },
     {
-      "word": "housekeepers,",
-      "startSec": 10.965,
-      "endSec": 11.545
+      "word": "as",
+      "startSec": 2.604,
+      "endSec": 2.844
     },
     {
-      "word": "trimming",
-      "startSec": 11.885,
-      "endSec": 12.165
+      "word": "a",
+      "startSec": 2.844,
+      "endSec": 2.964
     },
     {
-      "word": "away",
-      "startSec": 12.165,
-      "endSec": 12.445
+      "word": "kid,",
+      "startSec": 2.964,
+      "endSec": 3.244
     },
     {
-      "word": "worn",
-      "startSec": 12.445,
-      "endSec": 12.625
+      "word": "yet",
+      "startSec": 3.604,
+      "endSec": 3.844
     },
     {
-      "word": "out",
-      "startSec": 12.625,
-      "endSec": 12.805
+      "word": "an",
+      "startSec": 3.844,
+      "endSec": 4.044
     },
     {
-      "word": "debris",
-      "startSec": 12.805,
-      "endSec": 13.125
+      "word": "entire",
+      "startSec": 4.044,
+      "endSec": 4.444
     },
     {
-      "word": "across",
-      "startSec": 13.125,
-      "endSec": 13.405
+      "word": "year",
+      "startSec": 4.444,
+      "endSec": 4.824
     },
     {
-      "word": "about",
-      "startSec": 13.405,
-      "endSec": 13.725
+      "word": "now",
+      "startSec": 4.824,
+      "endSec": 5.224
     },
     {
-      "word": "six",
-      "startSec": 13.725,
-      "endSec": 13.959
+      "word": "vanishes",
+      "startSec": 5.224,
+      "endSec": 5.644
     },
     {
-      "word": "percent",
-      "startSec": 13.959,
-      "endSec": 14.505
+      "word": "in",
+      "startSec": 5.644,
+      "endSec": 5.944
     },
     {
-      "word": "of",
-      "startSec": 14.505,
-      "endSec": 14.585
+      "word": "a",
+      "startSec": 5.944,
+      "endSec": 6.044
     },
     {
-      "word": "synapses.",
-      "startSec": 14.585,
-      "endSec": 14.985
+      "word": "blink?",
+      "startSec": 6.044,
+      "endSec": 6.444
+    },
+    {
+      "word": "Physics",
+      "startSec": 7.004,
+      "endSec": 7.264
+    },
+    {
+      "word": "might",
+      "startSec": 7.264,
+      "endSec": 7.704
+    },
+    {
+      "word": "explain",
+      "startSec": 7.704,
+      "endSec": 8.084
+    },
+    {
+      "word": "why.",
+      "startSec": 8.084,
+      "endSec": 8.434
     },
     {
       "word": "In",
-      "startSec": 15.247,
-      "endSec": 15.541
-    },
-    {
-      "word": "a",
-      "startSec": 15.541,
-      "endSec": 15.681
-    },
-    {
-      "word": "landmark",
-      "startSec": 15.681,
-      "endSec": 16.001
+      "startSec": 8.554,
+      "endSec": 8.889
     },
     {
       "word": "twenty",
-      "startSec": 16.001,
-      "endSec": 16.329
+      "startSec": 8.889,
+      "endSec": 9.273
     },
     {
-      "word": "seventeen",
-      "startSec": 16.329,
-      "endSec": 16.821
+      "word": "nineteen,",
+      "startSec": 9.273,
+      "endSec": 9.849
     },
     {
-      "word": "study,",
-      "startSec": 16.821,
-      "endSec": 17.561
+      "word": "Duke",
+      "startSec": 10.469,
+      "endSec": 10.709
     },
     {
-      "word": "neuroscientist",
-      "startSec": 17.901,
-      "endSec": 18.581
+      "word": "University",
+      "startSec": 10.709,
+      "endSec": 11.309
     },
     {
-      "word": "Michele",
-      "startSec": 18.581,
-      "endSec": 19.091
+      "word": "professor",
+      "startSec": 11.309,
+      "endSec": 11.829
     },
     {
-      "word": "Bellesi",
-      "startSec": 19.091,
-      "endSec": 19.601
+      "word": "Adrian",
+      "startSec": 11.829,
+      "endSec": 12.229
     },
     {
-      "word": "scanned",
-      "startSec": 19.601,
-      "endSec": 20.001
+      "word": "Bejan",
+      "startSec": 12.229,
+      "endSec": 12.889
     },
     {
-      "word": "sleep",
-      "startSec": 20.001,
-      "endSec": 20.286
+      "word": "proposed",
+      "startSec": 12.889,
+      "endSec": 13.509
     },
     {
-      "word": "deprived",
-      "startSec": 20.286,
-      "endSec": 20.741
+      "word": "that",
+      "startSec": 13.509,
+      "endSec": 13.849
     },
     {
-      "word": "mouse",
-      "startSec": 20.741,
-      "endSec": 21.041
+      "word": "our",
+      "startSec": 13.849,
+      "endSec": 14.029
     },
     {
       "word": "brains",
-      "startSec": 21.041,
-      "endSec": 21.301
-    },
-    {
-      "word": "after",
-      "startSec": 21.301,
-      "endSec": 21.701
-    },
-    {
-      "word": "five",
-      "startSec": 21.701,
-      "endSec": 22.121
-    },
-    {
-      "word": "days",
-      "startSec": 22.121,
-      "endSec": 22.461
-    },
-    {
-      "word": "of",
-      "startSec": 22.461,
-      "endSec": 22.741
-    },
-    {
-      "word": "chronic",
-      "startSec": 22.741,
-      "endSec": 23.001
-    },
-    {
-      "word": "sleep",
-      "startSec": 23.001,
-      "endSec": 23.321
-    },
-    {
-      "word": "loss.",
-      "startSec": 23.321,
-      "endSec": 23.621
-    },
-    {
-      "word": "Astrocyte",
-      "startSec": 24.221,
-      "endSec": 24.721
-    },
-    {
-      "word": "activity",
-      "startSec": 24.721,
-      "endSec": 25.201
-    },
-    {
-      "word": "more",
-      "startSec": 25.201,
-      "endSec": 25.681
-    },
-    {
-      "word": "than",
-      "startSec": 25.681,
-      "endSec": 25.941
-    },
-    {
-      "word": "doubled",
-      "startSec": 25.941,
-      "endSec": 26.321
-    },
-    {
-      "word": "to",
-      "startSec": 26.321,
-      "endSec": 26.681
-    },
-    {
-      "word": "thirteen",
-      "startSec": 26.681,
-      "endSec": 27.265
-    },
-    {
-      "word": "point",
-      "startSec": 27.265,
-      "endSec": 27.629
-    },
-    {
-      "word": "five",
-      "startSec": 27.629,
-      "endSec": 27.921
-    },
-    {
-      "word": "percent,",
-      "startSec": 27.921,
-      "endSec": 28.521
-    },
-    {
-      "word": "literally",
-      "startSec": 29.041,
-      "endSec": 29.121
-    },
-    {
-      "word": "devouring",
-      "startSec": 29.041,
-      "endSec": 29.701
-    },
-    {
-      "word": "portions",
-      "startSec": 29.701,
-      "endSec": 30.161
-    },
-    {
-      "word": "of",
-      "startSec": 30.161,
-      "endSec": 30.401
-    },
-    {
-      "word": "the",
-      "startSec": 30.401,
-      "endSec": 30.521
-    },
-    {
-      "word": "brain's",
-      "startSec": 30.521,
-      "endSec": 30.901
-    },
-    {
-      "word": "largest,",
-      "startSec": 31.421,
-      "endSec": 31.501
-    },
-    {
-      "word": "most",
-      "startSec": 31.481,
-      "endSec": 31.781
-    },
-    {
-      "word": "heavily",
-      "startSec": 31.781,
-      "endSec": 32.161
-    },
-    {
-      "word": "used",
-      "startSec": 32.161,
-      "endSec": 32.521
-    },
-    {
-      "word": "synapses.",
-      "startSec": 32.521,
-      "endSec": 32.921
-    },
-    {
-      "word": "Even",
-      "startSec": 33.204,
-      "endSec": 33.684
-    },
-    {
-      "word": "worse,",
-      "startSec": 33.684,
-      "endSec": 34.064
-    },
-    {
-      "word": "chronic",
-      "startSec": 34.684,
-      "endSec": 34.764
-    },
-    {
-      "word": "sleep",
-      "startSec": 34.684,
-      "endSec": 35.044
-    },
-    {
-      "word": "loss",
-      "startSec": 35.044,
-      "endSec": 35.364
-    },
-    {
-      "word": "triggered",
-      "startSec": 35.364,
-      "endSec": 35.764
-    },
-    {
-      "word": "sustained",
-      "startSec": 35.764,
-      "endSec": 36.424
-    },
-    {
-      "word": "activation",
-      "startSec": 36.424,
-      "endSec": 36.964
-    },
-    {
-      "word": "of",
-      "startSec": 36.964,
-      "endSec": 37.304
-    },
-    {
-      "word": "microglia,",
-      "startSec": 37.304,
-      "endSec": 38.104
-    },
-    {
-      "word": "immune",
-      "startSec": 38.304,
-      "endSec": 38.624
-    },
-    {
-      "word": "scavenger",
-      "startSec": 38.624,
-      "endSec": 39.224
-    },
-    {
-      "word": "cells",
-      "startSec": 39.224,
-      "endSec": 39.484
-    },
-    {
-      "word": "whose",
-      "startSec": 39.784,
-      "endSec": 39.904
-    },
-    {
-      "word": "long",
-      "startSec": 39.904,
-      "endSec": 40.204
-    },
-    {
-      "word": "term",
-      "startSec": 40.204,
-      "endSec": 40.504
-    },
-    {
-      "word": "overdrive",
-      "startSec": 40.504,
-      "endSec": 41.004
-    },
-    {
-      "word": "is",
-      "startSec": 41.004,
-      "endSec": 41.264
-    },
-    {
-      "word": "linked",
-      "startSec": 41.264,
-      "endSec": 41.444
-    },
-    {
-      "word": "to",
-      "startSec": 41.444,
-      "endSec": 41.684
-    },
-    {
-      "word": "brain",
-      "startSec": 41.684,
-      "endSec": 41.864
-    },
-    {
-      "word": "diseases",
-      "startSec": 41.864,
-      "endSec": 42.204
-    },
-    {
-      "word": "like",
-      "startSec": 42.204,
-      "endSec": 42.564
-    },
-    {
-      "word": "Alzheimer's.",
-      "startSec": 42.564,
-      "endSec": 43.124
-    },
-    {
-      "word": "Scientists",
-      "startSec": 43.288,
-      "endSec": 44.029
-    },
-    {
-      "word": "still",
-      "startSec": 44.029,
-      "endSec": 44.609
+      "startSec": 14.029,
+      "endSec": 14.309
     },
     {
       "word": "do",
-      "startSec": 44.609,
-      "endSec": 44.849
+      "startSec": 14.309,
+      "endSec": 14.569
     },
     {
       "word": "not",
-      "startSec": 44.849,
-      "endSec": 45.129
+      "startSec": 14.569,
+      "endSec": 14.829
     },
     {
-      "word": "know",
-      "startSec": 45.129,
-      "endSec": 45.389
+      "word": "measure",
+      "startSec": 14.829,
+      "endSec": 15.129
     },
     {
-      "word": "if",
-      "startSec": 45.389,
-      "endSec": 45.609
+      "word": "clock",
+      "startSec": 15.129,
+      "endSec": 15.429
     },
     {
-      "word": "catching",
-      "startSec": 45.609,
-      "endSec": 45.849
+      "word": "time.",
+      "startSec": 15.429,
+      "endSec": 15.749
     },
     {
-      "word": "up",
-      "startSec": 45.849,
-      "endSec": 46.109
+      "word": "They",
+      "startSec": 16.189,
+      "endSec": 16.269
     },
     {
-      "word": "on",
-      "startSec": 46.109,
-      "endSec": 46.269
+      "word": "measure",
+      "startSec": 16.269,
+      "endSec": 16.669
     },
     {
-      "word": "weekend",
-      "startSec": 46.269,
-      "endSec": 46.649
+      "word": "mind",
+      "startSec": 16.669,
+      "endSec": 17.089
     },
     {
-      "word": "sleep",
-      "startSec": 46.649,
-      "endSec": 47.069
+      "word": "time:",
+      "startSec": 17.089,
+      "endSec": 17.429
     },
     {
-      "word": "fully",
-      "startSec": 47.069,
-      "endSec": 47.489
+      "word": "the",
+      "startSec": 17.889,
+      "endSec": 18.009
     },
     {
-      "word": "reverses",
-      "startSec": 47.489,
-      "endSec": 48.149
-    },
-    {
-      "word": "it.",
-      "startSec": 48.149,
-      "endSec": 48.629
-    },
-    {
-      "word": "Be",
-      "startSec": 48.709,
-      "endSec": 48.849
-    },
-    {
-      "word": "honest:",
-      "startSec": 48.849,
-      "endSec": 49.149
-    },
-    {
-      "word": "how",
-      "startSec": 49.669,
-      "endSec": 49.749
-    },
-    {
-      "word": "many",
-      "startSec": 49.749,
-      "endSec": 49.989
-    },
-    {
-      "word": "hours",
-      "startSec": 49.989,
-      "endSec": 50.269
+      "word": "number",
+      "startSec": 18.009,
+      "endSec": 18.309
     },
     {
       "word": "of",
-      "startSec": 50.269,
-      "endSec": 50.589
+      "startSec": 18.309,
+      "endSec": 18.569
     },
     {
-      "word": "sleep",
-      "startSec": 50.589,
-      "endSec": 50.789
+      "word": "new",
+      "startSec": 18.569,
+      "endSec": 18.829
     },
     {
-      "word": "did",
-      "startSec": 50.789,
-      "endSec": 51.149
+      "word": "mental",
+      "startSec": 18.829,
+      "endSec": 19.169
+    },
+    {
+      "word": "images",
+      "startSec": 19.169,
+      "endSec": 19.509
+    },
+    {
+      "word": "we",
+      "startSec": 19.509,
+      "endSec": 19.809
+    },
+    {
+      "word": "process.",
+      "startSec": 19.809,
+      "endSec": 20.129
+    },
+    {
+      "word": "When",
+      "startSec": 20.414,
+      "endSec": 20.723
     },
     {
       "word": "you",
-      "startSec": 51.149,
-      "endSec": 51.409
+      "startSec": 20.723,
+      "endSec": 20.903
     },
     {
-      "word": "get",
-      "startSec": 51.409,
-      "endSec": 51.649
+      "word": "are",
+      "startSec": 20.903,
+      "endSec": 21.103
     },
     {
-      "word": "last",
-      "startSec": 51.649,
-      "endSec": 51.929
+      "word": "young,",
+      "startSec": 21.103,
+      "endSec": 21.423
     },
     {
-      "word": "night?",
-      "startSec": 51.929,
-      "endSec": 52.169
+      "word": "your",
+      "startSec": 21.743,
+      "endSec": 21.903
+    },
+    {
+      "word": "brain's",
+      "startSec": 21.903,
+      "endSec": 22.603
+    },
+    {
+      "word": "neural",
+      "startSec": 22.603,
+      "endSec": 22.703
+    },
+    {
+      "word": "pathways",
+      "startSec": 22.703,
+      "endSec": 23.083
+    },
+    {
+      "word": "are",
+      "startSec": 23.083,
+      "endSec": 23.623
+    },
+    {
+      "word": "short",
+      "startSec": 23.623,
+      "endSec": 23.923
+    },
+    {
+      "word": "and",
+      "startSec": 23.923,
+      "endSec": 24.203
+    },
+    {
+      "word": "fresh,",
+      "startSec": 24.203,
+      "endSec": 24.583
+    },
+    {
+      "word": "and",
+      "startSec": 24.883,
+      "endSec": 24.983
+    },
+    {
+      "word": "your",
+      "startSec": 24.983,
+      "endSec": 25.183
+    },
+    {
+      "word": "eyes",
+      "startSec": 25.183,
+      "endSec": 25.603
+    },
+    {
+      "word": "dart",
+      "startSec": 25.603,
+      "endSec": 25.943
+    },
+    {
+      "word": "rapidly,",
+      "startSec": 25.943,
+      "endSec": 26.363
+    },
+    {
+      "word": "capturing",
+      "startSec": 27.203,
+      "endSec": 27.283
+    },
+    {
+      "word": "far",
+      "startSec": 27.203,
+      "endSec": 27.683
+    },
+    {
+      "word": "more",
+      "startSec": 27.683,
+      "endSec": 28.003
+    },
+    {
+      "word": "new",
+      "startSec": 28.003,
+      "endSec": 28.303
+    },
+    {
+      "word": "images",
+      "startSec": 28.303,
+      "endSec": 28.643
+    },
+    {
+      "word": "every",
+      "startSec": 28.643,
+      "endSec": 29.223
+    },
+    {
+      "word": "single",
+      "startSec": 29.223,
+      "endSec": 29.563
+    },
+    {
+      "word": "second.",
+      "startSec": 29.563,
+      "endSec": 29.763
+    },
+    {
+      "word": "As",
+      "startSec": 30.007,
+      "endSec": 30.356
+    },
+    {
+      "word": "you",
+      "startSec": 30.356,
+      "endSec": 30.556
+    },
+    {
+      "word": "age,",
+      "startSec": 30.556,
+      "endSec": 30.876
+    },
+    {
+      "word": "those",
+      "startSec": 31.396,
+      "endSec": 31.536
+    },
+    {
+      "word": "neural",
+      "startSec": 31.536,
+      "endSec": 31.816
+    },
+    {
+      "word": "networks",
+      "startSec": 31.816,
+      "endSec": 32.316
+    },
+    {
+      "word": "grow",
+      "startSec": 32.316,
+      "endSec": 32.716
+    },
+    {
+      "word": "larger",
+      "startSec": 32.716,
+      "endSec": 33.096
+    },
+    {
+      "word": "and",
+      "startSec": 33.096,
+      "endSec": 33.376
+    },
+    {
+      "word": "more",
+      "startSec": 33.376,
+      "endSec": 33.656
+    },
+    {
+      "word": "complex,",
+      "startSec": 33.656,
+      "endSec": 34.296
+    },
+    {
+      "word": "signals",
+      "startSec": 35.076,
+      "endSec": 35.156
+    },
+    {
+      "word": "travel",
+      "startSec": 35.076,
+      "endSec": 35.436
+    },
+    {
+      "word": "slower,",
+      "startSec": 35.436,
+      "endSec": 35.836
+    },
+    {
+      "word": "and",
+      "startSec": 36.336,
+      "endSec": 36.436
+    },
+    {
+      "word": "fewer",
+      "startSec": 36.436,
+      "endSec": 36.716
+    },
+    {
+      "word": "new",
+      "startSec": 36.716,
+      "endSec": 37.096
+    },
+    {
+      "word": "frames",
+      "startSec": 37.096,
+      "endSec": 37.496
+    },
+    {
+      "word": "fit",
+      "startSec": 37.496,
+      "endSec": 37.756
+    },
+    {
+      "word": "into",
+      "startSec": 37.756,
+      "endSec": 38.096
+    },
+    {
+      "word": "the",
+      "startSec": 38.096,
+      "endSec": 38.336
+    },
+    {
+      "word": "exact",
+      "startSec": 38.336,
+      "endSec": 38.696
+    },
+    {
+      "word": "same",
+      "startSec": 38.696,
+      "endSec": 39.076
+    },
+    {
+      "word": "twenty",
+      "startSec": 39.076,
+      "endSec": 39.304
+    },
+    {
+      "word": "four",
+      "startSec": 39.304,
+      "endSec": 39.456
+    },
+    {
+      "word": "hours,",
+      "startSec": 39.456,
+      "endSec": 39.896
+    },
+    {
+      "word": "making",
+      "startSec": 40.336,
+      "endSec": 40.436
+    },
+    {
+      "word": "time",
+      "startSec": 40.436,
+      "endSec": 40.936
+    },
+    {
+      "word": "seem",
+      "startSec": 40.936,
+      "endSec": 41.196
+    },
+    {
+      "word": "to",
+      "startSec": 41.196,
+      "endSec": 41.336
+    },
+    {
+      "word": "race.",
+      "startSec": 41.336,
+      "endSec": 41.616
+    },
+    {
+      "word": "The",
+      "startSec": 41.814,
+      "endSec": 42.088
+    },
+    {
+      "word": "good",
+      "startSec": 42.088,
+      "endSec": 42.328
+    },
+    {
+      "word": "news?",
+      "startSec": 42.328,
+      "endSec": 42.728
+    },
+    {
+      "word": "Bejan",
+      "startSec": 43.328,
+      "endSec": 43.408
+    },
+    {
+      "word": "says",
+      "startSec": 43.328,
+      "endSec": 43.768
+    },
+    {
+      "word": "to",
+      "startSec": 43.768,
+      "endSec": 44.008
+    },
+    {
+      "word": "break",
+      "startSec": 44.008,
+      "endSec": 44.308
+    },
+    {
+      "word": "your",
+      "startSec": 44.308,
+      "endSec": 44.568
+    },
+    {
+      "word": "routine,",
+      "startSec": 44.568,
+      "endSec": 45.008
+    },
+    {
+      "word": "because",
+      "startSec": 45.448,
+      "endSec": 45.728
+    },
+    {
+      "word": "new",
+      "startSec": 45.728,
+      "endSec": 46.028
+    },
+    {
+      "word": "experiences",
+      "startSec": 46.028,
+      "endSec": 46.648
+    },
+    {
+      "word": "give",
+      "startSec": 46.648,
+      "endSec": 47.068
+    },
+    {
+      "word": "your",
+      "startSec": 47.068,
+      "endSec": 47.288
+    },
+    {
+      "word": "brain",
+      "startSec": 47.288,
+      "endSec": 47.608
+    },
+    {
+      "word": "more",
+      "startSec": 47.608,
+      "endSec": 47.988
+    },
+    {
+      "word": "frames",
+      "startSec": 47.988,
+      "endSec": 48.368
+    },
+    {
+      "word": "to",
+      "startSec": 48.368,
+      "endSec": 48.648
+    },
+    {
+      "word": "record.",
+      "startSec": 48.648,
+      "endSec": 49.008
+    },
+    {
+      "word": "At",
+      "startSec": 49.708,
+      "endSec": 49.888
+    },
+    {
+      "word": "what",
+      "startSec": 49.888,
+      "endSec": 50.128
+    },
+    {
+      "word": "age",
+      "startSec": 50.128,
+      "endSec": 50.428
+    },
+    {
+      "word": "did",
+      "startSec": 50.428,
+      "endSec": 50.628
+    },
+    {
+      "word": "the",
+      "startSec": 50.628,
+      "endSec": 50.808
+    },
+    {
+      "word": "years",
+      "startSec": 50.808,
+      "endSec": 51.028
+    },
+    {
+      "word": "start",
+      "startSec": 51.028,
+      "endSec": 51.428
+    },
+    {
+      "word": "flying",
+      "startSec": 51.428,
+      "endSec": 51.788
+    },
+    {
+      "word": "by",
+      "startSec": 51.788,
+      "endSec": 52.108
+    },
+    {
+      "word": "for",
+      "startSec": 52.108,
+      "endSec": 52.308
+    },
+    {
+      "word": "you?",
+      "startSec": 52.308,
+      "endSec": 52.474
     }
   ],
   "speechIntervals": [
     [
       0.06,
-      6.594
+      8.434
     ],
     [
-      6.714,
-      15.127
+      8.554,
+      20.294
     ],
     [
-      15.247,
-      33.084
+      20.414,
+      29.887
     ],
     [
-      33.204,
-      43.168
+      30.007,
+      41.694
     ],
     [
-      43.288,
-      52.222
+      41.814,
+      52.474
     ]
   ],
-  "voiceoverSrc": "audio/brain-eats-itself-sleep-3d-voiceover.wav",
-  "musicSrc": "audio/brain-eats-itself-sleep-3d-mystery-pulse.wav"
+  "voiceoverSrc": "audio/why-years-feel-faster-3d-voiceover.wav",
+  "musicSrc": "audio/why-years-feel-faster-3d-dawn-rescue.wav"
 }

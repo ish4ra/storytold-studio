@@ -96,6 +96,7 @@ import {
 } from '../animations/vault3d';
 import * as Dogs from '../animations/dogs3d';
 import * as SleepEat from '../animations/sleepeat3d';
+import * as Time from '../animations/time3d';
 import * as NyosDoc from '../animations/nyos3d/doc';
 import {
   Nyos3DBloodRedLake,
@@ -211,6 +212,12 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'sleepeat3d-overdrive-13pct': SleepEat.SleepEat3DOverdrive,
   'sleepeat3d-microglia-alarm': SleepEat.SleepEat3DMicroglia,
   'sleepeat3d-wake-question': SleepEat.SleepEat3DWakeQuestion,
+  // Why years feel faster: pure @remotion/three sunlit horology and crystal scenes
+  'time3d-hook-frames': Time.Time3DHookFrames,
+  'time3d-clock-vs-mind': Time.Time3DClockVsMind,
+  'time3d-young-vs-old-paths': Time.Time3DYoungVsOldPaths,
+  'time3d-24h-compression': Time.Time3D24hCompression,
+  'time3d-novelty-bloom': Time.Time3DNoveltyBloom,
   // Lake Nyos long-form documentary
   'nyos3d-doc-subum-dawn': NyosDoc.DocSubumDawn,
   'nyos3d-doc-hut-night': NyosDoc.DocHutNight,

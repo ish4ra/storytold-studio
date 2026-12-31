@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import React, { useEffect, useMemo, useState } from 'react';
+import { continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { CaptionStyle, WordTimestamp } from '../types/episode';
 import { getSafeLayout, useStoryTheme } from '../theme';
 import { useDocumentary } from '../documentary';
@@ -136,6 +136,19 @@ const V4_STYLES: ReadonlySet<CaptionStyle> = new Set<CaptionStyle>([
  * Word-by-word kinetic captions. Legacy v3 styles (glass-pill, cinema-subtitle, bold-impact,
  * archival-bar, viral-pop) keep their original renderer; the 5 v4 styles use `V4Captions`.
  */
+/** Bundled Playfair Display for `cinema-serif` with `captionPop`: frames wait for it, so it never falls back to a system serif */
+let serifFace: Promise<unknown> | undefined;
+const SerifFace: React.FC = () => {
+  const [handle] = useState(() => delayRender('Loading Playfair Display'));
+  useEffect(() => {
+    serifFace ??= new FontFace('Playfair Display', `url(${staticFile('fonts/playfair-display/playfair-display-latin-800-normal.woff2')}) format('woff2')`, { weight: '800' })
+      .load()
+      .then((f) => (document.fonts as unknown as { add: (x: FontFace) => void }).add(f));
+    serifFace.then(() => continueRender(handle));
+  }, [handle]);
+  return null;
+};
+
 export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words, cuts }) => {
   const theme = useStoryTheme();
   const isDoc = useDocumentary();
@@ -143,7 +156,12 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ words, cuts })
     return <DocSubtitles words={words} cuts={cuts} />;
   }
   if (V4_STYLES.has(theme.captionStyle)) {
-    return <V4Captions words={words} styleMode={theme.captionStyle as V4CaptionStyle} />;
+    return (
+      <>
+        {theme.captionStyle === 'cinema-serif' && theme.captionPop ? <SerifFace /> : null}
+        <V4Captions words={words} styleMode={theme.captionStyle as V4CaptionStyle} />
+      </>
+    );
   }
   return <LegacyKineticCaptions words={words} />;
 };
@@ -550,7 +568,9 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
   const translateY = interpolate(enter, [0, 1], [styleMode === 'cinema-serif' ? 10 : 8, 0]);
 
   const pop = styleMode === 'bold-kinetic' ? theme.captionPop : undefined;
-  const baseFontSize = layout.captionSize + spec.sizeDelta + (pop ? 16 : 0);
+  // cinema-serif on a bright stage: heavier bundled serif, crisp dark outline, stronger active word
+  const serifPop = styleMode === 'cinema-serif' ? theme.captionPop : undefined;
+  const baseFontSize = layout.captionSize + spec.sizeDelta + (pop ? 16 : serifPop ? 14 : 0);
   const keywordIdx = styleMode === 'noir-minimal' ? pickKeywordIndex(activePhrase) : -1;
   const accent = pop ?? theme.accentPrimary;
   const keywordColor = theme.accentOverridden ? theme.accentPrimary : theme.accentAlert;
@@ -593,7 +613,7 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
         position: 'absolute',
         left: layout.padX,
         right: layout.padX,
-        bottom: layout.captionBottom + spec.bottomDelta + (pop && layout.isVertical ? 75 : 0),
+        bottom: layout.captionBottom + spec.bottomDelta + ((pop || serifPop) && layout.isVertical ? 75 : 0),
         display: 'flex',
         justifyContent: 'center',
         pointerEvents: 'none',
@@ -630,6 +650,23 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
 
           switch (styleMode) {
             case 'cinema-serif':
+              if (serifPop)
+                return (
+                  <span
+                    key={key}
+                    style={{
+                      ...base,
+                      fontWeight: 800,
+                      color: level > 0.5 ? serifPop : '#FEF3C7',
+                      WebkitTextStroke: `${Math.round(fontSize * 0.15)}px #141A28`,
+                      strokeLinejoin: 'round',
+                      paintOrder: 'stroke fill',
+                      textShadow: '0 5px 14px rgba(10,14,24,0.60)',
+                    }}
+                  >
+                    {w.word}
+                  </span>
+                );
               return (
                 <span
                   key={key}
@@ -732,7 +769,7 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
                 flexWrap: 'nowrap',
                 justifyContent: 'center',
                 // bold-kinetic pops the active word (scale), so keep a font-relative gap that it can't eat
-                gap: styleMode === 'bold-kinetic' ? `${Math.round(fontSize * (pop ? 0.34 : 0.4))}px` : spec.gap.split(' ').pop(),
+                gap: styleMode === 'bold-kinetic' ? `${Math.round(fontSize * (pop ? 0.34 : 0.4))}px` : serifPop ? `${Math.round(fontSize * 0.30)}px` : spec.gap.split(' ').pop(),
               }}
             >
               {rendered}

@@ -1,0 +1,70 @@
+{
+  "id": "why-years-feel-faster-3d",
+  "channelName": "STORYTOLD",
+  "title": "Why Every Year Feels Faster As You Get Older",
+  "fps": 30,
+  "voiceProvider": "gemini",
+  "voice": "Charon",
+  "voiceStylePrompt": "Narrate like a warm, captivating, crystal-clear science documentary storyteller. Crisp resonant projection, brisk engaging pace with nostalgic warmth and clear emphasis on key ideas. Never whispered, never slow or monotonous.",
+  "voiceTempo": 1.05,
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": false,
+  "viralMotion": false,
+  "musicStyle": "dawn-rescue",
+  "musicDucking": { "enabled": true, "normalVolume": 0.17, "duckedVolume": 0.07 },
+  "themePreset": "valor-memorial",
+  "accentColor": "#F59E0B",
+  "captionStyle": "cinema-serif",
+  "captionPop": "#F59E0B",
+  "hudStyle": "minimal-cinema",
+  "scenes": [
+    {
+      "id": "scene-01-hook",
+      "type": "animated-scene",
+      "animationId": "time3d-hook-frames",
+      "narration": "Remember when a single summer felt like forever as a kid, yet an entire year now vanishes in a blink? Physics might explain why.",
+      "sfx": [
+        { "type": "crisp-click", "atSceneSec": 0.15, "volume": 0.36 },
+        { "type": "glass-tap", "atSceneSec": 2.4, "volume": 0.32 }
+      ]
+    },
+    {
+      "id": "scene-02-mind-time",
+      "type": "animated-scene",
+      "animationId": "time3d-clock-vs-mind",
+      "narration": "In twenty nineteen, Duke University professor Adrian Bejan proposed that our brains do not measure clock time. They measure mind time: the number of new mental images we process.",
+      "sfx": [
+        { "type": "gear-ratchet", "atSceneSec": 0.4, "volume": 0.32 },
+        { "type": "crisp-click", "atSceneSec": 3.0, "volume": 0.34 }
+      ]
+    },
+    {
+      "id": "scene-03-youth-speed",
+      "type": "animated-scene",
+      "animationId": "time3d-young-vs-old-paths",
+      "narration": "When you are young, your brain's neural pathways are short and fresh, and your eyes dart rapidly, capturing far more new images every single second.",
+      "sfx": [
+        { "type": "glass-tap", "atSceneSec": 0.5, "volume": 0.32 },
+        { "type": "crisp-click", "atSceneSec": 2.8, "volume": 0.30 }
+      ]
+    },
+    {
+      "id": "scene-04-aging-frames",
+      "type": "animated-scene",
+      "animationId": "time3d-24h-compression",
+      "narration": "As you age, those neural networks grow larger and more complex, signals travel slower, and fewer new frames fit into the exact same twenty four hours, making time seem to race.",
+      "sfx": [
+        { "type": "gear-ratchet", "atSceneSec": 0.5, "volume": 0.30 },
+        { "type": "stone-thud", "atSceneSec": 4.2, "volume": 0.28 }
+      ]
+    },
+    {
+      "id": "scene-05-novelty-ending",
+      "type": "animated-scene",
+      "animationId": "time3d-novelty-bloom",
+      "narration": "The good news? Bejan says to break your routine, because new experiences give your brain more frames to record. At what age did the years start flying by for you?",
+      "sfx": [{ "type": "glass-tap", "atSceneSec": 0.6, "volume": 0.32 }]
+    }
+  ]
+}
