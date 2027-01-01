@@ -148,7 +148,7 @@ export const PositionMap: React.FC<{ state: MapState; children?: React.ReactNode
   }));
   const ringAt = (i: number): Vec3 => {
     // Bearings that stay clear of the marks, the sight lines and the captions
-    const a = [1.05, -1.08, 1.17, 0.36][i], r = RINGS[i] * FT + (i === 1 ? -0.42 : 0.34);
+    const a = [1.05, -1.08, 1.17, 0.36][i], r = RINGS[i] * FT + (i === 1 || i === 2 ? -0.44 : 0.34);
     return [r * Math.sin(a), 0.06, -r * Math.cos(a)];
   };
   return (

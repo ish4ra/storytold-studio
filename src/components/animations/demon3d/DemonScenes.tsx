@@ -177,9 +177,9 @@ export const Demon3DChalkMap: React.FC<SceneProps> = ({ sceneFrames }) => {
   const sweep = t > doctors ? 0.6 + 15 * easeInOutSine(range(t, doctors, dose + 0.9)) : 0;
   const cam = path(t, [
     [0, { target: [0, 0, -1.6], r: 21.5, az: -0.26, el: 1.02, fov: 40 }],
-    [doctors, { target: [0, 0, -2.1], r: 23.4, az: 0, el: 1.40, fov: 40 }],
-    [died - 0.25, { target: [0, 0, -2.1], r: 23.0, az: 0, el: 1.45, fov: 40 }],
-    [dur, { target: [0, 0, -1.9], r: 22.0, az: 0, el: 1.46, fov: 40 }],
+    [doctors, { target: [0.15, 0, -2.1], r: 25.0, az: 0, el: 1.40, fov: 40 }],
+    [died - 0.25, { target: [0.15, 0, -2.1], r: 24.0, az: 0, el: 1.45, fov: 40 }],
+    [dur, { target: [0.15, 0, -2.05], r: 23.4, az: 0, el: 1.46, fov: 40 }],
   ]);
   return (
     <DemonStage camera={shot(cam)} day={lerp(1, 0.72, alarm)} keyAt={[-6, 11, -3]} span={11} ion={0} floor={0.1} bloom={0.22}>
