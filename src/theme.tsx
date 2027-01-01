@@ -8,6 +8,7 @@ export interface StoryTheme {
   /** editorial-highlight: tint the active word pill with the accent colour */
   captionPillAccent?: boolean;
   captionPop?: string;
+  captionSteadyPop?: boolean;
   id: ThemePresetId;
   name: string;
   bg: string;
@@ -205,10 +206,11 @@ export const StoryThemeProvider: React.FC<{
   captionStyleOverride?: CaptionStyle;
   captionPillAccent?: boolean;
   captionPop?: string;
+  captionSteadyPop?: boolean;
   /** v4 visual identity; omitted captionStyle falls back to the HUD's paired caption */
   hudStyle?: HudStyle;
   children: React.ReactNode;
-}> = ({ preset = 'modern-radar', accentOverride, captionStyleOverride, captionPillAccent, captionPop, hudStyle, children }) => {
+}> = ({ preset = 'modern-radar', accentOverride, captionStyleOverride, captionPillAccent, captionPop, captionSteadyPop, hudStyle, children }) => {
   const base = THEME_PRESETS[preset] || THEME_PRESETS['modern-radar'];
   const hud = getHudProfile(hudStyle);
   const merged: StoryTheme = {
@@ -217,6 +219,7 @@ export const StoryThemeProvider: React.FC<{
     accentOverridden: Boolean(accentOverride),
     captionPillAccent: Boolean(captionPillAccent),
     captionPop,
+    captionSteadyPop,
     captionStyle: captionStyleOverride || hud.pairedCaption || base.captionStyle,
   };
   return (

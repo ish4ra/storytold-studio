@@ -1,0 +1,79 @@
+{
+  "id": "demon-core-1946-3d",
+  "channelName": "STORYTOLD",
+  "title": "How One Slipped Screwdriver Triggered a Blinding Blue Nuclear Flash (1946)",
+  "fps": 30,
+  "voiceProvider": "gemini",
+  "voice": "Fenrir",
+  "voiceStylePrompt": "Narrate like a gripping, razor-sharp documentary thriller host. Clear, punchy, brisk projection with tense precision and crisp emphasis on the slip and the blue flash. Never whispered, never slow.",
+  "voiceTempo": 1.19,
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": false,
+  "viralMotion": false,
+  "musicStyle": "cold-war-tension",
+  "musicDucking": { "enabled": true, "normalVolume": 0.16, "duckedVolume": 0.07 },
+  "themePreset": "modern-radar",
+  "accentColor": "#38BDF8",
+  "captionStyle": "bold-kinetic",
+  "captionPop": "#38BDF8",
+  "captionSteadyPop": true,
+  "hudStyle": "editorial-vox",
+  "scenes": [
+    {
+      "id": "scene-01-hook",
+      "type": "animated-scene",
+      "animationId": "demon3d-hook-screwdriver",
+      "locationTag": "LOS ALAMOS • MAY 21, 1946",
+      "narration": "In nineteen forty six, one slipped screwdriver triggered a blinding blue nuclear flash inside a New Mexico lab.",
+      "sfx": [
+        { "type": "metal-clank", "atSceneSec": 0.15, "volume": 0.42 },
+        { "type": "crisp-click", "atSceneSec": 2.2, "volume": 0.36 }
+      ]
+    },
+    {
+      "id": "scene-02-setup",
+      "type": "animated-scene",
+      "animationId": "demon3d-critical-gap",
+      "locationTag": "14 LB PLUTONIUM CORE",
+      "narration": "Physicist Louis Slotin was testing a fourteen pound plutonium sphere called the Demon Core, using just an ordinary screwdriver to keep two silver shells from closing over it.",
+      "sfx": [
+        { "type": "glass-tap", "atSceneSec": 0.5, "volume": 0.32 }
+      ]
+    },
+    {
+      "id": "scene-03-slip",
+      "type": "animated-scene",
+      "animationId": "demon3d-the-slip",
+      "locationTag": "CRITICALITY THRESHOLD",
+      "narration": "If those shells touched, the core would go instantly critical. Then, for a fraction of a second, the screwdriver slipped.",
+      "sfx": [
+        { "type": "riser", "atSceneSec": 0.2, "volume": 0.30 },
+        { "type": "cable-snap", "atWord": "slipped", "volume": 0.46 }
+      ]
+    },
+    {
+      "id": "scene-04-flash",
+      "type": "animated-scene",
+      "animationId": "demon3d-blue-flash",
+      "locationTag": "BLUE IONIZATION FLASH",
+      "narration": "The shells snapped shut, flooding the room in blinding blue light and scorching heat. Within half a second, Slotin flipped the top shell off with his bare hand.",
+      "sfx": [
+        { "type": "impact-boom", "atSceneSec": 0.15, "volume": 0.52 },
+        { "type": "metal-clank", "atWord": "flipped", "volume": 0.48 }
+      ]
+    },
+    {
+      "id": "scene-05-chalk-map",
+      "type": "animated-scene",
+      "animationId": "demon3d-chalk-map",
+      "locationTag": "POSITION SKETCH",
+      "narration": "Minutes later, he sketched where everyone had stood so doctors could calculate every dose. All seven colleagues lived. Slotin died nine days later.",
+      "pauseAfterSec": 0.3,
+      "sfx": [
+        { "type": "crisp-click", "atSceneSec": 0.5, "volume": 0.34 },
+        { "type": "stone-thud", "atWord": "Slotin", "volume": 0.36 }
+      ]
+    }
+  ]
+}

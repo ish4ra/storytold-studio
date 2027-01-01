@@ -1145,7 +1145,7 @@ def build_episode(
 
                 # Tight 0.12s cuts & 0.16s seamless loop tail for Shorts vs cinematic breathing
                 if is_shorts:
-                    pause_sec = 0.12 if idx < len(episode["scenes"]) - 1 else (0.16 if seamless_loop else 0.75)
+                    pause_sec = 0.12 if idx < len(episode["scenes"]) - 1 else (0.16 if seamless_loop else float(scene.get("pauseAfterSec", 0.75)))
                 elif is_doc:
                     pause_sec = float(scene.get("pauseAfterSec", 0.65 if idx < len(episode["scenes"]) - 1 else 4.0))
                 else:

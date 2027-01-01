@@ -97,6 +97,7 @@ import {
 import * as Dogs from '../animations/dogs3d';
 import * as SleepEat from '../animations/sleepeat3d';
 import * as Time from '../animations/time3d';
+import * as Demon from '../animations/demon3d';
 import * as NyosDoc from '../animations/nyos3d/doc';
 import {
   Nyos3DBloodRedLake,
@@ -218,6 +219,12 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'time3d-young-vs-old-paths': Time.Time3DYoungVsOldPaths,
   'time3d-24h-compression': Time.Time3D24hCompression,
   'time3d-novelty-bloom': Time.Time3DNoveltyBloom,
+  // Demon Core 1946: pure @remotion/three floodlit metal lab scenes
+  'demon3d-hook-screwdriver': Demon.Demon3DHookScrewdriver,
+  'demon3d-critical-gap': Demon.Demon3DCriticalGap,
+  'demon3d-the-slip': Demon.Demon3DTheSlip,
+  'demon3d-blue-flash': Demon.Demon3DBlueFlash,
+  'demon3d-chalk-map': Demon.Demon3DChalkMap,
   // Lake Nyos long-form documentary
   'nyos3d-doc-subum-dawn': NyosDoc.DocSubumDawn,
   'nyos3d-doc-hut-night': NyosDoc.DocHutNight,
@@ -285,6 +292,7 @@ export const AnimatedStoryScene: React.FC<{
       <SceneHeadline
         kicker={scene.locationTag ?? scene.eyebrow ?? scene.badge}
         stageLabel={scene.locationTag}
+        brightStage={scene.animationId.startsWith('demon3d-')}
         survey={scene.animationId.startsWith('nyos3d-') ? '6.44° N  10.30° E  •  ELEV 1,091 M' : undefined}
         title={scene.headline}
         subtitle={scene.captionNote}

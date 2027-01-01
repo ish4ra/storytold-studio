@@ -20,6 +20,7 @@ import { DogsDisappearThumb } from './components/animations/dogs3d';
 import type { DogsDisappearThumbProps } from './components/animations/dogs3d';
 import { BrainEatsItselfThumb } from './components/animations/sleepeat3d';
 import { TimeFasterThumb, TimeFasterThumbProps } from './components/animations/time3d';
+import { DemonCoreThumb, DemonCoreThumbProps } from './components/animations/demon3d';
 import type { BrainEatsItselfThumbProps } from './components/animations/sleepeat3d';
 import { LakeNyosThumb, LakeNyosThumbProps } from './components/animations/nyos3d/NyosThumb';
 import { LakeNyosDocThumb } from './components/animations/nyos3d/NyosDocThumb';
@@ -343,6 +344,20 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ variant: 'tiktok' } satisfies TimeFasterThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-DemonCore-YT"
+        component={DemonCoreThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'yt' } satisfies DemonCoreThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-DemonCore-TikTok"
+        component={DemonCoreThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'tiktok' } satisfies DemonCoreThumbProps}
       />
       <Still id="StoryTold-Thumb-LakeNyos-Doc-16x9" component={LakeNyosDocThumb} width={1920} height={1080} />
       <Still id="StoryTold-Thumb-LakeNyos-Doc-Cover" component={LakeNyosDocCover} width={1920} height={1080} />

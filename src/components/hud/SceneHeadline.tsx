@@ -10,6 +10,8 @@ export interface SceneHeadlineProps {
   kicker?: string;
   /** Clean architectural stage label: replaces the editorial paper card with a hairline label */
   stageLabel?: string;
+  /** Bright 3D stage: crisp dark edges on the stage label instead of a soft dark falloff */
+  brightStage?: boolean;
   /** Topographic survey line (coordinates, elevation): draws the stage label as a small map stamp */
   survey?: string;
   title?: string;
@@ -33,6 +35,7 @@ const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 export const SceneHeadline: React.FC<SceneHeadlineProps> = ({
   kicker,
   stageLabel,
+  brightStage = false,
   survey,
   title,
   subtitle,
@@ -154,7 +157,7 @@ export const SceneHeadline: React.FC<SceneHeadlineProps> = ({
 
     case 'editorial-card': {
       if (stageLabel && survey) return <SurveyStamp text={stageLabel} survey={survey} />;
-      if (stageLabel) return <StageLabel text={stageLabel} />;
+      if (stageLabel) return <StageLabel text={stageLabel} bright={brightStage} />;
       if (!kicker && !title && !highlight) return quietCredit;
       const opacity = Math.min(enter, fadeAfter(4.2));
       return (
@@ -406,7 +409,7 @@ export const SceneHeadline: React.FC<SceneHeadlineProps> = ({
 };
 
 /** "STAGE 01 • SHEET PILES": amber hairline + tracked caps. No pill, no card, no highlighter. */
-const StageLabel: React.FC<{ text: string }> = ({ text }) => {
+const StageLabel: React.FC<{ text: string; bright?: boolean }> = ({ text, bright = false }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const layout = getSafeLayout(width, height);
@@ -416,7 +419,8 @@ const StageLabel: React.FC<{ text: string }> = ({ text }) => {
   const headline = parts.length > 1 ? parts.slice(1).join(' • ') : parts[0];
   const wipe = interpolate(frame, [4, 20], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   const enter = interpolate(frame, [8, 22], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const shadow = '0 2px 14px rgba(4,9,16,0.9)';
+  const shadow = bright ? '0 2px 10px rgba(11,17,32,0.55)' : '0 2px 14px rgba(4,9,16,0.9)';
+  const edge: React.CSSProperties = bright ? { WebkitTextStroke: '7px #0B1120', paintOrder: 'stroke fill', strokeLinejoin: 'round' } : {};
 
   return (
     <div
@@ -430,7 +434,7 @@ const StageLabel: React.FC<{ text: string }> = ({ text }) => {
       }}
     >
       {/* Soft, edgeless falloff so the label stays legible when geometry passes behind it */}
-      <div
+      {bright ? null : <div
         style={{
           position: 'absolute',
           inset: layout.isVertical ? '-130px -220px -110px -200px' : '-80px -180px -70px -180px',
@@ -438,7 +442,7 @@ const StageLabel: React.FC<{ text: string }> = ({ text }) => {
             'radial-gradient(ellipse at 42% 50%, rgba(5,11,19,0.80) 0%, rgba(5,11,19,0.56) 38%, rgba(5,11,19,0) 72%)',
           opacity: enter,
         }}
-      />
+      />}
       <div
         style={{
           position: 'relative',
@@ -460,6 +464,7 @@ const StageLabel: React.FC<{ text: string }> = ({ text }) => {
               textTransform: 'uppercase',
               color: theme.accentPrimary,
               textShadow: shadow,
+              ...edge,
             }}
           >
             {overline}
@@ -474,6 +479,7 @@ const StageLabel: React.FC<{ text: string }> = ({ text }) => {
             textTransform: 'uppercase',
             color: '#FFFFFF',
             textShadow: shadow,
+            ...edge,
           }}
         >
           {headline}

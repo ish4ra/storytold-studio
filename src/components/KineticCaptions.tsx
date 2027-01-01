@@ -692,7 +692,7 @@ const V4Captions: React.FC<{ words: WordTimestamp[]; styleMode: V4CaptionStyle }
                     strokeLinejoin: pop ? 'round' : undefined,
                     paintOrder: 'stroke fill',
                     textShadow: `0 4px 12px rgba(0,0,0,0.75)${level > 0.3 ? `, 0 0 ${Math.round(18 * level)}px ${accent}66` : ''}`,
-                    transform: `scale(${(1 + 0.08 * level).toFixed(4)})`,
+                    transform: `scale(${(1 + (theme.captionSteadyPop ? Math.min(0.08, 16 / (w.word.length * fontSize * 0.6)) : 0.08) * level).toFixed(4)})`,
                     transformOrigin: 'center bottom',
                   }}
                 >

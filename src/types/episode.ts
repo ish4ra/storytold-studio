@@ -241,7 +241,7 @@ export interface BaseScene {
   ambience?: AmbienceBed;
   /** Consecutive scenes sharing a take name are narrated in ONE TTS request, then cut at the silences */
   voiceTake?: string;
-  /** documentary pacing: silence after the narration (default 0.65s) */
+  /** documentary pacing: silence after the narration (default 0.65s). Shorts: only on the last scene (default 0.75s) */
   pauseAfterSec?: number;
   /** Optional explicit minimum duration in seconds */
   durationSec?: number;
@@ -483,6 +483,8 @@ export interface EpisodeConfig {
   captionPillAccent?: boolean;
   /** `bold-kinetic` and `cinema-serif`: larger words with a heavy dark outline, for bright scenes. The value is the active word colour */
   captionPop?: string;
+  /** `bold-kinetic`: long words grow less when spoken, so they never touch their neighbours. Off by default */
+  captionSteadyPop?: boolean;
   /** v4 visual identity for HUD chrome & scene typography (default 'minimal-cinema') */
   hudStyle?: HudStyle;
   /** Pacing preset: 'shorts' (zero dead air, 50-75s high-retention), 'cinematic' or 'documentary' (16:9 long-form) */

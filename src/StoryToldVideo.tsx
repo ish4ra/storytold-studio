@@ -55,11 +55,11 @@ const SceneWrapper: React.FC<{
 
   // Snappier 5-frame crossfade for viral Shorts vs 12-frame cinematic dissolve for long-form
   const transFrames = isShortsPacing ? 5 : docCut ? 16 : 12;
-  // voice3d scenes match cameras across their cuts, vault3d, sleepeat3d and time3d scenes hard cut on the beat: no dip to black
-  const matchCut = scene.type === 'animated-scene' && /^(voice3d|vault3d|sleepeat3d|time3d)-/.test(scene.animationId);
+  // voice3d scenes match cameras across their cuts, vault3d, sleepeat3d, time3d and demon3d scenes hard cut on the beat: no dip to black
+  const matchCut = scene.type === 'animated-scene' && /^(voice3d|vault3d|sleepeat3d|time3d|demon3d)-/.test(scene.animationId);
 
   // The bright studios hold their last frame instead of greying out under the closing question
-  const holdEnd = scene.type === 'animated-scene' && /^(sleepeat3d|time3d)-/.test(scene.animationId);
+  const holdEnd = scene.type === 'animated-scene' && /^(sleepeat3d|time3d|demon3d)-/.test(scene.animationId);
 
   const fadeIn = isFirst || matchCut || docCut?.in
     ? 1
@@ -225,7 +225,7 @@ const StoryToldVideoInner: React.FC<{
   // Pure WebGL episodes (brain3d-* / sleep3d-* / voice3d-*) carry exact art-directed light colors:
   // keep the HUD's contrast grade but never desaturate them.
   const isWebGlEpisode = episode.scenes.every(
-    (s) => s.type === 'animated-scene' && /^(brain3d|sleep3d|voice3d|dogs3d|sleepeat3d|time3d)-/.test(s.animationId)
+    (s) => s.type === 'animated-scene' && /^(brain3d|sleep3d|voice3d|dogs3d|sleepeat3d|time3d|demon3d)-/.test(s.animationId)
   );
   const sceneFilter =
     isWebGlEpisode && hud.sceneFilter
@@ -261,8 +261,11 @@ const StoryToldVideoInner: React.FC<{
   // time3d stays in its sunlit studio: warm slate, never black
   const isTime = episode.scenes.every((s) => s.type === 'animated-scene' && s.animationId.startsWith('time3d-'));
 
+  // demon3d stays in its floodlit lab: clinical slate, never black
+  const isDemon = episode.scenes.every((s) => s.type === 'animated-scene' && s.animationId.startsWith('demon3d-'));
+
   return (
-    <AbsoluteFill style={{ backgroundColor: isTime ? '#3B4559' : isSleepEat ? '#334155' : isDogs ? '#070B14' : isTruce ? '#060B14' : isNyos || isDoc ? DOC_BG : theme.bg }}>
+    <AbsoluteFill style={{ backgroundColor: isDemon ? '#18202C' : isTime ? '#3B4559' : isSleepEat ? '#334155' : isDogs ? '#070B14' : isTruce ? '#060B14' : isNyos || isDoc ? DOC_BG : theme.bg }}>
       {/* Narration Track */}
       {episode.voiceoverSrc ? (
         <Audio src={staticFile(episode.voiceoverSrc)} volume={1.0} />
@@ -340,8 +343,8 @@ const StoryToldVideoInner: React.FC<{
           const endFrame = Math.round(
             (scene.endSec ?? (scene.startSec ?? 0) + (scene.durationSec ?? 5)) * fps
           );
-          // The composition can round one frame longer than its last scene; sleepeat3d and time3d never fade, so they must fill it
-          const sceneDurFrames = Math.max(1, ((isSleepEat || isTime) && idx === episode.scenes.length - 1 ? Math.max(endFrame, durationInFrames) : endFrame) - startFrame);
+          // The composition can round one frame longer than its last scene; sleepeat3d, time3d and demon3d never fade, so they must fill it
+          const sceneDurFrames = Math.max(1, ((isSleepEat || isTime || isDemon) && idx === episode.scenes.length - 1 ? Math.max(endFrame, durationInFrames) : endFrame) - startFrame);
 
           return (
             <Sequence
@@ -405,6 +408,7 @@ export const StoryToldVideo: React.FC<{
       captionStyleOverride={episode.captionStyle}
       captionPillAccent={episode.captionPillAccent}
       captionPop={episode.captionPop}
+      captionSteadyPop={episode.captionSteadyPop}
       hudStyle={resolveHudStyle(episode)}
     >
       <DocumentaryProvider active={episode.pacing === 'documentary'}>

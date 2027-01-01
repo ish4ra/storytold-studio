@@ -1,849 +1,749 @@
 {
-  "id": "why-years-feel-faster-3d",
+  "id": "demon-core-1946-3d",
   "channelName": "STORYTOLD",
-  "title": "Why Every Year Feels Faster As You Get Older",
+  "title": "How One Slipped Screwdriver Triggered a Blinding Blue Nuclear Flash (1946)",
   "fps": 30,
   "voiceProvider": "gemini",
-  "voice": "Charon",
-  "voiceStylePrompt": "Narrate like a warm, captivating, crystal-clear science documentary storyteller. Crisp resonant projection, brisk engaging pace with nostalgic warmth and clear emphasis on key ideas. Never whispered, never slow or monotonous.",
-  "voiceTempo": 1.05,
+  "voice": "Fenrir",
+  "voiceStylePrompt": "Narrate like a gripping, razor-sharp documentary thriller host. Clear, punchy, brisk projection with tense precision and crisp emphasis on the slip and the blue flash. Never whispered, never slow.",
+  "voiceTempo": 1.19,
   "pacing": "shorts",
   "seamlessLoop": false,
   "autoSfx": false,
   "viralMotion": false,
-  "musicStyle": "dawn-rescue",
+  "musicStyle": "cold-war-tension",
   "musicDucking": {
     "enabled": true,
-    "normalVolume": 0.17,
+    "normalVolume": 0.16,
     "duckedVolume": 0.07
   },
-  "themePreset": "valor-memorial",
-  "accentColor": "#F59E0B",
-  "captionStyle": "cinema-serif",
-  "captionPop": "#F59E0B",
-  "hudStyle": "minimal-cinema",
+  "themePreset": "modern-radar",
+  "accentColor": "#38BDF8",
+  "captionStyle": "bold-kinetic",
+  "captionPop": "#38BDF8",
+  "captionSteadyPop": true,
+  "hudStyle": "editorial-vox",
   "scenes": [
     {
       "id": "scene-01-hook",
       "type": "animated-scene",
-      "animationId": "time3d-hook-frames",
-      "narration": "Remember when a single summer felt like forever as a kid, yet an entire year now vanishes in a blink? Physics might explain why.",
+      "animationId": "demon3d-hook-screwdriver",
+      "locationTag": "LOS ALAMOS • MAY 21, 1946",
+      "narration": "In nineteen forty six, one slipped screwdriver triggered a blinding blue nuclear flash inside a New Mexico lab.",
       "sfx": [
         {
-          "type": "crisp-click",
+          "type": "metal-clank",
           "atSceneSec": 0.15,
-          "volume": 0.36
+          "volume": 0.42
         },
         {
-          "type": "glass-tap",
-          "atSceneSec": 2.4,
-          "volume": 0.32
+          "type": "crisp-click",
+          "atSceneSec": 2.2,
+          "volume": 0.36
         }
       ],
       "startSec": 0.0,
-      "endSec": 8.554,
-      "durationSec": 8.554
+      "endSec": 7.761,
+      "durationSec": 7.761
     },
     {
-      "id": "scene-02-mind-time",
+      "id": "scene-02-setup",
       "type": "animated-scene",
-      "animationId": "time3d-clock-vs-mind",
-      "narration": "In twenty nineteen, Duke University professor Adrian Bejan proposed that our brains do not measure clock time. They measure mind time: the number of new mental images we process.",
-      "sfx": [
-        {
-          "type": "gear-ratchet",
-          "atSceneSec": 0.4,
-          "volume": 0.32
-        },
-        {
-          "type": "crisp-click",
-          "atSceneSec": 3.0,
-          "volume": 0.34
-        }
-      ],
-      "startSec": 8.554,
-      "endSec": 20.414,
-      "durationSec": 11.86
-    },
-    {
-      "id": "scene-03-youth-speed",
-      "type": "animated-scene",
-      "animationId": "time3d-young-vs-old-paths",
-      "narration": "When you are young, your brain's neural pathways are short and fresh, and your eyes dart rapidly, capturing far more new images every single second.",
+      "animationId": "demon3d-critical-gap",
+      "locationTag": "14 LB PLUTONIUM CORE",
+      "narration": "Physicist Louis Slotin was testing a fourteen pound plutonium sphere called the Demon Core, using just an ordinary screwdriver to keep two silver shells from closing over it.",
       "sfx": [
         {
           "type": "glass-tap",
           "atSceneSec": 0.5,
           "volume": 0.32
-        },
-        {
-          "type": "crisp-click",
-          "atSceneSec": 2.8,
-          "volume": 0.3
         }
       ],
-      "startSec": 20.414,
-      "endSec": 30.007,
-      "durationSec": 9.594
+      "startSec": 7.761,
+      "endSec": 18.749,
+      "durationSec": 10.988
     },
     {
-      "id": "scene-04-aging-frames",
+      "id": "scene-03-slip",
       "type": "animated-scene",
-      "animationId": "time3d-24h-compression",
-      "narration": "As you age, those neural networks grow larger and more complex, signals travel slower, and fewer new frames fit into the exact same twenty four hours, making time seem to race.",
+      "animationId": "demon3d-the-slip",
+      "locationTag": "CRITICALITY THRESHOLD",
+      "narration": "If those shells touched, the core would go instantly critical. Then, for a fraction of a second, the screwdriver slipped.",
       "sfx": [
         {
-          "type": "gear-ratchet",
-          "atSceneSec": 0.5,
+          "type": "riser",
+          "atSceneSec": 0.2,
           "volume": 0.3
+        },
+        {
+          "type": "cable-snap",
+          "atWord": "slipped",
+          "volume": 0.46,
+          "atSceneSec": 6.102
+        }
+      ],
+      "startSec": 18.749,
+      "endSec": 25.492,
+      "durationSec": 6.743
+    },
+    {
+      "id": "scene-04-flash",
+      "type": "animated-scene",
+      "animationId": "demon3d-blue-flash",
+      "locationTag": "BLUE IONIZATION FLASH",
+      "narration": "The shells snapped shut, flooding the room in blinding blue light and scorching heat. Within half a second, Slotin flipped the top shell off with his bare hand.",
+      "sfx": [
+        {
+          "type": "impact-boom",
+          "atSceneSec": 0.15,
+          "volume": 0.52
+        },
+        {
+          "type": "metal-clank",
+          "atWord": "flipped",
+          "volume": 0.48,
+          "atSceneSec": 6.439
+        }
+      ],
+      "startSec": 25.492,
+      "endSec": 33.96,
+      "durationSec": 8.469
+    },
+    {
+      "id": "scene-05-chalk-map",
+      "type": "animated-scene",
+      "animationId": "demon3d-chalk-map",
+      "locationTag": "POSITION SKETCH",
+      "narration": "Minutes later, he sketched where everyone had stood so doctors could calculate every dose. All seven colleagues lived. Slotin died nine days later.",
+      "pauseAfterSec": 0.3,
+      "sfx": [
+        {
+          "type": "crisp-click",
+          "atSceneSec": 0.5,
+          "volume": 0.34
         },
         {
           "type": "stone-thud",
-          "atSceneSec": 4.2,
-          "volume": 0.28
+          "atWord": "Slotin",
+          "volume": 0.36,
+          "atSceneSec": 6.85
         }
       ],
-      "startSec": 30.007,
-      "endSec": 41.814,
-      "durationSec": 11.806
-    },
-    {
-      "id": "scene-05-novelty-ending",
-      "type": "animated-scene",
-      "animationId": "time3d-novelty-bloom",
-      "narration": "The good news? Bejan says to break your routine, because new experiences give your brain more frames to record. At what age did the years start flying by for you?",
-      "sfx": [
-        {
-          "type": "glass-tap",
-          "atSceneSec": 0.6,
-          "volume": 0.32
-        }
-      ],
-      "startSec": 41.814,
-      "endSec": 53.224,
-      "durationSec": 11.41
+      "startSec": 33.96,
+      "endSec": 42.526,
+      "durationSec": 8.566
     }
   ],
-  "totalDurationSec": 53.224,
+  "totalDurationSec": 42.526,
   "words": [
     {
-      "word": "Remember",
+      "word": "In",
       "startSec": 0.06,
-      "endSec": 0.464
+      "endSec": 0.381
     },
     {
-      "word": "when",
-      "startSec": 0.464,
-      "endSec": 0.724
+      "word": "nineteen",
+      "startSec": 0.381,
+      "endSec": 0.805
     },
     {
-      "word": "a",
-      "startSec": 0.724,
-      "endSec": 0.984
+      "word": "forty",
+      "startSec": 0.805,
+      "endSec": 1.069
     },
     {
-      "word": "single",
-      "startSec": 0.984,
-      "endSec": 1.264
+      "word": "six,",
+      "startSec": 1.069,
+      "endSec": 1.281
     },
     {
-      "word": "summer",
-      "startSec": 1.264,
-      "endSec": 1.664
+      "word": "one",
+      "startSec": 1.941,
+      "endSec": 2.261
     },
     {
-      "word": "felt",
-      "startSec": 1.664,
-      "endSec": 1.944
+      "word": "slipped",
+      "startSec": 2.261,
+      "endSec": 2.541
     },
     {
-      "word": "like",
-      "startSec": 1.944,
-      "endSec": 2.204
+      "word": "screwdriver",
+      "startSec": 2.541,
+      "endSec": 3.101
     },
     {
-      "word": "forever",
-      "startSec": 2.204,
-      "endSec": 2.604
-    },
-    {
-      "word": "as",
-      "startSec": 2.604,
-      "endSec": 2.844
+      "word": "triggered",
+      "startSec": 3.641,
+      "endSec": 3.721
     },
     {
       "word": "a",
-      "startSec": 2.844,
-      "endSec": 2.964
+      "startSec": 3.681,
+      "endSec": 4.021
     },
     {
-      "word": "kid,",
-      "startSec": 2.964,
-      "endSec": 3.244
+      "word": "blinding",
+      "startSec": 4.021,
+      "endSec": 4.261
     },
     {
-      "word": "yet",
-      "startSec": 3.604,
-      "endSec": 3.844
+      "word": "blue",
+      "startSec": 4.261,
+      "endSec": 4.901
+    },
+    {
+      "word": "nuclear",
+      "startSec": 4.901,
+      "endSec": 5.321
+    },
+    {
+      "word": "flash",
+      "startSec": 5.321,
+      "endSec": 5.921
+    },
+    {
+      "word": "inside",
+      "startSec": 5.921,
+      "endSec": 6.461
+    },
+    {
+      "word": "a",
+      "startSec": 6.461,
+      "endSec": 6.681
+    },
+    {
+      "word": "New",
+      "startSec": 6.681,
+      "endSec": 6.881
+    },
+    {
+      "word": "Mexico",
+      "startSec": 6.881,
+      "endSec": 7.181
+    },
+    {
+      "word": "lab.",
+      "startSec": 7.181,
+      "endSec": 7.561
+    },
+    {
+      "word": "Physicist",
+      "startSec": 7.761,
+      "endSec": 8.455
+    },
+    {
+      "word": "Louis",
+      "startSec": 8.455,
+      "endSec": 8.735
+    },
+    {
+      "word": "Slotin",
+      "startSec": 8.735,
+      "endSec": 9.155
+    },
+    {
+      "word": "was",
+      "startSec": 9.155,
+      "endSec": 9.455
+    },
+    {
+      "word": "testing",
+      "startSec": 9.455,
+      "endSec": 9.815
+    },
+    {
+      "word": "a",
+      "startSec": 9.815,
+      "endSec": 10.255
+    },
+    {
+      "word": "fourteen",
+      "startSec": 10.255,
+      "endSec": 10.686
+    },
+    {
+      "word": "pound",
+      "startSec": 10.686,
+      "endSec": 10.955
+    },
+    {
+      "word": "plutonium",
+      "startSec": 10.955,
+      "endSec": 11.415
+    },
+    {
+      "word": "sphere",
+      "startSec": 11.415,
+      "endSec": 11.975
+    },
+    {
+      "word": "called",
+      "startSec": 11.975,
+      "endSec": 12.315
+    },
+    {
+      "word": "the",
+      "startSec": 12.315,
+      "endSec": 12.595
+    },
+    {
+      "word": "Demon",
+      "startSec": 12.595,
+      "endSec": 12.835
+    },
+    {
+      "word": "Core,",
+      "startSec": 12.835,
+      "endSec": 13.435
+    },
+    {
+      "word": "using",
+      "startSec": 13.875,
+      "endSec": 13.955
+    },
+    {
+      "word": "just",
+      "startSec": 13.915,
+      "endSec": 14.375
     },
     {
       "word": "an",
-      "startSec": 3.844,
-      "endSec": 4.044
+      "startSec": 14.375,
+      "endSec": 14.595
     },
     {
-      "word": "entire",
-      "startSec": 4.044,
-      "endSec": 4.444
+      "word": "ordinary",
+      "startSec": 14.595,
+      "endSec": 15.095
     },
     {
-      "word": "year",
-      "startSec": 4.444,
-      "endSec": 4.824
+      "word": "screwdriver",
+      "startSec": 15.095,
+      "endSec": 15.655
     },
     {
-      "word": "now",
-      "startSec": 4.824,
-      "endSec": 5.224
+      "word": "to",
+      "startSec": 15.655,
+      "endSec": 15.935
     },
     {
-      "word": "vanishes",
-      "startSec": 5.224,
-      "endSec": 5.644
+      "word": "keep",
+      "startSec": 15.935,
+      "endSec": 16.175
     },
     {
-      "word": "in",
-      "startSec": 5.644,
-      "endSec": 5.944
+      "word": "two",
+      "startSec": 16.175,
+      "endSec": 16.495
     },
     {
-      "word": "a",
-      "startSec": 5.944,
-      "endSec": 6.044
+      "word": "silver",
+      "startSec": 16.495,
+      "endSec": 16.735
     },
     {
-      "word": "blink?",
-      "startSec": 6.044,
-      "endSec": 6.444
+      "word": "shells",
+      "startSec": 16.735,
+      "endSec": 17.095
     },
     {
-      "word": "Physics",
-      "startSec": 7.004,
-      "endSec": 7.264
+      "word": "from",
+      "startSec": 17.095,
+      "endSec": 17.415
     },
     {
-      "word": "might",
-      "startSec": 7.264,
-      "endSec": 7.704
+      "word": "closing",
+      "startSec": 17.415,
+      "endSec": 17.695
     },
     {
-      "word": "explain",
-      "startSec": 7.704,
-      "endSec": 8.084
+      "word": "over",
+      "startSec": 17.695,
+      "endSec": 17.995
     },
     {
-      "word": "why.",
-      "startSec": 8.084,
-      "endSec": 8.434
+      "word": "it.",
+      "startSec": 17.995,
+      "endSec": 18.415
     },
     {
-      "word": "In",
-      "startSec": 8.554,
-      "endSec": 8.889
-    },
-    {
-      "word": "twenty",
-      "startSec": 8.889,
-      "endSec": 9.273
-    },
-    {
-      "word": "nineteen,",
-      "startSec": 9.273,
-      "endSec": 9.849
-    },
-    {
-      "word": "Duke",
-      "startSec": 10.469,
-      "endSec": 10.709
-    },
-    {
-      "word": "University",
-      "startSec": 10.709,
-      "endSec": 11.309
-    },
-    {
-      "word": "professor",
-      "startSec": 11.309,
-      "endSec": 11.829
-    },
-    {
-      "word": "Adrian",
-      "startSec": 11.829,
-      "endSec": 12.229
-    },
-    {
-      "word": "Bejan",
-      "startSec": 12.229,
-      "endSec": 12.889
-    },
-    {
-      "word": "proposed",
-      "startSec": 12.889,
-      "endSec": 13.509
-    },
-    {
-      "word": "that",
-      "startSec": 13.509,
-      "endSec": 13.849
-    },
-    {
-      "word": "our",
-      "startSec": 13.849,
-      "endSec": 14.029
-    },
-    {
-      "word": "brains",
-      "startSec": 14.029,
-      "endSec": 14.309
-    },
-    {
-      "word": "do",
-      "startSec": 14.309,
-      "endSec": 14.569
-    },
-    {
-      "word": "not",
-      "startSec": 14.569,
-      "endSec": 14.829
-    },
-    {
-      "word": "measure",
-      "startSec": 14.829,
-      "endSec": 15.129
-    },
-    {
-      "word": "clock",
-      "startSec": 15.129,
-      "endSec": 15.429
-    },
-    {
-      "word": "time.",
-      "startSec": 15.429,
-      "endSec": 15.749
-    },
-    {
-      "word": "They",
-      "startSec": 16.189,
-      "endSec": 16.269
-    },
-    {
-      "word": "measure",
-      "startSec": 16.269,
-      "endSec": 16.669
-    },
-    {
-      "word": "mind",
-      "startSec": 16.669,
-      "endSec": 17.089
-    },
-    {
-      "word": "time:",
-      "startSec": 17.089,
-      "endSec": 17.429
-    },
-    {
-      "word": "the",
-      "startSec": 17.889,
-      "endSec": 18.009
-    },
-    {
-      "word": "number",
-      "startSec": 18.009,
-      "endSec": 18.309
-    },
-    {
-      "word": "of",
-      "startSec": 18.309,
-      "endSec": 18.569
-    },
-    {
-      "word": "new",
-      "startSec": 18.569,
-      "endSec": 18.829
-    },
-    {
-      "word": "mental",
-      "startSec": 18.829,
-      "endSec": 19.169
-    },
-    {
-      "word": "images",
-      "startSec": 19.169,
-      "endSec": 19.509
-    },
-    {
-      "word": "we",
-      "startSec": 19.509,
-      "endSec": 19.809
-    },
-    {
-      "word": "process.",
-      "startSec": 19.809,
-      "endSec": 20.129
-    },
-    {
-      "word": "When",
-      "startSec": 20.414,
-      "endSec": 20.723
-    },
-    {
-      "word": "you",
-      "startSec": 20.723,
-      "endSec": 20.903
-    },
-    {
-      "word": "are",
-      "startSec": 20.903,
-      "endSec": 21.103
-    },
-    {
-      "word": "young,",
-      "startSec": 21.103,
-      "endSec": 21.423
-    },
-    {
-      "word": "your",
-      "startSec": 21.743,
-      "endSec": 21.903
-    },
-    {
-      "word": "brain's",
-      "startSec": 21.903,
-      "endSec": 22.603
-    },
-    {
-      "word": "neural",
-      "startSec": 22.603,
-      "endSec": 22.703
-    },
-    {
-      "word": "pathways",
-      "startSec": 22.703,
-      "endSec": 23.083
-    },
-    {
-      "word": "are",
-      "startSec": 23.083,
-      "endSec": 23.623
-    },
-    {
-      "word": "short",
-      "startSec": 23.623,
-      "endSec": 23.923
-    },
-    {
-      "word": "and",
-      "startSec": 23.923,
-      "endSec": 24.203
-    },
-    {
-      "word": "fresh,",
-      "startSec": 24.203,
-      "endSec": 24.583
-    },
-    {
-      "word": "and",
-      "startSec": 24.883,
-      "endSec": 24.983
-    },
-    {
-      "word": "your",
-      "startSec": 24.983,
-      "endSec": 25.183
-    },
-    {
-      "word": "eyes",
-      "startSec": 25.183,
-      "endSec": 25.603
-    },
-    {
-      "word": "dart",
-      "startSec": 25.603,
-      "endSec": 25.943
-    },
-    {
-      "word": "rapidly,",
-      "startSec": 25.943,
-      "endSec": 26.363
-    },
-    {
-      "word": "capturing",
-      "startSec": 27.203,
-      "endSec": 27.283
-    },
-    {
-      "word": "far",
-      "startSec": 27.203,
-      "endSec": 27.683
-    },
-    {
-      "word": "more",
-      "startSec": 27.683,
-      "endSec": 28.003
-    },
-    {
-      "word": "new",
-      "startSec": 28.003,
-      "endSec": 28.303
-    },
-    {
-      "word": "images",
-      "startSec": 28.303,
-      "endSec": 28.643
-    },
-    {
-      "word": "every",
-      "startSec": 28.643,
-      "endSec": 29.223
-    },
-    {
-      "word": "single",
-      "startSec": 29.223,
-      "endSec": 29.563
-    },
-    {
-      "word": "second.",
-      "startSec": 29.563,
-      "endSec": 29.763
-    },
-    {
-      "word": "As",
-      "startSec": 30.007,
-      "endSec": 30.356
-    },
-    {
-      "word": "you",
-      "startSec": 30.356,
-      "endSec": 30.556
-    },
-    {
-      "word": "age,",
-      "startSec": 30.556,
-      "endSec": 30.876
+      "word": "If",
+      "startSec": 18.749,
+      "endSec": 19.011
     },
     {
       "word": "those",
-      "startSec": 31.396,
-      "endSec": 31.536
+      "startSec": 19.011,
+      "endSec": 19.331
     },
     {
-      "word": "neural",
-      "startSec": 31.536,
-      "endSec": 31.816
+      "word": "shells",
+      "startSec": 19.331,
+      "endSec": 19.551
     },
     {
-      "word": "networks",
-      "startSec": 31.816,
-      "endSec": 32.316
-    },
-    {
-      "word": "grow",
-      "startSec": 32.316,
-      "endSec": 32.716
-    },
-    {
-      "word": "larger",
-      "startSec": 32.716,
-      "endSec": 33.096
-    },
-    {
-      "word": "and",
-      "startSec": 33.096,
-      "endSec": 33.376
-    },
-    {
-      "word": "more",
-      "startSec": 33.376,
-      "endSec": 33.656
-    },
-    {
-      "word": "complex,",
-      "startSec": 33.656,
-      "endSec": 34.296
-    },
-    {
-      "word": "signals",
-      "startSec": 35.076,
-      "endSec": 35.156
-    },
-    {
-      "word": "travel",
-      "startSec": 35.076,
-      "endSec": 35.436
-    },
-    {
-      "word": "slower,",
-      "startSec": 35.436,
-      "endSec": 35.836
-    },
-    {
-      "word": "and",
-      "startSec": 36.336,
-      "endSec": 36.436
-    },
-    {
-      "word": "fewer",
-      "startSec": 36.436,
-      "endSec": 36.716
-    },
-    {
-      "word": "new",
-      "startSec": 36.716,
-      "endSec": 37.096
-    },
-    {
-      "word": "frames",
-      "startSec": 37.096,
-      "endSec": 37.496
-    },
-    {
-      "word": "fit",
-      "startSec": 37.496,
-      "endSec": 37.756
-    },
-    {
-      "word": "into",
-      "startSec": 37.756,
-      "endSec": 38.096
+      "word": "touched,",
+      "startSec": 19.551,
+      "endSec": 19.931
     },
     {
       "word": "the",
-      "startSec": 38.096,
-      "endSec": 38.336
+      "startSec": 20.271,
+      "endSec": 20.351
     },
     {
-      "word": "exact",
-      "startSec": 38.336,
-      "endSec": 38.696
+      "word": "core",
+      "startSec": 20.331,
+      "endSec": 20.531
     },
     {
-      "word": "same",
-      "startSec": 38.696,
-      "endSec": 39.076
+      "word": "would",
+      "startSec": 20.531,
+      "endSec": 20.751
     },
     {
-      "word": "twenty",
-      "startSec": 39.076,
-      "endSec": 39.304
+      "word": "go",
+      "startSec": 20.751,
+      "endSec": 20.991
     },
     {
-      "word": "four",
-      "startSec": 39.304,
-      "endSec": 39.456
+      "word": "instantly",
+      "startSec": 20.991,
+      "endSec": 21.391
     },
     {
-      "word": "hours,",
-      "startSec": 39.456,
-      "endSec": 39.896
+      "word": "critical.",
+      "startSec": 21.391,
+      "endSec": 21.771
     },
     {
-      "word": "making",
-      "startSec": 40.336,
-      "endSec": 40.436
-    },
-    {
-      "word": "time",
-      "startSec": 40.436,
-      "endSec": 40.936
-    },
-    {
-      "word": "seem",
-      "startSec": 40.936,
-      "endSec": 41.196
-    },
-    {
-      "word": "to",
-      "startSec": 41.196,
-      "endSec": 41.336
-    },
-    {
-      "word": "race.",
-      "startSec": 41.336,
-      "endSec": 41.616
-    },
-    {
-      "word": "The",
-      "startSec": 41.814,
-      "endSec": 42.088
-    },
-    {
-      "word": "good",
-      "startSec": 42.088,
-      "endSec": 42.328
-    },
-    {
-      "word": "news?",
-      "startSec": 42.328,
-      "endSec": 42.728
-    },
-    {
-      "word": "Bejan",
-      "startSec": 43.328,
-      "endSec": 43.408
-    },
-    {
-      "word": "says",
-      "startSec": 43.328,
-      "endSec": 43.768
-    },
-    {
-      "word": "to",
-      "startSec": 43.768,
-      "endSec": 44.008
-    },
-    {
-      "word": "break",
-      "startSec": 44.008,
-      "endSec": 44.308
-    },
-    {
-      "word": "your",
-      "startSec": 44.308,
-      "endSec": 44.568
-    },
-    {
-      "word": "routine,",
-      "startSec": 44.568,
-      "endSec": 45.008
-    },
-    {
-      "word": "because",
-      "startSec": 45.448,
-      "endSec": 45.728
-    },
-    {
-      "word": "new",
-      "startSec": 45.728,
-      "endSec": 46.028
-    },
-    {
-      "word": "experiences",
-      "startSec": 46.028,
-      "endSec": 46.648
-    },
-    {
-      "word": "give",
-      "startSec": 46.648,
-      "endSec": 47.068
-    },
-    {
-      "word": "your",
-      "startSec": 47.068,
-      "endSec": 47.288
-    },
-    {
-      "word": "brain",
-      "startSec": 47.288,
-      "endSec": 47.608
-    },
-    {
-      "word": "more",
-      "startSec": 47.608,
-      "endSec": 47.988
-    },
-    {
-      "word": "frames",
-      "startSec": 47.988,
-      "endSec": 48.368
-    },
-    {
-      "word": "to",
-      "startSec": 48.368,
-      "endSec": 48.648
-    },
-    {
-      "word": "record.",
-      "startSec": 48.648,
-      "endSec": 49.008
-    },
-    {
-      "word": "At",
-      "startSec": 49.708,
-      "endSec": 49.888
-    },
-    {
-      "word": "what",
-      "startSec": 49.888,
-      "endSec": 50.128
-    },
-    {
-      "word": "age",
-      "startSec": 50.128,
-      "endSec": 50.428
-    },
-    {
-      "word": "did",
-      "startSec": 50.428,
-      "endSec": 50.628
-    },
-    {
-      "word": "the",
-      "startSec": 50.628,
-      "endSec": 50.808
-    },
-    {
-      "word": "years",
-      "startSec": 50.808,
-      "endSec": 51.028
-    },
-    {
-      "word": "start",
-      "startSec": 51.028,
-      "endSec": 51.428
-    },
-    {
-      "word": "flying",
-      "startSec": 51.428,
-      "endSec": 51.788
-    },
-    {
-      "word": "by",
-      "startSec": 51.788,
-      "endSec": 52.108
+      "word": "Then,",
+      "startSec": 22.291,
+      "endSec": 22.631
     },
     {
       "word": "for",
-      "startSec": 52.108,
-      "endSec": 52.308
+      "startSec": 22.891,
+      "endSec": 23.031
     },
     {
-      "word": "you?",
-      "startSec": 52.308,
-      "endSec": 52.474
+      "word": "a",
+      "startSec": 23.031,
+      "endSec": 23.271
+    },
+    {
+      "word": "fraction",
+      "startSec": 23.271,
+      "endSec": 23.371
+    },
+    {
+      "word": "of",
+      "startSec": 23.371,
+      "endSec": 23.591
+    },
+    {
+      "word": "a",
+      "startSec": 23.591,
+      "endSec": 23.671
+    },
+    {
+      "word": "second,",
+      "startSec": 23.671,
+      "endSec": 23.911
+    },
+    {
+      "word": "the",
+      "startSec": 24.311,
+      "endSec": 24.391
+    },
+    {
+      "word": "screwdriver",
+      "startSec": 24.391,
+      "endSec": 24.851
+    },
+    {
+      "word": "slipped.",
+      "startSec": 24.851,
+      "endSec": 25.271
+    },
+    {
+      "word": "The",
+      "startSec": 25.492,
+      "endSec": 25.811
+    },
+    {
+      "word": "shells",
+      "startSec": 25.811,
+      "endSec": 26.091
+    },
+    {
+      "word": "snapped",
+      "startSec": 26.091,
+      "endSec": 26.511
+    },
+    {
+      "word": "shut,",
+      "startSec": 26.511,
+      "endSec": 26.911
+    },
+    {
+      "word": "flooding",
+      "startSec": 27.311,
+      "endSec": 27.391
+    },
+    {
+      "word": "the",
+      "startSec": 27.331,
+      "endSec": 27.531
+    },
+    {
+      "word": "room",
+      "startSec": 27.531,
+      "endSec": 27.731
+    },
+    {
+      "word": "in",
+      "startSec": 27.731,
+      "endSec": 28.011
+    },
+    {
+      "word": "blinding",
+      "startSec": 28.011,
+      "endSec": 28.351
+    },
+    {
+      "word": "blue",
+      "startSec": 28.351,
+      "endSec": 28.711
+    },
+    {
+      "word": "light",
+      "startSec": 28.711,
+      "endSec": 29.031
+    },
+    {
+      "word": "and",
+      "startSec": 29.031,
+      "endSec": 29.371
+    },
+    {
+      "word": "scorching",
+      "startSec": 29.371,
+      "endSec": 29.771
+    },
+    {
+      "word": "heat.",
+      "startSec": 29.771,
+      "endSec": 30.171
+    },
+    {
+      "word": "Within",
+      "startSec": 30.431,
+      "endSec": 30.591
+    },
+    {
+      "word": "half",
+      "startSec": 30.591,
+      "endSec": 30.911
+    },
+    {
+      "word": "a",
+      "startSec": 30.911,
+      "endSec": 31.071
+    },
+    {
+      "word": "second,",
+      "startSec": 31.071,
+      "endSec": 31.491
+    },
+    {
+      "word": "Slotin",
+      "startSec": 31.671,
+      "endSec": 31.931
+    },
+    {
+      "word": "flipped",
+      "startSec": 31.931,
+      "endSec": 32.171
+    },
+    {
+      "word": "the",
+      "startSec": 32.171,
+      "endSec": 32.391
+    },
+    {
+      "word": "top",
+      "startSec": 32.391,
+      "endSec": 32.551
+    },
+    {
+      "word": "shell",
+      "startSec": 32.551,
+      "endSec": 32.731
+    },
+    {
+      "word": "off",
+      "startSec": 32.731,
+      "endSec": 32.971
+    },
+    {
+      "word": "with",
+      "startSec": 32.971,
+      "endSec": 33.111
+    },
+    {
+      "word": "his",
+      "startSec": 33.111,
+      "endSec": 33.291
+    },
+    {
+      "word": "bare",
+      "startSec": 33.291,
+      "endSec": 33.491
+    },
+    {
+      "word": "hand.",
+      "startSec": 33.491,
+      "endSec": 33.811
+    },
+    {
+      "word": "Minutes",
+      "startSec": 33.96,
+      "endSec": 34.39
+    },
+    {
+      "word": "later,",
+      "startSec": 34.39,
+      "endSec": 34.71
+    },
+    {
+      "word": "he",
+      "startSec": 34.81,
+      "endSec": 35.01
+    },
+    {
+      "word": "sketched",
+      "startSec": 35.01,
+      "endSec": 35.31
+    },
+    {
+      "word": "where",
+      "startSec": 35.31,
+      "endSec": 35.57
+    },
+    {
+      "word": "everyone",
+      "startSec": 35.57,
+      "endSec": 35.79
+    },
+    {
+      "word": "had",
+      "startSec": 35.79,
+      "endSec": 36.11
+    },
+    {
+      "word": "stood",
+      "startSec": 36.11,
+      "endSec": 36.39
+    },
+    {
+      "word": "so",
+      "startSec": 36.59,
+      "endSec": 36.69
+    },
+    {
+      "word": "doctors",
+      "startSec": 36.69,
+      "endSec": 36.97
+    },
+    {
+      "word": "could",
+      "startSec": 36.97,
+      "endSec": 37.31
+    },
+    {
+      "word": "calculate",
+      "startSec": 37.31,
+      "endSec": 37.61
+    },
+    {
+      "word": "every",
+      "startSec": 37.61,
+      "endSec": 37.99
+    },
+    {
+      "word": "dose.",
+      "startSec": 37.99,
+      "endSec": 38.33
+    },
+    {
+      "word": "All",
+      "startSec": 38.87,
+      "endSec": 39.19
+    },
+    {
+      "word": "seven",
+      "startSec": 39.19,
+      "endSec": 39.49
+    },
+    {
+      "word": "colleagues",
+      "startSec": 39.49,
+      "endSec": 39.77
+    },
+    {
+      "word": "lived.",
+      "startSec": 39.77,
+      "endSec": 40.35
+    },
+    {
+      "word": "Slotin",
+      "startSec": 40.81,
+      "endSec": 41.11
+    },
+    {
+      "word": "died",
+      "startSec": 41.11,
+      "endSec": 41.37
+    },
+    {
+      "word": "nine",
+      "startSec": 41.53,
+      "endSec": 41.73
+    },
+    {
+      "word": "days",
+      "startSec": 41.73,
+      "endSec": 41.97
+    },
+    {
+      "word": "later.",
+      "startSec": 41.97,
+      "endSec": 42.17
     }
   ],
   "speechIntervals": [
     [
       0.06,
-      8.434
+      7.641
     ],
     [
-      8.554,
-      20.294
+      7.761,
+      18.629
     ],
     [
-      20.414,
-      29.887
+      18.749,
+      25.372
     ],
     [
-      30.007,
-      41.694
+      25.492,
+      33.84
     ],
     [
-      41.814,
-      52.474
+      33.96,
+      42.226
     ]
   ],
-  "voiceoverSrc": "audio/why-years-feel-faster-3d-voiceover.wav",
-  "musicSrc": "audio/why-years-feel-faster-3d-dawn-rescue.wav"
+  "voiceoverSrc": "audio/demon-core-1946-3d-voiceover.wav",
+  "musicSrc": "audio/demon-core-1946-3d-cold-war-tension.wav"
 }

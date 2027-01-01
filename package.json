@@ -20,6 +20,7 @@
     "thumbs:dogs": "remotion still src/index.ts StoryTold-Thumb-DogsDisappear-YT out/dogs-disappear-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-DogsDisappear-TikTok out/dogs-disappear-thumb-tiktok.png",
     "thumbs:sleepeat": "remotion still src/index.ts StoryTold-Thumb-BrainEatsItself-YT out/brain-eats-itself-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-BrainEatsItself-TikTok out/brain-eats-itself-thumb-tiktok.png",
     "thumbs:time": "remotion still src/index.ts StoryTold-Thumb-TimeFaster-YT out/time-feels-faster-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-TimeFaster-TikTok out/time-feels-faster-thumb-tiktok.png",
+    "thumbs:demon": "remotion still src/index.ts StoryTold-Thumb-DemonCore-YT out/demon-core-1946-thumb-yt.png && remotion still src/index.ts StoryTold-Thumb-DemonCore-TikTok out/demon-core-1946-thumb-tiktok.png",
     "render:chunks": "node scripts/render_chunks.mjs",
     "gen:sfx": ".venv/bin/python scripts/sfx_generator.py",
     "gen:music-previews": ".venv/bin/python scripts/music_library.py --preview",
