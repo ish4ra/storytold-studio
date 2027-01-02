@@ -1,0 +1,88 @@
+{
+  "id": "molasses-flood-1919-3d",
+  "channelName": "STORYTOLD",
+  "title": "A 25 Foot Wave of Molasses Once Tore Through Boston",
+  "fps": 30,
+  "voiceProvider": "gemini",
+  "voice": "Fenrir",
+  "voiceStylePrompt": "Narrate like a gripping, suspenseful historical documentary storyteller. Clear, crisp, resonant projection with steady urgency and brief dramatic pauses before key reveals. Never whispered, never monotonous.",
+  "voiceTempo": 1.28,
+  "pacing": "shorts",
+  "seamlessLoop": false,
+  "autoSfx": false,
+  "viralMotion": false,
+  "musicStyle": "cold-war-tension",
+  "musicDucking": {
+    "enabled": true,
+    "normalVolume": 0.24,
+    "duckedVolume": 0.1
+  },
+  "themePreset": "vintage-archive",
+  "accentColor": "#D9A441",
+  "captionStyle": "editorial-highlight",
+  "hudStyle": "netflix-doc",
+  "scenes": [
+    {
+      "id": "scene-01-hook",
+      "type": "animated-scene",
+      "animationId": "molasses3d-hook-wave",
+      "locationTag": "BOSTON • JANUARY 15, 1919",
+      "sfx": [
+        { "type": "impact-boom", "atSceneSec": 0.05, "volume": 0.42 },
+        { "type": "concrete-pour", "atSceneSec": 3.5, "volume": 0.34 }
+      ],
+      "narration": "January fifteenth, nineteen nineteen. A wave of molasses twenty five feet tall tore through Boston at thirty five miles per hour."
+    },
+    {
+      "id": "scene-02-tank",
+      "type": "animated-scene",
+      "animationId": "molasses3d-tank-scale",
+      "locationTag": "529 COMMERCIAL STREET",
+      "sfx": [
+        { "type": "metal-clank", "atSceneSec": 2.2, "volume": 0.3 },
+        { "type": "crisp-click", "atSceneSec": 10.4, "volume": 0.34 }
+      ],
+      "narration": "It burst from a single steel tank, fifty feet tall and ninety feet wide, holding two point three million gallons. Before it was filled, it was tested with just six inches of water."
+    },
+    {
+      "id": "scene-03-leaks",
+      "type": "animated-scene",
+      "animationId": "molasses3d-leak-paint",
+      "locationTag": "1915 TO 1919",
+      "sfx": [{ "type": "glass-tap", "atSceneSec": 0.4, "volume": 0.3 }],
+      "narration": "It leaked from day one. Neighborhood kids scooped up the drips like free candy. The company's fix was to paint the tank brown, so the leaks were harder to see."
+    },
+    {
+      "id": "scene-04-rupture",
+      "type": "animated-scene",
+      "animationId": "molasses3d-rivet-rupture",
+      "locationTag": "12:40 PM",
+      "sfx": [
+        { "type": "gear-ratchet", "atSceneSec": 0.8, "volume": 0.34 },
+        { "type": "cable-snap", "atSceneSec": 2.2, "volume": 0.42 },
+        { "type": "impact-boom", "atSceneSec": 7.1, "volume": 0.5 }
+      ],
+      "narration": "Just after noon, witnesses heard rivets popping like machine gun fire. The steel walls, half as thick as they should have been, split wide open."
+    },
+    {
+      "id": "scene-05-wave",
+      "type": "animated-scene",
+      "animationId": "molasses3d-street-flood",
+      "locationTag": "NORTH END WATERFRONT",
+      "sfx": [
+        { "type": "whoosh", "atSceneSec": 0.2, "volume": 0.36 },
+        { "type": "stone-thud", "atSceneSec": 4.2, "volume": 0.42 },
+        { "type": "metal-clank", "atSceneSec": 6.3, "volume": 0.42 }
+      ],
+      "narration": "Thirteen thousand tons of syrup flattened homes, shoved a firehouse off its foundation, and snapped the steel columns of the elevated railway."
+    },
+    {
+      "id": "scene-06-cold-trap",
+      "type": "animated-scene",
+      "animationId": "molasses3d-cold-trap",
+      "locationTag": "THE AFTERMATH",
+      "sfx": [{ "type": "heartbeat", "atSceneSec": 1.0, "volume": 0.28 }],
+      "narration": "Then the cold made it worse. As it cooled, the molasses grew about four times thicker, trapping survivors where they fell. Twenty one people died, and America began demanding licensed engineers."
+    }
+  ]
+}

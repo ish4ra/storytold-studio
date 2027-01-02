@@ -12,6 +12,7 @@ import {
 } from './components/animations/sleep3d/SleepParalysisPosterThumb';
 import { CofferdamThumb, CofferdamThumbProps } from './components/animations/cofferdam3d';
 import { HalfBrainThumb, HalfBrainThumbProps } from './components/animations/halfbrain3d';
+import { MolassesThumb, MolassesThumbProps } from './components/animations/molasses3d';
 import { EpisodeConfig } from './types/episode';
 import activeEpisodeRaw from './data/active-episode.json';
 import fischerManifestRaw from './data/fischer-aura-manifest.json';
@@ -219,6 +220,20 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ variant: 'tiktok' } satisfies HalfBrainThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-Molasses-YT"
+        component={MolassesThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'yt' } satisfies MolassesThumbProps}
+      />
+      <Still
+        id="StoryTold-Thumb-Molasses-TikTok"
+        component={MolassesThumb}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'tiktok' } satisfies MolassesThumbProps}
       />
     </>
   );

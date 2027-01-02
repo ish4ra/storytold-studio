@@ -65,6 +65,14 @@ import {
   HalfBrainStrongerCompare,
   HalfBrainWonderEnding,
 } from '../animations/halfbrain3d';
+import {
+  Molasses3DColdTrap,
+  Molasses3DHookWave,
+  Molasses3DLeakPaint,
+  Molasses3DRivetRupture,
+  Molasses3DStreetFlood,
+  Molasses3DTankScale,
+} from '../animations/molasses3d';
 import { useStoryTheme } from '../../theme';
 import { useHud } from '../../hud';
 import { SceneHeadline } from '../hud/SceneHeadline';
@@ -124,6 +132,13 @@ const ANIMATION_REGISTRY: Record<string, React.FC<AnimatedSceneProps>> = {
   'halfbrain3d-golden-rewire': HalfBrainGoldenRewire,
   'halfbrain3d-stronger-compare': HalfBrainStrongerCompare,
   'halfbrain3d-wonder-ending': HalfBrainWonderEnding,
+  // Great Molasses Flood (Boston, 1919): pure @remotion/three architectural diorama scenes
+  'molasses3d-hook-wave': Molasses3DHookWave,
+  'molasses3d-tank-scale': Molasses3DTankScale,
+  'molasses3d-leak-paint': Molasses3DLeakPaint,
+  'molasses3d-rivet-rupture': Molasses3DRivetRupture,
+  'molasses3d-street-flood': Molasses3DStreetFlood,
+  'molasses3d-cold-trap': Molasses3DColdTrap,
 };
 
 export const AnimatedStoryScene: React.FC<{
