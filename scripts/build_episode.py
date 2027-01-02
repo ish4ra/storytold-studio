@@ -478,11 +478,17 @@ def synth_scene_gemini(
             f"  [Gemini TTS] Note: '{voice_name}' is not a curated cinematic narrator. "
             f"StoryTold recommends {', '.join(GEMINI_CINEMATIC_VOICES)} with a voiceStylePrompt."
         )
-    url = (
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        "gemini-2.5-flash-preview-tts:generateContent"
-    )
-    def _request(prompt_text: str) -> Dict[str, Any]:
+    primary_model = (os.environ.get("GEMINI_TTS_MODEL") or "gemini-2.5-flash-preview-tts").strip()
+    candidate_models = [primary_model]
+    for fallback in ("gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts"):
+        if fallback not in candidate_models:
+            candidate_models.append(fallback)
+
+    def _request(model_name: str, prompt_text: str) -> Dict[str, Any]:
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{model_name}:generateContent"
+        )
         payload = json.dumps(
             {
                 "contents": [{"parts": [{"text": prompt_text}]}],
@@ -507,13 +513,15 @@ def synth_scene_gemini(
     # stalls; retry with backoff, and after two misses frame the text explicitly as a script.
     part = None
     last_err = ""
-    for attempt in range(6):
+    model_idx = 0
+    for attempt in range(8):
+        model_name = candidate_models[model_idx]
         if style_prompt and attempt >= 2:
             prompt_text = f"{style_prompt}\n\nRead aloud the following narration exactly as written:\n\n{text}"
         else:
             prompt_text = f"{style_prompt}\n\n{text}" if style_prompt else text
         try:
-            data = _request(prompt_text)
+            data = _request(model_name, prompt_text)
             cand = (data.get("candidates") or [{}])[0]
             parts = (cand.get("content") or {}).get("parts") or []
             if parts and "inlineData" in parts[0]:
@@ -528,11 +536,15 @@ def synth_scene_gemini(
                 import re as _re
 
                 if "PerDay" in body:
+                    if model_idx + 1 < len(candidate_models):
+                        model_idx += 1
+                        print(f"  [Gemini TTS] Daily quota hit on {model_name}; switching to {candidate_models[model_idx]}...")
+                        continue
                     raise RuntimeError(f"Gemini TTS daily quota exhausted: {body[:400]}")
                 m = _re.search(r'"retryDelay":\s*"(\d+(?:\.\d+)?)s"', body)
                 hinted = float(m.group(1)) + 2.0 if m else 0.0
             wait = max(hinted, 6 * (attempt + 1))
-            print(f"  [Gemini TTS] Attempt {attempt + 1} failed: {last_err}; retrying in {wait:.0f}s...")
+            print(f"  [Gemini TTS] Attempt {attempt + 1} ({model_name}) failed: {last_err}; retrying in {wait:.0f}s...")
             time.sleep(wait)
             continue
         except (urllib.error.URLError, TimeoutError, OSError) as exc:

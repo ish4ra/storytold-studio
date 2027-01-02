@@ -49,8 +49,9 @@ export const HudChrome: React.FC<{
   }
 
   // ---------------- v4 cinematic identities ----------------
-  // Crisp 3D stage-label scenes stay clean: no sepia paper tone, no grain
-  const cleanStage = Boolean(getStageLabel(activeScene));
+  // Crisp 3D stage-label and diorama scenes stay clean: no sepia paper tone, no grain
+  const isMolasses3d = activeScene?.type === 'animated-scene' && activeScene.animationId.startsWith('molasses3d-');
+  const cleanStage = Boolean(getStageLabel(activeScene)) || isMolasses3d;
   // A stray vertical film scratch reads as a render glitch over the clean halfbrain3d stage
   const scratches = !(activeScene?.type === 'animated-scene' && activeScene.animationId.startsWith('halfbrain3d-'));
   const vignetteAlpha = hud.vignette;

@@ -1,891 +1,999 @@
 {
-  "id": "half-brain-caltech-3d",
+  "id": "molasses-flood-1919-3d",
   "channelName": "STORYTOLD",
-  "title": "They Removed Half His Brain and Something Impossible Happened",
+  "title": "A 25 Foot Wave of Molasses Once Tore Through Boston",
   "fps": 30,
   "voiceProvider": "gemini",
-  "voice": "Charon",
-  "voiceStylePrompt": "Narrate like a warm, deeply engaging, awe-inspired Netflix science documentary storyteller. Clear, crisp, resonant projection with natural emotional lift and brief dramatic pauses before key revelations. Never whispered, never monotonous.",
-  "voiceTempo": 1.24,
+  "voice": "Fenrir",
+  "voiceStylePrompt": "Narrate like a gripping, suspenseful historical documentary storyteller. Clear, crisp, resonant projection with steady urgency and brief dramatic pauses before key reveals. Never whispered, never monotonous.",
+  "voiceTempo": 1.28,
   "pacing": "shorts",
   "seamlessLoop": false,
   "autoSfx": false,
   "viralMotion": false,
-  "musicStyle": "heroic-rise",
+  "musicStyle": "cold-war-tension",
   "musicDucking": {
     "enabled": true,
-    "normalVolume": 0.22,
-    "duckedVolume": 0.09
+    "normalVolume": 0.24,
+    "duckedVolume": 0.1
   },
-  "themePreset": "valor-memorial",
-  "accentColor": "#EAB308",
-  "captionStyle": "cinema-serif",
-  "hudStyle": "minimal-cinema",
+  "themePreset": "vintage-archive",
+  "accentColor": "#D9A441",
+  "captionStyle": "editorial-highlight",
+  "hudStyle": "netflix-doc",
   "scenes": [
     {
       "id": "scene-01-hook",
       "type": "animated-scene",
-      "animationId": "halfbrain3d-hook-split",
-      "sfx": [
-        {
-          "type": "glass-tap",
-          "atSceneSec": 0.2,
-          "volume": 0.4
-        },
-        {
-          "type": "cable-snap",
-          "atSceneSec": 1.3,
-          "volume": 0.36
-        }
-      ],
-      "narration": "Doctors removed half of a child's brain. Twenty years later, he walked into a California lab and chatted with scientists like anyone else.",
-      "startSec": 0.0,
-      "endSec": 9.338,
-      "durationSec": 9.338
-    },
-    {
-      "id": "scene-02-surgery",
-      "type": "animated-scene",
-      "animationId": "halfbrain3d-seizure-calm",
+      "animationId": "molasses3d-hook-wave",
+      "locationTag": "BOSTON • JANUARY 15, 1919",
       "sfx": [
         {
           "type": "impact-boom",
-          "atSceneSec": 0.3,
-          "volume": 0.28
+          "atSceneSec": 0.05,
+          "volume": 0.42
+        },
+        {
+          "type": "concrete-pour",
+          "atSceneSec": 3.5,
+          "volume": 0.34
         }
       ],
-      "narration": "To stop lethal seizures, surgeons had to take out an entire hemisphere, leaving half of the skull holding nothing but fluid.",
-      "startSec": 9.338,
-      "endSec": 17.551,
-      "durationSec": 8.213
+      "narration": "January fifteenth, nineteen nineteen. A wave of molasses twenty five feet tall tore through Boston at thirty five miles per hour.",
+      "startSec": 0.0,
+      "endSec": 9.769,
+      "durationSec": 9.769
     },
     {
-      "id": "scene-03-caltech",
+      "id": "scene-02-tank",
       "type": "animated-scene",
-      "animationId": "halfbrain3d-caltech-scan",
+      "animationId": "molasses3d-tank-scale",
+      "locationTag": "529 COMMERCIAL STREET",
       "sfx": [
         {
-          "type": "hydraulic-hiss",
-          "atSceneSec": 0.5,
-          "volume": 0.26
+          "type": "metal-clank",
+          "atSceneSec": 2.2,
+          "volume": 0.3
         },
         {
           "type": "crisp-click",
-          "atSceneSec": 2.4,
-          "volume": 0.36
+          "atSceneSec": 10.4,
+          "volume": 0.34
         }
       ],
-      "narration": "Common sense says you could never walk, read, or speak normally again. Then in twenty nineteen, neuroscientists at Caltech put six of these adults inside an M R I scanner.",
-      "startSec": 17.551,
-      "endSec": 30.004,
-      "durationSec": 12.452
+      "narration": "It burst from a single steel tank, fifty feet tall and ninety feet wide, holding two point three million gallons. Before it was filled, it was tested with just six inches of water.",
+      "startSec": 9.769,
+      "endSec": 22.722,
+      "durationSec": 12.953
     },
     {
-      "id": "scene-04-rewire",
+      "id": "scene-03-leaks",
       "type": "animated-scene",
-      "animationId": "halfbrain3d-golden-rewire",
+      "animationId": "molasses3d-leak-paint",
+      "locationTag": "1915 TO 1919",
       "sfx": [
-        {
-          "type": "crisp-click",
-          "atSceneSec": 0.6,
-          "volume": 0.38
-        },
         {
           "type": "glass-tap",
-          "atSceneSec": 2.0,
-          "volume": 0.38
+          "atSceneSec": 0.4,
+          "volume": 0.3
+        }
+      ],
+      "narration": "It leaked from day one. Neighborhood kids scooped up the drips like free candy. The company's fix was to paint the tank brown, so the leaks were harder to see.",
+      "startSec": 22.722,
+      "endSec": 32.435,
+      "durationSec": 9.713
+    },
+    {
+      "id": "scene-04-rupture",
+      "type": "animated-scene",
+      "animationId": "molasses3d-rivet-rupture",
+      "locationTag": "12:40 PM",
+      "sfx": [
+        {
+          "type": "gear-ratchet",
+          "atSceneSec": 0.8,
+          "volume": 0.34
         },
         {
           "type": "cable-snap",
-          "atSceneSec": 3.5,
-          "volume": 0.36
+          "atSceneSec": 2.2,
+          "volume": 0.42
         },
         {
-          "type": "crisp-click",
-          "atSceneSec": 5.0,
-          "volume": 0.38
+          "type": "impact-boom",
+          "atSceneSec": 7.1,
+          "volume": 0.5
         }
       ],
-      "narration": "What they found was astonishing. Every major brain network was still there, packed into the half that remained. The surviving side appears to have reorganized itself, building stronger links between them.",
-      "startSec": 30.004,
-      "endSec": 42.075,
-      "durationSec": 12.071
+      "narration": "Just after noon, witnesses heard rivets popping like machine gun fire. The steel walls, half as thick as they should have been, split wide open.",
+      "startSec": 32.435,
+      "endSec": 41.204,
+      "durationSec": 8.769
     },
     {
-      "id": "scene-05-stronger",
+      "id": "scene-05-wave",
       "type": "animated-scene",
-      "animationId": "halfbrain3d-stronger-compare",
+      "animationId": "molasses3d-street-flood",
+      "locationTag": "NORTH END WATERFRONT",
       "sfx": [
         {
-          "type": "riser",
+          "type": "whoosh",
           "atSceneSec": 0.2,
-          "volume": 0.24
+          "volume": 0.36
         },
         {
-          "type": "glass-tap",
-          "atSceneSec": 2.2,
-          "volume": 0.36
+          "type": "stone-thud",
+          "atSceneSec": 4.2,
+          "volume": 0.42
+        },
+        {
+          "type": "metal-clank",
+          "atSceneSec": 6.3,
+          "volume": 0.42
         }
       ],
-      "narration": "Even crazier, the links between their brain networks were actually stronger than in people with a full brain.",
-      "startSec": 42.075,
-      "endSec": 49.444,
-      "durationSec": 7.369
+      "narration": "Thirteen thousand tons of syrup flattened homes, shoved a firehouse off its foundation, and snapped the steel columns of the elevated railway.",
+      "startSec": 41.204,
+      "endSec": 50.04,
+      "durationSec": 8.836
     },
     {
-      "id": "scene-06-ending",
+      "id": "scene-06-cold-trap",
       "type": "animated-scene",
-      "animationId": "halfbrain3d-wonder-ending",
-      "narration": "Your mind is far more resilient than you ever imagined. What is the craziest thing the human body can survive?",
-      "startSec": 49.444,
-      "endSec": 57.722,
-      "durationSec": 8.277
+      "animationId": "molasses3d-cold-trap",
+      "locationTag": "THE AFTERMATH",
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "atSceneSec": 1.0,
+          "volume": 0.28
+        }
+      ],
+      "narration": "Then the cold made it worse. As it cooled, the molasses grew about four times thicker, trapping survivors where they fell. Twenty one people died, and America began demanding licensed engineers.",
+      "startSec": 50.04,
+      "endSec": 64.368,
+      "durationSec": 14.328
     }
   ],
-  "totalDurationSec": 57.722,
+  "totalDurationSec": 64.368,
   "words": [
     {
-      "word": "Doctors",
+      "word": "January",
       "startSec": 0.06,
-      "endSec": 0.795
+      "endSec": 0.712
     },
     {
-      "word": "removed",
-      "startSec": 0.795,
-      "endSec": 1.435
+      "word": "fifteenth,",
+      "startSec": 0.712,
+      "endSec": 1.475
     },
     {
-      "word": "half",
-      "startSec": 1.435,
-      "endSec": 2.035
+      "word": "nineteen",
+      "startSec": 1.475,
+      "endSec": 2.085
     },
     {
-      "word": "of",
-      "startSec": 2.035,
-      "endSec": 2.275
+      "word": "nineteen.",
+      "startSec": 2.085,
+      "endSec": 2.772
     },
     {
-      "word": "a",
-      "startSec": 2.275,
-      "endSec": 2.395
+      "word": "A",
+      "startSec": 3.632,
+      "endSec": 3.712
     },
     {
-      "word": "child's",
-      "startSec": 2.395,
-      "endSec": 2.835
-    },
-    {
-      "word": "brain.",
-      "startSec": 2.835,
-      "endSec": 3.375
-    },
-    {
-      "word": "Twenty",
-      "startSec": 3.715,
-      "endSec": 4.035
-    },
-    {
-      "word": "years",
-      "startSec": 4.035,
-      "endSec": 4.495
-    },
-    {
-      "word": "later,",
-      "startSec": 4.495,
-      "endSec": 4.835
-    },
-    {
-      "word": "he",
-      "startSec": 5.075,
-      "endSec": 5.275
-    },
-    {
-      "word": "walked",
-      "startSec": 5.275,
-      "endSec": 5.435
-    },
-    {
-      "word": "into",
-      "startSec": 5.435,
-      "endSec": 5.695
-    },
-    {
-      "word": "a",
-      "startSec": 5.695,
-      "endSec": 6.035
-    },
-    {
-      "word": "California",
-      "startSec": 6.035,
-      "endSec": 6.235
-    },
-    {
-      "word": "lab",
-      "startSec": 6.235,
-      "endSec": 6.735
-    },
-    {
-      "word": "and",
-      "startSec": 6.735,
-      "endSec": 7.155
-    },
-    {
-      "word": "chatted",
-      "startSec": 7.155,
-      "endSec": 7.355
-    },
-    {
-      "word": "with",
-      "startSec": 7.355,
-      "endSec": 7.615
-    },
-    {
-      "word": "scientists",
-      "startSec": 7.615,
-      "endSec": 8.035
-    },
-    {
-      "word": "like",
-      "startSec": 8.035,
-      "endSec": 8.555
-    },
-    {
-      "word": "anyone",
-      "startSec": 8.555,
-      "endSec": 8.815
-    },
-    {
-      "word": "else.",
-      "startSec": 8.815,
-      "endSec": 9.218
-    },
-    {
-      "word": "To",
-      "startSec": 9.338,
-      "endSec": 9.729
-    },
-    {
-      "word": "stop",
-      "startSec": 9.729,
-      "endSec": 10.129
-    },
-    {
-      "word": "lethal",
-      "startSec": 10.129,
-      "endSec": 10.449
-    },
-    {
-      "word": "seizures,",
-      "startSec": 10.449,
-      "endSec": 11.109
-    },
-    {
-      "word": "surgeons",
-      "startSec": 11.769,
-      "endSec": 11.849
-    },
-    {
-      "word": "had",
-      "startSec": 11.769,
-      "endSec": 12.029
-    },
-    {
-      "word": "to",
-      "startSec": 12.029,
-      "endSec": 12.289
-    },
-    {
-      "word": "take",
-      "startSec": 12.289,
-      "endSec": 12.369
-    },
-    {
-      "word": "out",
-      "startSec": 12.329,
-      "endSec": 12.589
-    },
-    {
-      "word": "an",
-      "startSec": 12.589,
-      "endSec": 12.749
-    },
-    {
-      "word": "entire",
-      "startSec": 12.749,
-      "endSec": 13.309
-    },
-    {
-      "word": "hemisphere,",
-      "startSec": 13.309,
-      "endSec": 14.049
-    },
-    {
-      "word": "leaving",
-      "startSec": 14.509,
-      "endSec": 14.609
-    },
-    {
-      "word": "half",
-      "startSec": 14.609,
-      "endSec": 14.969
+      "word": "wave",
+      "startSec": 3.712,
+      "endSec": 4.012
     },
     {
       "word": "of",
-      "startSec": 14.969,
-      "endSec": 15.209
+      "startSec": 4.012,
+      "endSec": 4.372
     },
     {
-      "word": "the",
-      "startSec": 15.209,
-      "endSec": 15.329
-    },
-    {
-      "word": "skull",
-      "startSec": 15.329,
-      "endSec": 15.669
-    },
-    {
-      "word": "holding",
-      "startSec": 15.669,
-      "endSec": 16.229
-    },
-    {
-      "word": "nothing",
-      "startSec": 16.229,
-      "endSec": 16.609
-    },
-    {
-      "word": "but",
-      "startSec": 16.609,
-      "endSec": 17.129
-    },
-    {
-      "word": "fluid.",
-      "startSec": 17.129,
-      "endSec": 17.329
-    },
-    {
-      "word": "Common",
-      "startSec": 17.551,
-      "endSec": 17.957
-    },
-    {
-      "word": "sense",
-      "startSec": 17.957,
-      "endSec": 18.437
-    },
-    {
-      "word": "says",
-      "startSec": 18.437,
-      "endSec": 18.837
-    },
-    {
-      "word": "you",
-      "startSec": 18.837,
-      "endSec": 19.077
-    },
-    {
-      "word": "could",
-      "startSec": 19.077,
-      "endSec": 19.377
-    },
-    {
-      "word": "never",
-      "startSec": 19.377,
-      "endSec": 19.797
-    },
-    {
-      "word": "walk,",
-      "startSec": 19.797,
-      "endSec": 20.337
-    },
-    {
-      "word": "read,",
-      "startSec": 20.377,
-      "endSec": 20.697
-    },
-    {
-      "word": "or",
-      "startSec": 20.997,
-      "endSec": 21.097
-    },
-    {
-      "word": "speak",
-      "startSec": 21.097,
-      "endSec": 21.437
-    },
-    {
-      "word": "normally",
-      "startSec": 21.437,
-      "endSec": 21.837
-    },
-    {
-      "word": "again.",
-      "startSec": 21.837,
-      "endSec": 22.477
-    },
-    {
-      "word": "Then",
-      "startSec": 23.117,
-      "endSec": 23.297
-    },
-    {
-      "word": "in",
-      "startSec": 23.577,
-      "endSec": 23.657
+      "word": "molasses",
+      "startSec": 4.372,
+      "endSec": 4.852
     },
     {
       "word": "twenty",
-      "startSec": 23.657,
-      "endSec": 23.913
+      "startSec": 5.292,
+      "endSec": 5.52
     },
     {
-      "word": "nineteen,",
-      "startSec": 23.913,
-      "endSec": 24.297
+      "word": "five",
+      "startSec": 5.52,
+      "endSec": 5.672
     },
     {
-      "word": "neuroscientists",
-      "startSec": 24.957,
-      "endSec": 25.557
+      "word": "feet",
+      "startSec": 5.672,
+      "endSec": 6.292
+    },
+    {
+      "word": "tall",
+      "startSec": 6.292,
+      "endSec": 6.792
+    },
+    {
+      "word": "tore",
+      "startSec": 7.112,
+      "endSec": 7.192
+    },
+    {
+      "word": "through",
+      "startSec": 7.132,
+      "endSec": 7.412
+    },
+    {
+      "word": "Boston",
+      "startSec": 7.412,
+      "endSec": 7.692
     },
     {
       "word": "at",
-      "startSec": 25.557,
-      "endSec": 25.797
+      "startSec": 7.692,
+      "endSec": 8.272
     },
     {
-      "word": "Caltech",
-      "startSec": 25.797,
-      "endSec": 26.277
+      "word": "thirty",
+      "startSec": 8.272,
+      "endSec": 8.632
     },
     {
-      "word": "put",
-      "startSec": 26.277,
-      "endSec": 26.877
+      "word": "five",
+      "startSec": 8.632,
+      "endSec": 8.872
     },
     {
-      "word": "six",
-      "startSec": 26.877,
-      "endSec": 27.257
+      "word": "miles",
+      "startSec": 8.872,
+      "endSec": 9.232
     },
     {
-      "word": "of",
-      "startSec": 27.257,
-      "endSec": 27.457
+      "word": "per",
+      "startSec": 9.232,
+      "endSec": 9.432
     },
     {
-      "word": "these",
-      "startSec": 27.457,
-      "endSec": 27.677
+      "word": "hour.",
+      "startSec": 9.432,
+      "endSec": 9.649
     },
     {
-      "word": "adults",
-      "startSec": 27.677,
-      "endSec": 28.097
+      "word": "It",
+      "startSec": 9.769,
+      "endSec": 10.211
     },
     {
-      "word": "inside",
-      "startSec": 28.097,
-      "endSec": 28.757
+      "word": "burst",
+      "startSec": 10.211,
+      "endSec": 10.451
     },
     {
-      "word": "an",
-      "startSec": 28.757,
-      "endSec": 29.157
-    },
-    {
-      "word": "M",
-      "startSec": 29.157,
-      "endSec": 29.264
-    },
-    {
-      "word": "R",
-      "startSec": 29.264,
-      "endSec": 29.37
-    },
-    {
-      "word": "I",
-      "startSec": 29.37,
-      "endSec": 29.477
-    },
-    {
-      "word": "scanner.",
-      "startSec": 29.477,
-      "endSec": 29.817
-    },
-    {
-      "word": "What",
-      "startSec": 30.004,
-      "endSec": 30.245
-    },
-    {
-      "word": "they",
-      "startSec": 30.245,
-      "endSec": 30.485
-    },
-    {
-      "word": "found",
-      "startSec": 30.485,
-      "endSec": 30.865
-    },
-    {
-      "word": "was",
-      "startSec": 30.865,
-      "endSec": 31.245
-    },
-    {
-      "word": "astonishing.",
-      "startSec": 31.245,
-      "endSec": 31.805
-    },
-    {
-      "word": "Every",
-      "startSec": 32.545,
-      "endSec": 32.865
-    },
-    {
-      "word": "major",
-      "startSec": 32.865,
-      "endSec": 33.245
-    },
-    {
-      "word": "brain",
-      "startSec": 33.245,
-      "endSec": 33.545
-    },
-    {
-      "word": "network",
-      "startSec": 33.545,
-      "endSec": 33.965
-    },
-    {
-      "word": "was",
-      "startSec": 33.965,
-      "endSec": 34.285
-    },
-    {
-      "word": "still",
-      "startSec": 34.285,
-      "endSec": 34.545
-    },
-    {
-      "word": "there,",
-      "startSec": 34.545,
-      "endSec": 35.165
-    },
-    {
-      "word": "packed",
-      "startSec": 35.465,
-      "endSec": 35.545
-    },
-    {
-      "word": "into",
-      "startSec": 35.505,
-      "endSec": 35.765
-    },
-    {
-      "word": "the",
-      "startSec": 35.765,
-      "endSec": 35.985
-    },
-    {
-      "word": "half",
-      "startSec": 35.985,
-      "endSec": 36.205
-    },
-    {
-      "word": "that",
-      "startSec": 36.205,
-      "endSec": 36.465
-    },
-    {
-      "word": "remained.",
-      "startSec": 36.465,
-      "endSec": 36.785
-    },
-    {
-      "word": "The",
-      "startSec": 37.305,
-      "endSec": 37.465
-    },
-    {
-      "word": "surviving",
-      "startSec": 37.465,
-      "endSec": 37.725
-    },
-    {
-      "word": "side",
-      "startSec": 37.725,
-      "endSec": 38.345
-    },
-    {
-      "word": "appears",
-      "startSec": 38.345,
-      "endSec": 38.665
-    },
-    {
-      "word": "to",
-      "startSec": 38.665,
-      "endSec": 38.905
-    },
-    {
-      "word": "have",
-      "startSec": 38.905,
-      "endSec": 39.165
-    },
-    {
-      "word": "reorganized",
-      "startSec": 39.165,
-      "endSec": 39.565
-    },
-    {
-      "word": "itself,",
-      "startSec": 39.565,
-      "endSec": 40.145
-    },
-    {
-      "word": "building",
-      "startSec": 40.565,
-      "endSec": 40.645
-    },
-    {
-      "word": "stronger",
-      "startSec": 40.585,
-      "endSec": 41.105
-    },
-    {
-      "word": "links",
-      "startSec": 41.105,
-      "endSec": 41.465
-    },
-    {
-      "word": "between",
-      "startSec": 41.465,
-      "endSec": 41.765
-    },
-    {
-      "word": "them.",
-      "startSec": 41.765,
-      "endSec": 41.955
-    },
-    {
-      "word": "Even",
-      "startSec": 42.075,
-      "endSec": 42.735
-    },
-    {
-      "word": "crazier,",
-      "startSec": 42.735,
-      "endSec": 43.635
-    },
-    {
-      "word": "the",
-      "startSec": 43.955,
-      "endSec": 44.115
-    },
-    {
-      "word": "links",
-      "startSec": 44.115,
-      "endSec": 44.395
-    },
-    {
-      "word": "between",
-      "startSec": 44.395,
-      "endSec": 44.815
-    },
-    {
-      "word": "their",
-      "startSec": 44.815,
-      "endSec": 45.075
-    },
-    {
-      "word": "brain",
-      "startSec": 45.075,
-      "endSec": 45.355
-    },
-    {
-      "word": "networks",
-      "startSec": 45.355,
-      "endSec": 45.755
-    },
-    {
-      "word": "were",
-      "startSec": 45.755,
-      "endSec": 46.195
-    },
-    {
-      "word": "actually",
-      "startSec": 46.195,
-      "endSec": 46.715
-    },
-    {
-      "word": "stronger",
-      "startSec": 46.715,
-      "endSec": 47.255
-    },
-    {
-      "word": "than",
-      "startSec": 47.255,
-      "endSec": 47.715
-    },
-    {
-      "word": "in",
-      "startSec": 47.715,
-      "endSec": 47.895
-    },
-    {
-      "word": "people",
-      "startSec": 47.895,
-      "endSec": 48.175
-    },
-    {
-      "word": "with",
-      "startSec": 48.175,
-      "endSec": 48.535
+      "word": "from",
+      "startSec": 10.451,
+      "endSec": 10.931
     },
     {
       "word": "a",
-      "startSec": 48.535,
-      "endSec": 48.635
+      "startSec": 10.931,
+      "endSec": 11.491
     },
     {
-      "word": "full",
-      "startSec": 48.635,
-      "endSec": 48.895
+      "word": "single",
+      "startSec": 11.491,
+      "endSec": 11.591
     },
     {
-      "word": "brain.",
-      "startSec": 48.895,
-      "endSec": 49.275
+      "word": "steel",
+      "startSec": 11.591,
+      "endSec": 11.971
     },
     {
-      "word": "Your",
-      "startSec": 49.444,
-      "endSec": 49.786
+      "word": "tank,",
+      "startSec": 11.971,
+      "endSec": 12.451
     },
     {
-      "word": "mind",
-      "startSec": 49.786,
-      "endSec": 50.166
+      "word": "fifty",
+      "startSec": 12.871,
+      "endSec": 12.991
     },
     {
-      "word": "is",
-      "startSec": 50.166,
-      "endSec": 50.506
+      "word": "feet",
+      "startSec": 12.991,
+      "endSec": 13.431
     },
     {
-      "word": "far",
-      "startSec": 50.506,
-      "endSec": 50.866
+      "word": "tall",
+      "startSec": 13.431,
+      "endSec": 13.791
     },
     {
-      "word": "more",
-      "startSec": 50.866,
-      "endSec": 51.186
+      "word": "and",
+      "startSec": 13.791,
+      "endSec": 14.131
     },
     {
-      "word": "resilient",
-      "startSec": 51.186,
-      "endSec": 51.526
+      "word": "ninety",
+      "startSec": 14.131,
+      "endSec": 14.431
     },
     {
-      "word": "than",
-      "startSec": 51.526,
-      "endSec": 51.826
+      "word": "feet",
+      "startSec": 14.431,
+      "endSec": 14.831
     },
     {
-      "word": "you",
-      "startSec": 51.826,
-      "endSec": 52.106
+      "word": "wide,",
+      "startSec": 14.831,
+      "endSec": 15.411
     },
     {
-      "word": "ever",
-      "startSec": 52.106,
-      "endSec": 52.346
+      "word": "holding",
+      "startSec": 15.751,
+      "endSec": 15.831
     },
     {
-      "word": "imagined.",
-      "startSec": 52.346,
-      "endSec": 52.766
+      "word": "two",
+      "startSec": 15.751,
+      "endSec": 16.056
     },
     {
-      "word": "What",
-      "startSec": 53.806,
-      "endSec": 53.946
+      "word": "point",
+      "startSec": 16.056,
+      "endSec": 16.563
     },
     {
-      "word": "is",
-      "startSec": 53.946,
-      "endSec": 54.126
+      "word": "three",
+      "startSec": 16.563,
+      "endSec": 17.071
+    },
+    {
+      "word": "million",
+      "startSec": 17.071,
+      "endSec": 17.491
+    },
+    {
+      "word": "gallons.",
+      "startSec": 17.491,
+      "endSec": 17.911
+    },
+    {
+      "word": "Before",
+      "startSec": 18.531,
+      "endSec": 18.811
+    },
+    {
+      "word": "it",
+      "startSec": 18.811,
+      "endSec": 19.011
+    },
+    {
+      "word": "was",
+      "startSec": 19.011,
+      "endSec": 19.231
+    },
+    {
+      "word": "filled,",
+      "startSec": 19.231,
+      "endSec": 19.491
+    },
+    {
+      "word": "it",
+      "startSec": 19.911,
+      "endSec": 19.991
+    },
+    {
+      "word": "was",
+      "startSec": 19.931,
+      "endSec": 20.191
+    },
+    {
+      "word": "tested",
+      "startSec": 20.191,
+      "endSec": 20.471
+    },
+    {
+      "word": "with",
+      "startSec": 20.471,
+      "endSec": 20.891
+    },
+    {
+      "word": "just",
+      "startSec": 20.891,
+      "endSec": 21.331
+    },
+    {
+      "word": "six",
+      "startSec": 21.331,
+      "endSec": 21.691
+    },
+    {
+      "word": "inches",
+      "startSec": 21.691,
+      "endSec": 22.051
+    },
+    {
+      "word": "of",
+      "startSec": 22.051,
+      "endSec": 22.371
+    },
+    {
+      "word": "water.",
+      "startSec": 22.371,
+      "endSec": 22.551
+    },
+    {
+      "word": "It",
+      "startSec": 22.722,
+      "endSec": 23.085
+    },
+    {
+      "word": "leaked",
+      "startSec": 23.085,
+      "endSec": 23.365
+    },
+    {
+      "word": "from",
+      "startSec": 23.365,
+      "endSec": 23.865
+    },
+    {
+      "word": "day",
+      "startSec": 23.865,
+      "endSec": 24.145
+    },
+    {
+      "word": "one.",
+      "startSec": 24.145,
+      "endSec": 24.765
+    },
+    {
+      "word": "Neighborhood",
+      "startSec": 25.065,
+      "endSec": 25.165
+    },
+    {
+      "word": "kids",
+      "startSec": 25.165,
+      "endSec": 25.785
+    },
+    {
+      "word": "scooped",
+      "startSec": 25.785,
+      "endSec": 26.085
+    },
+    {
+      "word": "up",
+      "startSec": 26.085,
+      "endSec": 26.245
     },
     {
       "word": "the",
-      "startSec": 54.126,
-      "endSec": 54.386
+      "startSec": 26.245,
+      "endSec": 26.445
     },
     {
-      "word": "craziest",
-      "startSec": 54.386,
-      "endSec": 54.886
+      "word": "drips",
+      "startSec": 26.445,
+      "endSec": 26.705
     },
     {
-      "word": "thing",
-      "startSec": 54.886,
-      "endSec": 55.266
+      "word": "like",
+      "startSec": 26.705,
+      "endSec": 27.005
+    },
+    {
+      "word": "free",
+      "startSec": 27.005,
+      "endSec": 27.245
+    },
+    {
+      "word": "candy.",
+      "startSec": 27.245,
+      "endSec": 27.585
+    },
+    {
+      "word": "The",
+      "startSec": 28.345,
+      "endSec": 28.425
+    },
+    {
+      "word": "company's",
+      "startSec": 28.345,
+      "endSec": 28.705
+    },
+    {
+      "word": "fix",
+      "startSec": 28.705,
+      "endSec": 29.025
+    },
+    {
+      "word": "was",
+      "startSec": 29.025,
+      "endSec": 29.345
+    },
+    {
+      "word": "to",
+      "startSec": 29.345,
+      "endSec": 29.525
+    },
+    {
+      "word": "paint",
+      "startSec": 29.525,
+      "endSec": 29.705
     },
     {
       "word": "the",
-      "startSec": 55.266,
-      "endSec": 55.546
+      "startSec": 29.705,
+      "endSec": 29.945
     },
     {
-      "word": "human",
-      "startSec": 55.546,
-      "endSec": 55.806
+      "word": "tank",
+      "startSec": 29.945,
+      "endSec": 30.145
     },
     {
-      "word": "body",
-      "startSec": 55.806,
-      "endSec": 56.126
+      "word": "brown,",
+      "startSec": 30.145,
+      "endSec": 30.745
     },
     {
-      "word": "can",
-      "startSec": 56.126,
-      "endSec": 56.466
+      "word": "so",
+      "startSec": 30.985,
+      "endSec": 31.085
     },
     {
-      "word": "survive?",
-      "startSec": 56.466,
-      "endSec": 56.826
+      "word": "the",
+      "startSec": 31.085,
+      "endSec": 31.265
+    },
+    {
+      "word": "leaks",
+      "startSec": 31.265,
+      "endSec": 31.405
+    },
+    {
+      "word": "were",
+      "startSec": 31.405,
+      "endSec": 31.745
+    },
+    {
+      "word": "harder",
+      "startSec": 31.745,
+      "endSec": 31.885
+    },
+    {
+      "word": "to",
+      "startSec": 31.885,
+      "endSec": 32.165
+    },
+    {
+      "word": "see.",
+      "startSec": 32.165,
+      "endSec": 32.315
+    },
+    {
+      "word": "Just",
+      "startSec": 32.435,
+      "endSec": 32.868
+    },
+    {
+      "word": "after",
+      "startSec": 32.868,
+      "endSec": 33.168
+    },
+    {
+      "word": "noon,",
+      "startSec": 33.168,
+      "endSec": 33.468
+    },
+    {
+      "word": "witnesses",
+      "startSec": 34.048,
+      "endSec": 34.128
+    },
+    {
+      "word": "heard",
+      "startSec": 34.128,
+      "endSec": 34.608
+    },
+    {
+      "word": "rivets",
+      "startSec": 34.608,
+      "endSec": 35.008
+    },
+    {
+      "word": "popping",
+      "startSec": 35.008,
+      "endSec": 35.328
+    },
+    {
+      "word": "like",
+      "startSec": 35.608,
+      "endSec": 35.708
+    },
+    {
+      "word": "machine",
+      "startSec": 35.708,
+      "endSec": 36.028
+    },
+    {
+      "word": "gun",
+      "startSec": 36.028,
+      "endSec": 36.308
+    },
+    {
+      "word": "fire.",
+      "startSec": 36.308,
+      "endSec": 36.588
+    },
+    {
+      "word": "The",
+      "startSec": 37.148,
+      "endSec": 37.388
+    },
+    {
+      "word": "steel",
+      "startSec": 37.388,
+      "endSec": 37.688
+    },
+    {
+      "word": "walls,",
+      "startSec": 37.688,
+      "endSec": 38.108
+    },
+    {
+      "word": "half",
+      "startSec": 38.608,
+      "endSec": 38.708
+    },
+    {
+      "word": "as",
+      "startSec": 38.708,
+      "endSec": 38.928
+    },
+    {
+      "word": "thick",
+      "startSec": 38.928,
+      "endSec": 39.028
+    },
+    {
+      "word": "as",
+      "startSec": 39.028,
+      "endSec": 39.308
+    },
+    {
+      "word": "they",
+      "startSec": 39.308,
+      "endSec": 39.388
+    },
+    {
+      "word": "should",
+      "startSec": 39.348,
+      "endSec": 39.448
+    },
+    {
+      "word": "have",
+      "startSec": 39.448,
+      "endSec": 39.608
+    },
+    {
+      "word": "been,",
+      "startSec": 39.608,
+      "endSec": 39.988
+    },
+    {
+      "word": "split",
+      "startSec": 40.428,
+      "endSec": 40.508
+    },
+    {
+      "word": "wide",
+      "startSec": 40.428,
+      "endSec": 40.788
+    },
+    {
+      "word": "open.",
+      "startSec": 40.788,
+      "endSec": 41.008
+    },
+    {
+      "word": "Thirteen",
+      "startSec": 41.204,
+      "endSec": 41.821
+    },
+    {
+      "word": "thousand",
+      "startSec": 41.821,
+      "endSec": 42.681
+    },
+    {
+      "word": "tons",
+      "startSec": 42.681,
+      "endSec": 42.961
+    },
+    {
+      "word": "of",
+      "startSec": 42.961,
+      "endSec": 43.361
+    },
+    {
+      "word": "syrup",
+      "startSec": 43.361,
+      "endSec": 43.601
+    },
+    {
+      "word": "flattened",
+      "startSec": 43.601,
+      "endSec": 44.261
+    },
+    {
+      "word": "homes,",
+      "startSec": 44.261,
+      "endSec": 44.801
+    },
+    {
+      "word": "shoved",
+      "startSec": 44.801,
+      "endSec": 45.181
+    },
+    {
+      "word": "a",
+      "startSec": 45.181,
+      "endSec": 45.521
+    },
+    {
+      "word": "firehouse",
+      "startSec": 45.521,
+      "endSec": 45.921
+    },
+    {
+      "word": "off",
+      "startSec": 45.921,
+      "endSec": 46.141
+    },
+    {
+      "word": "its",
+      "startSec": 46.141,
+      "endSec": 46.301
+    },
+    {
+      "word": "foundation,",
+      "startSec": 46.301,
+      "endSec": 46.781
+    },
+    {
+      "word": "and",
+      "startSec": 46.781,
+      "endSec": 47.421
+    },
+    {
+      "word": "snapped",
+      "startSec": 47.421,
+      "endSec": 47.661
+    },
+    {
+      "word": "the",
+      "startSec": 47.661,
+      "endSec": 48.001
+    },
+    {
+      "word": "steel",
+      "startSec": 48.001,
+      "endSec": 48.281
+    },
+    {
+      "word": "columns",
+      "startSec": 48.281,
+      "endSec": 48.641
+    },
+    {
+      "word": "of",
+      "startSec": 48.641,
+      "endSec": 48.941
+    },
+    {
+      "word": "the",
+      "startSec": 48.941,
+      "endSec": 49.521
+    },
+    {
+      "word": "elevated",
+      "startSec": 49.521,
+      "endSec": 49.601
+    },
+    {
+      "word": "railway.",
+      "startSec": 49.521,
+      "endSec": 49.901
+    },
+    {
+      "word": "Then",
+      "startSec": 50.04,
+      "endSec": 50.54
+    },
+    {
+      "word": "the",
+      "startSec": 50.86,
+      "endSec": 51.08
+    },
+    {
+      "word": "cold",
+      "startSec": 51.08,
+      "endSec": 51.42
+    },
+    {
+      "word": "made",
+      "startSec": 51.42,
+      "endSec": 51.72
+    },
+    {
+      "word": "it",
+      "startSec": 51.72,
+      "endSec": 51.96
+    },
+    {
+      "word": "worse.",
+      "startSec": 51.96,
+      "endSec": 52.32
+    },
+    {
+      "word": "As",
+      "startSec": 52.86,
+      "endSec": 53.06
+    },
+    {
+      "word": "it",
+      "startSec": 53.06,
+      "endSec": 53.22
+    },
+    {
+      "word": "cooled,",
+      "startSec": 53.22,
+      "endSec": 53.48
+    },
+    {
+      "word": "the",
+      "startSec": 53.76,
+      "endSec": 53.86
+    },
+    {
+      "word": "molasses",
+      "startSec": 53.86,
+      "endSec": 54.18
+    },
+    {
+      "word": "grew",
+      "startSec": 54.18,
+      "endSec": 54.52
+    },
+    {
+      "word": "about",
+      "startSec": 54.52,
+      "endSec": 54.9
+    },
+    {
+      "word": "four",
+      "startSec": 54.9,
+      "endSec": 55.3
+    },
+    {
+      "word": "times",
+      "startSec": 55.3,
+      "endSec": 55.78
+    },
+    {
+      "word": "thicker,",
+      "startSec": 55.78,
+      "endSec": 56.26
+    },
+    {
+      "word": "trapping",
+      "startSec": 56.82,
+      "endSec": 56.9
+    },
+    {
+      "word": "survivors",
+      "startSec": 56.82,
+      "endSec": 57.3
+    },
+    {
+      "word": "where",
+      "startSec": 57.3,
+      "endSec": 57.58
+    },
+    {
+      "word": "they",
+      "startSec": 57.58,
+      "endSec": 57.78
+    },
+    {
+      "word": "fell.",
+      "startSec": 57.78,
+      "endSec": 58.1
+    },
+    {
+      "word": "Twenty",
+      "startSec": 59.02,
+      "endSec": 59.34
+    },
+    {
+      "word": "one",
+      "startSec": 59.34,
+      "endSec": 59.5
+    },
+    {
+      "word": "people",
+      "startSec": 59.5,
+      "endSec": 60.1
+    },
+    {
+      "word": "died,",
+      "startSec": 60.1,
+      "endSec": 60.48
+    },
+    {
+      "word": "and",
+      "startSec": 60.9,
+      "endSec": 61.12
+    },
+    {
+      "word": "America",
+      "startSec": 61.12,
+      "endSec": 61.42
+    },
+    {
+      "word": "began",
+      "startSec": 61.42,
+      "endSec": 61.86
+    },
+    {
+      "word": "demanding",
+      "startSec": 61.86,
+      "endSec": 62.52
+    },
+    {
+      "word": "licensed",
+      "startSec": 62.52,
+      "endSec": 63.02
+    },
+    {
+      "word": "engineers.",
+      "startSec": 63.02,
+      "endSec": 63.46
     }
   ],
   "speechIntervals": [
     [
       0.06,
-      9.218
+      9.649
     ],
     [
-      9.338,
-      17.431
+      9.769,
+      22.602
     ],
     [
-      17.551,
-      29.884
+      22.722,
+      32.315
     ],
     [
-      30.004,
-      41.955
+      32.435,
+      41.084
     ],
     [
-      42.075,
-      49.324
+      41.204,
+      49.92
     ],
     [
-      49.444,
-      56.972
+      50.04,
+      63.618
     ]
   ],
-  "voiceoverSrc": "audio/half-brain-caltech-3d-voiceover.wav",
-  "musicSrc": "audio/half-brain-caltech-3d-heroic-rise.wav"
+  "voiceoverSrc": "audio/molasses-flood-1919-3d-voiceover.wav",
+  "musicSrc": "audio/molasses-flood-1919-3d-cold-war-tension.wav"
 }
